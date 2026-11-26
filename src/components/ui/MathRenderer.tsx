@@ -2,7 +2,8 @@ import React, { useMemo } from 'react';
 import katex from 'katex';
 
 export interface MathRendererProps {
-  text: string;
+  text?: string;
+  content?: string;
   className?: string;
   inline?: boolean;
 }
@@ -107,7 +108,8 @@ function isStandaloneMath(text: string): boolean {
  * Renders mathematical expressions, formulas, and mixed mathematical text
  * using KaTeX with textbook-quality typography and zero layout shifts.
  */
-export function MathRenderer({ text, className = '', inline = true }: MathRendererProps) {
+export function MathRenderer({ text: rawText, content, className = '', inline = true }: MathRendererProps) {
+  const text = rawText ?? content ?? '';
   const renderedHtml = useMemo(() => {
     if (!text) return '';
 

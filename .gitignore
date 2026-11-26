@@ -1,7 +1,8 @@
-# Markdown: ignore all except README.md
+# Markdown: ignore all except README.md and documentation
 *.md
 !README.md
 !/README.md
+!docs/**/*.md
 
 # Dependencies and builds
 node_modules/
@@ -29,3 +30,9 @@ Thumbs.db
 
 # Deployment
 .vercel
+
+# Supabase CLI temp & Python cache
+supabase/.temp/
+supabase/.branches/
+__pycache__/
+*.pyc

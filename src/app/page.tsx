@@ -1,7 +1,27 @@
+import type { Metadata } from 'next';
 import { getCategories } from '@/lib/data';
-import { HeroSection } from '@/components/sections/HeroSection';
-import { CategorySection } from '@/components/sections/CategorySection';
+import { LandingPageClient } from '@/components/sections/LandingPageClient';
 import { Footer } from '@/components/layout/Footer';
+
+export const metadata: Metadata = {
+  title: 'Aptixa — AI-Powered Placement & Exam Preparation',
+  description:
+    'Adaptive aptitude practice with real-time AI proctoring, cognitive diagnostics, and 50,000+ verified questions. Built for SSC CGL, UPSC CSAT, IBPS PO, TCS NQT and campus placement drives.',
+  alternates: { canonical: 'https://aptixa.jyotirmayabehera.com' },
+  openGraph: {
+    title: 'Aptixa — AI-Powered Exam Preparation',
+    description:
+      'Practice smarter with adaptive question selection, live camera proctoring and cognitive diagnostics.',
+    url: 'https://aptixa.jyotirmayabehera.com',
+    siteName: 'Aptixa',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Aptixa — AI-Powered Exam Preparation',
+    description: 'Adaptive aptitude practice for SSC, UPSC, IBPS, TCS NQT and placements.',
+  },
+};
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -12,7 +32,7 @@ const jsonLd = {
       url: 'https://aptixa.jyotirmayabehera.com',
       name: 'Aptixa',
       description:
-        'Standardized competitive examination hub and psychometric assessment platform for quantitative aptitude, logical reasoning, and placement practice.',
+        'AI-powered placement assessment and competitive examination platform with adaptive question selection, real-time proctoring, and cognitive diagnostics.',
       inLanguage: 'en-IN',
     },
     {
@@ -20,9 +40,8 @@ const jsonLd = {
       '@id': 'https://aptixa.jyotirmayabehera.com/#organization',
       name: 'Aptixa Assessment Council',
       url: 'https://aptixa.jyotirmayabehera.com',
-      logo: 'https://aptixa.jyotirmayabehera.com/images/logo.png',
       description:
-        'Placement assessment authority and competitive testing standards framework.',
+        'Placement assessment authority and competitive testing standards framework with AI-powered adaptive examination engine.',
     },
   ],
 };
@@ -37,8 +56,7 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <main className="flex-1">
-        <HeroSection />
-        <CategorySection categories={categories} />
+        <LandingPageClient categories={categories} />
       </main>
       <Footer />
     </div>

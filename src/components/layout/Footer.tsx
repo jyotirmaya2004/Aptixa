@@ -57,7 +57,8 @@ export function Footer() {
             <Link href="/" className="inline-flex items-center gap-2.5 group">
               <Image
                 src="/images/logo.png"
-                alt="Aptixa Emblem"
+                alt=""
+                aria-hidden="true"
                 width={36}
                 height={36}
                 className="h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
@@ -121,22 +122,22 @@ export function Footer() {
           {/* Col 3: Curricula & Dispatches */}
           <div className="lg:col-span-3 space-y-4">
             <h4 className="font-serif text-lg font-bold text-white tracking-tight">
-              Textbooks & News
+              Lessons & Curriculum
             </h4>
             <ul className="space-y-3 text-sm font-sans text-slate-400">
               <li>
-                <Link href="/books" className="hover:text-white transition-colors">
-                  Chapter Index & Books
+                <Link href="/lessons" className="hover:text-white transition-colors">
+                  Lessons Index
                 </Link>
               </li>
               <li>
-                <Link href="/books/rs-aggarwal-quant" className="hover:text-white transition-colors">
-                  R.S. Aggarwal Quant
+                <Link href="/lessons/quantitative-aptitude" className="hover:text-white transition-colors">
+                  Quantitative Aptitude
                 </Link>
               </li>
               <li>
-                <Link href="/books/arun-sharma-lr" className="hover:text-white transition-colors">
-                  Arun Sharma Reasoning
+                <Link href="/lessons/arun-sharma-lr" className="hover:text-white transition-colors">
+                  Logical Reasoning
                 </Link>
               </li>
               <li>

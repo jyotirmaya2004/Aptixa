@@ -10,7 +10,6 @@ import type { Question } from '@/types';
 import {
   ArrowLeft,
   ArrowRight,
-  Flag,
   AlertTriangle,
   X,
 } from 'lucide-react';
@@ -39,16 +38,13 @@ export function QuizWorkspaceClient({
     currentQuestion,
     totalQuestions,
     answers,
-    marked,
     isSubmitted,
     stats,
     selectOption,
-    toggleMarkForReview,
     goToQuestion,
     nextQuestion,
     prevQuestion,
     submitExam,
-    getQuestionStatus,
   } = useQuizSession(
     sessionId,
     initialQuestions,
@@ -91,6 +87,45 @@ export function QuizWorkspaceClient({
       const key = e.key;
       const keyLower = key.toLowerCase();
 
+      // If submit confirmation modal is open
+      if (showSubmitModal) {
+        if (key === 'Escape') {
+          e.preventDefault();
+          setShowSubmitModal(false);
+          return;
+        }
+        if (key === 'Enter') {
+          e.preventDefault();
+          handleSubmitConfirm();
+          return;
+        }
+        return;
+      }
+
+      // If Question Matrix modal is open, 'c', 'C', or 'Escape' closes it
+      if (showMatrix) {
+        if (keyLower === 'c' || key === 'Escape') {
+          e.preventDefault();
+          setShowMatrix(false);
+          return;
+        }
+        return;
+      }
+
+      // Open Question Matrix: 'm' or 'M'
+      if (keyLower === 'm') {
+        e.preventDefault();
+        setShowMatrix(true);
+        return;
+      }
+
+      // Submit assessment shortcut: 's' or 'S' (with confirmation modal)
+      if (keyLower === 's') {
+        e.preventDefault();
+        setShowSubmitModal(true);
+        return;
+      }
+
       // Number keys 1-5 for options
       const numKeys = ['1', '2', '3', '4', '5'];
       const numIdx = numKeys.indexOf(key);
@@ -109,8 +144,8 @@ export function QuizWorkspaceClient({
         return;
       }
 
-      // Next Question: Right Arrow or Enter
-      if (key === 'ArrowRight' || key === 'Enter') {
+      // Next Question: 'n', 'N', Right Arrow, or Enter
+      if (keyLower === 'n' || key === 'ArrowRight' || key === 'Enter') {
         e.preventDefault();
         if (currentIndex < totalQuestions - 1) {
           nextQuestion();
@@ -120,22 +155,14 @@ export function QuizWorkspaceClient({
         return;
       }
 
-      // Previous Question: Left Arrow
-      if (key === 'ArrowLeft') {
+      // Previous Question: 'p', 'P', or Left Arrow
+      if (keyLower === 'p' || key === 'ArrowLeft') {
         e.preventDefault();
         if (currentIndex > 0) {
           prevQuestion();
         }
         return;
       }
-
-      // Review Later (Flag): Key M or F
-      if (keyLower === 'm' || keyLower === 'f') {
-        e.preventDefault();
-        toggleMarkForReview();
-        return;
-      }
-
 
       if (key === 'Escape') {
         setShowMatrix(false);
@@ -153,7 +180,9 @@ export function QuizWorkspaceClient({
     selectOption,
     nextQuestion,
     prevQuestion,
-    toggleMarkForReview,
+    showMatrix,
+    showSubmitModal,
+    handleSubmitConfirm,
   ]);
 
   // Touch Swipe Gesture Detection for Mobile
@@ -212,7 +241,6 @@ export function QuizWorkspaceClient({
   }
 
   const selectedAnswer = answers[currentQuestion.id];
-  const isMarked = Boolean(marked[currentQuestion.id]);
 
   return (
     <div className="fixed inset-0 w-full h-[100dvh] max-h-[100dvh] overflow-hidden flex flex-col bg-[#F8F9FF]">
@@ -235,13 +263,6 @@ export function QuizWorkspaceClient({
             <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#DF6951]">
               Question {currentIndex + 1} of {totalQuestions}
             </span>
-
-            {isMarked && (
-              <span className="font-sans text-xs font-semibold text-[#DF6951] flex items-center gap-1.5 bg-[#FFF1DA] px-2.5 py-1 rounded-full border border-[#DF6951]/20">
-                <Flag size={12} aria-hidden="true" />
-                <span>Review Later</span>
-              </span>
-            )}
           </div>
 
           {/* Question Reading & Options Pane */}
@@ -250,13 +271,13 @@ export function QuizWorkspaceClient({
             onTouchEnd={handleTouchEnd}
             className="flex-1 min-h-0 overflow-y-auto px-6 sm:px-8 py-5 custom-scrollbar"
           >
-            {/* Question Stem */}
-            <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#181E4B] leading-relaxed tracking-tight mb-6 sm:mb-8">
+            {/* Question Stem: Larger crisp display legibility */}
+            <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#181E4B] leading-relaxed tracking-tight mb-6 sm:mb-8">
               <MathRenderer text={currentQuestion.question} />
             </h2>
 
-            {/* Clean Choices Stack */}
-            <div className="space-y-3 pb-6" role="radiogroup" aria-label="Question choices">
+            {/* Clean Choices Stack (Unboxed, pure editorial flow) */}
+            <div className="divide-y divide-slate-100 pb-6" role="radiogroup" aria-label="Question choices">
               {currentQuestion.options.map((optionText, optIdx) => {
                 const isSelected = selectedAnswer === optIdx;
                 const isCorrect = isSubmitted && optIdx === currentQuestion.correctOption;
@@ -280,32 +301,21 @@ export function QuizWorkspaceClient({
 
           {/* Bottom Action Controls */}
           <div className="shrink-0 px-6 sm:px-8 py-3.5 sm:py-4 bg-white flex items-center justify-between gap-3">
-            {/* Left Actions: Review flag */}
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={toggleMarkForReview}
-                className={cn(
-                  'inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full font-sans text-xs font-semibold transition-colors cursor-pointer',
-                  isMarked
-                    ? 'bg-[#DF6951]/10 text-[#DF6951]'
-                    : 'text-slate-500 hover:text-[#DF6951] hover:bg-slate-50'
-                )}
-              >
-                <Flag size={13} aria-hidden="true" />
-                <span>{isMarked ? 'Unmark' : 'Review Later'}</span>
-              </button>
-            </div>
+            <div />
 
-            {/* Right Actions: Prev & Next/Submit */}
+            {/* Right Actions: Prev & Next/Submit with hover arrow animation */}
             <div className="flex items-center gap-2.5">
               <button
                 type="button"
                 disabled={currentIndex === 0}
                 onClick={prevQuestion}
-                className="inline-flex items-center gap-1 px-4 sm:px-5 py-2 rounded-full border border-slate-200 text-[#181E4B] hover:bg-slate-50 font-sans text-xs font-bold uppercase tracking-wider transition-colors disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+                className="group inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full border border-slate-200 text-[#181E4B] hover:bg-slate-50 font-sans text-xs font-semibold uppercase tracking-wider transition-colors disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
               >
-                <ArrowLeft size={13} aria-hidden="true" />
+                <ArrowLeft
+                  size={13}
+                  aria-hidden="true"
+                  className="w-0 opacity-0 -translate-x-1 group-hover:w-3.5 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shrink-0"
+                />
                 <span>Prev</span>
               </button>
 
@@ -313,10 +323,14 @@ export function QuizWorkspaceClient({
                 <button
                   type="button"
                   onClick={nextQuestion}
-                  className="inline-flex items-center gap-1 px-5 sm:px-7 py-2 rounded-full bg-[#181E4B] hover:bg-[#0F172A] text-white font-sans text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                  className="group inline-flex items-center gap-1.5 px-5 sm:px-7 py-2 rounded-full bg-[#181E4B] hover:bg-[#0F172A] text-white font-sans text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
                 >
                   <span>Next</span>
-                  <ArrowRight size={13} aria-hidden="true" />
+                  <ArrowRight
+                    size={13}
+                    aria-hidden="true"
+                    className="w-0 opacity-0 translate-x-1 group-hover:w-3.5 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shrink-0"
+                  />
                 </button>
               ) : (
                 <button
@@ -343,14 +357,9 @@ export function QuizWorkspaceClient({
           <div className="max-w-2xl w-full rounded-[24px] bg-white p-6 sm:p-8 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col">
             {/* Header */}
             <div className="flex items-center justify-between shrink-0">
-              <div>
-                <h3 id="matrix-modal-title" className="font-serif text-2xl font-bold text-[#181E4B]">
-                  Question Matrix
-                </h3>
-                <p className="font-sans text-xs text-[#5E6282] mt-0.5">
-                  Select any question to jump directly
-                </p>
-              </div>
+              <h3 id="matrix-modal-title" className="font-serif text-2xl font-bold text-[#181E4B]">
+                Question Matrix
+              </h3>
 
               <button
                 type="button"
@@ -362,50 +371,36 @@ export function QuizWorkspaceClient({
               </button>
             </div>
 
-            {/* Status Legend Pills */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-sans text-xs shrink-0">
-              <div className="flex items-center gap-2 p-2.5 rounded-xl bg-emerald-50 text-emerald-800">
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-600 shrink-0" aria-hidden="true" />
-                <span className="font-medium">Attempted:</span>
-                <strong className="ml-auto tabular-nums">{stats.answeredCount}</strong>
+            {/* Status Legend */}
+            <div className="flex items-center gap-6 font-sans text-xs text-[#5E6282] shrink-0 border-b border-slate-100 pb-3">
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-[#181E4B]" aria-hidden="true" />
+                <span>Current</span>
               </div>
-
-              <div className="flex items-center gap-2 p-2.5 rounded-xl bg-amber-50 text-amber-900">
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-500 shrink-0" aria-hidden="true" />
-                <span className="font-medium">Skipped:</span>
-                <strong className="ml-auto tabular-nums">{stats.skippedCount}</strong>
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-emerald-600" aria-hidden="true" />
+                <span>Answered (<strong className="text-[#181E4B] font-semibold">{stats.answeredCount}</strong>)</span>
               </div>
-
-              <div className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-100 text-slate-700">
-                <span className="h-2.5 w-2.5 rounded-full bg-slate-400 shrink-0" aria-hidden="true" />
-                <span className="font-medium">Not Attended:</span>
-                <strong className="ml-auto tabular-nums">{stats.unvisitedCount}</strong>
-              </div>
-
-              <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#FFF1DA] text-[#DF6951]">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#DF6951] shrink-0" aria-hidden="true" />
-                <span className="font-medium">Review Later:</span>
-                <strong className="ml-auto tabular-nums">{stats.markedCount}</strong>
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-slate-300" aria-hidden="true" />
+                <span>Unanswered (<strong className="text-[#181E4B] font-semibold">{totalQuestions - stats.answeredCount}</strong>)</span>
               </div>
             </div>
 
             {/* Matrix Questions Grid */}
             <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-1">
-              <div className="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2">
+              <div className="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-10 gap-2">
                 {Array.from({ length: totalQuestions }).map((_, idx) => {
-                  const status = getQuestionStatus(idx);
+                  const qId = initialQuestions[idx]?.id || '';
+                  const isAnswered = answers[qId] !== undefined && answers[qId] !== null;
                   const isCurrent = idx === currentIndex;
 
-                  let cellClasses = 'bg-slate-100 text-slate-600 hover:bg-slate-200'; // unvisited / not attended
+                  let cellClasses = 'text-slate-500 hover:text-[#181E4B] hover:bg-slate-100 font-normal';
 
-                  if (status === 'answered') {
-                    cellClasses = 'bg-emerald-600 text-white hover:bg-emerald-700';
-                  } else if (status === 'marked-answered') {
-                    cellClasses = 'bg-emerald-600 text-white ring-2 ring-[#DF6951] ring-offset-1';
-                  } else if (status === 'unanswered') {
-                    cellClasses = 'bg-amber-100 text-amber-900 hover:bg-amber-200 border border-amber-300 font-bold';
-                  } else if (status === 'marked') {
-                    cellClasses = 'bg-[#FFF1DA] text-[#DF6951] border border-[#DF6951]/40 hover:bg-[#ffe6c2] font-bold';
+                  if (isCurrent) {
+                    cellClasses = 'bg-[#181E4B] text-white font-bold shadow-xs';
+                  } else if (isAnswered) {
+                    cellClasses = 'bg-emerald-50 text-emerald-800 font-semibold hover:bg-emerald-100';
                   }
 
                   return (
@@ -417,14 +412,15 @@ export function QuizWorkspaceClient({
                         setShowMatrix(false);
                       }}
                       className={cn(
-                        'h-9 rounded-lg font-sans text-xs font-bold transition-all cursor-pointer flex items-center justify-center',
-                        cellClasses,
-                        isCurrent && 'ring-2 ring-[#181E4B] ring-offset-2'
+                        'h-9 w-9 sm:h-10 sm:w-10 mx-auto rounded-full font-sans text-xs transition-colors cursor-pointer flex flex-col items-center justify-center',
+                        cellClasses
                       )}
-                      title={`Question ${idx + 1} (${status})`}
-                      aria-label={`Jump to Question ${idx + 1}, status ${status}`}
+                      aria-label={`Jump to Question ${idx + 1}`}
                     >
-                      {idx + 1}
+                      <span>{idx + 1}</span>
+                      {isAnswered && !isCurrent && (
+                        <span className="h-1 w-1 rounded-full bg-emerald-600 -mt-0.5" aria-hidden="true" />
+                      )}
                     </button>
                   );
                 })}
@@ -432,17 +428,13 @@ export function QuizWorkspaceClient({
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-between pt-2 shrink-0">
+            <div className="flex items-center justify-between pt-2 shrink-0 border-t border-slate-100/80">
               <span className="font-sans text-xs text-slate-400">
                 {totalQuestions} Total Questions
               </span>
-              <button
-                type="button"
-                onClick={() => setShowMatrix(false)}
-                className="px-5 py-2 rounded-full bg-[#181E4B] hover:bg-[#0F172A] text-white font-sans text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
-              >
-                Close Matrix
-              </button>
+              <span className="font-sans text-[11px] text-slate-400">
+                Press <kbd className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-mono text-[10px]">C</kbd> or <kbd className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-mono text-[10px]">Esc</kbd> to close
+              </span>
             </div>
           </div>
         </div>

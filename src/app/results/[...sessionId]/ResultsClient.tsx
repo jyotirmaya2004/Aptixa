@@ -1,19 +1,21 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { Footer } from '@/components/layout/Footer';
-import { SolutionDrawer } from '@/components/ui/SolutionDrawer';
 import { MathRenderer } from '@/components/ui/MathRenderer';
 import type { Question } from '@/types';
 import { calculateExamScore } from '@/lib/scoring';
+import { recordUserQuizAttemptAction } from '@/lib/auth/actions';
 import {
   CheckCircle2,
   XCircle,
-  HelpCircle,
+  MinusCircle,
+  ChevronDown,
   RotateCcw,
   BookOpen,
   ArrowRight,
+  Filter,
 } from 'lucide-react';
 
 interface SavedSession {
@@ -22,6 +24,7 @@ interface SavedSession {
   topic: string;
   mode: 'quiz';
   answers: Record<string, number | null>;
+  questions?: Question[];
   timeRemaining: number;
   updatedAt: string;
 }
@@ -31,8 +34,10 @@ export interface ResultsClientProps {
   questions: Question[];
 }
 
+type FilterType = 'all' | 'wrong' | 'correct' | 'skipped';
+
 export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
-  const cleanSessionId = React.useMemo(() => {
+  const cleanSessionId = useMemo(() => {
     try {
       let s = sessionId;
       while (s.includes('%')) {
@@ -53,11 +58,6 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
       const key2 = `aptixa_session_${sessionId}`;
       const key3 = `aptixa_session_${encodeURIComponent(cleanSessionId)}`;
 
-      // Purge any legacy localStorage data
-      [key1, key2, key3].forEach((k) => {
-        if (localStorage.getItem(k)) localStorage.removeItem(k);
-      });
-
       const saved =
         sessionStorage.getItem(key1) ||
         sessionStorage.getItem(key2) ||
@@ -68,7 +68,14 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
     }
   });
 
-  const answers = session?.answers || {};
+  const answers = useMemo(() => session?.answers || {}, [session]);
+
+  const effectiveQuestions = useMemo(() => {
+    if (session?.questions && Array.isArray(session.questions) && session.questions.length > 0) {
+      return session.questions;
+    }
+    return questions;
+  }, [session, questions]);
 
   const {
     correctCount: correct,
@@ -77,208 +84,416 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
     score,
     maxScore,
     percentage,
-  } = calculateExamScore(questions, answers);
+  } = calculateExamScore(effectiveQuestions, answers);
+
+  const recordedRef = useRef(false);
+  useEffect(() => {
+    if (!session || recordedRef.current) return;
+    recordedRef.current = true;
+
+    recordUserQuizAttemptAction({
+      quizId: cleanSessionId,
+      quizTitle: session.topic || `${cleanSessionId.replace(/-/g, ' ').toUpperCase()} Practice`,
+      score,
+      totalQuestions: effectiveQuestions.length,
+      correctAnswers: correct,
+      incorrectAnswers: wrong,
+      timeTaken: session.timeRemaining ? Math.max(1, effectiveQuestions.length * 60 - session.timeRemaining) : 60,
+    }).catch(() => {});
+  }, [session, cleanSessionId, score, effectiveQuestions.length, correct, wrong]);
+
+  // Active filter state ('all' | 'wrong' | 'correct' | 'skipped')
+  const [activeFilter, setActiveFilter] = useState<FilterType>('all');
+
+  // Expanded questions state - default EMPTY so detailed solutions are NOT shown automatically
+  const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
+
+  const toggleExpand = (qId: string) => {
+    setExpandedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(qId)) {
+        next.delete(qId);
+      } else {
+        next.add(qId);
+      }
+      return next;
+    });
+  };
+
+  const expandAll = (ids: string[]) => {
+    setExpandedIds(new Set(ids));
+  };
+
+  const collapseAll = () => {
+    setExpandedIds(new Set());
+  };
+
+  // Filter questions based on activeFilter
+  const filteredQuestions = useMemo(() => {
+    return effectiveQuestions
+      .map((q, originalIndex) => {
+        const chosen = answers[q.id];
+        const hasAnswered = chosen !== undefined && chosen !== null;
+        const isCorrect = hasAnswered && chosen === q.correctOption;
+        const isWrong = hasAnswered && chosen !== q.correctOption;
+        const isSkipped = !hasAnswered;
+        return {
+          question: q,
+          originalIndex,
+          chosen,
+          isCorrect,
+          isWrong,
+          isSkipped,
+        };
+      })
+      .filter((item) => {
+        if (activeFilter === 'wrong') return item.isWrong;
+        if (activeFilter === 'correct') return item.isCorrect;
+        if (activeFilter === 'skipped') return item.isSkipped;
+        return true;
+      });
+  }, [effectiveQuestions, answers, activeFilter]);
+
+  const allFilteredIds = useMemo(
+    () => filteredQuestions.map((item) => item.question.id),
+    [filteredQuestions]
+  );
+  const isAllCurrentExpanded =
+    allFilteredIds.length > 0 &&
+    allFilteredIds.every((id) => expandedIds.has(id));
 
   return (
-    <div className="flex-1 flex flex-col">
-      <main className="flex-1 mx-auto max-w-5xl w-full px-6 py-10 lg:px-8">
-        {/* Header Status */}
-        <div className="mb-8 max-w-3xl">
-          <div className="flex items-center gap-2.5 mb-2">
-            <span className="font-sans text-xs font-bold uppercase tracking-[0.14em] text-[#DF6951]">
-              RESULTS
-            </span>
-            <span className="font-sans text-xs font-bold uppercase tracking-wider bg-[#DF6951]/10 text-[#DF6951] px-2.5 py-0.5 rounded-full">
-              Practice Assessment
+    <div className="flex-1 flex flex-col min-h-screen bg-[#F8F9FF]">
+      <main className="flex-1 mx-auto max-w-5xl w-full px-5 py-8 sm:py-12 lg:px-8">
+        {/* Top Minimal Breadcrumb */}
+        <div className="mb-6 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-[#DF6951]" aria-hidden="true" />
+            <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#DF6951]">
+              Diagnostic Performance Report
             </span>
           </div>
-
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#181E4B]">
-            Assessment Performance
-          </h1>
+          <span className="font-sans text-xs text-[#5E6282] max-w-xs truncate hidden sm:inline">
+            {cleanSessionId}
+          </span>
         </div>
 
-        {/* High-Level Score Card */}
-        <div className="rounded-[28px] bg-white p-8 sm:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.04)] border border-black/[0.04] mb-12">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            {/* Score Metric Display */}
-            <div className="md:col-span-5 text-center md:text-left">
-              <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#5E6282] block mb-2">
-                Candidate Score
+        {/* Minimal Score & Proficiency Banner (Clean, Zero Heavy Boxes) */}
+        <div className="py-6 border-b border-slate-200/80">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-1">
+              <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#5E6282]">
+                Candidate Assessment Score
               </span>
-              <div className="flex items-baseline justify-center md:justify-start gap-2.5">
-                <span className="font-serif text-6xl sm:text-7xl font-extrabold text-[#181E4B]">
+              <div className="flex items-baseline gap-3">
+                <span className="font-serif text-5xl sm:text-6xl font-extrabold text-[#181E4B] tracking-tight">
                   {score.toFixed(1)}
                 </span>
-                <span className="font-sans text-sm font-semibold text-[#5E6282]">
-                  / {maxScore} pts
+                <span className="font-sans text-base sm:text-lg font-medium text-slate-400">
+                  / {maxScore.toFixed(1)} pts
                 </span>
-              </div>
-              <p className="font-sans text-xs font-bold uppercase tracking-wider text-[#DF6951] mt-3">
-                Proficiency: {percentage}% Accuracy
-              </p>
-            </div>
-
-            {/* Metrics Breakdown Grid */}
-            <div className="md:col-span-7 grid grid-cols-3 gap-4 text-center">
-              <div className="p-5 rounded-[20px] bg-emerald-50/80 border border-emerald-200/70">
-                <div className="flex items-center justify-center gap-1.5 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-2">
-                  <CheckCircle2 size={14} aria-hidden="true" />
-                  <span>Correct</span>
-                </div>
-                <span className="font-serif text-3xl sm:text-4xl font-bold text-emerald-950">
-                  {correct}
-                </span>
-              </div>
-
-              <div className="p-5 rounded-[20px] bg-rose-50/80 border border-rose-200/70">
-                <div className="flex items-center justify-center gap-1.5 text-rose-800 text-xs font-bold uppercase tracking-wider mb-2">
-                  <XCircle size={14} aria-hidden="true" />
-                  <span>Incorrect</span>
-                </div>
-                <span className="font-serif text-3xl sm:text-4xl font-bold text-rose-950">
-                  {wrong}
-                </span>
-              </div>
-
-              <div className="p-5 rounded-[20px] bg-[#F8F9FF] border border-black/[0.04]">
-                <div className="flex items-center justify-center gap-1.5 text-[#5E6282] text-xs font-bold uppercase tracking-wider mb-2">
-                  <HelpCircle size={14} aria-hidden="true" />
-                  <span>Skipped</span>
-                </div>
-                <span className="font-serif text-3xl sm:text-4xl font-bold text-[#181E4B]">
-                  {unanswered}
+                <span className="ml-2 font-sans text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#DF6951]/10 text-[#DF6951]">
+                  {percentage}% Accuracy
                 </span>
               </div>
             </div>
-          </div>
 
-          {/* Action CTAs */}
-          <div className="mt-10 pt-4 flex flex-wrap items-center justify-between gap-4">
-            <Link
-              href={`/quiz/${encodeURIComponent(cleanSessionId)}`}
-              className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#F1A501] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#d99100] transition-all shadow-[0_6px_16px_rgba(241,165,1,0.25)]"
-            >
-              <RotateCcw size={14} aria-hidden="true" />
-              <span>Retake Assessment</span>
-            </Link>
-
-            <div className="flex items-center gap-3">
+            {/* Quick Action Navigation */}
+            <div className="flex flex-wrap items-center gap-3">
               <Link
-                href="/books"
-                className="inline-flex items-center gap-1.5 px-6 py-3 rounded-full border border-black/10 hover:bg-black/5 text-[#181E4B] text-xs font-bold uppercase tracking-wider transition-all"
+                href={`/quiz/${cleanSessionId}`}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F1A501] hover:bg-[#d99100] text-white font-sans text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
               >
-                <BookOpen size={14} aria-hidden="true" />
-                <span>Textbook Syllabi</span>
+                <RotateCcw size={13} aria-hidden="true" />
+                <span>Retake</span>
               </Link>
+
+              <Link
+                href="/lessons"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-slate-300 hover:border-[#181E4B] bg-white text-[#181E4B] font-sans text-xs font-bold uppercase tracking-wider transition-colors"
+              >
+                <BookOpen size={13} aria-hidden="true" />
+                <span>Lessons</span>
+              </Link>
+
               <Link
                 href="/"
-                className="inline-flex items-center gap-1 font-sans text-xs font-bold uppercase tracking-wider text-[#5E6282] hover:text-[#DF6951] transition-colors ml-2"
+                className="inline-flex items-center gap-1 font-sans text-xs font-bold uppercase tracking-wider text-[#5E6282] hover:text-[#DF6951] transition-colors ml-1"
               >
                 <span>Dashboard</span>
                 <ArrowRight size={13} aria-hidden="true" />
               </Link>
             </div>
           </div>
+
+          {/* Interactive Metric Pills: Tap Wrong / Correct / Skipped to filter */}
+          <div className="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <span className="font-sans text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1 flex items-center gap-1">
+              <Filter size={12} aria-hidden="true" />
+              <span>Filter:</span>
+            </span>
+
+            {/* All Questions */}
+            <button
+              type="button"
+              onClick={() => setActiveFilter('all')}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full font-sans text-xs font-bold uppercase tracking-wider transition-none cursor-pointer ${
+                activeFilter === 'all'
+                  ? 'bg-[#181E4B] text-white shadow-xs'
+                  : 'bg-white hover:bg-slate-100 text-[#181E4B] border border-slate-200/80'
+              }`}
+            >
+              <span>All Questions</span>
+              <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${activeFilter === 'all' ? 'bg-white/20' : 'bg-slate-100'}`}>
+                {effectiveQuestions.length}
+              </span>
+            </button>
+
+            {/* Wrong / Incorrect */}
+            <button
+              type="button"
+              onClick={() => setActiveFilter('wrong')}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full font-sans text-xs font-bold uppercase tracking-wider transition-none cursor-pointer ${
+                activeFilter === 'wrong'
+                  ? 'bg-rose-700 text-white shadow-xs'
+                  : 'bg-white hover:bg-rose-50 text-rose-800 border border-rose-200'
+              }`}
+            >
+              <XCircle size={13} aria-hidden="true" />
+              <span>Incorrect</span>
+              <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${activeFilter === 'wrong' ? 'bg-white/20' : 'bg-rose-100 text-rose-900'}`}>
+                {wrong}
+              </span>
+            </button>
+
+            {/* Correct */}
+            <button
+              type="button"
+              onClick={() => setActiveFilter('correct')}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full font-sans text-xs font-bold uppercase tracking-wider transition-none cursor-pointer ${
+                activeFilter === 'correct'
+                  ? 'bg-emerald-700 text-white shadow-xs'
+                  : 'bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200'
+              }`}
+            >
+              <CheckCircle2 size={13} aria-hidden="true" />
+              <span>Correct</span>
+              <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${activeFilter === 'correct' ? 'bg-white/20' : 'bg-emerald-100 text-emerald-900'}`}>
+                {correct}
+              </span>
+            </button>
+
+            {/* Skipped */}
+            <button
+              type="button"
+              onClick={() => setActiveFilter('skipped')}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full font-sans text-xs font-bold uppercase tracking-wider transition-none cursor-pointer ${
+                activeFilter === 'skipped'
+                  ? 'bg-slate-700 text-white shadow-xs'
+                  : 'bg-white hover:bg-slate-100 text-slate-600 border border-slate-200/80'
+              }`}
+            >
+              <MinusCircle size={13} aria-hidden="true" />
+              <span>Skipped</span>
+              <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${activeFilter === 'skipped' ? 'bg-white/20' : 'bg-slate-100 text-slate-800'}`}>
+                {unanswered}
+              </span>
+            </button>
+          </div>
         </div>
 
-        {/* Per-Question Verification Accordion */}
-        <div className="space-y-6">
-          <div className="flex items-center justify-between mb-2">
-            <h2 className="font-serif text-2xl font-bold text-[#181E4B]">
-              Detailed Question Analysis ({questions.length})
-            </h2>
-            <span className="font-sans text-xs text-[#5E6282]">
-              Step-by-step diagnostic breakdown
-            </span>
+        {/* Questions Diagnostic Ledger (Clean, Non-Boxy, Solutions On-Demand) */}
+        <div className="mt-8 space-y-4">
+          {/* Ledger Toolbar */}
+          <div className="flex items-center justify-between pb-2">
+            <div>
+              <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#181E4B]">
+                {activeFilter === 'all' && `All Questions (${filteredQuestions.length})`}
+                {activeFilter === 'wrong' && `Incorrect Questions (${filteredQuestions.length})`}
+                {activeFilter === 'correct' && `Correct Questions (${filteredQuestions.length})`}
+                {activeFilter === 'skipped' && `Skipped Questions (${filteredQuestions.length})`}
+              </h2>
+              <p className="font-sans text-xs text-[#5E6282] mt-0.5">
+                Tap any question to inspect its step-by-step mathematical derivation
+              </p>
+            </div>
+
+            {filteredQuestions.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (isAllCurrentExpanded) {
+                    collapseAll();
+                  } else {
+                    expandAll(allFilteredIds);
+                  }
+                }}
+                className="font-sans text-xs font-bold uppercase tracking-wider text-[#DF6951] hover:underline cursor-pointer"
+              >
+                {isAllCurrentExpanded ? 'Collapse All' : 'Expand All'}
+              </button>
+            )}
           </div>
 
-          <div className="space-y-6">
-            {questions.map((q, idx) => {
-              const chosen = answers[q.id];
-              const hasAnswered = chosen !== undefined && chosen !== null;
-              const isCorrect = hasAnswered && chosen === q.correctOption;
-              const isWrong = hasAnswered && chosen !== q.correctOption;
+          {/* Empty Filter State */}
+          {filteredQuestions.length === 0 && (
+            <div className="py-12 text-center text-slate-400 font-sans text-sm">
+              No questions found under the &quot;{activeFilter}&quot; filter.
+            </div>
+          )}
 
-              return (
-                <div
-                  key={q.id}
-                  className="rounded-[24px] bg-white p-7 sm:p-8 shadow-[0_15px_45px_rgba(0,0,0,0.04)] border border-black/[0.04]"
-                >
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#DF6951]">
-                      Question {idx + 1}
-                    </span>
+          {/* Clean Ledger Rows (No heavy boxes) */}
+          <div className="divide-y divide-slate-200/70">
+            {filteredQuestions.map(
+              ({ question: q, originalIndex, chosen, isCorrect, isWrong, isSkipped }) => {
+                const isExpanded = expandedIds.has(q.id);
 
-                    {isCorrect ? (
-                      <span className="bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs uppercase px-3 py-1 rounded-full">
-                        Correct (+1.0)
-                      </span>
-                    ) : isWrong ? (
-                      <span className="bg-rose-50 text-rose-800 border border-rose-200 font-bold text-xs uppercase px-3 py-1 rounded-full">
-                        Incorrect
-                      </span>
-                    ) : (
-                      <span className="bg-[#F8F9FF] text-[#5E6282] border border-black/[0.04] font-semibold text-xs uppercase px-3 py-1 rounded-full">
-                        Not Attempted
-                      </span>
-                    )}
-                  </div>
+                return (
+                  <div key={q.id} className="py-5">
+                    {/* Header Row: Clickable to toggle detailed solution */}
+                    <button
+                      type="button"
+                      onClick={() => toggleExpand(q.id)}
+                      aria-expanded={isExpanded}
+                      className="w-full text-left flex items-start sm:items-center justify-between gap-4 group cursor-pointer focus-visible:outline-none"
+                    >
+                      <div className="flex items-start sm:items-center gap-3 min-w-0">
+                        {/* Status Icon */}
+                        {isCorrect && (
+                          <div className="h-6 w-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+                            <CheckCircle2 size={14} aria-hidden="true" />
+                          </div>
+                        )}
+                        {isWrong && (
+                          <div className="h-6 w-6 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+                            <XCircle size={14} aria-hidden="true" />
+                          </div>
+                        )}
+                        {isSkipped && (
+                          <div className="h-6 w-6 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+                            <MinusCircle size={14} aria-hidden="true" />
+                          </div>
+                        )}
 
-                  <p className="font-serif text-xl font-bold text-[#181E4B] leading-relaxed mb-6">
-                    <MathRenderer text={q.question} />
-                  </p>
-
-                  {/* Options List */}
-                  <div className="space-y-2.5 mb-6">
-                    {q.options.map((opt, optIdx) => {
-                      const isCandidateChosen = chosen === optIdx;
-                      const isAnswerKey = optIdx === q.correctOption;
-
-                      let rowClasses = 'bg-[#F8F9FF] border border-black/[0.04] text-[#5E6282]';
-                      if (isAnswerKey) {
-                        rowClasses = 'bg-emerald-50/90 border border-emerald-300 text-emerald-950 font-medium';
-                      } else if (isCandidateChosen && !isAnswerKey) {
-                        rowClasses = 'bg-rose-50/90 border border-rose-300 text-rose-950';
-                      }
-
-                      return (
-                        <div
-                          key={optIdx}
-                          className={`flex items-start gap-3 p-4 rounded-[14px] text-sm sm:text-base ${rowClasses}`}
-                        >
-                          <span className="font-bold text-xs uppercase w-5 shrink-0 pt-0.5">
-                            {String.fromCharCode(65 + optIdx)}.
-                          </span>
-                          <span className="flex-1">
-                            <MathRenderer text={opt} />
-                          </span>
-                          {isCandidateChosen && (
-                            <span className="text-[0.6875rem] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-white border border-black/10 text-[#181E4B]">
-                              Your Selection
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#181E4B]">
+                              Q{originalIndex + 1}
                             </span>
-                          )}
-                          {isAnswerKey && (
-                            <span className="text-[0.6875rem] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-700 text-white">
-                              Key
+                            <span className="text-slate-300">•</span>
+                            <span
+                              className={`font-sans text-[11px] font-bold uppercase tracking-wider ${
+                                isCorrect
+                                  ? 'text-emerald-700'
+                                  : isWrong
+                                  ? 'text-rose-700'
+                                  : 'text-slate-500'
+                              }`}
+                            >
+                              {isCorrect
+                                ? 'Correct (+1.0)'
+                                : isWrong
+                                ? 'Incorrect (0.0)'
+                                : 'Not Attempted'}
                             </span>
+                          </div>
+
+                          {/* Snippet / Title */}
+                          <div className="font-sans text-sm text-[#181E4B] truncate max-w-xl sm:max-w-2xl mt-0.5 group-hover:text-[#DF6951] transition-none">
+                            <MathRenderer text={q.question} />
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Expand / Solution Button */}
+                      <div className="inline-flex items-center gap-1.5 shrink-0 text-xs font-sans font-bold uppercase tracking-wider text-[#DF6951] group-hover:text-[#c44e37] transition-none pt-1 sm:pt-0">
+                        <span>{isExpanded ? 'Hide' : 'Solution'}</span>
+                        <ChevronDown
+                          size={14}
+                          className={`transition-none ${isExpanded ? 'rotate-180' : ''}`}
+                          aria-hidden="true"
+                        />
+                      </div>
+                    </button>
+
+                    {/* Detailed Diagnostic Solution: ONLY shown when expanded */}
+                    {isExpanded && (
+                      <div className="mt-5 pl-2 sm:pl-9 space-y-6 pt-2">
+                        {/* Full Question Text */}
+                        <div className="font-serif text-lg sm:text-xl font-bold text-[#181E4B] leading-relaxed">
+                          <MathRenderer text={q.question} />
+                        </div>
+
+                        {/* Unboxed Options List */}
+                        <div className="space-y-1 divide-y divide-slate-100" role="list">
+                          {q.options.map((opt, optIdx) => {
+                            const isCandidateChosen = chosen === optIdx;
+                            const isAnswerKey = optIdx === q.correctOption;
+
+                            let badge = null;
+                            let textClass = 'text-[#5E6282]';
+
+                            if (isAnswerKey) {
+                              textClass = 'text-emerald-950 font-semibold';
+                              badge = (
+                                <span className="font-sans text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-600 text-white">
+                                  Correct Key
+                                </span>
+                              );
+                            } else if (isCandidateChosen && !isAnswerKey) {
+                              textClass = 'text-rose-950 font-medium';
+                              badge = (
+                                <span className="font-sans text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-600 text-white">
+                                  Your Choice
+                                </span>
+                              );
+                            }
+
+                            return (
+                              <div
+                                key={optIdx}
+                                className={`py-2.5 px-3 flex items-start sm:items-center justify-between gap-3 ${
+                                  isAnswerKey
+                                    ? 'bg-emerald-50/70 border-l-2 border-emerald-600'
+                                    : isCandidateChosen
+                                    ? 'bg-rose-50/70 border-l-2 border-rose-600'
+                                    : 'border-l-2 border-transparent'
+                                }`}
+                              >
+                                <div className="flex items-center gap-2.5 text-sm sm:text-base">
+                                  <span className="font-sans text-xs font-bold text-slate-400 w-4">
+                                    {String.fromCharCode(65 + optIdx)}.
+                                  </span>
+                                  <span className={textClass}>
+                                    <MathRenderer text={opt} />
+                                  </span>
+                                </div>
+                                {badge}
+                              </div>
+                            );
+                          })}
+                        </div>
+
+                        {/* Step-by-Step Mathematical Explanation (Clean callout, no heavy boxes) */}
+                        <div className="p-4 sm:p-5 bg-amber-50/60 border-l-2 border-[#F1A501] space-y-2 rounded-r-lg">
+                          <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#181E4B] block">
+                            Diagnostic Solution & Derivation:
+                          </span>
+                          <div className="font-sans text-sm text-[#181E4B] leading-relaxed">
+                            <MathRenderer text={q.explanation} />
+                          </div>
+                          {q.source && (
+                            <div className="font-sans text-[11px] text-slate-500 pt-1">
+                              Source: {q.source}
+                            </div>
                           )}
                         </div>
-                      );
-                    })}
+                      </div>
+                    )}
                   </div>
-
-                  {/* Diagnostic Explanation Drawer */}
-                  <SolutionDrawer
-                    explanation={q.explanation}
-                    hint={q.hint}
-                    correctAnswerText={q.options[q.correctOption] || ''}
-                    source={q.source}
-                    isOpenDefault={false}
-                  />
-                </div>
-              );
-            })}
+                );
+              }
+            )}
           </div>
         </div>
       </main>

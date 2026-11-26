@@ -3,23 +3,29 @@
 import React, { useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import type { Book, Category } from '@/types';
+import type { QuestionTag } from '@/types/question';
 import {
   Sparkles,
   ArrowRight,
   Check,
+  Tag as TagIcon,
+  Award,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export interface PracticeCustomizerClientProps {
   books: Book[];
   categories: Category[];
+  tags?: QuestionTag[];
 }
 
-export function PracticeCustomizerClient({ books }: PracticeCustomizerClientProps) {
+export function PracticeCustomizerClient({ books, tags = [] }: PracticeCustomizerClientProps) {
   const router = useRouter();
 
   // Track selection
-  const [selectedTrack, setSelectedTrack] = useState<'quant' | 'reasoning' | 'mixed'>('quant');
+  const [selectedTrack, setSelectedTrack] = useState<'quant' | 'reasoning' | 'mixed' | 'tags'>('quant');
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const [pyqOnly, setPyqOnly] = useState<boolean>(false);
 
   // Chapter selection
   const quantBook = useMemo(() => books.find((b) => b.id.includes('quant')) || books[0], [books]);
@@ -58,6 +64,12 @@ export function PracticeCustomizerClient({ books }: PracticeCustomizerClientProp
 
   // Determine effective session file ID
   const effectiveSessionId = useMemo(() => {
+    if (selectedTags.length > 0 || selectedTrack === 'tags') {
+      return pyqOnly ? 'pyq' : 'tag-practice';
+    }
+    if (pyqOnly) {
+      return 'pyq';
+    }
     if (selectedChapterFile !== 'all') {
       return selectedChapterFile;
     }
@@ -68,7 +80,13 @@ export function PracticeCustomizerClient({ books }: PracticeCustomizerClientProp
       return 'logical';
     }
     return 'mixed';
-  }, [selectedChapterFile, selectedTrack]);
+  }, [selectedChapterFile, selectedTrack, selectedTags, pyqOnly]);
+
+  const toggleTag = (slug: string) => {
+    setSelectedTags((prev) =>
+      prev.includes(slug) ? prev.filter((t) => t !== slug) : [...prev, slug]
+    );
+  };
 
   // Handle launch
   const handleLaunchQuiz = () => {
@@ -79,6 +97,12 @@ export function PracticeCustomizerClient({ books }: PracticeCustomizerClientProp
     }
     if (pacing !== 'untimed' && totalTimeMinutes > 0) {
       params.set('time', String(totalTimeMinutes));
+    }
+    if (selectedTags.length > 0) {
+      params.set('tags', selectedTags.join(','));
+    }
+    if (pyqOnly) {
+      params.set('pyq', 'true');
     }
 
     const targetUrl = `/quiz/${effectiveSessionId}?${params.toString()}`;
@@ -130,7 +154,7 @@ export function PracticeCustomizerClient({ books }: PracticeCustomizerClientProp
               >
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#DF6951]">
-                    R.S. Aggarwal
+                    Lessons Track
                   </span>
                   {selectedTrack === 'quant' && (
                     <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#181E4B] text-white">
@@ -161,7 +185,7 @@ export function PracticeCustomizerClient({ books }: PracticeCustomizerClientProp
               >
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#DF6951]">
-                    Arun Sharma
+                    Reasoning Track
                   </span>
                   {selectedTrack === 'reasoning' && (
                     <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#181E4B] text-white">
@@ -223,11 +247,69 @@ export function PracticeCustomizerClient({ books }: PracticeCustomizerClientProp
                 >
                   <option value="all">All Chapters Combined (Comprehensive Question Pool)</option>
                   {availableChapters.map((ch) => (
-                    <option key={ch.id} value={ch.file}>
+                    <option key={ch.id} value={ch.slug || ch.file || ch.id.replace(/^ch-/, '')}>
                       Chapter {ch.chapter_number}: {ch.title} ({ch.question_count} MCQs)
                     </option>
                   ))}
                 </select>
+              </div>
+            )}
+
+            {/* Equal-Tag-Basis Cross-Topic Tag Selector & PYQ Toggle */}
+            {tags.length > 0 && (
+              <div className="mt-6 pt-5 border-t border-black/[0.06] space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 font-sans text-xs font-bold uppercase tracking-wider text-[#5E6282]">
+                    <TagIcon size={13} className="text-[#DF6951]" aria-hidden="true" />
+                    Select by Tags (Equal-Tag Retrieval)
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={() => setPyqOnly((prev) => !prev)}
+                    className={cn(
+                      'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer border',
+                      pyqOnly
+                        ? 'bg-[#181E4B] text-white border-[#181E4B]'
+                        : 'bg-[#F8F9FF] text-[#181E4B] border-black/[0.08] hover:border-[#DF6951]'
+                    )}
+                  >
+                    <Award size={13} className={pyqOnly ? 'text-[#DF6951]' : 'text-[#5E6282]'} aria-hidden="true" />
+                    <span>{pyqOnly ? 'PYQs Only (Active)' : 'Include PYQs Only'}</span>
+                  </button>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  {tags
+                    .filter((t) => (t.question_count ?? 0) > 0 || ['analogy', 'geography', 'countries-and-capitals', 'word-analogy', 'pyq'].includes(t.slug))
+                    .slice(0, 24)
+                    .map((tag) => {
+                      const active = selectedTags.includes(tag.slug);
+                      return (
+                        <button
+                          key={tag.id}
+                          type="button"
+                          onClick={() => {
+                            toggleTag(tag.slug);
+                            if (!active) setSelectedTrack('tags');
+                          }}
+                          className={cn(
+                            'px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer border',
+                            active
+                              ? 'bg-[#DF6951] text-white border-[#DF6951]'
+                              : 'bg-[#F8F9FF] text-[#181E4B] border-black/[0.06] hover:border-[#DF6951]'
+                          )}
+                        >
+                          {tag.name}
+                          {typeof tag.question_count === 'number' && tag.question_count > 0 && (
+                            <span className={cn('ml-1.5 text-[10px]', active ? 'text-white/80' : 'text-[#5E6282]')}>
+                              ({tag.question_count})
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                </div>
               </div>
             )}
           </section>
@@ -377,9 +459,31 @@ export function PracticeCustomizerClient({ books }: PracticeCustomizerClientProp
               <div className="flex items-center justify-between p-2.5 rounded-[12px] bg-[#F8F9FF]">
                 <span className="font-sans text-xs font-semibold text-[#5E6282]">Track</span>
                 <span className="font-bold text-[#181E4B] capitalize">
-                  {selectedTrack === 'quant' ? 'Quantitative' : selectedTrack === 'reasoning' ? 'Logical Reasoning' : 'Mixed Assessment'}
+                  {selectedTrack === 'tags'
+                    ? 'Equal-Tag Mix'
+                    : selectedTrack === 'quant'
+                    ? 'Quantitative'
+                    : selectedTrack === 'reasoning'
+                    ? 'Logical Reasoning'
+                    : 'Mixed Assessment'}
                 </span>
               </div>
+
+              {selectedTags.length > 0 && (
+                <div className="flex items-center justify-between p-2.5 rounded-[12px] bg-[#F8F9FF]">
+                  <span className="font-sans text-xs font-semibold text-[#5E6282]">Selected Tags</span>
+                  <span className="font-bold text-[#DF6951] truncate max-w-[180px]">
+                    {selectedTags.length} Tag{selectedTags.length > 1 ? 's' : ''}
+                  </span>
+                </div>
+              )}
+
+              {pyqOnly && (
+                <div className="flex items-center justify-between p-2.5 rounded-[12px] bg-[#F8F9FF]">
+                  <span className="font-sans text-xs font-semibold text-[#5E6282]">Mode</span>
+                  <span className="font-bold text-[#181E4B]">PYQs Only</span>
+                </div>
+              )}
 
               <div className="flex items-center justify-between p-2.5 rounded-[12px] bg-[#F8F9FF]">
                 <span className="font-sans text-xs font-semibold text-[#5E6282]">Chapter Focus</span>

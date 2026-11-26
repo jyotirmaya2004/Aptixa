@@ -40,11 +40,11 @@ export default function NotFound() {
           </Link>
 
           <Link
-            href="/books"
+            href="/lessons"
             className="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-[12px] bg-white border border-slate-200 hover:border-[#DF6951] hover:text-[#DF6951] text-[#181E4B] text-xs font-bold uppercase tracking-wider transition-all shadow-sm hover:shadow hover:-translate-y-0.5"
           >
             <BookOpen size={14} aria-hidden="true" />
-            <span>Browse Textbooks</span>
+            <span>Browse Lessons</span>
           </Link>
         </div>
 

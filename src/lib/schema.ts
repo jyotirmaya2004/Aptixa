@@ -21,7 +21,7 @@ export const QuestionSchema = z.object({
 export type Question = z.infer<typeof QuestionSchema>;
 
 /**
- * Raw Chapter Question Schema (handles R.S. Aggarwal & Arun Sharma formats)
+ * Raw Chapter Question Schema (handles modular curriculum question formats)
  */
 export const RawChapterQuestionSchema = z.object({
   id: z.string(),
@@ -115,6 +115,7 @@ export const BookChapterSchema = z.object({
   question_count: z.number(),
   description: z.string(),
   file: z.string(),
+  slug: z.string().optional(),
 });
 
 export type BookChapter = z.infer<typeof BookChapterSchema>;

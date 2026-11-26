@@ -349,7 +349,7 @@
     ],
     "correctOption": 2,
     "hint": "Apply fundamental properties of Number System to solve. Answer is 50000.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q1) Solution:\nPlace value of 5 in 3254710 = (5 × 10000) = 50000."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q1) Solution:\nPlace value of 5 in 3254710 = (5 × 10000) = 50000."
   },
   {
     "id": "number-system-002",
@@ -365,7 +365,7 @@
     ],
     "correctOption": 0,
     "hint": "Apply fundamental properties of Number System to solve. Answer is 8.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q2) Solution:\nThe face value of 8 in the given numeral 458926 is 8."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q2) Solution:\nThe face value of 8 in the given numeral 458926 is 8."
   },
   {
     "id": "number-system-003",
@@ -381,7 +381,7 @@
     ],
     "correctOption": 2,
     "hint": "Apply fundamental properties of Number System to solve. Answer is 3030.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q3) Solution:\nSum of the place values of 3 in 503535 = (3000 + 30) = 3030."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q3) Solution:\nSum of the place values of 3 in 503535 = (3000 + 30) = 3030."
   },
   {
     "id": "number-system-004",
@@ -397,7 +397,7 @@
     ],
     "correctOption": 3,
     "hint": "Apply fundamental properties of Number System to solve. Answer is 6970.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q4) Solution:\nDifference between the place values of 7 and 3 in 527435 = (7000 – 30) = 6970."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q4) Solution:\nDifference between the place values of 7 and 3 in 527435 = (7000 – 30) = 6970."
   },
   {
     "id": "number-system-005",
@@ -414,7 +414,7 @@
     ],
     "correctOption": 2,
     "hint": "Apply fundamental properties of Number System to solve. Answer is 69993.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q5) Solution:\nDifference between the local value and face value of 7 in 32675149 = (70000 – 7) = 69993."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q5) Solution:\nDifference between the local value and face value of 7 in 32675149 = (70000 – 7) = 69993."
   },
   {
     "id": "number-system-006",
@@ -430,7 +430,7 @@
     ],
     "correctOption": 2,
     "hint": "Apply fundamental properties of Number System to solve. Answer is 109,999.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q6) Solution:\nRequired sum of greatest and smallest 5-digit numbers = (99999 + 10000) = 109999."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q6) Solution:\nRequired sum of greatest and smallest 5-digit numbers = (99999 + 10000) = 109999."
   },
   {
     "id": "number-system-007",
@@ -446,7 +446,7 @@
     ],
     "correctOption": 2,
     "hint": "Apply fundamental properties of Number System to solve. Answer is 9001.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q7) Solution:\nRequired difference = (10000 – 999) = 9001."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q7) Solution:\nRequired difference = (10000 – 999) = 9001."
   },
   {
     "id": "number-system-008",
@@ -462,7 +462,7 @@
     ],
     "correctOption": 2,
     "hint": "Apply fundamental properties of Number System to solve. Answer is 30005.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q8) Solution:\nRequired smallest 5-digit number beginning with 3 and ending with 5 = 30005."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q8) Solution:\nRequired smallest 5-digit number beginning with 3 and ending with 5 = 30005."
   },
   {
     "id": "number-system-009",
@@ -478,7 +478,7 @@
     ],
     "correctOption": 0,
     "hint": "Apply fundamental properties of Number System to solve. Answer is 2047.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q9) Solution:\nMinimum 4-digit number formed using 2, 4, 0, 7 is 2047."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q9) Solution:\nMinimum 4-digit number formed using 2, 4, 0, 7 is 2047."
   },
   {
     "id": "number-system-010",
@@ -494,7 +494,7 @@
     ],
     "correctOption": 2,
     "hint": "Apply fundamental properties of Number System to solve. Answer is whole.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q10) Solution:\nAll natural numbers together with 0 are called whole numbers."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q10) Solution:\nAll natural numbers together with 0 are called whole numbers."
   },
   {
     "id": "number-system-011",
@@ -510,7 +510,7 @@
     ],
     "correctOption": 1,
     "hint": "Apply fundamental properties of Number System to solve. Answer is Only 1.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q11) Solution:\n1 is the smallest natural number (True). The set of natural numbers is infinite (no largest). There is no natural number between consecutive integers."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q11) Solution:\n1 is the smallest natural number (True). The set of natural numbers is infinite (no largest). There is no natural number between consecutive integers."
   },
   {
     "id": "number-system-012",
@@ -526,7 +526,7 @@
     ],
     "correctOption": 1,
     "hint": "Apply fundamental properties of Number System to solve. Answer is a real number.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q12) Solution:\nEvery rational number is a real number."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q12) Solution:\nEvery rational number is a real number."
   },
   {
     "id": "number-system-013",
@@ -542,7 +542,7 @@
     ],
     "correctOption": 3,
     "hint": "Apply fundamental properties of Number System to solve. Answer is an irrational number.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q13) Solution:\nπ is an irrational number."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q13) Solution:\nπ is an irrational number."
   },
   {
     "id": "number-system-014",
@@ -558,7 +558,7 @@
     ],
     "correctOption": 2,
     "hint": "Apply fundamental properties of Number System to solve. Answer is irrational number.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q14) Solution:\n√2 is a non-terminating and non-repeating decimal, hence an irrational number."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q14) Solution:\n√2 is a non-terminating and non-repeating decimal, hence an irrational number."
   },
   {
     "id": "number-system-015",
@@ -574,7 +574,7 @@
     ],
     "correctOption": 3,
     "hint": "Apply fundamental properties of Number System to solve. Answer is an infinite non-recurring decimal.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q15) Solution:\n√3 is an infinite non-recurring decimal."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q15) Solution:\n√3 is an infinite non-recurring decimal."
   },
   {
     "id": "number-system-016",
@@ -590,7 +590,7 @@
     ],
     "correctOption": 1,
     "hint": "Apply fundamental properties of Number System to solve. Answer is 4.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q16) Solution:\n9 = 1+8 = 2+7 = 3+6 = 4+5. Thus, 9 can be expressed as sum of two positive integers in 4 ways."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q16) Solution:\n9 = 1+8 = 2+7 = 3+6 = 4+5. Thus, 9 can be expressed as sum of two positive integers in 4 ways."
   },
   {
     "id": "number-system-017",
@@ -606,7 +606,7 @@
     ],
     "correctOption": 2,
     "hint": "Apply fundamental properties of Number System to solve. Answer is 35.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q17) Solution:\nPossible factor pairs of 64: (64,1), (32,2), (16,4), (8,8). In no case is P+Q equal to 35."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q17) Solution:\nPossible factor pairs of 64: (64,1), (32,2), (16,4), (8,8). In no case is P+Q equal to 35."
   },
   {
     "id": "number-system-018",
@@ -622,7 +622,7 @@
     ],
     "correctOption": 1,
     "hint": "Apply fundamental properties of Number System to solve. Answer is 7.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q18) Solution:\nMinimum positive integer values for y and z are y=1, z=1. Thus max value of x = 9 - (1+1) = 7."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q18) Solution:\nMinimum positive integer values for y and z are y=1, z=1. Thus max value of x = 9 - (1+1) = 7."
   },
   {
     "id": "number-system-019",
@@ -638,7 +638,7 @@
     ],
     "correctOption": 2,
     "hint": "Apply fundamental properties of Number System to solve. Answer is 285.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q19) Solution:\nSum of squares = n(n+1)(2n+1)/6 for n=9: (9 × 10 × 19) / 6 = 285."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q19) Solution:\nSum of squares = n(n+1)(2n+1)/6 for n=9: (9 × 10 × 19) / 6 = 285."
   },
   {
     "id": "number-system-020",
@@ -654,7 +654,7 @@
     ],
     "correctOption": 3,
     "hint": "Apply fundamental properties of Number System to solve. Answer is 88.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q20) Solution:\n(n + 7) = 88 ⇒ n = 81, which is outside 20 < n < 80. So n+7 cannot be 88."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q20) Solution:\n(n + 7) = 88 ⇒ n = 81, which is outside 20 < n < 80. So n+7 cannot be 88."
   },
   {
     "id": "number-system-021",
@@ -670,7 +670,7 @@
     ],
     "correctOption": 2,
     "hint": "Apply fundamental properties of Number System to solve. Answer is M > D > C > L.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q21) Solution:\nRoman values: M = 1000, D = 500, C = 100, L = 50. Correct sequence: M > D > C > L."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q21) Solution:\nRoman values: M = 1000, D = 500, C = 100, L = 50. Correct sequence: M > D > C > L."
   },
   {
     "id": "number-system-022",
@@ -686,7 +686,7 @@
     ],
     "correctOption": 2,
     "hint": "Apply fundamental properties of Number System to solve. Answer is 16.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q22) Solution:\nEven numbers 1 to 24 ascending: 2, 4, 6, 8, 10, 12, 14, 16. The 8th number from bottom is 16."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q22) Solution:\nEven numbers 1 to 24 ascending: 2, 4, 6, 8, 10, 12, 14, 16. The 8th number from bottom is 16."
   },
   {
     "id": "number-system-023",
@@ -702,7 +702,7 @@
     ],
     "correctOption": 2,
     "hint": "Apply fundamental properties of Number System to solve. Answer is 2.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q23) Solution:\nFirst 100 terms cancel out to 0 (50 pairs of 2 - 2). The 101st term is 2."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q23) Solution:\nFirst 100 terms cancel out to 0 (50 pairs of 2 - 2). The 101st term is 2."
   },
   {
     "id": "number-system-024",
@@ -718,7 +718,7 @@
     ],
     "correctOption": 1,
     "hint": "Apply fundamental properties of Number System to solve. Answer is 2.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q24) Solution:\nPattern repeats every 4 terms (1, 2, 3, 4). 96th term is 4. 97th is 1, and 98th term is 2."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q24) Solution:\nPattern repeats every 4 terms (1, 2, 3, 4). 96th term is 4. 97th is 1, and 98th term is 2."
   },
   {
     "id": "number-system-025",
@@ -734,7 +734,7 @@
     ],
     "correctOption": 3,
     "hint": "Apply fundamental properties of Number System to solve. Answer is 100x + 10y + z.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q25) Solution:\nFor digits x, y, z from left: number = 100x + 10y + z."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q25) Solution:\nFor digits x, y, z from left: number = 100x + 10y + z."
   },
   {
     "id": "number-system-026",
@@ -750,7 +750,7 @@
     ],
     "correctOption": 3,
     "hint": "Apply fundamental properties of Number System to solve. Answer is 10³x + 10²y + 10z + w.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q26) Solution:\nFor digits x, y, z, w from left: number = 1000x + 100y + 10z + w = 10³x + 10²y + 10z + w."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q26) Solution:\nFor digits x, y, z, w from left: number = 1000x + 100y + 10z + w = 10³x + 10²y + 10z + w."
   },
   {
     "id": "number-system-027",
@@ -766,7 +766,7 @@
     ],
     "correctOption": 0,
     "hint": "Apply fundamental properties of Number System to solve. Answer is n + p.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q27) Solution:\nSum of two odd numbers is always even. (n + p) is even."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q27) Solution:\nSum of two odd numbers is always even. (n + p) is even."
   },
   {
     "id": "number-system-028",
@@ -782,7 +782,7 @@
     ],
     "correctOption": 2,
     "hint": "Apply fundamental properties of Number System to solve. Answer is I and II only.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q28) Solution:\nIf n³ is odd, n is odd, so n² is also odd. Statements I and II are true."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q28) Solution:\nIf n³ is odd, n is odd, so n² is also odd. Statements I and II are true."
   },
   {
     "id": "number-system-029",
@@ -798,7 +798,7 @@
     ],
     "correctOption": 2,
     "hint": "Apply fundamental properties of Number System to solve. Answer is n – 3, n + 1.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q29) Solution:\nConsecutive odd numbers differ by 2. If (n - 1) is odd, nearest odds are (n - 1) - 2 = n - 3 and (n - 1) + 2 = n + 1."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q29) Solution:\nConsecutive odd numbers differ by 2. If (n - 1) is odd, nearest odds are (n - 1) - 2 = n - 3 and (n - 1) + 2 = n + 1."
   },
   {
     "id": "number-system-030",
@@ -814,7 +814,7 @@
     ],
     "correctOption": 2,
     "hint": "Apply fundamental properties of Number System to solve. Answer is Product of two odd numbers.",
-    "explanation": "R.S. Aggarwal Chapter 1 (Q30) Solution:\nProduct of two odd numbers is always odd."
+    "explanation": "Aptixa Quantitative Lessons — Module 1 (Q30) Solution:\nProduct of two odd numbers is always odd."
   },
   {
     "id": "number-system-031",

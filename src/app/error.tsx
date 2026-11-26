@@ -2,17 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Footer } from '@/components/layout/Footer';
-import {
-  RotateCcw,
-  Home,
-  BookOpen,
-  SlidersHorizontal,
-  AlertTriangle,
-  Copy,
-  Check,
-  ShieldCheck,
-} from 'lucide-react';
+import { RotateCcw, Home, AlertCircle, Check, Copy } from 'lucide-react';
 
 export default function ErrorPage({
   error,
@@ -32,121 +22,54 @@ export default function ErrorPage({
   };
 
   return (
-    <div className="flex-1 flex flex-col min-h-[calc(100vh-80px)]">
-      <main className="flex-1 mx-auto max-w-3xl w-full px-6 py-16 sm:py-24 flex flex-col items-center justify-center text-center">
-        {/* Ambient Halo & Icon */}
-        <div className="relative mb-6">
-          <div
-            className="absolute inset-0 rounded-full bg-[#DF6951]/20 blur-2xl transform scale-150 pointer-events-none"
-            aria-hidden="true"
-          />
-          <div className="relative flex h-20 w-20 items-center justify-center rounded-[24px] bg-white border border-rose-100 shadow-[0_12px_30px_rgba(223,105,81,0.12)] text-[#DF6951]">
-            <AlertTriangle size={36} className="stroke-[2.2]" aria-hidden="true" />
-          </div>
+    <div className="min-h-[70vh] flex items-center justify-center px-4 py-16">
+      <div className="max-w-md w-full text-center space-y-6">
+        <div className="w-12 h-12 mx-auto rounded-full bg-[#DF6951]/10 flex items-center justify-center text-[#DF6951]">
+          <AlertCircle className="w-6 h-6" aria-hidden="true" />
         </div>
 
-        {/* Eyebrow */}
-        <span className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-[#DF6951] mb-2 block">
-          Session Fault · 500 Anomaly
-        </span>
-
-        {/* Main Headline */}
-        <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#181E4B] mb-4">
-          Assessment Session Interrupted
-        </h1>
-
-        {/* Descriptive Body */}
-        <p className="font-sans text-sm sm:text-base text-[#5E6282] max-w-xl mx-auto leading-relaxed mb-6">
-          An unexpected runtime anomaly occurred while compiling the evaluation environment.
-          Your session integrity and local candidate records have been safely preserved.
-        </p>
-
-        {/* Reassurance Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-xs font-sans font-semibold mb-8">
-          <ShieldCheck size={15} className="text-emerald-600 shrink-0" aria-hidden="true" />
-          <span>Session State Preserved: In-progress answers and timers are cached locally.</span>
+        <div className="space-y-2">
+          <h1 className="font-serif text-3xl sm:text-4xl text-[#171B3A] font-normal tracking-tight">
+            Something went wrong
+          </h1>
+          <p className="font-sans text-sm sm:text-base text-[#858B9B]">
+            An unexpected error occurred while loading this view. Please try reloading or return home.
+          </p>
         </div>
 
-        {/* Action Controls */}
-        <div className="flex flex-wrap items-center justify-center gap-3.5 mb-10 w-full max-w-md">
+        <div className="flex items-center justify-center gap-3 pt-2">
           <button
             type="button"
             onClick={() => reset()}
-            className="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-[12px] bg-[#DF6951] hover:bg-[#c9533c] text-white font-sans text-xs font-bold uppercase tracking-wider shadow-[0_8px_20px_rgba(223,105,81,0.25)] hover:shadow-[0_12px_28px_rgba(223,105,81,0.32)] hover:-translate-y-0.5 transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#171B3A] text-white text-xs font-sans font-medium uppercase tracking-wider rounded-xl hover:bg-[#DF6951] transition-none cursor-pointer"
           >
-            <RotateCcw size={14} className="stroke-[2.5]" aria-hidden="true" />
-            <span>Reload & Resume</span>
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Try Again</span>
           </button>
 
           <Link
             href="/"
-            className="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-[12px] bg-white border border-slate-200 hover:border-[#181E4B] text-[#181E4B] font-sans text-xs font-bold uppercase tracking-wider shadow-sm hover:shadow hover:-translate-y-0.5 transition-all"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F1F2F6] text-[#171B3A] text-xs font-sans font-medium uppercase tracking-wider rounded-xl hover:text-[#DF6951] transition-none"
           >
-            <Home size={14} aria-hidden="true" />
-            <span>Dashboard</span>
+            <Home className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Home</span>
           </Link>
         </div>
 
-        {/* Auxiliary Quick Links Card */}
-        <div className="w-full max-w-lg rounded-[20px] bg-white border border-slate-200/80 p-5 shadow-[0_4px_20px_rgba(0,0,0,0.02)] mb-8">
-          <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-3 text-left">
-            Or Navigate to Standard Modules
-          </span>
-          <div className="grid grid-cols-2 gap-3 text-left">
-            <Link
-              href="/books"
-              className="flex items-center gap-2.5 p-2.5 rounded-[12px] hover:bg-slate-50 transition-colors group"
-            >
-              <div className="flex h-8 w-8 items-center justify-center rounded-[8px] bg-amber-500/10 text-[#F1A501] group-hover:bg-[#F1A501] group-hover:text-white transition-colors">
-                <BookOpen size={15} />
-              </div>
-              <div>
-                <span className="font-serif text-sm font-bold text-[#181E4B] block leading-tight">
-                  Textbooks
-                </span>
-                <span className="font-sans text-[11px] text-[#5E6282]">
-                  35+ Chapter Drills
-                </span>
-              </div>
-            </Link>
-
-            <Link
-              href="/practice"
-              className="flex items-center gap-2.5 p-2.5 rounded-[12px] hover:bg-slate-50 transition-colors group"
-            >
-              <div className="flex h-8 w-8 items-center justify-center rounded-[8px] bg-indigo-500/10 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                <SlidersHorizontal size={15} />
-              </div>
-              <div>
-                <span className="font-serif text-sm font-bold text-[#181E4B] block leading-tight">
-                  Practice Studio
-                </span>
-                <span className="font-sans text-[11px] text-[#5E6282]">
-                  Custom Exam Setup
-                </span>
-              </div>
-            </Link>
-          </div>
-        </div>
-
-        {/* Error Reference Docket (if digest exists) */}
         {error?.digest && (
-          <div className="flex items-center gap-2 font-mono text-xs text-slate-400 bg-slate-100/80 px-3.5 py-1.5 rounded-full border border-slate-200/60">
-            <span>Reference ID: {error.digest}</span>
+          <div className="pt-4 flex items-center justify-center gap-2 font-mono text-[11px] text-[#A3A8B5]">
+            <span>Error Reference: {error.digest}</span>
             <button
               type="button"
               onClick={handleCopyDigest}
-              className="hover:text-[#181E4B] transition-colors p-0.5 cursor-pointer"
-              title="Copy reference ID"
-              aria-label="Copy reference ID"
+              className="hover:text-[#171B3A] transition-none cursor-pointer p-0.5"
+              aria-label="Copy error digest"
             >
-              {copied ? <Check size={12} className="text-emerald-600" /> : <Copy size={12} />}
+              {copied ? <Check className="w-3.5 h-3.5 text-[#059669]" /> : <Copy className="w-3.5 h-3.5" />}
             </button>
           </div>
         )}
-      </main>
-
-      <Footer />
+      </div>
     </div>
   );
 }

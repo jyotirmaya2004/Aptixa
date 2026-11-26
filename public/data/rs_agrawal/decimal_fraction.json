@@ -1,10 +1,10 @@
 {
   "id": "ch-decimal-fraction",
-  "book_id": "rs-aggarwal-quant",
+  "book_id": "quantitative-aptitude",
   "chapter_number": 3,
   "title": "3. decimal fraction questions",
   "question_count": 206,
-  "description": "Objective questions from RS Aggarwal's Decimal Fractions.",
+  "description": "Objective questions from Aptixa Curricular Decimal Fractions.",
   "questions": [
     {
       "id": "decimal-fractions-001",

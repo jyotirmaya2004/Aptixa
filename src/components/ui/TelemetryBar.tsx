@@ -3,12 +3,12 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, SlidersHorizontal, LayoutGrid } from 'lucide-react';
+import { ArrowLeft, LayoutGrid } from 'lucide-react';
 
 export interface TelemetryBarProps {
   title: string;
-  answeredCount: number;
-  totalQuestions: number;
+  answeredCount?: number;
+  totalQuestions?: number;
   onSubmit: () => void;
   onToggleMatrix?: () => void;
   isSubmitted?: boolean;
@@ -16,8 +16,6 @@ export interface TelemetryBarProps {
 
 export function TelemetryBar({
   title,
-  answeredCount,
-  totalQuestions,
   onSubmit,
   onToggleMatrix,
   isSubmitted = false,
@@ -47,36 +45,21 @@ export function TelemetryBar({
         </h1>
       </div>
 
-      {/* Right: Customize, Answered Progress & Submit */}
+      {/* Right: Matrix & Submit */}
       <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-        {/* Customize Test Link */}
-        <Link
-          href="/practice"
-          className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-500 hover:text-[#181E4B] hover:bg-slate-100 font-sans text-xs font-semibold transition-colors"
-          title="Customize question count, topics & timing"
-        >
-          <SlidersHorizontal size={13} className="text-[#DF6951]" aria-hidden="true" />
-          <span>Customize</span>
-        </Link>
-
         {/* Matrix Button */}
         {onToggleMatrix && (
           <button
             type="button"
             onClick={onToggleMatrix}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[#181E4B] hover:bg-slate-100 font-sans text-xs font-semibold transition-colors cursor-pointer"
-            title="Question Matrix (Attempted, Skipped, Not Attended)"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[#181E4B] hover:bg-slate-100 font-sans text-xs font-semibold transition-colors cursor-pointer"
+            title="Question Matrix"
             aria-label="Toggle Question Matrix"
           >
             <LayoutGrid size={15} className="text-[#DF6951]" aria-hidden="true" />
             <span className="hidden sm:inline">Matrix</span>
           </button>
         )}
-
-        {/* Progress Counter */}
-        <span className="font-sans text-xs font-semibold text-slate-500 tabular-nums">
-          {answeredCount} / {totalQuestions} answered
-        </span>
 
         {/* Submit Action */}
         {!isSubmitted ? (

@@ -117,6 +117,7 @@ export function useQuizSession(
           answers,
           marked,
           visited,
+          questions: initialQuestions,
           timeRemaining,
           isSubmitted,
           updatedAt: new Date().toISOString(),
@@ -125,7 +126,7 @@ export function useQuizSession(
     } catch {
       // Ignore sessionStorage write failures
     }
-  }, [storageKey, sessionId, category, topic, currentIndex, answers, marked, visited, timeRemaining, isSubmitted]);
+  }, [storageKey, sessionId, category, topic, currentIndex, answers, marked, visited, initialQuestions, timeRemaining, isSubmitted]);
 
   const selectOption = useCallback(
     (optionIndex: number) => {
@@ -133,10 +134,17 @@ export function useQuizSession(
       const currentQ = initialQuestions[currentIndex];
       if (!currentQ) return;
 
-      setAnswers((prev) => ({
-        ...prev,
-        [currentQ.id]: optionIndex,
-      }));
+      setAnswers((prev) => {
+        if (prev[currentQ.id] === optionIndex) {
+          const next = { ...prev };
+          delete next[currentQ.id];
+          return next;
+        }
+        return {
+          ...prev,
+          [currentQ.id]: optionIndex,
+        };
+      });
     },
     [currentIndex, initialQuestions, isSubmitted]
   );
