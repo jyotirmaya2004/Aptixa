@@ -1,25 +1,25 @@
 import type { Metadata } from 'next';
-import { getCategories } from '@/lib/data';
 import { LandingPageClient } from '@/components/sections/LandingPageClient';
 import { Footer } from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
-  title: 'Aptixa — AI-Powered Placement & Exam Preparation',
+  title: 'Aptixa — Interactive Concept Learning & Exam Preparation',
   description:
-    'Adaptive aptitude practice with real-time AI proctoring, cognitive diagnostics, and 50,000+ verified questions. Built for SSC CGL, UPSC CSAT, IBPS PO, TCS NQT and campus placement drives.',
+    'Learn concepts visually through structured lessons, interactive mind maps, customized practice tests, previous year questions, and topic progress tracking.',
   alternates: { canonical: 'https://aptixa.jyotirmayabehera.com' },
   openGraph: {
-    title: 'Aptixa — AI-Powered Exam Preparation',
+    title: 'Aptixa — Learn Smarter. Prepare Better.',
     description:
-      'Practice smarter with adaptive question selection, live camera proctoring and cognitive diagnostics.',
+      'Interactive concept lessons, mind maps, practice questions, and exam readiness tracking.',
     url: 'https://aptixa.jyotirmayabehera.com',
     siteName: 'Aptixa',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Aptixa — AI-Powered Exam Preparation',
-    description: 'Adaptive aptitude practice for SSC, UPSC, IBPS, TCS NQT and placements.',
+    title: 'Aptixa — Learn Smarter. Prepare Better.',
+    description:
+      'Interactive concept lessons, mind maps, practice questions, and exam readiness tracking.',
   },
 };
 
@@ -32,23 +32,21 @@ const jsonLd = {
       url: 'https://aptixa.jyotirmayabehera.com',
       name: 'Aptixa',
       description:
-        'AI-powered placement assessment and competitive examination platform with adaptive question selection, real-time proctoring, and cognitive diagnostics.',
+        'Interactive learning and competitive examination preparation platform with concept lessons, mind maps, practice sessions, PYQs, and progress tracking.',
       inLanguage: 'en-IN',
     },
     {
       '@type': 'EducationalOrganization',
       '@id': 'https://aptixa.jyotirmayabehera.com/#organization',
-      name: 'Aptixa Assessment Council',
+      name: 'Aptixa',
       url: 'https://aptixa.jyotirmayabehera.com',
       description:
-        'Placement assessment authority and competitive testing standards framework with AI-powered adaptive examination engine.',
+        'Interactive learning and competitive examination preparation platform.',
     },
   ],
 };
 
-export default async function HomePage() {
-  const categories = await getCategories();
-
+export default function HomePage() {
   return (
     <div className="flex-1 flex flex-col">
       <script
@@ -56,7 +54,7 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <main className="flex-1">
-        <LandingPageClient categories={categories} />
+        <LandingPageClient />
       </main>
       <Footer />
     </div>

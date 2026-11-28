@@ -114,7 +114,7 @@ export function NavBar() {
 
   if (isAuthPage) {
     return (
-      <header className="sticky top-0 z-40 w-full bg-[#F8F9FF]/95 backdrop-blur-md transition-colors">
+      <header className="sticky top-0 z-40 w-full bg-transparent transition-colors">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-12">
           <Link href="/" className="flex items-center gap-2.5 group shrink-0">
             <Image
@@ -139,7 +139,7 @@ export function NavBar() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 w-full bg-[#F8F9FF]/95 backdrop-blur-md transition-colors"
+      className="sticky top-0 z-40 w-full bg-transparent transition-colors"
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-12">
         {/* Brand Logo - Official Emblem + Bold Typography */}

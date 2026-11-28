@@ -1,11 +1,17 @@
 import type { Metadata } from 'next';
-import { EB_Garamond, Outfit, Plus_Jakarta_Sans } from 'next/font/google';
+import { EB_Garamond, Inter, Outfit, Plus_Jakarta_Sans } from 'next/font/google';
 import '@/styles/globals.css';
 import { NavBar } from '@/components/layout/NavBar';
 
 const ebGaramond = EB_Garamond({
   subsets: ['latin'],
   variable: '--font-eb-garamond',
+  display: 'swap',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
   display: 'swap',
 });
 
@@ -81,7 +87,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${ebGaramond.variable} ${outfit.variable} ${plusJakarta.variable} h-full antialiased`}
+      className={`${ebGaramond.variable} ${inter.variable} ${outfit.variable} ${plusJakarta.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#F8F9FF] text-[#181E4B] selection:bg-[#181E4B] selection:text-white relative overflow-x-hidden">
 
