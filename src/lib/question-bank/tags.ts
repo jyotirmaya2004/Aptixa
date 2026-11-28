@@ -62,7 +62,7 @@ export function inferTagType(slug: string): TagType {
     return 'exam';
   }
   if (
-    ['analogy-format', 'odd-one-out', 'series-format', 'coding-format', 'alphabet-format', 'single-choice', 'multiple-choice', 'true-false', 'assertion-reason', 'passage-based'].includes(slug)
+    ['analogy-format', 'odd-one-out', 'series-format', 'coding-format', 'alphabet-format', 'word-formation-format', 'dictionary-order-format', 'math-ops-format', 'blood-relations-format', 'direction-sense-format', 'ranking-order-format', 'logical-sequence-format', 'syllogism-format', 'inequality-format', 'venn-diagram-format', 'statement-conclusion-format', 'statement-assumption-format', 'statement-argument-format', 'statement-inference-format', 'single-choice', 'multiple-choice', 'true-false', 'assertion-reason', 'passage-based'].includes(slug)
   ) {
     return 'format';
   }
@@ -173,10 +173,143 @@ const NODE_PATH_TAG_RULES: Array<{ pattern: RegExp; tags: string[] }> = [
       'alphabet-test',
       'alphabet-format',
       'alphabetical-order-and-dictionary',
-      'letter-position-and-midway-test',
+      'letter_position_and_midway_test'.replace(/_/g, '-'),
       'letter-pair-and-gap-counting',
       'reverse-and-half-flip-sequence',
       'word-formation-and-scrambling',
+    ],
+  },
+
+  // Reasoning -> Word Formation
+  { pattern: /\/word_formation\/can_and_cannot_form_words/i, tags: ['can-and-cannot-form-words', 'word-formation', 'word-formation-format'] },
+  { pattern: /\/word_formation\/selected_letter_word_formation/i, tags: ['selected-letter-word-formation', 'word-formation', 'word-formation-format'] },
+  { pattern: /\/word_formation\/jumbled_letters_and_anagrams/i, tags: ['jumbled-letters-and-anagrams', 'word-formation', 'word-formation-format'] },
+  { pattern: /\/word_formation\/common_prefix_and_suffix_words/i, tags: ['common-prefix-and-suffix-words', 'word-formation', 'word-formation-format'] },
+  { pattern: /\/word_formation\/sequential_word_chain_and_conditions/i, tags: ['sequential-word-chain-and-conditions', 'word-formation', 'word-formation-format'] },
+  {
+    pattern: /\/word_formation$/i,
+    tags: [
+      'word-formation',
+      'word-formation-format',
+      'can-and-cannot-form-words',
+      'selected-letter-word-formation',
+      'jumbled-letters-and-anagrams',
+      'common-prefix-and-suffix-words',
+      'sequential-word-chain-and-conditions',
+    ],
+  },
+
+  // Reasoning -> Dictionary Order
+  { pattern: /\/dictionary_order\/standard_dictionary_arrangement/i, tags: ['standard-dictionary-arrangement', 'dictionary-order', 'dictionary-order-format'] },
+  { pattern: /\/dictionary_order\/reverse_dictionary_order/i, tags: ['reverse-dictionary-order', 'dictionary-order', 'dictionary-order-format'] },
+  { pattern: /\/dictionary_order\/prefix_and_tie_breaking_rules/i, tags: ['prefix-and-tie-breaking-rules', 'dictionary-order', 'dictionary-order-format'] },
+  { pattern: /\/dictionary_order\/sentence_and_letter_reordering/i, tags: ['sentence-and-letter-reordering', 'dictionary-order', 'dictionary-order-format'] },
+  { pattern: /\/dictionary_order\/conditional_dictionary_and_transforms/i, tags: ['conditional-dictionary-and-transforms', 'dictionary-order', 'dictionary-order-format'] },
+  {
+    pattern: /\/dictionary_order$/i,
+    tags: [
+      'dictionary-order',
+      'dictionary-order-format',
+      'standard-dictionary-arrangement',
+      'reverse-dictionary-order',
+      'prefix-and-tie-breaking-rules',
+      'sentence-and-letter-reordering',
+      'conditional-dictionary-and-transforms',
+    ],
+  },
+
+  // Reasoning -> Mathematical Operations (Verbal Reasoning only, separate from Arithmetic)
+  { pattern: /\/01_verbal_reasoning\/mathematical_operations\/symbol_substitution_and_bodmas/i, tags: ['symbol-substitution-and-bodmas', 'mathematical-operations', 'math-ops-format'] },
+  { pattern: /\/01_verbal_reasoning\/mathematical_operations\/sign_and_number_interchange/i, tags: ['sign-and-number-interchange', 'mathematical-operations', 'math-ops-format'] },
+  { pattern: /\/01_verbal_reasoning\/mathematical_operations\/equation_balancing_and_operators/i, tags: ['equation-balancing-and-operators', 'mathematical-operations', 'math-ops-format'] },
+  { pattern: /\/01_verbal_reasoning\/mathematical_operations\/coded_inequalities_and_relations/i, tags: ['coded-inequalities-and-relations', 'mathematical-operations', 'math-ops-format'] },
+  { pattern: /\/01_verbal_reasoning\/mathematical_operations\/custom_operators_and_patterns/i, tags: ['custom-operators-and-patterns', 'mathematical-operations', 'math-ops-format'] },
+  {
+    pattern: /\/01_verbal_reasoning\/mathematical_operations$/i,
+    tags: [
+      'mathematical-operations',
+      'math-ops-format',
+      'symbol-substitution-and-bodmas',
+      'sign-and-number-interchange',
+      'equation-balancing-and-operators',
+      'coded-inequalities-and-relations',
+      'custom-operators-and-patterns',
+    ],
+  },
+
+  // Reasoning -> Blood Relations
+  { pattern: /\/blood_relations\/pointing_and_introducing_persons/i, tags: ['pointing-and-introducing-persons', 'blood-relations', 'blood-relations-format'] },
+  { pattern: /\/blood_relations\/coded_blood_relations/i, tags: ['coded-blood-relations', 'blood-relations', 'blood-relations-format'] },
+  { pattern: /\/blood_relations\/jumbled_family_tree_puzzles/i, tags: ['jumbled-family-tree-puzzles', 'blood-relations', 'blood-relations-format'] },
+  { pattern: /\/blood_relations\/paternal_maternal_and_in_laws/i, tags: ['paternal-maternal-and-in-laws', 'blood-relations', 'blood-relations-format'] },
+  { pattern: /\/blood_relations\/blood_relations_with_professions/i, tags: ['blood-relations-with-professions', 'blood-relations', 'blood-relations-format'] },
+  {
+    pattern: /\/01_verbal_reasoning\/blood_relations$/i,
+    tags: [
+      'blood-relations',
+      'blood-relations-format',
+      'pointing-and-introducing-persons',
+      'coded-blood-relations',
+      'jumbled-family-tree-puzzles',
+      'paternal-maternal-and-in-laws',
+      'blood-relations-with-professions',
+    ],
+  },
+
+  // Reasoning -> Direction Distance
+  { pattern: /\/direction_distance\/cardinal_and_intercardinal_paths/i, tags: ['cardinal-and-intercardinal-paths', 'direction-sense', 'direction-sense-format'] },
+  { pattern: /\/direction_distance\/angular_turns_and_clock_rotation/i, tags: ['angular-turns-and-clock-rotation', 'direction-sense', 'direction-sense-format'] },
+  { pattern: /\/direction_distance\/shadow_and_sun_position/i, tags: ['shadow-and-sun-position', 'direction-sense', 'direction-sense-format'] },
+  { pattern: /\/direction_distance\/coded_and_relative_grid_positions/i, tags: ['coded-and-relative-grid-positions', 'direction-sense', 'direction-sense-format'] },
+  { pattern: /\/direction_distance\/seating_facing_and_reverse_path/i, tags: ['seating-facing-and-reverse-path', 'direction-sense', 'direction-sense-format'] },
+  {
+    pattern: /\/01_verbal_reasoning\/direction_distance$/i,
+    tags: [
+      'direction-sense',
+      'direction-sense-format',
+      'cardinal-and-intercardinal-paths',
+      'angular-turns-and-clock-rotation',
+      'shadow-and-sun-position',
+      'coded-and-relative-grid-positions',
+      'seating-facing-and-reverse-path',
+    ],
+  },
+
+  // Reasoning -> Ranking Order
+  { pattern: /\/ranking_order\/single_person_rank_and_total/i, tags: ['single-person-rank-and-total', 'ranking-order', 'ranking-order-format'] },
+  { pattern: /\/ranking_order\/two_person_overlap_and_between/i, tags: ['two-person-overlap-and-between', 'ranking-order', 'ranking-order-format'] },
+  { pattern: /\/ranking_order\/position_interchange_and_shift/i, tags: ['position-interchange-and-shift', 'ranking-order', 'ranking-order-format'] },
+  { pattern: /\/ranking_order\/comparative_height_age_marks/i, tags: ['comparative-height-age-marks', 'ranking-order', 'ranking-order-format'] },
+  { pattern: /\/ranking_order\/ratio_and_conditional_row_ranking/i, tags: ['ratio-and-conditional-row-ranking', 'ranking-order', 'ranking-order-format'] },
+  {
+    pattern: /\/01_verbal_reasoning\/ranking_order$/i,
+    tags: [
+      'ranking-order',
+      'ranking-order-format',
+      'single-person-rank-and-total',
+      'two-person-overlap-and-between',
+      'position-interchange-and-shift',
+      'comparative-height-age-marks',
+      'ratio-and-conditional-row-ranking',
+    ],
+  },
+
+  // Reasoning -> Logical Sequence
+  { pattern: /\/logical_sequence\/size_and_spatial_hierarchy/i, tags: ['size-and-spatial-hierarchy', 'logical-sequence', 'logical-sequence-format'] },
+  { pattern: /\/logical_sequence\/process_and_production_lifecycle/i, tags: ['process-and-production-lifecycle', 'logical-sequence', 'logical-sequence-format'] },
+  { pattern: /\/logical_sequence\/biological_and_educational_stages/i, tags: ['biological-and-educational-stages', 'logical-sequence', 'logical-sequence-format'] },
+  { pattern: /\/logical_sequence\/chronological_and_quantitative_scales/i, tags: ['chronological-and-quantitative-scales', 'logical-sequence', 'logical-sequence-format'] },
+  { pattern: /\/logical_sequence\/conditional_and_event_sequencing/i, tags: ['conditional-and-event-sequencing', 'logical-sequence', 'logical-sequence-format'] },
+  {
+    pattern: /\/01_verbal_reasoning\/logical_sequence$/i,
+    tags: [
+      'logical-sequence',
+      'logical-sequence-format',
+      'size-and-spatial-hierarchy',
+      'process-and-production-lifecycle',
+      'biological-and-educational-stages',
+      'chronological-and-quantitative-scales',
+      'conditional-and-event-sequencing',
     ],
   },
 
@@ -212,7 +345,175 @@ const NODE_PATH_TAG_RULES: Array<{ pattern: RegExp; tags: string[] }> = [
   { pattern: /average/i, tags: ['averages'] },
 
   // Logical Reasoning
+  {
+    pattern: /\/syllogism\/basic_categorical_and_venn/i,
+    tags: ['syllogism', 'syllogism-basic-categorical-venn', 'syllogism-format'],
+  },
+  {
+    pattern: /\/syllogism\/either_or_complementary_pairs/i,
+    tags: ['syllogism', 'syllogism-either-or-pairs', 'syllogism-format'],
+  },
+  {
+    pattern: /\/syllogism\/possibility_and_modal_syllogism/i,
+    tags: ['syllogism', 'syllogism-possibility-modals', 'syllogism-format'],
+  },
+  {
+    pattern: /\/syllogism\/only_and_only_a_few_syllogism/i,
+    tags: ['syllogism', 'syllogism-only-and-only-a-few', 'syllogism-format'],
+  },
+  {
+    pattern: /\/syllogism\/reverse_syllogism_and_3_statement/i,
+    tags: ['syllogism', 'syllogism-reverse-and-3-statement', 'syllogism-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/syllogism$/i,
+    tags: ['syllogism', 'syllogism-format'],
+  },
   { pattern: /syllogism/i, tags: ['syllogism'] },
+  {
+    pattern: /\/02_logical_reasoning\/inequality\/direct_inequality_and_priority/i,
+    tags: ['inequality', 'ineq-direct-priority', 'inequality-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/inequality\/comma_separated_bridge_merging/i,
+    tags: ['inequality', 'ineq-comma-bridges', 'inequality-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/inequality\/either_or_complementary_inequality/i,
+    tags: ['inequality', 'ineq-either-or', 'inequality-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/inequality\/coded_inequality_magic_box/i,
+    tags: ['inequality', 'ineq-coded', 'inequality-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/inequality\/missing_symbols_reverse_inequality/i,
+    tags: ['inequality', 'ineq-reverse', 'inequality-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/inequality$/i,
+    tags: ['inequality', 'inequality-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/venn_diagram\/three_set_entity_classification/i,
+    tags: ['venn-diagram', 'venn-entity-topology', 'venn-diagram-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/venn_diagram\/diagram_to_entity_reverse_mapping/i,
+    tags: ['venn-diagram', 'venn-reverse-mapping', 'venn-diagram-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/venn_diagram\/geometric_region_counting_analysis/i,
+    tags: ['venn-diagram', 'venn-region-counting', 'venn-diagram-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/venn_diagram\/set_cardinality_inclusion_exclusion/i,
+    tags: ['venn-diagram', 'venn-set-cardinality', 'venn-diagram-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/venn_diagram\/survey_data_syllogistic_venn_puzzles/i,
+    tags: ['venn-diagram', 'venn-survey-puzzles', 'venn-diagram-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/venn_diagram$/i,
+    tags: ['venn-diagram', 'venn-diagram-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/statement_conclusion\/direct_implication_and_restatement/i,
+    tags: ['statement-conclusion', 'sc-direct-implication', 'statement-conclusion-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/statement_conclusion\/universal_extreme_quantifiers_and_scope/i,
+    tags: ['statement-conclusion', 'sc-extreme-quantifiers', 'statement-conclusion-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/statement_conclusion\/implicit_advice_and_policy_conclusions/i,
+    tags: ['statement-conclusion', 'sc-policy-outcomes', 'statement-conclusion-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/statement_conclusion\/either_or_and_dual_negation_conclusions/i,
+    tags: ['statement-conclusion', 'sc-either-or', 'statement-conclusion-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/statement_conclusion\/multi_premise_passage_and_csat_inference/i,
+    tags: ['statement-conclusion', 'sc-multi-premise', 'statement-conclusion-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/statement_conclusion$/i,
+    tags: ['statement-conclusion', 'statement-conclusion-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/statement_assumption\/negation_test_and_implicit_presuppositions/i,
+    tags: ['statement-assumption', 'sa-negation-test', 'statement-assumption-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/statement_assumption\/advertisements_appeals_and_warnings/i,
+    tags: ['statement-assumption', 'sa-ads-notices', 'statement-assumption-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/statement_assumption\/government_policies_and_executive_decisions/i,
+    tags: ['statement-assumption', 'sa-policies-decisions', 'statement-assumption-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/statement_assumption\/extreme_quantifiers_restatement_and_comparison/i,
+    tags: ['statement-assumption', 'sa-extreme-restatement', 'statement-assumption-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/statement_assumption\/csat_passage_and_multi_clue_assumptions/i,
+    tags: ['statement-assumption', 'sa-csat-passage', 'statement-assumption-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/statement_assumption$/i,
+    tags: ['statement-assumption', 'statement-assumption-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/statement_argument\/strong_vs_weak_argument_fundamentals/i,
+    tags: ['statement-argument', 'sarg-fundamentals', 'statement-argument-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/statement_argument\/scientific_economic_and_policy_arguments/i,
+    tags: ['statement-argument', 'sarg-policy-tradeoffs', 'statement-argument-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/statement_argument\/ambiguous_superlative_and_bandwagon_fallacies/i,
+    tags: ['statement-argument', 'sarg-fallacies', 'statement-argument-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/statement_argument\/presupposed_conditional_and_ambiguity_checks/i,
+    tags: ['statement-argument', 'sarg-ambiguity', 'statement-argument-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/statement_argument\/multi_issue_critical_and_mains_debate/i,
+    tags: ['statement-argument', 'sarg-mains-debate', 'statement-argument-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/statement_argument$/i,
+    tags: ['statement-argument', 'statement-argument-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/statement_inference\/inference_vs_conclusion_and_fact_grounding/i,
+    tags: ['statement-inference', 'sinf-fact-grounding', 'statement-inference-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/statement_inference\/probable_truth_definitely_true_and_false_scales/i,
+    tags: ['statement-inference', 'sinf-truth-scale', 'statement-inference-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/statement_inference\/quantitative_ratio_and_trend_inferences/i,
+    tags: ['statement-inference', 'sinf-quant-trends', 'statement-inference-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/statement_inference\/conditional_scope_and_overgeneralization_traps/i,
+    tags: ['statement-inference', 'sinf-scope-traps', 'statement-inference-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/statement_inference\/multi_premise_policy_and_csat_inference/i,
+    tags: ['statement-inference', 'sinf-csat-synthesis', 'statement-inference-format'],
+  },
+  {
+    pattern: /\/02_logical_reasoning\/statement_inference$/i,
+    tags: ['statement-inference', 'statement-inference-format'],
+  },
   { pattern: /blood_relation/i, tags: ['blood-relations'] },
   { pattern: /coding_decoding/i, tags: ['coding-decoding'] },
   { pattern: /seating_arrangement/i, tags: ['seating-arrangement'] },

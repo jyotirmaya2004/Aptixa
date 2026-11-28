@@ -31,16 +31,24 @@ export async function proxy(request: NextRequest) {
     },
   });
 
+  const pathname = request.nextUrl.pathname;
+  const isProfileRoute = pathname.startsWith('/profile');
+  const isGuestOnlyRoute = pathname === '/login' || pathname === '/register' || pathname === '/forgot-password';
+
+  // Only contact remote Supabase Auth if the route actually requires auth checks
+  // Skipping this on public routes (/learn, /practice, /, /lessons, etc.) avoids 200-800ms TTFB overhead
+  if (!isProfileRoute && !isGuestOnlyRoute) {
+    return supabaseResponse;
+  }
+
   // IMPORTANT: Do NOT use getSession() in middleware because it can be spoofed.
   // Always use getUser() which contacts the Supabase Auth server and validates the JWT.
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const pathname = request.nextUrl.pathname;
-
   // Protected candidate routes: /profile
-  if (pathname.startsWith('/profile')) {
+  if (isProfileRoute) {
     if (!user) {
       const url = request.nextUrl.clone();
       url.pathname = '/login';
@@ -50,8 +58,7 @@ export async function proxy(request: NextRequest) {
   }
 
   // If user is already authenticated, redirect away from guest-only auth pages
-  const guestOnlyRoutes = ['/login', '/register', '/forgot-password'];
-  if (guestOnlyRoutes.includes(pathname) && user) {
+  if (isGuestOnlyRoute && user) {
     const url = request.nextUrl.clone();
     url.pathname = '/profile';
     return NextResponse.redirect(url);

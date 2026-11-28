@@ -48,6 +48,84 @@ import {
   resolveAlphabetSubtopicKey,
   getAlphabetQuestionEvaluation,
 } from '@/lib/lms/alphabet-test-data';
+import {
+  WORD_FORMATION_SUBTOPIC_BUNDLES,
+  ALL_WORD_FORMATION_PRACTICE_QUESTIONS,
+  resolveWordFormationSubtopicKey,
+  getWordFormationQuestionEvaluation,
+} from '@/lib/lms/word-formation-data';
+import {
+  DICTIONARY_ORDER_SUBTOPIC_BUNDLES,
+  ALL_DICTIONARY_ORDER_PRACTICE_QUESTIONS,
+  resolveDictionaryOrderSubtopicKey,
+  getDictionaryOrderQuestionEvaluation,
+} from '@/lib/lms/dictionary-order-data';
+import {
+  MATH_OPS_SUBTOPIC_BUNDLES,
+  ALL_MATH_OPS_PRACTICE_QUESTIONS,
+  resolveMathOpsSubtopicKey,
+  getMathOpsQuestionEvaluation,
+} from '@/lib/lms/mathematical-operations-data';
+import {
+  BLOOD_RELATIONS_SUBTOPIC_BUNDLES,
+  ALL_BLOOD_RELATIONS_PRACTICE_QUESTIONS,
+  resolveBloodRelationsSubtopicKey,
+  getBloodRelationsQuestionEvaluation,
+} from '@/lib/lms/blood-relations-data';
+import {
+  DIRECTION_DISTANCE_SUBTOPIC_BUNDLES,
+  ALL_DIRECTION_DISTANCE_PRACTICE_QUESTIONS,
+  resolveDirectionDistanceSubtopicKey,
+  getDirectionDistanceQuestionEvaluation,
+} from '@/lib/lms/direction-distance-data';
+import {
+  RANKING_ORDER_SUBTOPIC_BUNDLES,
+  ALL_RANKING_ORDER_PRACTICE_QUESTIONS,
+  resolveRankingOrderSubtopicKey,
+  getRankingOrderQuestionEvaluation,
+} from '@/lib/lms/ranking-order-data';
+import {
+  LOGICAL_SEQUENCE_SUBTOPIC_BUNDLES,
+  ALL_LOGICAL_SEQUENCE_PRACTICE_QUESTIONS,
+  resolveLogicalSequenceSubtopicKey,
+  getLogicalSequenceQuestionEvaluation,
+} from '@/lib/lms/logical-sequence-data';
+import {
+  SYLLOGISM_SUBTOPIC_BUNDLES,
+  ALL_SYLLOGISM_PRACTICE_QUESTIONS,
+  resolveSyllogismSubtopicKey,
+  getSyllogismQuestionEvaluation,
+} from '@/lib/lms/syllogism-data';
+import {
+  INEQUALITY_SUBTOPIC_BUNDLES,
+  ALL_INEQUALITY_PRACTICE_QUESTIONS,
+  resolveInequalitySubtopicKey,
+  getInequalityQuestionEvaluation,
+} from '@/lib/lms/inequality-data';
+import {
+  VENN_DIAGRAM_SUBTOPIC_BUNDLES,
+  ALL_VENN_DIAGRAM_PRACTICE_QUESTIONS,
+  resolveVennDiagramSubtopicKey,
+  getVennDiagramQuestionEvaluation,
+} from '@/lib/lms/venn-diagram-data';
+import {
+  STATEMENT_CONCLUSION_SUBTOPIC_BUNDLES,
+  ALL_STATEMENT_CONCLUSION_PRACTICE_QUESTIONS,
+  resolveStatementConclusionSubtopicKey,
+  getStatementConclusionQuestionEvaluation,
+} from '@/lib/lms/statement-conclusion-data';
+import {
+  STATEMENT_ASSUMPTION_SUBTOPIC_BUNDLES,
+  ALL_STATEMENT_ASSUMPTION_PRACTICE_QUESTIONS,
+  resolveStatementAssumptionSubtopicKey,
+  getStatementAssumptionQuestionEvaluation,
+} from '@/lib/lms/statement-assumption-data';
+import {
+  STATEMENT_ARGUMENT_SUBTOPIC_BUNDLES,
+  ALL_STATEMENT_ARGUMENT_PRACTICE_QUESTIONS,
+  resolveStatementArgumentSubtopicKey,
+  getStatementArgumentQuestionEvaluation,
+} from '@/lib/lms/statement-argument-data';
 import { QuestionNavigator, type QuestionNavItem } from './QuestionNavigator';
 import { QuestionCard, type QuestionFeedbackState } from './QuestionCard';
 import { cn } from '@/lib/utils';
@@ -79,6 +157,19 @@ export function InteractiveObjectiveExam({
   );
   const seriesKey = resolveSeriesSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
   const codingKey = resolveCodingSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const wordFormationKey = resolveWordFormationSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const dictionaryOrderKey = resolveDictionaryOrderSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const mathOpsKey = resolveMathOpsSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const bloodRelationsKey = resolveBloodRelationsSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const directionDistanceKey = resolveDirectionDistanceSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const rankingOrderKey = resolveRankingOrderSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const logicalSequenceKey = resolveLogicalSequenceSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const syllogismKey = resolveSyllogismSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const inequalityKey = resolveInequalitySubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const vennDiagramKey = resolveVennDiagramSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const statementConclusionKey = resolveStatementConclusionSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const statementAssumptionKey = resolveStatementAssumptionSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const statementArgumentKey = resolveStatementArgumentSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
   const alphabetKey = resolveAlphabetSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
 
   const isAnalogyTopic = Boolean(
@@ -97,6 +188,66 @@ export function InteractiveObjectiveExam({
     topicTitle?.toLowerCase().includes('coding') ||
       topicPath?.toLowerCase().includes('coding_decoding')
   );
+  const isWordFormationTopic = Boolean(
+    !topicPath?.toLowerCase().includes('alphabet_test') &&
+      (topicTitle?.toLowerCase() === 'word formation' ||
+        topicPath?.toLowerCase().includes('/word_formation'))
+  );
+  const isDictionaryOrderTopic = Boolean(
+    !topicPath?.toLowerCase().includes('alphabet_test') &&
+      (topicTitle?.toLowerCase() === 'dictionary order' ||
+        topicPath?.toLowerCase().includes('/dictionary_order'))
+  );
+  const isVerbalMathOpsTopic = Boolean(
+    topicPath?.toLowerCase().includes('01_verbal_reasoning/mathematical_operations')
+  );
+  const isBloodRelationsTopic = Boolean(
+    topicTitle?.toLowerCase().includes('blood relation') ||
+      topicPath?.toLowerCase().includes('blood_relations')
+  );
+  const isDirectionDistanceTopic = Boolean(
+    topicTitle?.toLowerCase().includes('direction distance') ||
+      topicTitle?.toLowerCase().includes('direction sense') ||
+      topicPath?.toLowerCase().includes('direction_distance')
+  );
+  const isRankingOrderTopic = Boolean(
+    !topicPath?.toLowerCase().includes('dictionary_order') &&
+      !topicPath?.toLowerCase().includes('alphabet_test') &&
+      (topicTitle?.toLowerCase().includes('ranking order') ||
+        topicTitle?.toLowerCase().includes('ranking & order') ||
+        topicPath?.toLowerCase().includes('ranking_order'))
+  );
+  const isLogicalSequenceTopic = Boolean(
+    topicTitle?.toLowerCase().includes('logical sequence') ||
+      topicTitle?.toLowerCase().includes('logical sequencing') ||
+      topicPath?.toLowerCase().includes('logical_sequence')
+  );
+  const isSyllogismTopic = Boolean(
+    topicTitle?.toLowerCase().includes('syllogism') ||
+      topicPath?.toLowerCase().includes('syllogism')
+  );
+  const isInequalityTopic = Boolean(
+    topicPath?.toLowerCase().includes('02_logical_reasoning/inequality') ||
+      (topicTitle?.toLowerCase() === 'inequality' &&
+        topicPath?.toLowerCase().includes('01_reasoning_ability'))
+  );
+  const isVennDiagramTopic = Boolean(
+    !topicPath?.toLowerCase().includes('syllogism') &&
+      (topicPath?.toLowerCase().includes('venn_diagram') ||
+        topicTitle?.toLowerCase() === 'venn diagram')
+  );
+  const isStatementConclusionTopic = Boolean(
+    topicPath?.toLowerCase().includes('02_logical_reasoning/statement_conclusion') ||
+      topicTitle?.toLowerCase() === 'statement conclusion'
+  );
+  const isStatementAssumptionTopic = Boolean(
+    topicPath?.toLowerCase().includes('02_logical_reasoning/statement_assumption') ||
+      topicTitle?.toLowerCase() === 'statement assumption'
+  );
+  const isStatementArgumentTopic = Boolean(
+    topicPath?.toLowerCase().includes('02_logical_reasoning/statement_argument') ||
+      topicTitle?.toLowerCase() === 'statement argument'
+  );
   const isAlphabetTestTopic = Boolean(
     topicTitle?.toLowerCase().includes('alphabet test') ||
       topicPath?.toLowerCase().includes('alphabet_test')
@@ -108,11 +259,37 @@ export function InteractiveObjectiveExam({
     if (classificationKey) return CLASSIFICATION_SUBTOPIC_BUNDLES[classificationKey].practiceQuestions;
     if (seriesKey) return SERIES_SUBTOPIC_BUNDLES[seriesKey].practiceQuestions;
     if (codingKey) return CODING_SUBTOPIC_BUNDLES[codingKey].practiceQuestions;
+    if (wordFormationKey) return WORD_FORMATION_SUBTOPIC_BUNDLES[wordFormationKey].practiceQuestions;
+    if (dictionaryOrderKey) return DICTIONARY_ORDER_SUBTOPIC_BUNDLES[dictionaryOrderKey].practiceQuestions;
+    if (mathOpsKey) return MATH_OPS_SUBTOPIC_BUNDLES[mathOpsKey].practiceQuestions;
+    if (bloodRelationsKey) return BLOOD_RELATIONS_SUBTOPIC_BUNDLES[bloodRelationsKey].practiceQuestions;
+    if (directionDistanceKey) return DIRECTION_DISTANCE_SUBTOPIC_BUNDLES[directionDistanceKey].practiceQuestions;
+    if (rankingOrderKey) return RANKING_ORDER_SUBTOPIC_BUNDLES[rankingOrderKey].practiceQuestions;
+    if (logicalSequenceKey) return LOGICAL_SEQUENCE_SUBTOPIC_BUNDLES[logicalSequenceKey].practiceQuestions;
+    if (syllogismKey) return SYLLOGISM_SUBTOPIC_BUNDLES[syllogismKey].practiceQuestions;
+    if (inequalityKey) return INEQUALITY_SUBTOPIC_BUNDLES[inequalityKey].practiceQuestions;
+    if (vennDiagramKey) return VENN_DIAGRAM_SUBTOPIC_BUNDLES[vennDiagramKey].practiceQuestions;
+    if (statementConclusionKey) return STATEMENT_CONCLUSION_SUBTOPIC_BUNDLES[statementConclusionKey].practiceQuestions;
+    if (statementAssumptionKey) return STATEMENT_ASSUMPTION_SUBTOPIC_BUNDLES[statementAssumptionKey].practiceQuestions;
+    if (statementArgumentKey) return STATEMENT_ARGUMENT_SUBTOPIC_BUNDLES[statementArgumentKey].practiceQuestions;
     if (alphabetKey) return ALPHABET_SUBTOPIC_BUNDLES[alphabetKey].practiceQuestions;
     if (isAnalogyTopic) return WORD_ANALOGY_PRACTICE_QUESTIONS;
     if (isClassificationTopic) return ALL_CLASSIFICATION_PRACTICE_QUESTIONS;
     if (isSeriesTopic) return ALL_SERIES_PRACTICE_QUESTIONS;
     if (isCodingTopic) return ALL_CODING_PRACTICE_QUESTIONS;
+    if (isWordFormationTopic) return ALL_WORD_FORMATION_PRACTICE_QUESTIONS;
+    if (isDictionaryOrderTopic) return ALL_DICTIONARY_ORDER_PRACTICE_QUESTIONS;
+    if (isVerbalMathOpsTopic) return ALL_MATH_OPS_PRACTICE_QUESTIONS;
+    if (isBloodRelationsTopic) return ALL_BLOOD_RELATIONS_PRACTICE_QUESTIONS;
+    if (isDirectionDistanceTopic) return ALL_DIRECTION_DISTANCE_PRACTICE_QUESTIONS;
+    if (isRankingOrderTopic) return ALL_RANKING_ORDER_PRACTICE_QUESTIONS;
+    if (isLogicalSequenceTopic) return ALL_LOGICAL_SEQUENCE_PRACTICE_QUESTIONS;
+    if (isSyllogismTopic) return ALL_SYLLOGISM_PRACTICE_QUESTIONS;
+    if (isInequalityTopic) return ALL_INEQUALITY_PRACTICE_QUESTIONS;
+    if (isVennDiagramTopic) return ALL_VENN_DIAGRAM_PRACTICE_QUESTIONS;
+    if (isStatementConclusionTopic) return ALL_STATEMENT_CONCLUSION_PRACTICE_QUESTIONS;
+    if (isStatementAssumptionTopic) return ALL_STATEMENT_ASSUMPTION_PRACTICE_QUESTIONS;
+    if (isStatementArgumentTopic) return ALL_STATEMENT_ARGUMENT_PRACTICE_QUESTIONS;
     if (isAlphabetTestTopic) return ALL_ALPHABET_PRACTICE_QUESTIONS;
     return [];
   }, [
@@ -121,11 +298,37 @@ export function InteractiveObjectiveExam({
     classificationKey,
     seriesKey,
     codingKey,
+    wordFormationKey,
+    dictionaryOrderKey,
+    mathOpsKey,
+    bloodRelationsKey,
+    directionDistanceKey,
+    rankingOrderKey,
+    logicalSequenceKey,
+    syllogismKey,
+    inequalityKey,
+    vennDiagramKey,
+    statementConclusionKey,
+    statementAssumptionKey,
+    statementArgumentKey,
     alphabetKey,
     isAnalogyTopic,
     isClassificationTopic,
     isSeriesTopic,
     isCodingTopic,
+    isWordFormationTopic,
+    isDictionaryOrderTopic,
+    isVerbalMathOpsTopic,
+    isBloodRelationsTopic,
+    isDirectionDistanceTopic,
+    isRankingOrderTopic,
+    isLogicalSequenceTopic,
+    isSyllogismTopic,
+    isInequalityTopic,
+    isVennDiagramTopic,
+    isStatementConclusionTopic,
+    isStatementAssumptionTopic,
+    isStatementArgumentTopic,
     isAlphabetTestTopic,
   ]);
 
@@ -276,7 +479,20 @@ export function InteractiveObjectiveExam({
             getClassificationQuestionEvaluation(currentQ.id, value) ||
             getSeriesQuestionEvaluation(currentQ.id, value) ||
             getCodingQuestionEvaluation(currentQ.id, value) ||
-            getAlphabetQuestionEvaluation(currentQ.id, value);
+            getAlphabetQuestionEvaluation(currentQ.id, value) ||
+            getWordFormationQuestionEvaluation(currentQ.id, value) ||
+            getDictionaryOrderQuestionEvaluation(currentQ.id, value) ||
+            getMathOpsQuestionEvaluation(currentQ.id, value) ||
+            getBloodRelationsQuestionEvaluation(currentQ.id, value) ||
+            getDirectionDistanceQuestionEvaluation(currentQ.id, value) ||
+            getRankingOrderQuestionEvaluation(currentQ.id, value) ||
+            getLogicalSequenceQuestionEvaluation(currentQ.id, value) ||
+            getSyllogismQuestionEvaluation(currentQ.id, value) ||
+            getInequalityQuestionEvaluation(currentQ.id, value) ||
+            getVennDiagramQuestionEvaluation(currentQ.id, value) ||
+            getStatementConclusionQuestionEvaluation(currentQ.id, value) ||
+            getStatementAssumptionQuestionEvaluation(currentQ.id, value) ||
+            getStatementArgumentQuestionEvaluation(currentQ.id, value);
           if (localEval) {
             setPracticeEvalMap((prev) => ({
               ...prev,
@@ -293,7 +509,20 @@ export function InteractiveObjectiveExam({
           getClassificationQuestionEvaluation(currentQ.id, value) ||
           getSeriesQuestionEvaluation(currentQ.id, value) ||
           getCodingQuestionEvaluation(currentQ.id, value) ||
-          getAlphabetQuestionEvaluation(currentQ.id, value);
+          getAlphabetQuestionEvaluation(currentQ.id, value) ||
+          getWordFormationQuestionEvaluation(currentQ.id, value) ||
+          getDictionaryOrderQuestionEvaluation(currentQ.id, value) ||
+          getMathOpsQuestionEvaluation(currentQ.id, value) ||
+          getBloodRelationsQuestionEvaluation(currentQ.id, value) ||
+          getDirectionDistanceQuestionEvaluation(currentQ.id, value) ||
+          getRankingOrderQuestionEvaluation(currentQ.id, value) ||
+          getLogicalSequenceQuestionEvaluation(currentQ.id, value) ||
+          getSyllogismQuestionEvaluation(currentQ.id, value) ||
+          getInequalityQuestionEvaluation(currentQ.id, value) ||
+          getVennDiagramQuestionEvaluation(currentQ.id, value) ||
+          getStatementConclusionQuestionEvaluation(currentQ.id, value) ||
+          getStatementAssumptionQuestionEvaluation(currentQ.id, value) ||
+          getStatementArgumentQuestionEvaluation(currentQ.id, value);
         if (localEval) {
           setPracticeEvalMap((prev) => ({
             ...prev,

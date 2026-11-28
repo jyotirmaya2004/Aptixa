@@ -4,34 +4,9 @@ import React, { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, BookOpen } from 'lucide-react';
-import { gsap, useGSAP } from '@/lib/gsap';
 
 export function HeroSection() {
   const containerRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('.hero-fade', {
-          y: 24,
-          opacity: 0,
-          duration: 1.0,
-          ease: 'power3.out',
-          stagger: 0.1,
-        });
-
-        gsap.from('.hero-image-wrap', {
-          scale: 0.96,
-          opacity: 0,
-          duration: 1.2,
-          ease: 'power3.out',
-          delay: 0.15,
-        });
-      });
-    },
-    { scope: containerRef }
-  );
 
   return (
     <section ref={containerRef} className="relative overflow-hidden pt-8 pb-16 lg:pt-14 lg:pb-28">

@@ -11,6 +11,9 @@ const EnvSchema = z.object({
   ADMIN_PASSWORD: z.string().min(4).optional().default('aptixa_admin_2026'),
   GOOGLE_CLIENT_ID: z.string().optional(),
   GOOGLE_CLIENT_SECRET: z.string().optional(),
+  GROQ_API_KEY: z.string().optional(),
+  GROQ_MODEL: z.string().optional().default('llama-3.3-70b-versatile'),
+  NEXT_PUBLIC_PROCTORING_ENABLED: z.string().optional().default('true'),
 });
 
 export const env = EnvSchema.parse({
@@ -24,4 +27,7 @@ export const env = EnvSchema.parse({
   ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || 'aptixa_admin_2026',
   GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID || process.env.SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID,
   GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET || process.env.SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET,
+  GROQ_API_KEY: process.env.GROQ_API_KEY,
+  GROQ_MODEL: process.env.GROQ_MODEL || 'llama-3.3-70b-versatile',
+  NEXT_PUBLIC_PROCTORING_ENABLED: process.env.NEXT_PUBLIC_PROCTORING_ENABLED || 'true',
 });

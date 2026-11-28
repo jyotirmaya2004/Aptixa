@@ -31,6 +31,7 @@ export interface SlideTemplateProps {
 /** Compact helper keeping prose short and visual-first (max 140 chars unless needed). */
 function concise(text: string | undefined, maxLen = 140): string {
   if (!text) return '';
+  if (text.length <= maxLen) return text;
   const firstSentence = text.split(/(?<=[.!?])\s+/)[0] || text;
   if (firstSentence.length <= maxLen) return firstSentence;
   return `${firstSentence.slice(0, maxLen - 1).trimEnd()}…`;

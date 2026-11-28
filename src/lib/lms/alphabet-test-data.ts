@@ -185,7 +185,7 @@ export const ALPHABET_TEST_CHAPTER_SEQUENCES: VisualSequence[] = [
             label: 'Word Formation & Scrambling',
             badge: 'Frequency Count',
             rule: 'Verify both letter existence AND duplicate multiplicity when testing formed words.',
-            example: 'From TEACHER, "CHEAT" can be formed; "RACKET" fails (no K); "TEETHER" fails (only two E, two T? T×1 only!).',
+            example: 'From TEACHER: "CHEAT" works; "RACKET" fails (no K); "TEETHER" fails (needs 2 Ts, TEACHER has 1 T).',
             caution: 'Counting duplicate letters (e.g., two E vs one E) catches 90% of distractor options.',
             color: 'blue',
           },
@@ -238,6 +238,22 @@ export const ALPHABET_TEST_CHAPTER_SEQUENCES: VisualSequence[] = [
     },
   },
   {
+    id: 'at-chap-trap',
+    type: 'exam_trap',
+    title: 'Three Classic Alphabet Test Traps',
+    subtitle: 'Common Pitfalls',
+    content: {
+      heroStatement: 'Avoid off-by-one counts, direction swaps, and missed backward pairs.',
+      trapInsight: {
+        trapName: 'Right-End & Interior Off-By-One Errors',
+        fallacyExplanation: 'Subtracting directly from 26 instead of 27 for Right-end positions, or forgetting -1 for interior letter counts.',
+        correctReasoning: 'Convert Right rank R via (27 - R), subtract 1 for strictly between gaps, and scan both directions for pairs.',
+        howToEvade: 'Write 1..26 ranks first, then compute arithmetic before touching options.',
+        speedRule: 'Right -> 27 - R | Between -> |L2 - L1| - 1 | Pairs -> Both directions by default.',
+      },
+    },
+  },
+  {
     id: 'at-chap-example',
     type: 'worked_example',
     title: 'Solved Chapter Problem',
@@ -251,6 +267,20 @@ export const ALPHABET_TEST_CHAPTER_SEQUENCES: VisualSequence[] = [
           { stepNumber: 2, title: 'Take Exact Mean', explanation: 'Midway = (6 + 20) ÷ 2 = 26 ÷ 2 = 13 -> M.', takeaway: 'Convert Right -> (27 - R) first!' },
         ],
         finalAnswer: 'M (13th letter)',
+      },
+    },
+  },
+  {
+    id: 'at-chap-recall',
+    type: 'active_recall',
+    title: 'EJOTY & Reverse Recall',
+    subtitle: 'Quick Check',
+    content: {
+      recallChallenge: {
+        prompt: 'Compute Left Rank Before Answering',
+        question: 'Which letter is 5th to the left of the 12th letter from the Right end of A..Z?',
+        answer: 'J (10)',
+        explanation: 'Left of Right adds: 12 + 5 = 17th from Right -> 27 - 17 = 10 -> J.',
       },
     },
   },
@@ -387,7 +417,7 @@ export const DICTIONARY_ORDER_SEQUENCES: VisualSequence[] = [
             label: 'Fixed-Position Alphabetized Word',
             badge: 'IBPS PO 1-Marker',
             rule: 'Sort the letters of a single word alphabetically (including duplicates!) and count matching vertical columns.',
-            example: 'BANKING -> sorted ABGIKNN -> matches only at N? No: B-A-N-K-I-N-G vs A-B-G-I-K-N-N -> N (pos 6) matches!',
+            example: 'BANKING (B-A-N-K-I-N-G) vs sorted (A-B-G-I-K-N-N) -> Position 6 (N) matches (1 unchanged).',
             caution: 'Never drop duplicate letters when sorting alphabetically.',
             color: 'emerald',
           },
@@ -432,9 +462,9 @@ export const DICTIONARY_ORDER_SEQUENCES: VisualSequence[] = [
         title: 'Correct Prefix Ordering',
         status: 'positive',
         items: [
-          '1. Live   (ends at index 4)',
+          '1. Live   (ends at letter 4)',
           '2. Lively (continues with -ly)',
-          '3. Liver  (r comes after l at idx 5)',
+          '3. Liver  (r comes after l at letter 5)',
         ],
       },
       comparisonRight: {
@@ -445,6 +475,22 @@ export const DICTIONARY_ORDER_SEQUENCES: VisualSequence[] = [
           'Skipping Column 4 comparison',
           'Forgetting Reverse Z->A question phrasing',
         ],
+      },
+    },
+  },
+  {
+    id: 'ad-trap',
+    type: 'exam_trap',
+    title: 'Reverse Order & Duplicate Drop Traps',
+    subtitle: 'Exam Guardrail',
+    content: {
+      heroStatement: 'Two tiny slips cause 80% of mistakes in dictionary and word-sorting MCQs.',
+      trapInsight: {
+        trapName: 'Reading A->Z Instead of Z->A & Dropping Repeats',
+        fallacyExplanation: 'Sorting properly A->Z then marking 2nd from start when asked for 2nd in reverse order, or deduplicating letters like NN.',
+        correctReasoning: 'Always preserve every repeated letter when sorting vertically, and read from the back on reverse dictionary prompts.',
+        howToEvade: 'Circle "REVERSE" or "Z to A" in the stem before comparing prefixes.',
+        speedRule: 'Keep all duplicates; sort A->Z first, then index from back if Reverse.',
       },
     },
   },
@@ -577,7 +623,7 @@ export const DICTIONARY_ORDER_PRACTICE: AlphabetSeedQuestion[] = [
 ];
 
 export const DICTIONARY_ORDER_PYQS: PYQItem[] = [
-  buildPYQ('ad-pyq-01', 'SSC CGL Tier-1', 2023, 'Which of the given words will appear THIRD in a standard English dictionary? Management, Mandate, Mango, Manager', ['Management', 'Manager', 'Mandate', 'Mango'], 2, 'Order: Management (a-g-e) < Manager (a-g-e-r? No: Man-age-ment vs Man-ag-er -> Man-age-m < Man-age-r! -> 1. Management 2. Manager 3. Mandate 4. Mango). Third = Mandate.', ['alphabetical-order-and-dictionary', 'alphabet-test', 'reasoning-ability', 'ssc-cgl']),
+  buildPYQ('ad-pyq-01', 'SSC CGL Tier-1', 2023, 'Which of the given words will appear THIRD in a standard English dictionary? Management, Mandate, Mango, Manager', ['Management', 'Manager', 'Mandate', 'Mango'], 2, 'Order: Management (Man-age-m) < Manager (Man-age-r) < Mandate (Man-d) < Mango (Man-g). Third = Mandate.', ['alphabetical-order-and-dictionary', 'alphabet-test', 'reasoning-ability', 'ssc-cgl']),
   buildPYQ('ad-pyq-02', 'SSC CHSL', 2022, 'Select the word that appears LAST in dictionary order: (A) Prehistoric (B) Prejudice (C) Preliminary (D) Premium', ['Prehistoric', 'Prejudice', 'Preliminary', 'Premium'], 3, 'Order: Prehistoric (h) < Prejudice (j) < Preliminary (l) < Premium (m). Last is Premium.', ['alphabetical-order-and-dictionary', 'alphabet-test', 'reasoning-ability', 'ssc-chsl']),
   buildPYQ('ad-pyq-03', 'IBPS Clerk Prelims', 2022, 'How many letters remain in their exact original position if letters of "BANKING" are arranged alphabetically?', ['None', 'One', 'Two', 'Three'], 1, 'B-A-N-K-I-N-G -> sorted A-B-G-I-K-N-N -> only position 6 (N) remains unchanged.', ['alphabetical-order-and-dictionary', 'alphabet-test', 'reasoning-ability', 'ibps-po']),
   buildPYQ('ad-pyq-04', 'RRB NTPC', 2021, 'If arranged in REVERSE dictionary order, which word comes FIRST: Century, Center, Central, Centimeter?', ['Central', 'Center', 'Century', 'Centimeter'], 2, 'A-Z order: Center < Centimeter < Central < Century -> Reversed Z-A starts with Century.', ['alphabetical-order-and-dictionary', 'alphabet-test', 'reasoning-ability', 'rrb-ntpc']),
@@ -693,6 +739,22 @@ export const POSITION_MIDWAY_SEQUENCES: VisualSequence[] = [
           'Interior letters strictly exclude endpoints D & J',
           'Returns an integer count, never a letter',
         ],
+      },
+    },
+  },
+  {
+    id: 'pm-trap',
+    type: 'exam_trap',
+    title: '26 vs 27 & Odd-Sum Midway Traps',
+    subtitle: 'Exam Guardrail',
+    content: {
+      heroStatement: 'Check parity of (L1 + L2) and anchor to the LAST end keyword in the prompt.',
+      trapInsight: {
+        trapName: 'Subtracting from 26 & Assuming Midway Always Exists',
+        fallacyExplanation: 'Using 26 - R gives an off-by-one letter, and averaging an odd sum like (10 + 15)/2 = 12.5 yields no single center letter.',
+        correctReasoning: 'Convert Right rank via 27 - R, anchor to the final end phrase, and verify (L1 + L2) is even for a unique midpoint.',
+        howToEvade: 'Normalize both endpoints to Left coordinates 1..26 before averaging.',
+        speedRule: 'Right -> 27 - R; Odd sum -> No single middle letter.',
       },
     },
   },
@@ -864,9 +926,9 @@ export const LETTER_PAIR_SEQUENCES: VisualSequence[] = [
             id: 'lp-bi',
             label: 'Bidirectional (Forward + Backward)',
             badge: 'IBPS Standard',
-            rule: 'Phrase "as many letters between them in the word as in the English alphabet" without restriction ALWAYS checks BOTH Left->Right and Right->Left.',
+            rule: 'Default phrasing ("...as in the English alphabet") ALWAYS checks both Left->Right and Right->Left.',
             example: 'In CHILDREN: H-I, H-N, I-N (forward) AND I-E (backward) make 4 valid pairs.',
-            caution: 'Notice decreasing chains moving left-to-right (like P..M or T..R) count as backward alphabet pairs!',
+            caution: 'Decreasing chains moving left-to-right (like P..M or T..R) count as backward pairs!',
             color: 'blue',
           },
           {
@@ -941,6 +1003,22 @@ export const LETTER_PAIR_SEQUENCES: VisualSequence[] = [
           'Explicitly states "in forward direction" or "both forward and backward"',
           'Rejects descending pairs like R(18)..O(15) at gap 2',
         ],
+      },
+    },
+  },
+  {
+    id: 'lp-trap',
+    type: 'exam_trap',
+    title: 'Missed Backward & Duplicate Pairs',
+    subtitle: 'Exam Guardrail',
+    content: {
+      heroStatement: 'Never count only ascending pairs unless the prompt restricts you to forward-only.',
+      trapInsight: {
+        trapName: 'Skipping Backward Pairs or Repeated Letters',
+        fallacyExplanation: 'Reciting A-Z mentally catches ascending pairs (G-H) while missing descending backward pairs (O-N, R-O) or duplicate index pairs.',
+        correctReasoning: 'Write numeric ranks under every character and test every pair (i < j) for |j - i| = |Rj - Ri|.',
+        howToEvade: 'Scan each index left-to-right against all subsequent indices using pure subtraction.',
+        speedRule: 'Rank diff === Index diff; include descending pairs unless "forward only".',
       },
     },
   },
@@ -1067,7 +1145,7 @@ export const LETTER_PAIR_PRACTICE: AlphabetSeedQuestion[] = [
   buildQuestion('lp-q-07', 'Letter Pair & Gap Counting', 'hard', 'How many pairs in "CREATIVE" have as many letters between them in the word as in the alphabet (both directions)?', ['Two', 'Three', 'Four', 'One'], 1, 'Ranks C3 R18 E5 A1 T20 I9 V22 E5: C-E (0,2 -> diff 2), A-E (3,7 -> diff 4), T-V (4,6 -> diff 2) -> Three pairs.', ['letter-pair-and-gap-counting', 'alphabet-test', 'reasoning-ability']),
   buildQuestion('lp-q-08', 'Letter Pair & Gap Counting', 'hard', 'Count pairs in "DISASTER" IN FORWARD DIRECTION ONLY (ascending A->Z left-to-right):', ['None', 'One', 'Two', 'Three'], 1, 'D(4,0) I(9,1) S(19,2) A(1,3) S(19,4) T(20,5) E(5,6) R(18,7): descending D-A and T-R are excluded; only ascending S(19,4)-T(20,5) qualifies -> One pair.', ['letter-pair-and-gap-counting', 'alphabet-test', 'reasoning-ability']),
   buildQuestion('lp-q-09', 'Letter Pair & Gap Counting', 'easy', 'In the word "PLACE", which letter sits at the same numbered position from left as in the English alphabet?', ['P', 'L', 'A', 'E'], 3, 'Positions: 1=P(16), 2=L(12), 3=A(1), 4=C(3), 5=E(5) -> Only E sits at position 5.', ['letter-pair-and-gap-counting', 'alphabet-test', 'reasoning-ability']),
-  buildQuestion('lp-q-10', 'Letter Pair & Gap Counting', 'hard', 'How many pairs in "WONDER" match English alphabet gaps (both directions)?', ['Two', 'Three', 'Four', 'One'], 1, 'Ranks W(23,0) O(15,1) N(14,2) D(4,3) E(5,4) R(18,5): O-N (idx 1-2), D-E (idx 3-4), and W-R (idx 0-5, rank diff 23-18=5) -> Three pairs.', ['letter-pair-and-gap-counting', 'alphabet-test', 'reasoning-ability']),
+  buildQuestion('lp-q-10', 'Letter Pair & Gap Counting', 'hard', 'How many pairs in "WONDER" match English alphabet gaps (both directions)?', ['Two', 'Three', 'Four', 'One'], 1, 'Ranks W(23) O(15) N(14) D(4) E(5) R(18): O-N (pos 2-3), D-E (pos 4-5), and W-R (pos 1-6, rank diff 23-18=5) -> Three pairs.', ['letter-pair-and-gap-counting', 'alphabet-test', 'reasoning-ability']),
   buildQuestion('lp-q-11', 'Letter Pair & Gap Counting', 'medium', 'How many letters in "PRISON" have as many letters between them as in the English alphabet?', ['Two', 'Three', 'Four', 'Five'], 2, 'P(16,0) R(18,1) I(9,2) S(19,3) O(15,4) N(14,5): P-S (3), R-O (3), R-N (4), O-N (1) -> Four pairs.', ['letter-pair-and-gap-counting', 'alphabet-test', 'reasoning-ability']),
   buildQuestion('lp-q-12', 'Letter Pair & Gap Counting', 'hard', 'How many pairs in "STREAM" match English alphabet gaps?', ['One', 'Two', 'Three', 'None'], 0, 'Ranks S(19,0) T(20,1) R(18,2) E(5,3) A(1,4) M(13,5): only S-T (0,1 -> diff 1) satisfies |j - i| = |Rⱼ - Rᵢ| -> One pair.', ['letter-pair-and-gap-counting', 'alphabet-test', 'reasoning-ability']),
 ];
@@ -1189,6 +1267,22 @@ export const REVERSE_FLIP_SEQUENCES: VisualSequence[] = [
           'Miscounting steps back across the A/Z or M/N seam',
           'Slow error-prone alphabet writing on rough paper',
         ],
+      },
+    },
+  },
+  {
+    id: 'rf-trap',
+    type: 'exam_trap',
+    title: 'Seam Boundary & Premature Flip Traps',
+    subtitle: 'Exam Guardrail',
+    content: {
+      heroStatement: 'Flip at the very end using 14, 27, or 40 — never flip twice mid-calculation.',
+      trapInsight: {
+        trapName: 'Applying 14 - P to Positions >= 14 (or 40 - P to <= 13)',
+        fallacyExplanation: 'Reversing directions mentally across the M/N seam causes off-by-one jumps between the intact and flipped halves.',
+        correctReasoning: 'Compute final Left index P in [1..26] first, then check whether P <= 13 or P >= 14 before subtracting.',
+        howToEvade: 'Write P = 1..26 from Opposite=Add / Same=Subtract, then apply one mirror constant.',
+        speedRule: '1st half <= 13 uses 14 - P; 2nd half >= 14 uses 40 - P; full uses 27 - P.',
       },
     },
   },
@@ -1315,11 +1409,10 @@ export const REVERSE_FLIP_PRACTICE: AlphabetSeedQuestion[] = [
   buildQuestion('rf-q-07', 'Reverse & Half-Flip Alphabet', 'easy', 'In reverse alphabet Z..A, which letter is 8th to the left of the 15th letter from Right?', ['W', 'X', 'V', 'U'], 0, 'Left of Right adds: 15 + 8 = 23rd from Right in Z..A = 23rd from Left in A..Z -> W.', ['reverse-and-half-flip-sequence', 'alphabet-test', 'reasoning-ability']),
   buildQuestion('rf-q-08', 'Reverse & Half-Flip Alphabet', 'medium', 'If letters A-M stay normal and N-Z reverse, how many letters stay at the EXACT same position as in A..Z?', ['13', '14', '15', '12'], 1, 'First 13 letters (A-M) stay unchanged, PLUS middle letter of N-Z (T at index 20: 40 - 20 = 20) also stays unchanged -> 14 letters!', ['reverse-and-half-flip-sequence', 'alphabet-test', 'reasoning-ability']),
   buildQuestion('rf-q-09', 'Reverse & Half-Flip Alphabet', 'hard', 'If first 5 letters reverse, next 5 reverse, and so on (E..A, J..F...), which letter occupies position 12 from Left?', ['O', 'N', 'M', 'L'], 1, 'Groups of 5: [1..5]->5..1, [6..10]->10..6, [11..15]->15..11. Pos 12 maps to 15 - (12 - 11) = 14 -> N.', ['reverse-and-half-flip-sequence', 'alphabet-test', 'reasoning-ability']),
-  buildQuestion('rf-q-10', 'Reverse & Half-Flip Alphabet', 'hard', 'In A..Z reversed completely (Z..A), which letter sits midway between the 6th from Left and 11th from Right?', ['N', 'O', 'M', 'P'], 3, 'In Z..A: 6th Left = 27 - 6 = 21 (U); 11th Right = 11 (K). Midway = (21 + 11) ÷ 2 = 16 -> P.', ['reverse-and-half-flip-sequence', 'alphabet-test', 'reasoning-ability']),
+  buildQuestion('rf-q-10', 'Reverse & Half-Flip Alphabet', 'hard', 'In A..Z reversed completely (Z..A), which letter sits midway between the 6th from Left and 11th from Right?', ['N', 'O', 'M', 'P'], 3, 'In Z..A: 6th Left = 27 - 6 = 21(U); 11th Right = 11(K). Midway = (21 + 11) ÷ 2 = 16 -> P.', ['reverse-and-half-flip-sequence', 'alphabet-test', 'reasoning-ability']),
   buildQuestion('rf-q-11', 'Reverse & Half-Flip Alphabet', 'medium', 'If only the first half A-M is reversed, which letter is 4th to the right of the 11th from Right?', ['J', 'T', 'H', 'I'], 1, '11th Right = 16th Left; 4th right of 16th = 20th Left -> in intact N-Z (>=14) -> 20 = T.', ['reverse-and-half-flip-sequence', 'alphabet-test', 'reasoning-ability']),
   buildQuestion('rf-q-12', 'Reverse & Half-Flip Alphabet', 'hard', 'If all VOWELS (A, E, I, O, U) are dropped from the English alphabet, which letter sits 10th from Left?', ['L', 'M', 'N', 'K'], 1, 'Drop A(1), E(5), I(9) before M: Consonants 1..10 are B, C, D, F, G, H, J, K, L, M -> 10th is M.', ['reverse-and-half-flip-sequence', 'alphabet-test', 'reasoning-ability']),
 ];
-REVERSE_FLIP_PRACTICE[9] = buildQuestion('rf-q-10', 'Reverse & Half-Flip Alphabet', 'hard', 'In A..Z reversed completely (Z..A), which letter sits midway between the 6th from Left and 11th from Right?', ['N', 'O', 'M', 'P'], 3, 'In Z..A: 6th Left = 27 - 6 = 21(U); 11th Right = 11(K). Midway = (21 + 11) ÷ 2 = 16 -> P.', ['reverse-and-half-flip-sequence', 'alphabet-test', 'reasoning-ability']);
 
 export const REVERSE_FLIP_PYQS: PYQItem[] = [
   buildPYQ('rf-pyq-01', 'SSC CGL Tier-1', 2022, 'If the English alphabet is written in reverse order, which letter is 5th to the right of the 14th letter from Left?', ['G', 'H', 'I', 'F'], 1, 'In Z..A: 14 + 5 = 19th from Left -> standard letter = 27 - 19 = 8 -> H.', ['reverse-and-half-flip-sequence', 'alphabet-test', 'reasoning-ability', 'ssc-cgl']),
@@ -1361,7 +1454,7 @@ export const WORD_FORMATION_SEQUENCES: VisualSequence[] = [
             id: 'wf-cannot',
             label: 'CANNOT Be Formed (Duplicate / Alien)',
             badge: 'SSC / RRB Classic',
-            rule: 'Scan the 4 options quickly for: (a) a letter completely absent in the source, OR (b) a repeated letter exceeding source count.',
+            rule: 'Scan options for an alien letter absent from source OR a repeated letter exceeding source count.',
             example: 'From ADMINISTRATION: RATION works; SITUATION fails (no U); MINISTER fails (no E).',
             caution: 'Do not stop at letter existence—always verify duplicates like two R’s or two E’s.',
             color: 'coral',
@@ -1370,7 +1463,7 @@ export const WORD_FORMATION_SEQUENCES: VisualSequence[] = [
             id: 'wf-can',
             label: 'CAN Be Formed',
             badge: 'Positive Check',
-            rule: 'Confirm 3 options each fail due to an extra/missing letter; only the remaining option stays strictly within letter counts.',
+            rule: 'Confirm 3 options fail via missing or surplus letters; only the valid option stays within counts.',
             example: 'From MEASUREMENT: MASTER (ok!), ASSURE (no extra S!), SUMMIT (no I), MANTLE (no L).',
             caution: 'Double check all repeating letters on your chosen candidate.',
             color: 'emerald',
@@ -1379,7 +1472,7 @@ export const WORD_FORMATION_SEQUENCES: VisualSequence[] = [
             id: 'wf-pick',
             label: 'Select Nth Letters -> Meaningful Words',
             badge: 'IBPS PO Prelims',
-            rule: 'Pick the requested index positions accurately, then count how many valid English words can use ALL chosen letters once.',
+            rule: 'Extract the requested indices, then count valid English words using each chosen letter once.',
             example: 'Letters {A, E, R, T} -> RATE, TEAR, TARE (3 meaningful words).',
             caution: 'Always pause 10 extra seconds on common 4-letter anagrams (STOP/POTS/TOPS/SPOT/OPTS).',
             color: 'blue',
@@ -1388,7 +1481,7 @@ export const WORD_FORMATION_SEQUENCES: VisualSequence[] = [
             id: 'wf-unscr',
             label: 'Unscramble Numbered Jumbled Word',
             badge: 'SSC Tier-1',
-            rule: 'Reassemble numbered letters into a meaningful word (e.g., R-A-C-I-H -> CHAIR) and output the digit sequence.',
+            rule: 'Rearrange numbered letters into a meaningful word and match its exact index-digit sequence.',
             example: '1=I, 2=G, 3=T, 4=E, 5=R -> TIGER = 3-1-2-4-5.',
             caution: 'Check option digit order once the English word is locked.',
             color: 'navy',
@@ -1438,6 +1531,22 @@ export const WORD_FORMATION_SEQUENCES: VisualSequence[] = [
           'Option uses AA, EE, NN, or TT twice',
           'Requires exact source tally before confirming',
         ],
+      },
+    },
+  },
+  {
+    id: 'wf-trap',
+    type: 'exam_trap',
+    title: 'Surplus Repeat & Missed Anagram Traps',
+    subtitle: 'Exam Guardrail',
+    content: {
+      heroStatement: 'Check letter multiplicity and test every vowel-consonant permutation.',
+      trapInsight: {
+        trapName: 'Ignoring Repeated Letters (EE, NN, TT) & Missing Anagrams',
+        fallacyExplanation: 'Accepting a word like SONNET from PERSONALITY because N exists once, or stopping after finding only 1 anagram of {M,A,T,E}.',
+        correctReasoning: 'Verify c(W) <= c(Source) for every repeated character and cycle all starting letters for anagram counts.',
+        howToEvade: 'Underline doubled letters in options first and tally source counts.',
+        speedRule: 'Doubled letters in options are the #1 disguised trap.',
       },
     },
   },
@@ -1562,7 +1671,7 @@ export const WORD_FORMATION_PRACTICE: AlphabetSeedQuestion[] = [
   buildQuestion('wf-q-06', 'Word Formation & Scrambling', 'medium', 'Which single common letter can be prefixed to ALL four: _ALL, _ARE, _OLD, _IT to form meaningful English words?', ['C', 'B', 'H', 'F'], 1, 'BALL, BARE, BOLD, BIT are all valid English words -> Prefix B.', ['word-formation-and-scrambling', 'alphabet-test', 'reasoning-ability']),
   buildQuestion('wf-q-07', 'Word Formation & Scrambling', 'medium', 'Which single letter added as a SUFFIX turns CAR_, FAR_, DAR_, HAR_ into four valid English words?', ['E', 'T', 'N', 'M'], 0, 'CARE, FARE, DARE, and HARE are all valid English words.', ['word-formation-and-scrambling', 'alphabet-test', 'reasoning-ability']),
   buildQuestion('wf-q-08', 'Word Formation & Scrambling', 'hard', 'Pick the 1st, 2nd, 4th, and 5th letters of "MASTER" ({M, A, T, E}). How many meaningful 4-letter English words can be formed using each letter once?', ['One', 'Two', 'Four', 'Three'], 2, 'Letters {M, A, T, E} yield FOUR standard English words: MATE, MEAT, TAME, and TEAM.', ['word-formation-and-scrambling', 'alphabet-test', 'reasoning-ability']),
-  buildQuestion('wf-q-09', 'Word Formation & Scrambling', 'hard', 'Which word CAN be formed from "ENVIRONMENT" without repeating letters beyond source counts?', ['ENTRANCE', 'MOVEMENT', 'MOMENT', 'MENTOR'], 3, 'ENVIRONMENT holds M(1), E(3), N(3), T(1), O(1), R(1) -> MENTOR fits; ENTRANCE lacks C/A while MOVEMENT & MOMENT demand two Ms.', ['word-formation-and-scrambling', 'alphabet-test', 'reasoning-ability']),
+  buildQuestion('wf-q-09', 'Word Formation & Scrambling', 'hard', 'Which word CAN be formed from "ENVIRONMENT" without repeating letters beyond source counts?', ['ENTRANCE', 'MOVEMENT', 'MOMENT', 'MENTOR'], 3, 'ENVIRONMENT holds M(1), E(2), N(3), T(1), O(1), R(1) -> MENTOR fits; ENTRANCE lacks C/A while MOVEMENT & MOMENT demand two Ms.', ['word-formation-and-scrambling', 'alphabet-test', 'reasoning-ability']),
   buildQuestion('wf-q-10', 'Word Formation & Scrambling', 'hard', 'In scrambled numbers R=1, A=2, N=3, G=4, E=5, D=6, which digit sequence forms the meaningful word "DANGER"?', ['6-2-3-4-5-1', '6-2-4-3-5-1', '6-3-2-4-5-1', '1-2-3-4-5-6'], 0, 'D(6) A(2) N(3) G(4) E(5) R(1) -> 6-2-3-4-5-1.', ['word-formation-and-scrambling', 'alphabet-test', 'reasoning-ability']),
   buildQuestion('wf-q-11', 'Word Formation & Scrambling', 'easy', 'Which word CANNOT be formed using letters of "CONSTITUTION"?', ['TUITION', 'NOTION', 'STATION', 'COUNT'], 2, 'CONSTITUTION contains no letter A (required by STATION); TUITION, NOTION, and COUNT all fit within counts.', ['word-formation-and-scrambling', 'alphabet-test', 'reasoning-ability']),
   buildQuestion('wf-q-12', 'Word Formation & Scrambling', 'hard', 'Which single consonant prefixes _EAR, _AND, _OLD, _EST to yield four valid English words?', ['L', 'B', 'S', 'G'], 1, 'B forms BEAR, BAND, BOLD, and BEST cleanly.', ['word-formation-and-scrambling', 'alphabet-test', 'reasoning-ability']),
@@ -1680,7 +1789,11 @@ export const ALL_ALPHABET_PYQS: PYQItem[] = Object.values(
 
 export function resolveAlphabetSubtopicKey(titleOrPath: string): AlphabetSubtopicKey | null {
   const lower = titleOrPath.toLowerCase();
-  if (lower.includes('alphabetical_order') || lower.includes('alphabetical order') || lower.includes('dictionary')) {
+  if (
+    lower.includes('alphabetical_order') ||
+    lower.includes('alphabetical order') ||
+    (lower.includes('alphabet_test') && lower.includes('dictionary'))
+  ) {
     return 'alphabetical_order_and_dictionary';
   }
   if (lower.includes('letter_position') || lower.includes('letter position') || lower.includes('midway')) {
@@ -1692,7 +1805,12 @@ export function resolveAlphabetSubtopicKey(titleOrPath: string): AlphabetSubtopi
   if (lower.includes('reverse_and_half') || lower.includes('half_flip') || lower.includes('half-flip')) {
     return 'reverse_and_half_flip_sequence';
   }
-  if (lower.includes('word_formation') || lower.includes('word formation') || lower.includes('scrambling')) {
+  if (
+    lower.includes('word_formation_and_scrambling') ||
+    lower.includes('word formation and scrambling') ||
+    lower.includes('scrambling') ||
+    (lower.includes('alphabet_test') && lower.includes('word_formation'))
+  ) {
     return 'word_formation_and_scrambling';
   }
   return null;

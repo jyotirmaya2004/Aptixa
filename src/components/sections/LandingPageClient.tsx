@@ -14,7 +14,6 @@ import {
   Code2,
   LogIn,
 } from 'lucide-react';
-import { gsap, useGSAP } from '@/lib/gsap';
 import type { Category } from '@/types';
 
 /* ─── Category Icon Map ─────────────────────────────────────────── */
@@ -139,69 +138,6 @@ export function LandingPageClient({ categories }: LandingPageClientProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [activePillar, setActivePillar] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  /* ─── GSAP Scroll and Reveal Orchestration ─────────────────────── */
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        // Hero staggered typography reveal
-        gsap.from('.hero-reveal', {
-          y: 28,
-          opacity: 0,
-          duration: 1.0,
-          ease: 'power3.out',
-          stagger: 0.12,
-        });
-
-        // Floating ambient light loops
-        gsap.to('.ambient-light-1', {
-          y: -20,
-          duration: 7,
-          ease: 'sine.inOut',
-          repeat: -1,
-          yoyo: true,
-        });
-        gsap.to('.ambient-light-2', {
-          y: 16,
-          duration: 9,
-          ease: 'sine.inOut',
-          repeat: -1,
-          yoyo: true,
-          delay: 1,
-        });
-
-        // Section header scroll triggers
-        gsap.utils.toArray<HTMLElement>('.scroll-header').forEach((el) => {
-          gsap.from(el, {
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 85%',
-            },
-            y: 24,
-            opacity: 0,
-            duration: 0.9,
-            ease: 'power3.out',
-          });
-        });
-
-        // Track items scroll trigger
-        gsap.from('.track-pill', {
-          scrollTrigger: {
-            trigger: '.tracks-wrapper',
-            start: 'top 80%',
-          },
-          y: 20,
-          opacity: 0,
-          duration: 0.7,
-          ease: 'power3.out',
-          stagger: 0.08,
-        });
-      });
-    },
-    { scope: containerRef }
-  );
 
   return (
     <div ref={containerRef} className="relative overflow-hidden bg-[#F8F9FF] text-[#0F172A]">

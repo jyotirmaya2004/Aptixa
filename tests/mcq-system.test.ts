@@ -612,7 +612,7 @@ test('Alphabet Test - All 5 Subtopics, Interactive Lessons & 80 Questions Covere
     display_order: 5,
     is_published: true,
   };
-  assert.ok(compileVisualSequences('Alphabet Test', alphabetChapter).length >= 6);
+  assert.ok(compileVisualSequences('Alphabet Test', alphabetChapter).length >= 8);
   assert.equal(compileInteractiveTasks('Alphabet Test', alphabetChapter).length, 4);
   assert.ok(resolveTagsForCourseNode(alphabetChapter.path).includes('alphabet-test'));
 
@@ -635,9 +635,48 @@ test('Alphabet Test - All 5 Subtopics, Interactive Lessons & 80 Questions Covere
     };
     const sequences = compileVisualSequences(bundle.title, node);
     const tasks = compileInteractiveTasks(bundle.title, node);
-    assert.ok(sequences.length >= 6, `Expected sequences for ${bundle.title}`);
+    assert.ok(sequences.length >= 8, `Expected 8+ sequences for ${bundle.title}`);
     assert.equal(tasks.length, 4, `Expected 4 interactive tasks for ${bundle.title}`);
     assert.ok(sequences.some((s) => Boolean(s.content.caseExplorer?.cases.length)), `${key} needs caseExplorer`);
+    assert.ok(sequences.some((s) => s.type === 'exam_trap'), `${key} needs exam_trap`);
+    assert.ok(sequences.some((s) => s.type === 'active_recall'), `${key} needs active_recall`);
+
+    // Verify Supabase-hydrated lesson with logic_pattern & practice_embed blocks preserves full slides
+    const dbHydratedLesson = {
+      id: bundle.lessonId,
+      course_node_id: bundle.nodeId,
+      title: bundle.title,
+      slug: key.replace(/_/g, '-'),
+      summary: bundle.summary,
+      duration_minutes: 20,
+      difficulty: 'medium' as const,
+      display_order: 1,
+      is_published: true,
+      sections: [
+        {
+          id: `sec-c-${key}`,
+          lesson_id: bundle.lessonId,
+          section_type: 'concept_explanation' as const,
+          title: `${bundle.title} Concepts & Models`,
+          display_order: 1,
+          is_published: true,
+          blocks: bundle.sequences.map((seq, idx) => ({
+            id: `blk-seq-${idx}`,
+            section_id: `sec-c-${key}`,
+            lesson_id: bundle.lessonId,
+            block_type: 'logic_pattern' as const,
+            title: seq.title,
+            payload: seq as unknown as Record<string, unknown>,
+            display_order: idx + 1,
+            schema_version: 1,
+            is_published: true,
+          })),
+        },
+      ],
+    };
+    const hydratedSeqs = compileVisualSequences(bundle.title, node, dbHydratedLesson);
+    assert.equal(hydratedSeqs.length, bundle.sequences.length, `${key} DB hydration must keep all slides`);
+    assert.ok(hydratedSeqs.some((s) => Boolean(s.content.caseExplorer?.cases.length)), `${key} DB hydration needs caseExplorer`);
     assert.equal(bundle.practiceQuestions.length, 12);
     assert.equal(bundle.pyqs.length, 4);
 
@@ -652,6 +691,1186 @@ test('Alphabet Test - All 5 Subtopics, Interactive Lessons & 80 Questions Covere
     for (const p of bundle.pyqs) {
       assert.ok(p.correct_option_id);
       assert.equal(getAlphabetQuestionEvaluation(p.id, p.correct_option_id)?.isCorrect, true);
+    }
+  }
+});
+
+test('Word Formation - All 5 Subtopics, Interactive Lessons & 80 Questions Covered Without Skips', async () => {
+  const { compileVisualSequences, compileInteractiveTasks } = await import(
+    '../src/components/lms/session/session-data'
+  );
+  const {
+    WORD_FORMATION_SUBTOPIC_BUNDLES,
+    ALL_WORD_FORMATION_PRACTICE_QUESTIONS,
+    ALL_WORD_FORMATION_PYQS,
+    getWordFormationQuestionEvaluation,
+  } = await import('../src/lib/lms/word-formation-data');
+  const { resolveAlphabetSubtopicKey } = await import('../src/lib/lms/alphabet-test-data');
+  const { resolveTagsForCourseNode, inferTagType } = await import(
+    '../src/lib/question-bank/tags'
+  );
+
+  const keys = Object.keys(WORD_FORMATION_SUBTOPIC_BUNDLES);
+  assert.equal(keys.length, 5);
+  assert.equal(inferTagType('word-formation-format'), 'format');
+  assert.equal(ALL_WORD_FORMATION_PRACTICE_QUESTIONS.length, 60);
+  assert.equal(ALL_WORD_FORMATION_PYQS.length, 20);
+
+  const wfChapter = {
+    id: '1ad40111-9e9e-5757-822f-68a42f495db7',
+    course_id: null,
+    parent_id: null,
+    course_branch: '01_Reasoning_Ability',
+    serial_number: '01.01.06',
+    slug: 'Word_Formation',
+    title: 'Word Formation',
+    node_type: 'chapter' as const,
+    depth: 3,
+    path: '01_Reasoning_Ability/01_Verbal_Reasoning/Word_Formation',
+    description: 'Word Formation across subset checks, Nth-letter selection, jumbled anagrams, common affixes, and conditional word chains.',
+    difficulty: 'medium' as const,
+    display_order: 6,
+    is_published: true,
+  };
+
+  // Ensure Word Formation chapter never collides with Alphabet Test subtopic resolver
+  assert.equal(resolveAlphabetSubtopicKey(`${wfChapter.title} ${wfChapter.path} ${wfChapter.slug}`), null);
+  assert.ok(compileVisualSequences('Word Formation', wfChapter).length >= 8);
+  assert.equal(compileInteractiveTasks('Word Formation', wfChapter).length, 4);
+  assert.ok(resolveTagsForCourseNode(wfChapter.path).includes('word-formation'));
+
+  for (const [key, bundle] of Object.entries(WORD_FORMATION_SUBTOPIC_BUNDLES)) {
+    const node = {
+      id: bundle.nodeId,
+      course_id: null,
+      parent_id: wfChapter.id,
+      course_branch: '01_Reasoning_Ability',
+      serial_number: bundle.serialNumber,
+      slug: bundle.slug,
+      title: bundle.title,
+      node_type: 'topic' as const,
+      depth: 4,
+      path: bundle.path,
+      description: bundle.summary,
+      difficulty: 'medium' as const,
+      display_order: 1,
+      is_published: true,
+    };
+    const sequences = compileVisualSequences(bundle.title, node);
+    const tasks = compileInteractiveTasks(bundle.title, node);
+    assert.ok(sequences.length >= 8, `Expected 8+ sequences for ${bundle.title}`);
+    assert.equal(tasks.length, 4, `Expected 4 interactive tasks for ${bundle.title}`);
+    assert.ok(sequences.some((s) => Boolean(s.content.caseExplorer?.cases.length)), `${key} needs caseExplorer`);
+    assert.ok(sequences.some((s) => s.type === 'exam_trap'), `${key} needs exam_trap`);
+    assert.ok(sequences.some((s) => s.type === 'active_recall'), `${key} needs active_recall`);
+    assert.equal(bundle.practiceQuestions.length, 12);
+    assert.equal(bundle.pyqs.length, 4);
+
+    for (const q of bundle.practiceQuestions) {
+      assert.equal(getWordFormationQuestionEvaluation(q.id, q.correct_option_id)?.isCorrect, true);
+    }
+    for (const p of bundle.pyqs) {
+      assert.ok(p.correct_option_id);
+      assert.equal(getWordFormationQuestionEvaluation(p.id, p.correct_option_id)?.isCorrect, true);
+    }
+  }
+});
+
+test('Dictionary Order - All 5 Subtopics, Interactive Lessons & 80 Questions Covered Without Skips', async () => {
+  const { compileVisualSequences, compileInteractiveTasks } = await import(
+    '../src/components/lms/session/session-data'
+  );
+  const {
+    DICTIONARY_ORDER_SUBTOPIC_BUNDLES,
+    ALL_DICTIONARY_ORDER_PRACTICE_QUESTIONS,
+    ALL_DICTIONARY_ORDER_PYQS,
+    getDictionaryOrderQuestionEvaluation,
+  } = await import('../src/lib/lms/dictionary-order-data');
+  const { resolveAlphabetSubtopicKey } = await import('../src/lib/lms/alphabet-test-data');
+  const { resolveTagsForCourseNode, inferTagType } = await import(
+    '../src/lib/question-bank/tags'
+  );
+
+  const keys = Object.keys(DICTIONARY_ORDER_SUBTOPIC_BUNDLES);
+  assert.equal(keys.length, 5);
+  assert.equal(inferTagType('dictionary-order-format'), 'format');
+  assert.equal(ALL_DICTIONARY_ORDER_PRACTICE_QUESTIONS.length, 60);
+  assert.equal(ALL_DICTIONARY_ORDER_PYQS.length, 20);
+
+  const doChapter = {
+    id: '12613001-1060-519d-9400-247d7d97105f',
+    course_id: null,
+    parent_id: null,
+    course_branch: '01_Reasoning_Ability',
+    serial_number: '01.01.07',
+    slug: 'Dictionary_Order',
+    title: 'Dictionary Order',
+    node_type: 'chapter' as const,
+    depth: 3,
+    path: '01_Reasoning_Ability/01_Verbal_Reasoning/Dictionary_Order',
+    description: 'Dictionary Order across A-to-Z sequences, reverse Z-to-A order, deep prefix ties, word/sentence reordering, and conditional transforms.',
+    difficulty: 'medium' as const,
+    display_order: 7,
+    is_published: true,
+  };
+
+  // Ensure Dictionary Order chapter never collides with Alphabet Test subtopic resolver
+  assert.equal(resolveAlphabetSubtopicKey(`${doChapter.title} ${doChapter.path} ${doChapter.slug}`), null);
+  assert.ok(compileVisualSequences('Dictionary Order', doChapter).length >= 8);
+  assert.equal(compileInteractiveTasks('Dictionary Order', doChapter).length, 4);
+  assert.ok(resolveTagsForCourseNode(doChapter.path).includes('dictionary-order'));
+
+  for (const [key, bundle] of Object.entries(DICTIONARY_ORDER_SUBTOPIC_BUNDLES)) {
+    const node = {
+      id: bundle.nodeId,
+      course_id: null,
+      parent_id: doChapter.id,
+      course_branch: '01_Reasoning_Ability',
+      serial_number: bundle.serialNumber,
+      slug: bundle.slug,
+      title: bundle.title,
+      node_type: 'topic' as const,
+      depth: 4,
+      path: bundle.path,
+      description: bundle.summary,
+      difficulty: 'medium' as const,
+      display_order: 1,
+      is_published: true,
+    };
+    const sequences = compileVisualSequences(bundle.title, node);
+    const tasks = compileInteractiveTasks(bundle.title, node);
+    assert.ok(sequences.length >= 8, `Expected 8+ sequences for ${bundle.title}`);
+    assert.equal(tasks.length, 4, `Expected 4 interactive tasks for ${bundle.title}`);
+    assert.ok(sequences.some((s) => Boolean(s.content.caseExplorer?.cases.length)), `${key} needs caseExplorer`);
+    assert.ok(sequences.some((s) => s.type === 'exam_trap'), `${key} needs exam_trap`);
+    assert.ok(sequences.some((s) => s.type === 'active_recall'), `${key} needs active_recall`);
+    assert.equal(bundle.practiceQuestions.length, 12);
+    assert.equal(bundle.pyqs.length, 4);
+
+    for (const q of bundle.practiceQuestions) {
+      assert.equal(getDictionaryOrderQuestionEvaluation(q.id, q.correct_option_id)?.isCorrect, true);
+    }
+    for (const p of bundle.pyqs) {
+      assert.ok(p.correct_option_id);
+      assert.equal(getDictionaryOrderQuestionEvaluation(p.id, p.correct_option_id)?.isCorrect, true);
+    }
+  }
+});
+
+test('Mathematical Operations (Verbal Reasoning) - All 5 Subtopics, Interactive Lessons & 80 Questions Without Arithmetic Collision', async () => {
+  const { compileVisualSequences, compileInteractiveTasks } = await import(
+    '../src/components/lms/session/session-data'
+  );
+  const {
+    MATH_OPS_SUBTOPIC_BUNDLES,
+    ALL_MATH_OPS_PRACTICE_QUESTIONS,
+    ALL_MATH_OPS_PYQS,
+    getMathOpsQuestionEvaluation,
+  } = await import('../src/lib/lms/mathematical-operations-data');
+  const { resolveTagsForCourseNode, inferTagType } = await import(
+    '../src/lib/question-bank/tags'
+  );
+
+  const keys = Object.keys(MATH_OPS_SUBTOPIC_BUNDLES);
+  assert.equal(keys.length, 5);
+  assert.equal(inferTagType('math-ops-format'), 'format');
+  assert.equal(ALL_MATH_OPS_PRACTICE_QUESTIONS.length, 60);
+  assert.equal(ALL_MATH_OPS_PYQS.length, 20);
+
+  const moChapter = {
+    id: '8f9b47d2-1309-5369-ba75-e9bceab6d4bc',
+    course_id: null,
+    parent_id: null,
+    course_branch: '01_Reasoning_Ability',
+    serial_number: '01.01.08',
+    slug: 'Mathematical_Operations',
+    title: 'Mathematical Operations',
+    node_type: 'chapter' as const,
+    depth: 3,
+    path: '01_Reasoning_Ability/01_Verbal_Reasoning/Mathematical_Operations',
+    description: 'Verbal Reasoning Mathematical Operations across BODMAS substitution, sign/number interchange, operator balancing, coded inequalities, and custom operators.',
+    difficulty: 'medium' as const,
+    display_order: 8,
+    is_published: true,
+  };
+
+  assert.ok(compileVisualSequences('Mathematical Operations', moChapter).length >= 8);
+  assert.equal(compileInteractiveTasks('Mathematical Operations', moChapter).length, 4);
+  assert.ok(resolveTagsForCourseNode(moChapter.path).includes('mathematical-operations'));
+
+  // Ensure Quantitative Aptitude -> Arithmetic -> Mathematical Operations is NOT hijacked
+  const quantMathOps = {
+    ...moChapter,
+    id: 'quant-mo-test',
+    course_branch: '02_Quantitative_Aptitude',
+    path: '02_Quantitative_Aptitude/02_Arithmetic/Mathematical_Operations',
+  };
+  assert.equal(compileVisualSequences('Mathematical Operations', quantMathOps).length, 2);
+
+  for (const [key, bundle] of Object.entries(MATH_OPS_SUBTOPIC_BUNDLES)) {
+    const node = {
+      id: bundle.nodeId,
+      course_id: null,
+      parent_id: moChapter.id,
+      course_branch: '01_Reasoning_Ability',
+      serial_number: bundle.serialNumber,
+      slug: bundle.slug,
+      title: bundle.title,
+      node_type: 'topic' as const,
+      depth: 4,
+      path: bundle.path,
+      description: bundle.summary,
+      difficulty: 'medium' as const,
+      display_order: 1,
+      is_published: true,
+    };
+    const sequences = compileVisualSequences(bundle.title, node);
+    const tasks = compileInteractiveTasks(bundle.title, node);
+    assert.ok(sequences.length >= 8, `Expected 8+ sequences for ${bundle.title}`);
+    assert.equal(tasks.length, 4, `Expected 4 interactive tasks for ${bundle.title}`);
+    assert.ok(sequences.some((s) => Boolean(s.content.caseExplorer?.cases.length)), `${key} needs caseExplorer`);
+    assert.ok(sequences.some((s) => s.type === 'exam_trap'), `${key} needs exam_trap`);
+    assert.ok(sequences.some((s) => s.type === 'active_recall'), `${key} needs active_recall`);
+    assert.equal(bundle.practiceQuestions.length, 12);
+    assert.equal(bundle.pyqs.length, 4);
+
+    for (const q of bundle.practiceQuestions) {
+      assert.equal(getMathOpsQuestionEvaluation(q.id, q.correct_option_id)?.isCorrect, true);
+    }
+    for (const p of bundle.pyqs) {
+      assert.ok(p.correct_option_id);
+      assert.equal(getMathOpsQuestionEvaluation(p.id, p.correct_option_id)?.isCorrect, true);
+    }
+  }
+});
+
+test('Blood Relations - All 5 Subtopics, Interactive Lessons & 80 Questions Verified', async () => {
+  const { compileVisualSequences, compileInteractiveTasks } = await import(
+    '../src/components/lms/session/session-data'
+  );
+  const {
+    BLOOD_RELATIONS_SUBTOPIC_BUNDLES,
+    ALL_BLOOD_RELATIONS_PRACTICE_QUESTIONS,
+    ALL_BLOOD_RELATIONS_PYQS,
+    getBloodRelationsQuestionEvaluation,
+  } = await import('../src/lib/lms/blood-relations-data');
+  const { resolveTagsForCourseNode, inferTagType } = await import(
+    '../src/lib/question-bank/tags'
+  );
+
+  const keys = Object.keys(BLOOD_RELATIONS_SUBTOPIC_BUNDLES);
+  assert.equal(keys.length, 5);
+  assert.equal(inferTagType('blood-relations-format'), 'format');
+  assert.equal(ALL_BLOOD_RELATIONS_PRACTICE_QUESTIONS.length, 60);
+  assert.equal(ALL_BLOOD_RELATIONS_PYQS.length, 20);
+
+  const brChapter = {
+    id: 'dec8f200-cf50-55c2-8139-02c36d9ce0d2',
+    course_id: null,
+    parent_id: null,
+    course_branch: '01_Reasoning_Ability',
+    serial_number: '01.01.09',
+    slug: 'Blood_Relations',
+    title: 'Blood Relations',
+    node_type: 'chapter' as const,
+    depth: 3,
+    path: '01_Reasoning_Ability/01_Verbal_Reasoning/Blood_Relations',
+    description: 'Verbal Reasoning Blood Relations across pointing/introducing persons, coded family equations, jumbled family tree puzzles, paternal/maternal/in-law distinctions, and profession trees.',
+    difficulty: 'medium' as const,
+    display_order: 9,
+    is_published: true,
+  };
+
+  assert.ok(compileVisualSequences('Blood Relations', brChapter).length >= 8);
+  assert.equal(compileInteractiveTasks('Blood Relations', brChapter).length, 4);
+  assert.ok(resolveTagsForCourseNode(brChapter.path).includes('blood-relations'));
+
+  for (const [key, bundle] of Object.entries(BLOOD_RELATIONS_SUBTOPIC_BUNDLES)) {
+    const node = {
+      id: bundle.nodeId,
+      course_id: null,
+      parent_id: brChapter.id,
+      course_branch: '01_Reasoning_Ability',
+      serial_number: bundle.serialNumber,
+      slug: bundle.slug,
+      title: bundle.title,
+      node_type: 'topic' as const,
+      depth: 4,
+      path: bundle.path,
+      description: bundle.summary,
+      difficulty: 'medium' as const,
+      display_order: 1,
+      is_published: true,
+    };
+    const sequences = compileVisualSequences(bundle.title, node);
+    const tasks = compileInteractiveTasks(bundle.title, node);
+    assert.ok(sequences.length >= 8, `Expected 8+ sequences for ${bundle.title}`);
+    assert.equal(tasks.length, 4, `Expected 4 interactive tasks for ${bundle.title}`);
+    assert.ok(sequences.some((s) => Boolean(s.content.caseExplorer?.cases.length)), `${key} needs caseExplorer`);
+    assert.ok(sequences.some((s) => s.type === 'exam_trap'), `${key} needs exam_trap`);
+    assert.ok(sequences.some((s) => s.type === 'active_recall'), `${key} needs active_recall`);
+    assert.equal(bundle.practiceQuestions.length, 12);
+    assert.equal(bundle.pyqs.length, 4);
+
+    for (const q of bundle.practiceQuestions) {
+      assert.equal(getBloodRelationsQuestionEvaluation(q.id, q.correct_option_id)?.isCorrect, true);
+    }
+    for (const p of bundle.pyqs) {
+      assert.ok(p.correct_option_id);
+      assert.equal(getBloodRelationsQuestionEvaluation(p.id, p.correct_option_id)?.isCorrect, true);
+    }
+  }
+});
+
+test('Direction Distance - All 5 Subtopics, Interactive Lessons & 80 Questions Verified', async () => {
+  const { compileVisualSequences, compileInteractiveTasks } = await import(
+    '../src/components/lms/session/session-data'
+  );
+  const {
+    DIRECTION_DISTANCE_SUBTOPIC_BUNDLES,
+    ALL_DIRECTION_DISTANCE_PRACTICE_QUESTIONS,
+    ALL_DIRECTION_DISTANCE_PYQS,
+    getDirectionDistanceQuestionEvaluation,
+  } = await import('../src/lib/lms/direction-distance-data');
+  const { resolveTagsForCourseNode, inferTagType } = await import(
+    '../src/lib/question-bank/tags'
+  );
+
+  const keys = Object.keys(DIRECTION_DISTANCE_SUBTOPIC_BUNDLES);
+  assert.equal(keys.length, 5);
+  assert.equal(inferTagType('direction-sense-format'), 'format');
+  assert.equal(ALL_DIRECTION_DISTANCE_PRACTICE_QUESTIONS.length, 60);
+  assert.equal(ALL_DIRECTION_DISTANCE_PYQS.length, 20);
+
+  const ddChapter = {
+    id: '516743dc-7436-5844-846a-70896dc7db26',
+    course_id: null,
+    parent_id: null,
+    course_branch: '01_Reasoning_Ability',
+    serial_number: '01.01.10',
+    slug: 'Direction_Distance',
+    title: 'Direction Distance',
+    node_type: 'chapter' as const,
+    depth: 3,
+    path: '01_Reasoning_Ability/01_Verbal_Reasoning/Direction_Distance',
+    description: 'Verbal Reasoning Direction & Distance across cardinal paths, angular & clock rotations, shadows, coded coordinate grids, and reverse/yoga postures.',
+    difficulty: 'medium' as const,
+    display_order: 10,
+    is_published: true,
+  };
+
+  assert.ok(compileVisualSequences('Direction Distance', ddChapter).length >= 8);
+  assert.equal(compileInteractiveTasks('Direction Distance', ddChapter).length, 4);
+  assert.ok(resolveTagsForCourseNode(ddChapter.path).includes('direction-sense'));
+
+  for (const [key, bundle] of Object.entries(DIRECTION_DISTANCE_SUBTOPIC_BUNDLES)) {
+    const node = {
+      id: bundle.nodeId,
+      course_id: null,
+      parent_id: ddChapter.id,
+      course_branch: '01_Reasoning_Ability',
+      serial_number: bundle.serialNumber,
+      slug: bundle.slug,
+      title: bundle.title,
+      node_type: 'topic' as const,
+      depth: 4,
+      path: bundle.path,
+      description: bundle.summary,
+      difficulty: 'medium' as const,
+      display_order: 1,
+      is_published: true,
+    };
+    const sequences = compileVisualSequences(bundle.title, node);
+    const tasks = compileInteractiveTasks(bundle.title, node);
+    assert.ok(sequences.length >= 8, `Expected 8+ sequences for ${bundle.title}`);
+    assert.equal(tasks.length, 4, `Expected 4 interactive tasks for ${bundle.title}`);
+    assert.ok(sequences.some((s) => Boolean(s.content.caseExplorer?.cases.length)), `${key} needs caseExplorer`);
+    assert.ok(sequences.some((s) => s.type === 'exam_trap'), `${key} needs exam_trap`);
+    assert.ok(sequences.some((s) => s.type === 'active_recall'), `${key} needs active_recall`);
+    assert.equal(bundle.practiceQuestions.length, 12);
+    assert.equal(bundle.pyqs.length, 4);
+
+    for (const q of bundle.practiceQuestions) {
+      assert.equal(getDirectionDistanceQuestionEvaluation(q.id, q.correct_option_id)?.isCorrect, true);
+    }
+    for (const p of bundle.pyqs) {
+      assert.ok(p.correct_option_id);
+      assert.equal(getDirectionDistanceQuestionEvaluation(p.id, p.correct_option_id)?.isCorrect, true);
+    }
+  }
+});
+
+test('Ranking Order - All 5 Subtopics, Interactive Lessons & 80 Questions Verified', async () => {
+  const { compileVisualSequences, compileInteractiveTasks } = await import(
+    '../src/components/lms/session/session-data'
+  );
+  const {
+    RANKING_ORDER_SUBTOPIC_BUNDLES,
+    ALL_RANKING_ORDER_PRACTICE_QUESTIONS,
+    ALL_RANKING_ORDER_PYQS,
+    getRankingOrderQuestionEvaluation,
+  } = await import('../src/lib/lms/ranking-order-data');
+  const { resolveTagsForCourseNode, inferTagType } = await import(
+    '../src/lib/question-bank/tags'
+  );
+
+  const keys = Object.keys(RANKING_ORDER_SUBTOPIC_BUNDLES);
+  assert.equal(keys.length, 5);
+  assert.equal(inferTagType('ranking-order-format'), 'format');
+  assert.equal(ALL_RANKING_ORDER_PRACTICE_QUESTIONS.length, 60);
+  assert.equal(ALL_RANKING_ORDER_PYQS.length, 20);
+
+  const roChapter = {
+    id: '77900614-bb58-5856-a733-0467d9c24eba',
+    course_id: null,
+    parent_id: null,
+    course_branch: '01_Reasoning_Ability',
+    serial_number: '01.01.11',
+    slug: 'Ranking_Order',
+    title: 'Ranking Order',
+    node_type: 'chapter' as const,
+    depth: 3,
+    path: '01_Reasoning_Ability/01_Verbal_Reasoning/Ranking_Order',
+    description: 'Verbal Reasoning Ranking & Order across single-person totals, overlap max/min, interchange shifts, comparative chains, and ratio constraints.',
+    difficulty: 'medium' as const,
+    display_order: 11,
+    is_published: true,
+  };
+
+  assert.ok(compileVisualSequences('Ranking Order', roChapter).length >= 8);
+  assert.equal(compileInteractiveTasks('Ranking Order', roChapter).length, 4);
+  assert.ok(resolveTagsForCourseNode(roChapter.path).includes('ranking-order'));
+
+  for (const [key, bundle] of Object.entries(RANKING_ORDER_SUBTOPIC_BUNDLES)) {
+    const node = {
+      id: bundle.nodeId,
+      course_id: null,
+      parent_id: roChapter.id,
+      course_branch: '01_Reasoning_Ability',
+      serial_number: bundle.serialNumber,
+      slug: bundle.slug,
+      title: bundle.title,
+      node_type: 'topic' as const,
+      depth: 4,
+      path: bundle.path,
+      description: bundle.summary,
+      difficulty: 'medium' as const,
+      display_order: 1,
+      is_published: true,
+    };
+    const sequences = compileVisualSequences(bundle.title, node);
+    const tasks = compileInteractiveTasks(bundle.title, node);
+    assert.ok(sequences.length >= 8, `Expected 8+ sequences for ${bundle.title}`);
+    assert.equal(tasks.length, 4, `Expected 4 interactive tasks for ${bundle.title}`);
+    assert.ok(sequences.some((s) => Boolean(s.content.caseExplorer?.cases.length)), `${key} needs caseExplorer`);
+    assert.ok(sequences.some((s) => s.type === 'exam_trap'), `${key} needs exam_trap`);
+    assert.ok(sequences.some((s) => s.type === 'active_recall'), `${key} needs active_recall`);
+    assert.equal(bundle.practiceQuestions.length, 12);
+    assert.equal(bundle.pyqs.length, 4);
+
+    for (const q of bundle.practiceQuestions) {
+      assert.equal(getRankingOrderQuestionEvaluation(q.id, q.correct_option_id)?.isCorrect, true);
+    }
+    for (const p of bundle.pyqs) {
+      assert.ok(p.correct_option_id);
+      assert.equal(getRankingOrderQuestionEvaluation(p.id, p.correct_option_id)?.isCorrect, true);
+    }
+  }
+});
+
+test('Logical Sequence - All 5 Subtopics, Interactive Lessons & 80 Questions Verified', async () => {
+  const { compileVisualSequences, compileInteractiveTasks } = await import(
+    '../src/components/lms/session/session-data'
+  );
+  const {
+    LOGICAL_SEQUENCE_SUBTOPIC_BUNDLES,
+    ALL_LOGICAL_SEQUENCE_PRACTICE_QUESTIONS,
+    ALL_LOGICAL_SEQUENCE_PYQS,
+    getLogicalSequenceQuestionEvaluation,
+  } = await import('../src/lib/lms/logical-sequence-data');
+  const { resolveTagsForCourseNode, inferTagType } = await import(
+    '../src/lib/question-bank/tags'
+  );
+
+  const keys = Object.keys(LOGICAL_SEQUENCE_SUBTOPIC_BUNDLES);
+  assert.equal(keys.length, 5);
+  assert.equal(inferTagType('logical-sequence-format'), 'format');
+  assert.equal(ALL_LOGICAL_SEQUENCE_PRACTICE_QUESTIONS.length, 60);
+  assert.equal(ALL_LOGICAL_SEQUENCE_PYQS.length, 20);
+
+  const lsChapter = {
+    id: '53cecd70-4599-5e87-8fdf-a70545fda7ce',
+    course_id: null,
+    parent_id: null,
+    course_branch: '01_Reasoning_Ability',
+    serial_number: '01.01.12',
+    slug: 'Logical_Sequence',
+    title: 'Logical Sequence',
+    node_type: 'chapter' as const,
+    depth: 3,
+    path: '01_Reasoning_Ability/01_Verbal_Reasoning/Logical_Sequence',
+    description: 'Verbal Reasoning Logical Sequence across spatial containment, manufacturing lifecycles, biological/legal/career progression, scales, and conditional chains.',
+    difficulty: 'medium' as const,
+    display_order: 12,
+    is_published: true,
+  };
+
+  assert.ok(compileVisualSequences('Logical Sequence', lsChapter).length >= 8);
+  assert.equal(compileInteractiveTasks('Logical Sequence', lsChapter).length, 4);
+  assert.ok(resolveTagsForCourseNode(lsChapter.path).includes('logical-sequence'));
+
+  for (const [key, bundle] of Object.entries(LOGICAL_SEQUENCE_SUBTOPIC_BUNDLES)) {
+    const node = {
+      id: bundle.nodeId,
+      course_id: null,
+      parent_id: lsChapter.id,
+      course_branch: '01_Reasoning_Ability',
+      serial_number: bundle.serialNumber,
+      slug: bundle.slug,
+      title: bundle.title,
+      node_type: 'topic' as const,
+      depth: 4,
+      path: bundle.path,
+      description: bundle.summary,
+      difficulty: 'medium' as const,
+      display_order: 1,
+      is_published: true,
+    };
+    const sequences = compileVisualSequences(bundle.title, node);
+    const tasks = compileInteractiveTasks(bundle.title, node);
+    assert.ok(sequences.length >= 8, `Expected 8+ sequences for ${bundle.title}`);
+    assert.equal(tasks.length, 4, `Expected 4 interactive tasks for ${bundle.title}`);
+    assert.ok(sequences.some((s) => Boolean(s.content.caseExplorer?.cases.length)), `${key} needs caseExplorer`);
+    assert.ok(sequences.some((s) => s.type === 'exam_trap'), `${key} needs exam_trap`);
+    assert.ok(sequences.some((s) => s.type === 'active_recall'), `${key} needs active_recall`);
+    assert.equal(bundle.practiceQuestions.length, 12);
+    assert.equal(bundle.pyqs.length, 4);
+
+    for (const q of bundle.practiceQuestions) {
+      assert.equal(getLogicalSequenceQuestionEvaluation(q.id, q.correct_option_id)?.isCorrect, true);
+    }
+    for (const p of bundle.pyqs) {
+      assert.ok(p.correct_option_id);
+      assert.equal(getLogicalSequenceQuestionEvaluation(p.id, p.correct_option_id)?.isCorrect, true);
+    }
+  }
+});
+
+test('Complete Verbal & Logical Integrity Audit - Zero Duplicate IDs, Valid Answer Keys & Clean Content Across All 1,540 Questions', async () => {
+  const [wa, ana, cls, ser, cod, alp, wf, do_, mo, br, dd, ro, ls, syl, ineq, vd, sc, sa, sarg] = await Promise.all([
+    import('../src/lib/lms/word-analogy-data'),
+    import('../src/lib/lms/analogy-subtopics-data'),
+    import('../src/lib/lms/classification-data'),
+    import('../src/lib/lms/series-completion-data'),
+    import('../src/lib/lms/coding-decoding-data'),
+    import('../src/lib/lms/alphabet-test-data'),
+    import('../src/lib/lms/word-formation-data'),
+    import('../src/lib/lms/dictionary-order-data'),
+    import('../src/lib/lms/mathematical-operations-data'),
+    import('../src/lib/lms/blood-relations-data'),
+    import('../src/lib/lms/direction-distance-data'),
+    import('../src/lib/lms/ranking-order-data'),
+    import('../src/lib/lms/logical-sequence-data'),
+    import('../src/lib/lms/syllogism-data'),
+    import('../src/lib/lms/inequality-data'),
+    import('../src/lib/lms/venn-diagram-data'),
+    import('../src/lib/lms/statement-conclusion-data'),
+    import('../src/lib/lms/statement-assumption-data'),
+    import('../src/lib/lms/statement-argument-data'),
+  ]);
+
+  const seenIds = new Set<string>();
+  const scratchRe = /(wait:|let us |make option|fix stem|clean stem|\? wait|no: let)/i;
+
+  const allQuestions = [
+    ...wa.WORD_ANALOGY_PRACTICE_QUESTIONS,
+    ...wa.WORD_ANALOGY_PYQS,
+    ...Object.values(ana.ANALOGY_SUBTOPIC_BUNDLES).flatMap((b) => [...b.practiceQuestions, ...b.pyqs]),
+    ...cls.ALL_CLASSIFICATION_PRACTICE_QUESTIONS,
+    ...cls.ALL_CLASSIFICATION_PYQS,
+    ...ser.ALL_SERIES_PRACTICE_QUESTIONS,
+    ...ser.ALL_SERIES_PYQS,
+    ...cod.ALL_CODING_PRACTICE_QUESTIONS,
+    ...cod.ALL_CODING_PYQS,
+    ...alp.ALL_ALPHABET_PRACTICE_QUESTIONS,
+    ...alp.ALL_ALPHABET_PYQS,
+    ...wf.ALL_WORD_FORMATION_PRACTICE_QUESTIONS,
+    ...wf.ALL_WORD_FORMATION_PYQS,
+    ...do_.ALL_DICTIONARY_ORDER_PRACTICE_QUESTIONS,
+    ...do_.ALL_DICTIONARY_ORDER_PYQS,
+    ...mo.ALL_MATH_OPS_PRACTICE_QUESTIONS,
+    ...mo.ALL_MATH_OPS_PYQS,
+    ...br.ALL_BLOOD_RELATIONS_PRACTICE_QUESTIONS,
+    ...br.ALL_BLOOD_RELATIONS_PYQS,
+    ...dd.ALL_DIRECTION_DISTANCE_PRACTICE_QUESTIONS,
+    ...dd.ALL_DIRECTION_DISTANCE_PYQS,
+    ...ro.ALL_RANKING_ORDER_PRACTICE_QUESTIONS,
+    ...ro.ALL_RANKING_ORDER_PYQS,
+    ...ls.ALL_LOGICAL_SEQUENCE_PRACTICE_QUESTIONS,
+    ...ls.ALL_LOGICAL_SEQUENCE_PYQS,
+    ...syl.ALL_SYLLOGISM_PRACTICE_QUESTIONS,
+    ...syl.ALL_SYLLOGISM_PYQS,
+    ...ineq.ALL_INEQUALITY_PRACTICE_QUESTIONS,
+    ...ineq.ALL_INEQUALITY_PYQS,
+    ...vd.ALL_VENN_DIAGRAM_PRACTICE_QUESTIONS,
+    ...vd.ALL_VENN_DIAGRAM_PYQS,
+    ...sc.ALL_STATEMENT_CONCLUSION_PRACTICE_QUESTIONS,
+    ...sc.ALL_STATEMENT_CONCLUSION_PYQS,
+    ...sa.ALL_STATEMENT_ASSUMPTION_PRACTICE_QUESTIONS,
+    ...sa.ALL_STATEMENT_ASSUMPTION_PYQS,
+    ...sarg.ALL_STATEMENT_ARGUMENT_PRACTICE_QUESTIONS,
+    ...sarg.ALL_STATEMENT_ARGUMENT_PYQS,
+  ];
+
+  assert.equal(allQuestions.length, 1540);
+
+  for (const q of allQuestions) {
+    assert.ok(!seenIds.has(q.id), `Duplicate question ID detected: ${q.id}`);
+    seenIds.add(q.id);
+    assert.ok(q.options.length >= 4, `Expected >= 4 options on ${q.id}`);
+    const optTexts = q.options.map((o) => o.option_text.trim().toLowerCase());
+    assert.equal(new Set(optTexts).size, optTexts.length, `Duplicate options on ${q.id}`);
+    assert.ok(
+      q.options.some((o) => o.id === q.correct_option_id),
+      `Invalid correct_option_id on ${q.id}`
+    );
+    const fullText = `${q.question_text} ${q.explanation || ''} ${optTexts.join(' ')}`;
+    assert.ok(!scratchRe.test(fullText), `Scratch wording detected on ${q.id}: ${fullText}`);
+  }
+});
+
+test('Syllogism - All 5 Subtopics, Interactive Lessons & 80 Questions Verified', async () => {
+  const {
+    SYLLOGISM_SUBTOPIC_BUNDLES,
+    ALL_SYLLOGISM_PRACTICE_QUESTIONS,
+    ALL_SYLLOGISM_PYQS,
+    resolveSyllogismSubtopicKey,
+    getSyllogismQuestionEvaluation,
+  } = await import('../src/lib/lms/syllogism-data');
+  const { compileVisualSequences, compileInteractiveTasks } = await import(
+    '../src/components/lms/session/session-data'
+  );
+  const { resolveTagsForCourseNode } = await import('../src/lib/question-bank/tags');
+
+  assert.equal(Object.keys(SYLLOGISM_SUBTOPIC_BUNDLES).length, 5);
+  assert.equal(ALL_SYLLOGISM_PRACTICE_QUESTIONS.length, 60);
+  assert.equal(ALL_SYLLOGISM_PYQS.length, 20);
+  assert.equal(
+    resolveSyllogismSubtopicKey('01_Reasoning_Ability/02_Logical_Reasoning/Syllogism/only_and_only_a_few_syllogism'),
+    'only_and_only_a_few_syllogism'
+  );
+  assert.deepEqual(
+    resolveTagsForCourseNode('01_Reasoning_Ability/02_Logical_Reasoning/Syllogism/either_or_complementary_pairs'),
+    ['syllogism', 'syllogism-either-or-pairs', 'syllogism-format']
+  );
+
+  const chapterSequences = compileVisualSequences('Syllogism', {
+    id: '2f1fca6b-d132-57c3-9b4a-ce94316ad4d4',
+    course_id: null,
+    parent_id: null,
+    course_branch: '01_Reasoning_Ability',
+    serial_number: '01.02.01',
+    slug: 'Syllogism',
+    title: 'Syllogism',
+    node_type: 'chapter' as const,
+    depth: 3,
+    path: '01_Reasoning_Ability/02_Logical_Reasoning/Syllogism',
+    description: '',
+    difficulty: 'medium' as const,
+    display_order: 20,
+    is_published: true,
+  });
+  assert.equal(chapterSequences.length, 8);
+  assert.ok(chapterSequences.some((s) => s.content.caseExplorer?.cases?.length === 5));
+
+  for (const [key, bundle] of Object.entries(SYLLOGISM_SUBTOPIC_BUNDLES)) {
+    const node = {
+      id: bundle.nodeId,
+      course_id: null,
+      parent_id: '2f1fca6b-d132-57c3-9b4a-ce94316ad4d4',
+      course_branch: '01_Reasoning_Ability',
+      serial_number: bundle.serialNumber,
+      slug: bundle.slug,
+      title: bundle.title,
+      node_type: 'topic' as const,
+      depth: 4,
+      path: bundle.path,
+      description: bundle.summary,
+      difficulty: 'medium' as const,
+      display_order: 1,
+      is_published: true,
+    };
+    const sequences = compileVisualSequences(bundle.title, node);
+    const tasks = compileInteractiveTasks(bundle.title, node);
+
+    assert.equal(sequences.length, 8, `${key} should compile 8 slides`);
+    assert.equal(tasks.length, 4, `${key} should compile 4 interactive tasks`);
+    assert.ok(sequences.some((s) => s.type === 'exam_trap'), `${key} needs exam_trap`);
+    assert.ok(sequences.some((s) => s.type === 'active_recall'), `${key} needs active_recall`);
+    assert.equal(bundle.practiceQuestions.length, 12);
+    assert.equal(bundle.pyqs.length, 4);
+
+    for (const q of bundle.practiceQuestions) {
+      assert.equal(getSyllogismQuestionEvaluation(q.id, q.correct_option_id)?.isCorrect, true);
+    }
+    for (const p of bundle.pyqs) {
+      assert.ok(p.correct_option_id);
+      assert.equal(getSyllogismQuestionEvaluation(p.id, p.correct_option_id)?.isCorrect, true);
+    }
+  }
+});
+
+test('Inequality - All 5 Subtopics, Interactive Lessons & 80 Questions Verified', async () => {
+  const {
+    INEQUALITY_SUBTOPIC_BUNDLES,
+    ALL_INEQUALITY_PRACTICE_QUESTIONS,
+    ALL_INEQUALITY_PYQS,
+    resolveInequalitySubtopicKey,
+    getInequalityQuestionEvaluation,
+  } = await import('../src/lib/lms/inequality-data');
+  const { compileVisualSequences, compileInteractiveTasks } = await import(
+    '../src/components/lms/session/session-data'
+  );
+  const { resolveTagsForCourseNode } = await import('../src/lib/question-bank/tags');
+
+  assert.equal(Object.keys(INEQUALITY_SUBTOPIC_BUNDLES).length, 5);
+  assert.equal(ALL_INEQUALITY_PRACTICE_QUESTIONS.length, 60);
+  assert.equal(ALL_INEQUALITY_PYQS.length, 20);
+  assert.equal(
+    resolveInequalitySubtopicKey('01_Reasoning_Ability/02_Logical_Reasoning/Inequality/coded_inequality_magic_box'),
+    'coded_inequality_magic_box'
+  );
+  assert.equal(
+    resolveInequalitySubtopicKey('04_General_Studies/08_Indian_Society/Poverty_and_Inequality'),
+    null
+  );
+  assert.deepEqual(
+    resolveTagsForCourseNode('01_Reasoning_Ability/02_Logical_Reasoning/Inequality/either_or_complementary_inequality'),
+    ['inequality', 'ineq-either-or', 'inequality-format']
+  );
+
+  const chapterSequences = compileVisualSequences('Inequality', {
+    id: '4a0c8a6b-dfb3-5ae1-93e0-603661cfac9d',
+    course_id: null,
+    parent_id: null,
+    course_branch: '01_Reasoning_Ability',
+    serial_number: '01.02.02',
+    slug: 'Inequality',
+    title: 'Inequality',
+    node_type: 'chapter' as const,
+    depth: 3,
+    path: '01_Reasoning_Ability/02_Logical_Reasoning/Inequality',
+    description: '',
+    difficulty: 'medium' as const,
+    display_order: 21,
+    is_published: true,
+  });
+  assert.equal(chapterSequences.length, 8);
+  assert.ok(chapterSequences.some((s) => s.content.caseExplorer?.cases?.length === 4));
+
+  for (const [key, bundle] of Object.entries(INEQUALITY_SUBTOPIC_BUNDLES)) {
+    const node = {
+      id: bundle.nodeId,
+      course_id: null,
+      parent_id: '4a0c8a6b-dfb3-5ae1-93e0-603661cfac9d',
+      course_branch: '01_Reasoning_Ability',
+      serial_number: bundle.serialNumber,
+      slug: bundle.slug,
+      title: bundle.title,
+      node_type: 'topic' as const,
+      depth: 4,
+      path: bundle.path,
+      description: bundle.summary,
+      difficulty: 'medium' as const,
+      display_order: 1,
+      is_published: true,
+    };
+    const sequences = compileVisualSequences(bundle.title, node);
+    const tasks = compileInteractiveTasks(bundle.title, node);
+
+    assert.equal(sequences.length, 8, `${key} should compile 8 slides`);
+    assert.equal(tasks.length, 4, `${key} should compile 4 interactive tasks`);
+    assert.ok(sequences.some((s) => s.type === 'exam_trap'), `${key} needs exam_trap`);
+    assert.ok(sequences.some((s) => s.type === 'active_recall'), `${key} needs active_recall`);
+    assert.equal(bundle.practiceQuestions.length, 12);
+    assert.equal(bundle.pyqs.length, 4);
+
+    for (const q of bundle.practiceQuestions) {
+      assert.equal(getInequalityQuestionEvaluation(q.id, q.correct_option_id)?.isCorrect, true);
+    }
+    for (const p of bundle.pyqs) {
+      assert.ok(p.correct_option_id);
+      assert.equal(getInequalityQuestionEvaluation(p.id, p.correct_option_id)?.isCorrect, true);
+    }
+  }
+});
+
+test('Venn Diagram - All 5 Subtopics, Interactive Lessons & 80 Questions Verified', async () => {
+  const {
+    VENN_DIAGRAM_SUBTOPIC_BUNDLES,
+    ALL_VENN_DIAGRAM_PRACTICE_QUESTIONS,
+    ALL_VENN_DIAGRAM_PYQS,
+    resolveVennDiagramSubtopicKey,
+    getVennDiagramQuestionEvaluation,
+  } = await import('../src/lib/lms/venn-diagram-data');
+  const { compileVisualSequences, compileInteractiveTasks } = await import(
+    '../src/components/lms/session/session-data'
+  );
+  const { resolveTagsForCourseNode } = await import('../src/lib/question-bank/tags');
+
+  assert.equal(Object.keys(VENN_DIAGRAM_SUBTOPIC_BUNDLES).length, 5);
+  assert.equal(ALL_VENN_DIAGRAM_PRACTICE_QUESTIONS.length, 60);
+  assert.equal(ALL_VENN_DIAGRAM_PYQS.length, 20);
+  assert.equal(
+    resolveVennDiagramSubtopicKey('01_Reasoning_Ability/02_Logical_Reasoning/Venn_Diagram/geometric_region_counting_analysis'),
+    'geometric_region_counting_analysis'
+  );
+  assert.equal(
+    resolveVennDiagramSubtopicKey('01_Reasoning_Ability/02_Logical_Reasoning/Syllogism/Basic_Categorical_and_Venn'),
+    null
+  );
+  assert.deepEqual(
+    resolveTagsForCourseNode('01_Reasoning_Ability/02_Logical_Reasoning/Venn_Diagram/set_cardinality_inclusion_exclusion'),
+    ['venn-diagram', 'venn-set-cardinality', 'venn-diagram-format']
+  );
+
+  const chapterSequences = compileVisualSequences('Venn Diagram', {
+    id: '1eb9d210-1ce5-54be-b4cf-e4175f5f857e',
+    course_id: null,
+    parent_id: null,
+    course_branch: '01_Reasoning_Ability',
+    serial_number: '01.02.03',
+    slug: 'Venn_Diagram',
+    title: 'Venn Diagram',
+    node_type: 'chapter' as const,
+    depth: 3,
+    path: '01_Reasoning_Ability/02_Logical_Reasoning/Venn_Diagram',
+    description: '',
+    difficulty: 'medium' as const,
+    display_order: 22,
+    is_published: true,
+  });
+  assert.equal(chapterSequences.length, 8);
+  assert.ok(chapterSequences.some((s) => s.content.caseExplorer?.cases?.length === 4));
+
+  for (const [key, bundle] of Object.entries(VENN_DIAGRAM_SUBTOPIC_BUNDLES)) {
+    const node = {
+      id: bundle.nodeId,
+      course_id: null,
+      parent_id: '1eb9d210-1ce5-54be-b4cf-e4175f5f857e',
+      course_branch: '01_Reasoning_Ability',
+      serial_number: bundle.serialNumber,
+      slug: bundle.slug,
+      title: bundle.title,
+      node_type: 'topic' as const,
+      depth: 4,
+      path: bundle.path,
+      description: bundle.summary,
+      difficulty: 'medium' as const,
+      display_order: 1,
+      is_published: true,
+    };
+    const sequences = compileVisualSequences(bundle.title, node);
+    const tasks = compileInteractiveTasks(bundle.title, node);
+
+    assert.equal(sequences.length, 8, `${key} should compile 8 slides`);
+    assert.equal(tasks.length, 4, `${key} should compile 4 interactive tasks`);
+    assert.ok(sequences.some((s) => s.type === 'exam_trap'), `${key} needs exam_trap`);
+    assert.ok(sequences.some((s) => s.type === 'active_recall'), `${key} needs active_recall`);
+    assert.equal(bundle.practiceQuestions.length, 12);
+    assert.equal(bundle.pyqs.length, 4);
+
+    for (const q of bundle.practiceQuestions) {
+      assert.equal(getVennDiagramQuestionEvaluation(q.id, q.correct_option_id)?.isCorrect, true);
+    }
+    for (const p of bundle.pyqs) {
+      assert.ok(p.correct_option_id);
+      assert.equal(getVennDiagramQuestionEvaluation(p.id, p.correct_option_id)?.isCorrect, true);
+    }
+  }
+});
+
+test('Statement Conclusion - All 5 Subtopics, Interactive Lessons & 80 Questions Verified', async () => {
+  const {
+    STATEMENT_CONCLUSION_SUBTOPIC_BUNDLES,
+    ALL_STATEMENT_CONCLUSION_PRACTICE_QUESTIONS,
+    ALL_STATEMENT_CONCLUSION_PYQS,
+    resolveStatementConclusionSubtopicKey,
+    getStatementConclusionQuestionEvaluation,
+  } = await import('../src/lib/lms/statement-conclusion-data');
+  const { compileVisualSequences, compileInteractiveTasks } = await import(
+    '../src/components/lms/session/session-data'
+  );
+  const { resolveTagsForCourseNode } = await import('../src/lib/question-bank/tags');
+
+  assert.equal(Object.keys(STATEMENT_CONCLUSION_SUBTOPIC_BUNDLES).length, 5);
+  assert.equal(ALL_STATEMENT_CONCLUSION_PRACTICE_QUESTIONS.length, 60);
+  assert.equal(ALL_STATEMENT_CONCLUSION_PYQS.length, 20);
+  assert.equal(
+    resolveStatementConclusionSubtopicKey(
+      '01_Reasoning_Ability/02_Logical_Reasoning/Statement_Conclusion/direct_implication_and_restatement'
+    ),
+    'direct_implication_and_restatement'
+  );
+  assert.equal(
+    resolveStatementConclusionSubtopicKey('01_Reasoning_Ability/04_Critical_Reasoning/Conclusion'),
+    null
+  );
+  assert.deepEqual(
+    resolveTagsForCourseNode(
+      '01_Reasoning_Ability/02_Logical_Reasoning/Statement_Conclusion/either_or_and_dual_negation_conclusions'
+    ),
+    ['statement-conclusion', 'sc-either-or', 'statement-conclusion-format']
+  );
+
+  const chapterSequences = compileVisualSequences('Statement Conclusion', {
+    id: '8cc15e2e-b493-5220-87b4-4bb3b1beb17f',
+    course_id: null,
+    parent_id: null,
+    course_branch: '01_Reasoning_Ability',
+    serial_number: '01.02.04',
+    slug: 'Statement_Conclusion',
+    title: 'Statement Conclusion',
+    node_type: 'chapter' as const,
+    depth: 3,
+    path: '01_Reasoning_Ability/02_Logical_Reasoning/Statement_Conclusion',
+    description: '',
+    difficulty: 'medium' as const,
+    display_order: 23,
+    is_published: true,
+  });
+  assert.equal(chapterSequences.length, 8);
+  assert.ok(chapterSequences.some((s) => s.content.caseExplorer?.cases?.length === 4));
+
+  for (const [key, bundle] of Object.entries(STATEMENT_CONCLUSION_SUBTOPIC_BUNDLES)) {
+    const node = {
+      id: bundle.nodeId,
+      course_id: null,
+      parent_id: '8cc15e2e-b493-5220-87b4-4bb3b1beb17f',
+      course_branch: '01_Reasoning_Ability',
+      serial_number: bundle.serialNumber,
+      slug: bundle.slug,
+      title: bundle.title,
+      node_type: 'topic' as const,
+      depth: 4,
+      path: bundle.path,
+      description: bundle.summary,
+      difficulty: 'medium' as const,
+      display_order: 1,
+      is_published: true,
+    };
+    const sequences = compileVisualSequences(bundle.title, node);
+    const tasks = compileInteractiveTasks(bundle.title, node);
+
+    assert.equal(sequences.length, 8, `${key} should compile 8 slides`);
+    assert.equal(tasks.length, 4, `${key} should compile 4 interactive tasks`);
+    assert.ok(sequences.some((s) => s.type === 'exam_trap'), `${key} needs exam_trap`);
+    assert.ok(sequences.some((s) => s.type === 'active_recall'), `${key} needs active_recall`);
+    assert.equal(bundle.practiceQuestions.length, 12);
+    assert.equal(bundle.pyqs.length, 4);
+
+    for (const q of bundle.practiceQuestions) {
+      assert.equal(
+        getStatementConclusionQuestionEvaluation(q.id, q.correct_option_id)?.isCorrect,
+        true
+      );
+    }
+    for (const p of bundle.pyqs) {
+      assert.ok(p.correct_option_id);
+      assert.equal(
+        getStatementConclusionQuestionEvaluation(p.id, p.correct_option_id)?.isCorrect,
+        true
+      );
+    }
+  }
+});
+
+test('Statement Assumption - All 5 Subtopics, Interactive Lessons & 80 Questions Verified', async () => {
+  const {
+    STATEMENT_ASSUMPTION_SUBTOPIC_BUNDLES,
+    ALL_STATEMENT_ASSUMPTION_PRACTICE_QUESTIONS,
+    ALL_STATEMENT_ASSUMPTION_PYQS,
+    resolveStatementAssumptionSubtopicKey,
+    getStatementAssumptionQuestionEvaluation,
+  } = await import('../src/lib/lms/statement-assumption-data');
+  const { compileVisualSequences, compileInteractiveTasks } = await import(
+    '../src/components/lms/session/session-data'
+  );
+  const { resolveTagsForCourseNode } = await import('../src/lib/question-bank/tags');
+
+  assert.equal(Object.keys(STATEMENT_ASSUMPTION_SUBTOPIC_BUNDLES).length, 5);
+  assert.equal(ALL_STATEMENT_ASSUMPTION_PRACTICE_QUESTIONS.length, 60);
+  assert.equal(ALL_STATEMENT_ASSUMPTION_PYQS.length, 20);
+  assert.equal(
+    resolveStatementAssumptionSubtopicKey(
+      '01_Reasoning_Ability/02_Logical_Reasoning/Statement_Assumption/negation_test_and_implicit_presuppositions'
+    ),
+    'negation_test_and_implicit_presuppositions'
+  );
+  assert.equal(
+    resolveStatementAssumptionSubtopicKey('01_Reasoning_Ability/04_Critical_Reasoning/Assumption_Identification'),
+    null
+  );
+  assert.deepEqual(
+    resolveTagsForCourseNode(
+      '01_Reasoning_Ability/02_Logical_Reasoning/Statement_Assumption/advertisements_appeals_and_warnings'
+    ),
+    ['statement-assumption', 'sa-ads-notices', 'statement-assumption-format']
+  );
+
+  const chapterSequences = compileVisualSequences('Statement Assumption', {
+    id: '48541e87-390d-53b6-accf-77ed3439e356',
+    course_id: null,
+    parent_id: null,
+    course_branch: '01_Reasoning_Ability',
+    serial_number: '01.02.05',
+    slug: 'Statement_Assumption',
+    title: 'Statement Assumption',
+    node_type: 'chapter' as const,
+    depth: 3,
+    path: '01_Reasoning_Ability/02_Logical_Reasoning/Statement_Assumption',
+    description: '',
+    difficulty: 'medium' as const,
+    display_order: 24,
+    is_published: true,
+  });
+  assert.equal(chapterSequences.length, 8);
+  assert.ok(chapterSequences.some((s) => s.content.caseExplorer?.cases?.length === 4));
+
+  for (const [key, bundle] of Object.entries(STATEMENT_ASSUMPTION_SUBTOPIC_BUNDLES)) {
+    const node = {
+      id: bundle.nodeId,
+      course_id: null,
+      parent_id: '48541e87-390d-53b6-accf-77ed3439e356',
+      course_branch: '01_Reasoning_Ability',
+      serial_number: bundle.serialNumber,
+      slug: bundle.slug,
+      title: bundle.title,
+      node_type: 'topic' as const,
+      depth: 4,
+      path: bundle.path,
+      description: bundle.summary,
+      difficulty: 'medium' as const,
+      display_order: 1,
+      is_published: true,
+    };
+    const sequences = compileVisualSequences(bundle.title, node);
+    const tasks = compileInteractiveTasks(bundle.title, node);
+
+    assert.equal(sequences.length, 8, `${key} should compile 8 slides`);
+    assert.equal(tasks.length, 4, `${key} should compile 4 interactive tasks`);
+    assert.ok(sequences.some((s) => s.type === 'exam_trap'), `${key} needs exam_trap`);
+    assert.ok(sequences.some((s) => s.type === 'active_recall'), `${key} needs active_recall`);
+    assert.equal(bundle.practiceQuestions.length, 12);
+    assert.equal(bundle.pyqs.length, 4);
+
+    for (const q of bundle.practiceQuestions) {
+      assert.equal(
+        getStatementAssumptionQuestionEvaluation(q.id, q.correct_option_id)?.isCorrect,
+        true
+      );
+    }
+    for (const p of bundle.pyqs) {
+      assert.ok(p.correct_option_id);
+      assert.equal(
+        getStatementAssumptionQuestionEvaluation(p.id, p.correct_option_id)?.isCorrect,
+        true
+      );
+    }
+  }
+});
+
+test('Statement Argument - All 5 Subtopics, Interactive Lessons & 80 Questions Verified', async () => {
+  const {
+    STATEMENT_ARGUMENT_SUBTOPIC_BUNDLES,
+    ALL_STATEMENT_ARGUMENT_PRACTICE_QUESTIONS,
+    ALL_STATEMENT_ARGUMENT_PYQS,
+    resolveStatementArgumentSubtopicKey,
+    getStatementArgumentQuestionEvaluation,
+  } = await import('../src/lib/lms/statement-argument-data');
+  const { compileVisualSequences, compileInteractiveTasks } = await import(
+    '../src/components/lms/session/session-data'
+  );
+  const { resolveTagsForCourseNode } = await import('../src/lib/question-bank/tags');
+
+  assert.equal(Object.keys(STATEMENT_ARGUMENT_SUBTOPIC_BUNDLES).length, 5);
+  assert.equal(ALL_STATEMENT_ARGUMENT_PRACTICE_QUESTIONS.length, 60);
+  assert.equal(ALL_STATEMENT_ARGUMENT_PYQS.length, 20);
+  assert.equal(
+    resolveStatementArgumentSubtopicKey(
+      '01_Reasoning_Ability/02_Logical_Reasoning/Statement_Argument/strong_vs_weak_argument_fundamentals'
+    ),
+    'strong_vs_weak_argument_fundamentals'
+  );
+  assert.equal(
+    resolveStatementArgumentSubtopicKey('01_Reasoning_Ability/04_Critical_Reasoning/Argument_Evaluation'),
+    null
+  );
+  assert.deepEqual(
+    resolveTagsForCourseNode(
+      '01_Reasoning_Ability/02_Logical_Reasoning/Statement_Argument/ambiguous_superlative_and_bandwagon_fallacies'
+    ),
+    ['statement-argument', 'sarg-fallacies', 'statement-argument-format']
+  );
+
+  const chapterSequences = compileVisualSequences('Statement Argument', {
+    id: 'bc790a8b-2504-5981-97c2-1d41b3f0dd7c',
+    course_id: null,
+    parent_id: null,
+    course_branch: '01_Reasoning_Ability',
+    serial_number: '01.02.06',
+    slug: 'Statement_Argument',
+    title: 'Statement Argument',
+    node_type: 'chapter' as const,
+    depth: 3,
+    path: '01_Reasoning_Ability/02_Logical_Reasoning/Statement_Argument',
+    description: '',
+    difficulty: 'medium' as const,
+    display_order: 25,
+    is_published: true,
+  });
+  assert.equal(chapterSequences.length, 8);
+  assert.ok(chapterSequences.some((s) => s.content.caseExplorer?.cases?.length === 4));
+
+  for (const [key, bundle] of Object.entries(STATEMENT_ARGUMENT_SUBTOPIC_BUNDLES)) {
+    const node = {
+      id: bundle.nodeId,
+      course_id: null,
+      parent_id: 'bc790a8b-2504-5981-97c2-1d41b3f0dd7c',
+      course_branch: '01_Reasoning_Ability',
+      serial_number: bundle.serialNumber,
+      slug: bundle.slug,
+      title: bundle.title,
+      node_type: 'topic' as const,
+      depth: 4,
+      path: bundle.path,
+      description: bundle.summary,
+      difficulty: 'medium' as const,
+      display_order: 1,
+      is_published: true,
+    };
+    const sequences = compileVisualSequences(bundle.title, node);
+    const tasks = compileInteractiveTasks(bundle.title, node);
+
+    assert.equal(sequences.length, 8, `${key} should compile 8 slides`);
+    assert.equal(tasks.length, 4, `${key} should compile 4 interactive tasks`);
+    assert.ok(sequences.some((s) => s.type === 'exam_trap'), `${key} needs exam_trap`);
+    assert.ok(sequences.some((s) => s.type === 'active_recall'), `${key} needs active_recall`);
+    assert.equal(bundle.practiceQuestions.length, 12);
+    assert.equal(bundle.pyqs.length, 4);
+
+    for (const q of bundle.practiceQuestions) {
+      assert.equal(
+        getStatementArgumentQuestionEvaluation(q.id, q.correct_option_id)?.isCorrect,
+        true
+      );
+    }
+    for (const p of bundle.pyqs) {
+      assert.ok(p.correct_option_id);
+      assert.equal(
+        getStatementArgumentQuestionEvaluation(p.id, p.correct_option_id)?.isCorrect,
+        true
+      );
     }
   }
 });

@@ -25,7 +25,21 @@ import { WeakTopicItem } from '@/components/lms/progress/WeakTopicRadar';
 import { getQuestionsByNodeOrTags } from '@/lib/question-bank/service';
 import { resolveTagsForCourseNode, balanceQuestionsByTag } from '@/lib/question-bank/tags';
 
+// In-memory cache for static courses metadata to eliminate repeated remote round-trips
+let cachedCourses: { data: Course[]; timestamp: number } | null = null;
+const COURSES_CACHE_TTL_MS = 1000 * 60 * 30; // 30 minutes
+
+// In-memory LRU-style cache for course nodes and child nodes
+const nodePathCache = new Map<string, { data: CourseNode | null; timestamp: number }>();
+const childNodesCache = new Map<string, { data: CourseNode[]; timestamp: number }>();
+const NODE_CACHE_TTL_MS = 1000 * 60 * 30; // 30 minutes
+
 export async function getCourses(): Promise<Course[]> {
+  const now = Date.now();
+  if (cachedCourses && now - cachedCourses.timestamp < COURSES_CACHE_TTL_MS) {
+    return cachedCourses.data;
+  }
+
   try {
     const supabase = createAdminClient();
     const { data, error } = await supabase
@@ -35,16 +49,24 @@ export async function getCourses(): Promise<Course[]> {
       .order('display_order', { ascending: true });
 
     if (error || !data || data.length === 0) {
-      return [];
+      return cachedCourses?.data || [];
     }
-    return data as Course[];
+    const result = data as Course[];
+    cachedCourses = { data: result, timestamp: now };
+    return result;
   } catch (err) {
     console.error('Error fetching courses from Supabase:', err);
-    return [];
+    return cachedCourses?.data || [];
   }
 }
 
 export async function getCourseNodeByPath(path: string): Promise<CourseNode | null> {
+  const now = Date.now();
+  const cached = nodePathCache.get(path);
+  if (cached && now - cached.timestamp < NODE_CACHE_TTL_MS) {
+    return cached.data;
+  }
+
   try {
     const supabase = createAdminClient();
     const { data, error } = await supabase
@@ -54,9 +76,12 @@ export async function getCourseNodeByPath(path: string): Promise<CourseNode | nu
       .single();
 
     if (error || !data) {
+      nodePathCache.set(path, { data: null, timestamp: now });
       return null;
     }
-    return data as CourseNode;
+    const result = data as CourseNode;
+    nodePathCache.set(path, { data: result, timestamp: now });
+    return result;
   } catch (err) {
     console.error('Error fetching course node from Supabase:', err);
     return null;
@@ -64,6 +89,13 @@ export async function getCourseNodeByPath(path: string): Promise<CourseNode | nu
 }
 
 export async function getChildNodes(parentId: string | null, courseBranch?: string): Promise<CourseNode[]> {
+  const cacheKey = `${parentId || 'root'}_${courseBranch || 'all'}`;
+  const now = Date.now();
+  const cached = childNodesCache.get(cacheKey);
+  if (cached && now - cached.timestamp < NODE_CACHE_TTL_MS) {
+    return cached.data;
+  }
+
   try {
     const supabase = createAdminClient();
     let query = supabase
@@ -85,7 +117,9 @@ export async function getChildNodes(parentId: string | null, courseBranch?: stri
     if (error || !data) {
       return [];
     }
-    return data as CourseNode[];
+    const result = data as CourseNode[];
+    childNodesCache.set(cacheKey, { data: result, timestamp: now });
+    return result;
   } catch (err) {
     console.error('Error fetching child nodes from Supabase:', err);
     return [];
@@ -310,6 +344,48 @@ export async function getPracticeQuestionsForNode(
         ) ||
         /\/alphabet_test\/(alphabetical_order_and_dictionary|letter_position_and_midway_test|letter_pair_and_gap_counting|reverse_and_half_flip_sequence|word_formation_and_scrambling)/i.test(
           courseNode.path
+        ) ||
+        /\/word_formation\/(can_and_cannot_form_words|selected_letter_word_formation|jumbled_letters_and_anagrams|common_prefix_and_suffix_words|sequential_word_chain_and_conditions)/i.test(
+          courseNode.path
+        ) ||
+        /\/dictionary_order\/(standard_dictionary_arrangement|reverse_dictionary_order|prefix_and_tie_breaking_rules|sentence_and_letter_reordering|conditional_dictionary_and_transforms)/i.test(
+          courseNode.path
+        ) ||
+        /\/mathematical_operations\/(symbol_substitution_and_bodmas|sign_and_number_interchange|equation_balancing_and_operators|coded_inequalities_and_relations|custom_operators_and_patterns)/i.test(
+          courseNode.path
+        ) ||
+        /\/blood_relations\/(pointing_and_introducing_persons|coded_blood_relations|jumbled_family_tree_puzzles|paternal_maternal_and_in_laws|blood_relations_with_professions)/i.test(
+          courseNode.path
+        ) ||
+        /\/direction_distance\/(cardinal_and_intercardinal_paths|angular_turns_and_clock_rotation|shadow_and_sun_position|coded_and_relative_grid_positions|seating_facing_and_reverse_path)/i.test(
+          courseNode.path
+        ) ||
+        /\/ranking_order\/(single_person_rank_and_total|two_person_overlap_and_between|position_interchange_and_shift|comparative_height_age_marks|ratio_and_conditional_row_ranking)/i.test(
+          courseNode.path
+        ) ||
+        /\/logical_sequence\/(size_and_spatial_hierarchy|process_and_production_lifecycle|biological_and_educational_stages|chronological_and_quantitative_scales|conditional_and_event_sequencing)/i.test(
+          courseNode.path
+        ) ||
+        /\/syllogism\/(basic_categorical_and_venn|either_or_complementary_pairs|possibility_and_modal_syllogism|only_and_only_a_few_syllogism|reverse_syllogism_and_3_statement)/i.test(
+          courseNode.path
+        ) ||
+        /\/02_logical_reasoning\/inequality\/(direct_inequality_and_priority|comma_separated_bridge_merging|either_or_complementary_inequality|coded_inequality_magic_box|missing_symbols_reverse_inequality)/i.test(
+          courseNode.path
+        ) ||
+        /\/02_logical_reasoning\/venn_diagram\/(three_set_entity_classification|diagram_to_entity_reverse_mapping|geometric_region_counting_analysis|set_cardinality_inclusion_exclusion|survey_data_syllogistic_venn_puzzles)/i.test(
+          courseNode.path
+        ) ||
+        /\/02_logical_reasoning\/statement_conclusion\/(direct_implication_and_restatement|universal_extreme_quantifiers_and_scope|implicit_advice_and_policy_conclusions|either_or_and_dual_negation_conclusions|multi_premise_passage_and_csat_inference)/i.test(
+          courseNode.path
+        ) ||
+        /\/02_logical_reasoning\/statement_assumption\/(negation_test_and_implicit_presuppositions|advertisements_appeals_and_warnings|government_policies_and_executive_decisions|extreme_quantifiers_restatement_and_comparison|csat_passage_and_multi_clue_assumptions)/i.test(
+          courseNode.path
+        ) ||
+        /\/02_logical_reasoning\/statement_argument\/(strong_vs_weak_argument_fundamentals|scientific_economic_and_policy_arguments|ambiguous_superlative_and_bandwagon_fallacies|presupposed_conditional_and_ambiguity_checks|multi_issue_critical_and_mains_debate)/i.test(
+          courseNode.path
+        ) ||
+        /\/02_logical_reasoning\/statement_inference\/(inference_vs_conclusion_and_fact_grounding|probable_truth_definitely_true_and_false_scales|quantitative_ratio_and_trend_inferences|conditional_scope_and_overgeneralization_traps|multi_premise_policy_and_csat_inference)/i.test(
+          courseNode.path
         ));
     const effectiveTagSlugs =
       isSpecificSubtopic && tagSlugs[0] ? [tagSlugs[0]] : tagSlugs;
@@ -500,6 +576,48 @@ export async function getPYQsForNode(
           pathFallback || ''
         ) ||
         /\/alphabet_test\/(alphabetical_order_and_dictionary|letter_position_and_midway_test|letter_pair_and_gap_counting|reverse_and_half_flip_sequence|word_formation_and_scrambling)/i.test(
+          pathFallback || ''
+        ) ||
+        /\/word_formation\/(can_and_cannot_form_words|selected_letter_word_formation|jumbled_letters_and_anagrams|common_prefix_and_suffix_words|sequential_word_chain_and_conditions)/i.test(
+          pathFallback || ''
+        ) ||
+        /\/dictionary_order\/(standard_dictionary_arrangement|reverse_dictionary_order|prefix_and_tie_breaking_rules|sentence_and_letter_reordering|conditional_dictionary_and_transforms)/i.test(
+          pathFallback || ''
+        ) ||
+        /\/mathematical_operations\/(symbol_substitution_and_bodmas|sign_and_number_interchange|equation_balancing_and_operators|coded_inequalities_and_relations|custom_operators_and_patterns)/i.test(
+          pathFallback || ''
+        ) ||
+        /\/blood_relations\/(pointing_and_introducing_persons|coded_blood_relations|jumbled_family_tree_puzzles|paternal_maternal_and_in_laws|blood_relations_with_professions)/i.test(
+          pathFallback || ''
+        ) ||
+        /\/direction_distance\/(cardinal_and_intercardinal_paths|angular_turns_and_clock_rotation|shadow_and_sun_position|coded_and_relative_grid_positions|seating_facing_and_reverse_path)/i.test(
+          pathFallback || ''
+        ) ||
+        /\/ranking_order\/(single_person_rank_and_total|two_person_overlap_and_between|position_interchange_and_shift|comparative_height_age_marks|ratio_and_conditional_row_ranking)/i.test(
+          pathFallback || ''
+        ) ||
+        /\/logical_sequence\/(size_and_spatial_hierarchy|process_and_production_lifecycle|biological_and_educational_stages|chronological_and_quantitative_scales|conditional_and_event_sequencing)/i.test(
+          pathFallback || ''
+        ) ||
+        /\/syllogism\/(basic_categorical_and_venn|either_or_complementary_pairs|possibility_and_modal_syllogism|only_and_only_a_few_syllogism|reverse_syllogism_and_3_statement)/i.test(
+          pathFallback || ''
+        ) ||
+        /\/02_logical_reasoning\/inequality\/(direct_inequality_and_priority|comma_separated_bridge_merging|either_or_complementary_inequality|coded_inequality_magic_box|missing_symbols_reverse_inequality)/i.test(
+          pathFallback || ''
+        ) ||
+        /\/02_logical_reasoning\/venn_diagram\/(three_set_entity_classification|diagram_to_entity_reverse_mapping|geometric_region_counting_analysis|set_cardinality_inclusion_exclusion|survey_data_syllogistic_venn_puzzles)/i.test(
+          pathFallback || ''
+        ) ||
+        /\/02_logical_reasoning\/statement_conclusion\/(direct_implication_and_restatement|universal_extreme_quantifiers_and_scope|implicit_advice_and_policy_conclusions|either_or_and_dual_negation_conclusions|multi_premise_passage_and_csat_inference)/i.test(
+          pathFallback || ''
+        ) ||
+        /\/02_logical_reasoning\/statement_assumption\/(negation_test_and_implicit_presuppositions|advertisements_appeals_and_warnings|government_policies_and_executive_decisions|extreme_quantifiers_restatement_and_comparison|csat_passage_and_multi_clue_assumptions)/i.test(
+          pathFallback || ''
+        ) ||
+        /\/02_logical_reasoning\/statement_argument\/(strong_vs_weak_argument_fundamentals|scientific_economic_and_policy_arguments|ambiguous_superlative_and_bandwagon_fallacies|presupposed_conditional_and_ambiguity_checks|multi_issue_critical_and_mains_debate)/i.test(
+          pathFallback || ''
+        ) ||
+        /\/02_logical_reasoning\/statement_inference\/(inference_vs_conclusion_and_fact_grounding|probable_truth_definitely_true_and_false_scales|quantitative_ratio_and_trend_inferences|conditional_scope_and_overgeneralization_traps|multi_premise_policy_and_csat_inference)/i.test(
           pathFallback || ''
         ));
     const effectiveTagSlugs =

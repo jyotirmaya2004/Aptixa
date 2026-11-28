@@ -1,11 +1,20 @@
 import type { Question, QuestionOption, QuestionDifficulty } from './question';
 
+export type ScoringScheme = 'standard' | 'negative' | 'custom';
+
+export interface NegativeMarkConfig {
+  penaltyRate: number; // e.g. 0.25 (1/4th) or 0.33 (1/3rd)
+  deductUnattempted: boolean;
+}
+
 export interface Quiz {
   id: string;
   title: string;
   description: string | null;
   duration: number; // in minutes
   total_marks: number;
+  scoring_scheme?: ScoringScheme;
+  negative_mark_config?: NegativeMarkConfig;
   status: 'draft' | 'published' | 'archived';
   created_at: string;
   questions?: QuizQuestionItem[];

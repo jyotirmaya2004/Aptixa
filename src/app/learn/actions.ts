@@ -8,6 +8,20 @@ import { getClassificationQuestionEvaluation } from '@/lib/lms/classification-da
 import { getSeriesQuestionEvaluation } from '@/lib/lms/series-completion-data';
 import { getCodingQuestionEvaluation } from '@/lib/lms/coding-decoding-data';
 import { getAlphabetQuestionEvaluation } from '@/lib/lms/alphabet-test-data';
+import { getWordFormationQuestionEvaluation } from '@/lib/lms/word-formation-data';
+import { getDictionaryOrderQuestionEvaluation } from '@/lib/lms/dictionary-order-data';
+import { getMathOpsQuestionEvaluation } from '@/lib/lms/mathematical-operations-data';
+import { getBloodRelationsQuestionEvaluation } from '@/lib/lms/blood-relations-data';
+import { getDirectionDistanceQuestionEvaluation } from '@/lib/lms/direction-distance-data';
+import { getRankingOrderQuestionEvaluation } from '@/lib/lms/ranking-order-data';
+import { getLogicalSequenceQuestionEvaluation } from '@/lib/lms/logical-sequence-data';
+import { getSyllogismQuestionEvaluation } from '@/lib/lms/syllogism-data';
+import { getInequalityQuestionEvaluation } from '@/lib/lms/inequality-data';
+import { getVennDiagramQuestionEvaluation } from '@/lib/lms/venn-diagram-data';
+import { getStatementConclusionQuestionEvaluation } from '@/lib/lms/statement-conclusion-data';
+import { getStatementAssumptionQuestionEvaluation } from '@/lib/lms/statement-assumption-data';
+import { getStatementArgumentQuestionEvaluation } from '@/lib/lms/statement-argument-data';
+import { getStatementInferenceQuestionEvaluation } from '@/lib/lms/statement-inference-data';
 import { calculateSM2 } from '@/lib/lms/spaced-repetition';
 
 export interface ActionResponse<T = unknown> {
@@ -94,7 +108,21 @@ export async function evaluatePracticeAnswerAction(
         getClassificationQuestionEvaluation(questionId, selectedOptionId) ||
         getSeriesQuestionEvaluation(questionId, selectedOptionId) ||
         getCodingQuestionEvaluation(questionId, selectedOptionId) ||
-        getAlphabetQuestionEvaluation(questionId, selectedOptionId);
+        getAlphabetQuestionEvaluation(questionId, selectedOptionId) ||
+        getWordFormationQuestionEvaluation(questionId, selectedOptionId) ||
+        getDictionaryOrderQuestionEvaluation(questionId, selectedOptionId) ||
+        getMathOpsQuestionEvaluation(questionId, selectedOptionId) ||
+        getBloodRelationsQuestionEvaluation(questionId, selectedOptionId) ||
+        getDirectionDistanceQuestionEvaluation(questionId, selectedOptionId) ||
+        getRankingOrderQuestionEvaluation(questionId, selectedOptionId) ||
+        getLogicalSequenceQuestionEvaluation(questionId, selectedOptionId) ||
+        getSyllogismQuestionEvaluation(questionId, selectedOptionId) ||
+        getInequalityQuestionEvaluation(questionId, selectedOptionId) ||
+        getVennDiagramQuestionEvaluation(questionId, selectedOptionId) ||
+        getStatementConclusionQuestionEvaluation(questionId, selectedOptionId) ||
+        getStatementAssumptionQuestionEvaluation(questionId, selectedOptionId) ||
+        getStatementArgumentQuestionEvaluation(questionId, selectedOptionId) ||
+        getStatementInferenceQuestionEvaluation(questionId, selectedOptionId);
       if (localEval) {
         return {
           success: true,
@@ -256,7 +284,21 @@ export async function evaluateTestBatchAction(
           getClassificationQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
           getSeriesQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
           getCodingQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getAlphabetQuestionEvaluation(sub.questionId, sub.selectedOptionId || '');
+          getAlphabetQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
+          getWordFormationQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
+          getDictionaryOrderQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
+          getMathOpsQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
+          getBloodRelationsQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
+          getDirectionDistanceQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
+          getRankingOrderQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
+          getLogicalSequenceQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
+          getSyllogismQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
+          getInequalityQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
+          getVennDiagramQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
+          getStatementConclusionQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
+          getStatementAssumptionQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
+          getStatementArgumentQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
+          getStatementInferenceQuestionEvaluation(sub.questionId, sub.selectedOptionId || '');
         if (localEval) {
           results[sub.questionId] = {
             ...localEval,

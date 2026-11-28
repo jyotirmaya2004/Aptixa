@@ -166,10 +166,19 @@ export function SyllabusNavigator({
         )}
 
         {/* Editorial Chapter / Directory Header */}
-        <div className="space-y-1 pb-1">
+        <div className="flex flex-wrap items-end justify-between gap-4 pb-1">
           <h1 className="font-serif text-3xl sm:text-5xl text-[#171B3A] font-normal tracking-tight">
             {cleanParentTitle}
           </h1>
+          {parentType === 'chapter' && !isLeafTopic && (
+            <Link
+              href={`/learn/${parentPath}/session`}
+              className="inline-flex items-center gap-2 py-1.5 text-sm font-sans font-medium text-[#DF6951] hover:text-[#171B3A] transition-colors cursor-pointer"
+            >
+              <span>Study Full Chapter</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          )}
         </div>
 
         {/* Clean Search Input - Zero Underline Borders, Zero Boxes */}
@@ -224,22 +233,13 @@ export function SyllabusNavigator({
         ) : filteredNodes.length > 0 ? (
           <div className="space-y-2">
             {isTopicListing ? (
-              // Case 1: Chapter Topics List — Clean Subtopic Items without Unnecessary Numbered Steps
+              // Case 1: Chapter Topics List — Direct Link to Dedicated Immersive Study Session
               <div className="space-y-3 pt-1">
                 {filteredNodes.map((topic) => (
-                  <div
+                  <Link
                     key={topic.id}
-                    onClick={() => {
-                      enterBrowserFullscreen();
-                      setActiveSessionTopic({
-                        title: topic.title,
-                        path: topic.path,
-                        node: topic,
-                      });
-                      setSessionInitialMode('lesson');
-                      setIsFullScreen(true);
-                    }}
-                    className="group py-3 px-0 flex items-center justify-between cursor-pointer transition-none select-none"
+                    href={`/learn/${topic.path}/session`}
+                    className="group py-3 px-0 flex items-center justify-between cursor-pointer transition-none select-none block"
                   >
                     <div className="flex items-center gap-3.5 truncate">
                       <FileText className="w-4 h-4 text-[#858B9B] group-hover:text-[#DF6951] shrink-0 transition-colors" aria-hidden="true" />
@@ -253,7 +253,7 @@ export function SyllabusNavigator({
                       <span>Study</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </span>
-                  </div>
+                  </Link>
                 ))}
               </div>
             ) : (
@@ -345,6 +345,7 @@ export function SyllabusNavigator({
 
         return (
           <ImmersiveLearningSession
+            key={activeSessionTopic?.node.id || resolvedCourseNode.id}
             topicTitle={activeSessionTopic?.title || cleanParentTitle}
             topicPath={activeSessionTopic?.path || parentPath}
             courseNode={activeSessionTopic?.node || resolvedCourseNode}

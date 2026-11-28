@@ -7,6 +7,20 @@ import { CLASSIFICATION_SUBTOPIC_BUNDLES } from '../src/lib/lms/classification-d
 import { SERIES_SUBTOPIC_BUNDLES } from '../src/lib/lms/series-completion-data';
 import { CODING_SUBTOPIC_BUNDLES } from '../src/lib/lms/coding-decoding-data';
 import { ALPHABET_SUBTOPIC_BUNDLES } from '../src/lib/lms/alphabet-test-data';
+import { WORD_FORMATION_SUBTOPIC_BUNDLES } from '../src/lib/lms/word-formation-data';
+import { DICTIONARY_ORDER_SUBTOPIC_BUNDLES } from '../src/lib/lms/dictionary-order-data';
+import { MATH_OPS_SUBTOPIC_BUNDLES } from '../src/lib/lms/mathematical-operations-data';
+import { BLOOD_RELATIONS_SUBTOPIC_BUNDLES } from '../src/lib/lms/blood-relations-data';
+import { DIRECTION_DISTANCE_SUBTOPIC_BUNDLES } from '../src/lib/lms/direction-distance-data';
+import { RANKING_ORDER_SUBTOPIC_BUNDLES } from '../src/lib/lms/ranking-order-data';
+import { LOGICAL_SEQUENCE_SUBTOPIC_BUNDLES } from '../src/lib/lms/logical-sequence-data';
+import { SYLLOGISM_SUBTOPIC_BUNDLES } from '../src/lib/lms/syllogism-data';
+import { INEQUALITY_SUBTOPIC_BUNDLES } from '../src/lib/lms/inequality-data';
+import { VENN_DIAGRAM_SUBTOPIC_BUNDLES } from '../src/lib/lms/venn-diagram-data';
+import { STATEMENT_CONCLUSION_SUBTOPIC_BUNDLES } from '../src/lib/lms/statement-conclusion-data';
+import { STATEMENT_ASSUMPTION_SUBTOPIC_BUNDLES } from '../src/lib/lms/statement-assumption-data';
+import { STATEMENT_ARGUMENT_SUBTOPIC_BUNDLES } from '../src/lib/lms/statement-argument-data';
+import { STATEMENT_INFERENCE_SUBTOPIC_BUNDLES } from '../src/lib/lms/statement-inference-data';
 import { inferTagType } from '../src/lib/question-bank/tags';
 
 interface TaxNode {
@@ -575,8 +589,162 @@ async function main() {
       );
     }
 
+    // 7. Sync Word Formation (Can/Cannot Form, Selected Letter, Jumbled Anagrams, Prefix/Suffix, Word Chains)
+    let wfOrder = 1;
+    for (const [key, bundle] of Object.entries(WORD_FORMATION_SUBTOPIC_BUNDLES)) {
+      await syncSubtopicBundle(
+        key,
+        bundle,
+        '01_Reasoning_Ability/01_Verbal_Reasoning/Word_Formation',
+        wfOrder++
+      );
+    }
+
+    // 8. Sync Dictionary Order (Standard A-Z, Reverse Z-A, Prefix Ties, Word/Sentence Reordering, Conditional Transforms)
+    let doOrder = 1;
+    for (const [key, bundle] of Object.entries(DICTIONARY_ORDER_SUBTOPIC_BUNDLES)) {
+      await syncSubtopicBundle(
+        key,
+        bundle,
+        '01_Reasoning_Ability/01_Verbal_Reasoning/Dictionary_Order',
+        doOrder++
+      );
+    }
+
+    // 9. Sync Mathematical Operations (Symbol Substitution, Sign/Number Interchange, Equation Balancing, Coded Inequalities, Custom Operators)
+    let moOrder = 1;
+    for (const [key, bundle] of Object.entries(MATH_OPS_SUBTOPIC_BUNDLES)) {
+      await syncSubtopicBundle(
+        key,
+        bundle,
+        '01_Reasoning_Ability/01_Verbal_Reasoning/Mathematical_Operations',
+        moOrder++
+      );
+    }
+
+    // 10. Sync Blood Relations (Pointing & Introducing, Coded Relations, Family Tree Puzzles, Paternal/Maternal & In-Laws, Professions)
+    let brOrder = 1;
+    for (const [key, bundle] of Object.entries(BLOOD_RELATIONS_SUBTOPIC_BUNDLES)) {
+      await syncSubtopicBundle(
+        key,
+        bundle,
+        '01_Reasoning_Ability/01_Verbal_Reasoning/Blood_Relations',
+        brOrder++
+      );
+    }
+
+    // 11. Sync Direction Distance (Cardinal Paths, Angular/Clock, Shadows, Coded Grids, Reverse & Yoga)
+    let ddOrder = 1;
+    for (const [key, bundle] of Object.entries(DIRECTION_DISTANCE_SUBTOPIC_BUNDLES)) {
+      await syncSubtopicBundle(
+        key,
+        bundle,
+        '01_Reasoning_Ability/01_Verbal_Reasoning/Direction_Distance',
+        ddOrder++
+      );
+    }
+
+    // 12. Sync Ranking Order (Single-Person Rank, Overlap Max/Min, Interchange Shifts, Comparative Height/Marks, Ratio Rows)
+    let roOrder = 1;
+    for (const [key, bundle] of Object.entries(RANKING_ORDER_SUBTOPIC_BUNDLES)) {
+      await syncSubtopicBundle(
+        key,
+        bundle,
+        '01_Reasoning_Ability/01_Verbal_Reasoning/Ranking_Order',
+        roOrder++
+      );
+    }
+
+    // 13. Sync Logical Sequence (Spatial Hierarchy, Manufacturing Lifecycles, Bio/Legal Stages, Scales, Conditional Chains)
+    let lsOrder = 1;
+    for (const [key, bundle] of Object.entries(LOGICAL_SEQUENCE_SUBTOPIC_BUNDLES)) {
+      await syncSubtopicBundle(
+        key,
+        bundle,
+        '01_Reasoning_Ability/01_Verbal_Reasoning/Logical_Sequence',
+        lsOrder++
+      );
+    }
+
+    // 14. Sync Syllogism (Categorical Venn, Either-Or Pairs, Possibility & Modals, Only/Only-a-Few, Reverse & 3-Statement)
+    let sylOrder = 1;
+    for (const [key, bundle] of Object.entries(SYLLOGISM_SUBTOPIC_BUNDLES)) {
+      await syncSubtopicBundle(
+        key,
+        bundle,
+        '01_Reasoning_Ability/02_Logical_Reasoning/Syllogism',
+        sylOrder++
+      );
+    }
+
+    // 15. Sync Inequality (Direct Priority, Comma Bridges, Either-Or Pairs, Coded Magic Box, Missing Symbols & Reverse)
+    let ineqOrder = 1;
+    for (const [key, bundle] of Object.entries(INEQUALITY_SUBTOPIC_BUNDLES)) {
+      await syncSubtopicBundle(
+        key,
+        bundle,
+        '01_Reasoning_Ability/02_Logical_Reasoning/Inequality',
+        ineqOrder++
+      );
+    }
+
+    // 16. Sync Venn Diagram (Logical Topology, Reverse Mapping, Geometric Regions, Set Cardinality, Survey Caselets)
+    let vdOrder = 1;
+    for (const [key, bundle] of Object.entries(VENN_DIAGRAM_SUBTOPIC_BUNDLES)) {
+      await syncSubtopicBundle(
+        key,
+        bundle,
+        '01_Reasoning_Ability/02_Logical_Reasoning/Venn_Diagram',
+        vdOrder++
+      );
+    }
+
+    // 17. Sync Statement Conclusion (Direct Implication, Extreme Quantifiers, Policy Outcomes, Either-Or Contrasts, Multi-Premise Synthesis)
+    let scOrder = 1;
+    for (const [key, bundle] of Object.entries(STATEMENT_CONCLUSION_SUBTOPIC_BUNDLES)) {
+      await syncSubtopicBundle(
+        key,
+        bundle,
+        '01_Reasoning_Ability/02_Logical_Reasoning/Statement_Conclusion',
+        scOrder++
+      );
+    }
+
+    // 18. Sync Statement Assumption (Negation Test, Ads & Warnings, Policies & Decisions, Extreme/Restatement Rejection, CSAT Passages)
+    let saOrder = 1;
+    for (const [key, bundle] of Object.entries(STATEMENT_ASSUMPTION_SUBTOPIC_BUNDLES)) {
+      await syncSubtopicBundle(
+        key,
+        bundle,
+        '01_Reasoning_Ability/02_Logical_Reasoning/Statement_Assumption',
+        saOrder++
+      );
+    }
+
+    // 19. Sync Statement Argument (Fundamentals, Policy Trade-Offs, Weak Fallacies, Proportionality, Mains Systemic Debates)
+    let sargOrder = 1;
+    for (const [key, bundle] of Object.entries(STATEMENT_ARGUMENT_SUBTOPIC_BUNDLES)) {
+      await syncSubtopicBundle(
+        key,
+        bundle,
+        '01_Reasoning_Ability/02_Logical_Reasoning/Statement_Argument',
+        sargOrder++
+      );
+    }
+
+    // 20. Sync Statement Inference (Fact Grounding, 4-Way Truth Scales, Quant Trends, Scope & Conditionals, CSAT Synthesis)
+    let sinfOrder = 1;
+    for (const [key, bundle] of Object.entries(STATEMENT_INFERENCE_SUBTOPIC_BUNDLES)) {
+      await syncSubtopicBundle(
+        key,
+        bundle,
+        '01_Reasoning_Ability/02_Logical_Reasoning/Statement_Inference',
+        sinfOrder++
+      );
+    }
+
     await client.query('COMMIT');
-    console.log(`SUCCESS: Recovered Reasoning folder tree (${syncedNodes} nodes) and synced ${totalQuestionsSynced} questions across Analogy, Classification, Series Completion, Coding-Decoding & Alphabet Test.`);
+    console.log(`SUCCESS: Recovered Reasoning folder tree (${syncedNodes} nodes) and synced ${totalQuestionsSynced} questions across Analogy, Classification, Series Completion, Coding-Decoding, Alphabet Test, Word Formation, Dictionary Order, Mathematical Operations, Blood Relations, Direction Distance, Ranking Order, Logical Sequence, Syllogism, Inequality, Venn Diagram, Statement Conclusion, Statement Assumption, Statement Argument & Statement Inference.`);
   } catch (err) {
     await client.query('ROLLBACK');
     console.error('Migration rolled back due to error:', err);

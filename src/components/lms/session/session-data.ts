@@ -32,6 +32,90 @@ import {
   ALPHABET_SUBTOPIC_BUNDLES,
   resolveAlphabetSubtopicKey,
 } from '@/lib/lms/alphabet-test-data';
+import {
+  WORD_FORMATION_CHAPTER_SEQUENCES,
+  WORD_FORMATION_CHAPTER_TASKS,
+  WORD_FORMATION_SUBTOPIC_BUNDLES,
+  resolveWordFormationSubtopicKey,
+} from '@/lib/lms/word-formation-data';
+import {
+  DICTIONARY_ORDER_CHAPTER_SEQUENCES,
+  DICTIONARY_ORDER_CHAPTER_TASKS,
+  DICTIONARY_ORDER_SUBTOPIC_BUNDLES,
+  resolveDictionaryOrderSubtopicKey,
+} from '@/lib/lms/dictionary-order-data';
+import {
+  MATH_OPS_CHAPTER_SEQUENCES,
+  MATH_OPS_CHAPTER_TASKS,
+  MATH_OPS_SUBTOPIC_BUNDLES,
+  resolveMathOpsSubtopicKey,
+} from '@/lib/lms/mathematical-operations-data';
+import {
+  BLOOD_RELATIONS_CHAPTER_SEQUENCES,
+  BLOOD_RELATIONS_CHAPTER_TASKS,
+  BLOOD_RELATIONS_SUBTOPIC_BUNDLES,
+  resolveBloodRelationsSubtopicKey,
+} from '@/lib/lms/blood-relations-data';
+import {
+  DIRECTION_DISTANCE_CHAPTER_SEQUENCES,
+  DIRECTION_DISTANCE_CHAPTER_TASKS,
+  DIRECTION_DISTANCE_SUBTOPIC_BUNDLES,
+  resolveDirectionDistanceSubtopicKey,
+} from '@/lib/lms/direction-distance-data';
+import {
+  RANKING_ORDER_CHAPTER_SEQUENCES,
+  RANKING_ORDER_CHAPTER_TASKS,
+  RANKING_ORDER_SUBTOPIC_BUNDLES,
+  resolveRankingOrderSubtopicKey,
+} from '@/lib/lms/ranking-order-data';
+import {
+  LOGICAL_SEQUENCE_CHAPTER_SEQUENCES,
+  LOGICAL_SEQUENCE_CHAPTER_TASKS,
+  LOGICAL_SEQUENCE_SUBTOPIC_BUNDLES,
+  resolveLogicalSequenceSubtopicKey,
+} from '@/lib/lms/logical-sequence-data';
+import {
+  SYLLOGISM_CHAPTER_SEQUENCES,
+  SYLLOGISM_CHAPTER_TASKS,
+  SYLLOGISM_SUBTOPIC_BUNDLES,
+  resolveSyllogismSubtopicKey,
+} from '@/lib/lms/syllogism-data';
+import {
+  INEQUALITY_CHAPTER_SEQUENCES,
+  INEQUALITY_CHAPTER_TASKS,
+  INEQUALITY_SUBTOPIC_BUNDLES,
+  resolveInequalitySubtopicKey,
+} from '@/lib/lms/inequality-data';
+import {
+  VENN_DIAGRAM_CHAPTER_SEQUENCES,
+  VENN_DIAGRAM_CHAPTER_TASKS,
+  VENN_DIAGRAM_SUBTOPIC_BUNDLES,
+  resolveVennDiagramSubtopicKey,
+} from '@/lib/lms/venn-diagram-data';
+import {
+  STATEMENT_CONCLUSION_CHAPTER_SEQUENCES,
+  STATEMENT_CONCLUSION_CHAPTER_TASKS,
+  STATEMENT_CONCLUSION_SUBTOPIC_BUNDLES,
+  resolveStatementConclusionSubtopicKey,
+} from '@/lib/lms/statement-conclusion-data';
+import {
+  STATEMENT_ASSUMPTION_CHAPTER_SEQUENCES,
+  STATEMENT_ASSUMPTION_CHAPTER_TASKS,
+  STATEMENT_ASSUMPTION_SUBTOPIC_BUNDLES,
+  resolveStatementAssumptionSubtopicKey,
+} from '@/lib/lms/statement-assumption-data';
+import {
+  STATEMENT_ARGUMENT_CHAPTER_SEQUENCES,
+  STATEMENT_ARGUMENT_CHAPTER_TASKS,
+  STATEMENT_ARGUMENT_SUBTOPIC_BUNDLES,
+  resolveStatementArgumentSubtopicKey,
+} from '@/lib/lms/statement-argument-data';
+import {
+  STATEMENT_INFERENCE_CHAPTER_SEQUENCES,
+  STATEMENT_INFERENCE_CHAPTER_TASKS,
+  STATEMENT_INFERENCE_SUBTOPIC_BUNDLES,
+  resolveStatementInferenceSubtopicKey,
+} from '@/lib/lms/statement-inference-data';
 import type { PracticeQuestionItem } from '../practice/LessonPracticeEngine';
 
 export type SlideTemplateType =
@@ -149,6 +233,29 @@ function buildSequencesFromSupabaseLesson(
   courseNode: CourseNode,
   scenarios: ScenarioExample[]
 ): VisualSequence[] {
+  // If this lesson already stores serialized VisualSequence slides in `logic_pattern` blocks,
+  // hydrate and return them directly in display order so rich explorers & traps are preserved.
+  const logicPatternSlides: VisualSequence[] = [];
+  for (const sec of activeLesson.sections || []) {
+    for (const b of sec.blocks || []) {
+      if (b.block_type === 'logic_pattern' && b.payload && typeof b.payload === 'object') {
+        const p = b.payload as Record<string, unknown>;
+        if (typeof p.type === 'string' && p.content && typeof p.content === 'object') {
+          logicPatternSlides.push({
+            id: typeof p.id === 'string' ? p.id : `lp-${b.id}`,
+            type: p.type as SlideTemplateType,
+            title: typeof p.title === 'string' ? p.title : b.title || cleanTitle,
+            subtitle: typeof p.subtitle === 'string' ? p.subtitle : undefined,
+            content: p.content as VisualSequence['content'],
+          });
+        }
+      }
+    }
+  }
+  if (logicPatternSlides.length > 0) {
+    return logicPatternSlides;
+  }
+
   const slides: VisualSequence[] = [];
   const branchLower = (courseNode.course_branch || courseNode.path || '').toLowerCase();
   const isQuantOrMath =
@@ -551,6 +658,117 @@ export function compileVisualSequences(
 ): VisualSequence[] {
   const cleanTitle = sanitizeTitle(topicTitle);
 
+  const syllogismKey = resolveSyllogismSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (syllogismKey) {
+    return SYLLOGISM_SUBTOPIC_BUNDLES[syllogismKey].sequences;
+  }
+
+  const isSyllogism =
+    cleanTitle.toLowerCase().includes('syllogism') ||
+    courseNode.path.toLowerCase().includes('syllogism') ||
+    courseNode.slug.toLowerCase().includes('syllogism');
+  if (isSyllogism) {
+    return SYLLOGISM_CHAPTER_SEQUENCES;
+  }
+
+  const inequalityKey = resolveInequalitySubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (inequalityKey) {
+    return INEQUALITY_SUBTOPIC_BUNDLES[inequalityKey].sequences;
+  }
+
+  const normalizedIneqPath = courseNode.path.toLowerCase();
+  const isLogicalInequality =
+    normalizedIneqPath.includes('02_logical_reasoning/inequality') ||
+    (cleanTitle.toLowerCase() === 'inequality' &&
+      normalizedIneqPath.includes('01_reasoning_ability'));
+  if (isLogicalInequality) {
+    return INEQUALITY_CHAPTER_SEQUENCES;
+  }
+
+  const vennDiagramKey = resolveVennDiagramSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (vennDiagramKey) {
+    return VENN_DIAGRAM_SUBTOPIC_BUNDLES[vennDiagramKey].sequences;
+  }
+
+  const isVennDiagram =
+    !courseNode.path.toLowerCase().includes('syllogism') &&
+    (courseNode.path.toLowerCase().includes('venn_diagram') ||
+      courseNode.slug.toLowerCase() === 'venn_diagram' ||
+      cleanTitle.toLowerCase() === 'venn diagram');
+  if (isVennDiagram) {
+    return VENN_DIAGRAM_CHAPTER_SEQUENCES;
+  }
+
+  const statementConclusionKey = resolveStatementConclusionSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (statementConclusionKey) {
+    return STATEMENT_CONCLUSION_SUBTOPIC_BUNDLES[statementConclusionKey].sequences;
+  }
+
+  const normalizedScPath = courseNode.path.toLowerCase();
+  const isStatementConclusion =
+    normalizedScPath.includes('02_logical_reasoning/statement_conclusion') ||
+    courseNode.slug.toLowerCase() === 'statement_conclusion' ||
+    cleanTitle.toLowerCase() === 'statement conclusion';
+  if (isStatementConclusion) {
+    return STATEMENT_CONCLUSION_CHAPTER_SEQUENCES;
+  }
+
+  const statementAssumptionKey = resolveStatementAssumptionSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (statementAssumptionKey) {
+    return STATEMENT_ASSUMPTION_SUBTOPIC_BUNDLES[statementAssumptionKey].sequences;
+  }
+
+  const normalizedSaPath = courseNode.path.toLowerCase();
+  const isStatementAssumption =
+    normalizedSaPath.includes('02_logical_reasoning/statement_assumption') ||
+    courseNode.slug.toLowerCase() === 'statement_assumption' ||
+    cleanTitle.toLowerCase() === 'statement assumption';
+  if (isStatementAssumption) {
+    return STATEMENT_ASSUMPTION_CHAPTER_SEQUENCES;
+  }
+
+  const statementArgumentKey = resolveStatementArgumentSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (statementArgumentKey) {
+    return STATEMENT_ARGUMENT_SUBTOPIC_BUNDLES[statementArgumentKey].sequences;
+  }
+
+  const normalizedSargPath = courseNode.path.toLowerCase();
+  const isStatementArgument =
+    normalizedSargPath.includes('02_logical_reasoning/statement_argument') ||
+    courseNode.slug.toLowerCase() === 'statement_argument' ||
+    cleanTitle.toLowerCase() === 'statement argument';
+  if (isStatementArgument) {
+    return STATEMENT_ARGUMENT_CHAPTER_SEQUENCES;
+  }
+
+  const statementInferenceKey = resolveStatementInferenceSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (statementInferenceKey) {
+    return STATEMENT_INFERENCE_SUBTOPIC_BUNDLES[statementInferenceKey].sequences;
+  }
+
+  const normalizedSinfPath = courseNode.path.toLowerCase();
+  const isStatementInference =
+    normalizedSinfPath.includes('02_logical_reasoning/statement_inference') ||
+    courseNode.slug.toLowerCase() === 'statement_inference' ||
+    cleanTitle.toLowerCase() === 'statement inference';
+  if (isStatementInference) {
+    return STATEMENT_INFERENCE_CHAPTER_SEQUENCES;
+  }
+
   if (
     activeLesson &&
     (activeLesson.sections?.length ||
@@ -619,11 +837,122 @@ export function compileVisualSequences(
     return CODING_CHAPTER_SEQUENCES;
   }
 
+  const wordFormationKey = resolveWordFormationSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (wordFormationKey) {
+    return WORD_FORMATION_SUBTOPIC_BUNDLES[wordFormationKey].sequences;
+  }
+
+  const dictionaryOrderKey = resolveDictionaryOrderSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (dictionaryOrderKey) {
+    return DICTIONARY_ORDER_SUBTOPIC_BUNDLES[dictionaryOrderKey].sequences;
+  }
+
+  const mathOpsKey = resolveMathOpsSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (mathOpsKey) {
+    return MATH_OPS_SUBTOPIC_BUNDLES[mathOpsKey].sequences;
+  }
+
+  const bloodRelationsKey = resolveBloodRelationsSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (bloodRelationsKey) {
+    return BLOOD_RELATIONS_SUBTOPIC_BUNDLES[bloodRelationsKey].sequences;
+  }
+
+  const directionDistanceKey = resolveDirectionDistanceSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (directionDistanceKey) {
+    return DIRECTION_DISTANCE_SUBTOPIC_BUNDLES[directionDistanceKey].sequences;
+  }
+
+  const rankingOrderKey = resolveRankingOrderSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (rankingOrderKey) {
+    return RANKING_ORDER_SUBTOPIC_BUNDLES[rankingOrderKey].sequences;
+  }
+
+  const logicalSequenceKey = resolveLogicalSequenceSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (logicalSequenceKey) {
+    return LOGICAL_SEQUENCE_SUBTOPIC_BUNDLES[logicalSequenceKey].sequences;
+  }
+
   const alphabetKey = resolveAlphabetSubtopicKey(
     `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
   );
   if (alphabetKey) {
     return ALPHABET_SUBTOPIC_BUNDLES[alphabetKey].sequences;
+  }
+
+  const isWordFormation =
+    !courseNode.path.toLowerCase().includes('alphabet_test') &&
+    (cleanTitle.toLowerCase() === 'word formation' ||
+      courseNode.path.toLowerCase().endsWith('/word_formation') ||
+      courseNode.slug.toLowerCase() === 'word_formation');
+  if (isWordFormation) {
+    return WORD_FORMATION_CHAPTER_SEQUENCES;
+  }
+
+  const isDictionaryOrder =
+    !courseNode.path.toLowerCase().includes('alphabet_test') &&
+    (cleanTitle.toLowerCase() === 'dictionary order' ||
+      courseNode.path.toLowerCase().endsWith('/dictionary_order') ||
+      courseNode.slug.toLowerCase() === 'dictionary_order');
+  if (isDictionaryOrder) {
+    return DICTIONARY_ORDER_CHAPTER_SEQUENCES;
+  }
+
+  const isVerbalMathOps = courseNode.path
+    .toLowerCase()
+    .includes('01_verbal_reasoning/mathematical_operations');
+  if (isVerbalMathOps) {
+    return MATH_OPS_CHAPTER_SEQUENCES;
+  }
+
+  const isBloodRelations =
+    cleanTitle.toLowerCase().includes('blood relation') ||
+    courseNode.path.toLowerCase().includes('blood_relations') ||
+    courseNode.slug.toLowerCase().includes('blood_relations');
+  if (isBloodRelations) {
+    return BLOOD_RELATIONS_CHAPTER_SEQUENCES;
+  }
+
+  const isDirectionDistance =
+    cleanTitle.toLowerCase().includes('direction distance') ||
+    cleanTitle.toLowerCase().includes('direction sense') ||
+    courseNode.path.toLowerCase().includes('direction_distance') ||
+    courseNode.slug.toLowerCase().includes('direction_distance');
+  if (isDirectionDistance) {
+    return DIRECTION_DISTANCE_CHAPTER_SEQUENCES;
+  }
+
+  const isRankingOrder =
+    !courseNode.path.toLowerCase().includes('dictionary_order') &&
+    !courseNode.path.toLowerCase().includes('alphabet_test') &&
+    (cleanTitle.toLowerCase().includes('ranking order') ||
+      cleanTitle.toLowerCase().includes('ranking & order') ||
+      courseNode.path.toLowerCase().includes('ranking_order') ||
+      courseNode.slug.toLowerCase().includes('ranking_order'));
+  if (isRankingOrder) {
+    return RANKING_ORDER_CHAPTER_SEQUENCES;
+  }
+
+  const isLogicalSequence =
+    cleanTitle.toLowerCase().includes('logical sequence') ||
+    cleanTitle.toLowerCase().includes('logical sequencing') ||
+    courseNode.path.toLowerCase().includes('logical_sequence') ||
+    courseNode.slug.toLowerCase().includes('logical_sequence');
+  if (isLogicalSequence) {
+    return LOGICAL_SEQUENCE_CHAPTER_SEQUENCES;
   }
 
   const isAlphabetTest =
@@ -899,11 +1228,233 @@ export function compileInteractiveTasks(
     return CODING_CHAPTER_TASKS;
   }
 
+  const wordFormationKey = resolveWordFormationSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (wordFormationKey) {
+    return WORD_FORMATION_SUBTOPIC_BUNDLES[wordFormationKey].tasks;
+  }
+
+  const dictionaryOrderKey = resolveDictionaryOrderSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (dictionaryOrderKey) {
+    return DICTIONARY_ORDER_SUBTOPIC_BUNDLES[dictionaryOrderKey].tasks;
+  }
+
+  const mathOpsKey = resolveMathOpsSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (mathOpsKey) {
+    return MATH_OPS_SUBTOPIC_BUNDLES[mathOpsKey].tasks;
+  }
+
+  const bloodRelationsKey = resolveBloodRelationsSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (bloodRelationsKey) {
+    return BLOOD_RELATIONS_SUBTOPIC_BUNDLES[bloodRelationsKey].tasks;
+  }
+
+  const directionDistanceKey = resolveDirectionDistanceSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (directionDistanceKey) {
+    return DIRECTION_DISTANCE_SUBTOPIC_BUNDLES[directionDistanceKey].tasks;
+  }
+
+  const rankingOrderKey = resolveRankingOrderSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (rankingOrderKey) {
+    return RANKING_ORDER_SUBTOPIC_BUNDLES[rankingOrderKey].tasks;
+  }
+
+  const logicalSequenceKey = resolveLogicalSequenceSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (logicalSequenceKey) {
+    return LOGICAL_SEQUENCE_SUBTOPIC_BUNDLES[logicalSequenceKey].tasks;
+  }
+
+  const syllogismKey = resolveSyllogismSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (syllogismKey) {
+    return SYLLOGISM_SUBTOPIC_BUNDLES[syllogismKey].tasks;
+  }
+
+  const inequalityKey = resolveInequalitySubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (inequalityKey) {
+    return INEQUALITY_SUBTOPIC_BUNDLES[inequalityKey].tasks;
+  }
+
+  const vennDiagramKey = resolveVennDiagramSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (vennDiagramKey) {
+    return VENN_DIAGRAM_SUBTOPIC_BUNDLES[vennDiagramKey].tasks;
+  }
+
+  const statementConclusionKey = resolveStatementConclusionSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (statementConclusionKey) {
+    return STATEMENT_CONCLUSION_SUBTOPIC_BUNDLES[statementConclusionKey].tasks;
+  }
+
+  const statementAssumptionKey = resolveStatementAssumptionSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (statementAssumptionKey) {
+    return STATEMENT_ASSUMPTION_SUBTOPIC_BUNDLES[statementAssumptionKey].tasks;
+  }
+
+  const statementArgumentKey = resolveStatementArgumentSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (statementArgumentKey) {
+    return STATEMENT_ARGUMENT_SUBTOPIC_BUNDLES[statementArgumentKey].tasks;
+  }
+
+  const statementInferenceKey = resolveStatementInferenceSubtopicKey(
+    `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
+  );
+  if (statementInferenceKey) {
+    return STATEMENT_INFERENCE_SUBTOPIC_BUNDLES[statementInferenceKey].tasks;
+  }
+
   const alphabetKey = resolveAlphabetSubtopicKey(
     `${cleanTitle} ${courseNode.path} ${courseNode.slug}`
   );
   if (alphabetKey) {
     return ALPHABET_SUBTOPIC_BUNDLES[alphabetKey].tasks;
+  }
+
+  const isWordFormation =
+    !courseNode.path.toLowerCase().includes('alphabet_test') &&
+    (cleanTitle.toLowerCase() === 'word formation' ||
+      courseNode.path.toLowerCase().endsWith('/word_formation') ||
+      courseNode.slug.toLowerCase() === 'word_formation');
+  if (isWordFormation) {
+    return WORD_FORMATION_CHAPTER_TASKS;
+  }
+
+  const isDictionaryOrder =
+    !courseNode.path.toLowerCase().includes('alphabet_test') &&
+    (cleanTitle.toLowerCase() === 'dictionary order' ||
+      courseNode.path.toLowerCase().endsWith('/dictionary_order') ||
+      courseNode.slug.toLowerCase() === 'dictionary_order');
+  if (isDictionaryOrder) {
+    return DICTIONARY_ORDER_CHAPTER_TASKS;
+  }
+
+  const isVerbalMathOps = courseNode.path
+    .toLowerCase()
+    .includes('01_verbal_reasoning/mathematical_operations');
+  if (isVerbalMathOps) {
+    return MATH_OPS_CHAPTER_TASKS;
+  }
+
+  const isBloodRelations =
+    cleanTitle.toLowerCase().includes('blood relation') ||
+    courseNode.path.toLowerCase().includes('blood_relations') ||
+    courseNode.slug.toLowerCase().includes('blood_relations');
+  if (isBloodRelations) {
+    return BLOOD_RELATIONS_CHAPTER_TASKS;
+  }
+
+  const isDirectionDistance =
+    cleanTitle.toLowerCase().includes('direction distance') ||
+    cleanTitle.toLowerCase().includes('direction sense') ||
+    courseNode.path.toLowerCase().includes('direction_distance') ||
+    courseNode.slug.toLowerCase().includes('direction_distance');
+  if (isDirectionDistance) {
+    return DIRECTION_DISTANCE_CHAPTER_TASKS;
+  }
+
+  const isRankingOrder =
+    !courseNode.path.toLowerCase().includes('dictionary_order') &&
+    !courseNode.path.toLowerCase().includes('alphabet_test') &&
+    (cleanTitle.toLowerCase().includes('ranking order') ||
+      cleanTitle.toLowerCase().includes('ranking & order') ||
+      courseNode.path.toLowerCase().includes('ranking_order') ||
+      courseNode.slug.toLowerCase().includes('ranking_order'));
+  if (isRankingOrder) {
+    return RANKING_ORDER_CHAPTER_TASKS;
+  }
+
+  const isLogicalSequence =
+    cleanTitle.toLowerCase().includes('logical sequence') ||
+    cleanTitle.toLowerCase().includes('logical sequencing') ||
+    courseNode.path.toLowerCase().includes('logical_sequence') ||
+    courseNode.slug.toLowerCase().includes('logical_sequence');
+  if (isLogicalSequence) {
+    return LOGICAL_SEQUENCE_CHAPTER_TASKS;
+  }
+
+  const isSyllogism =
+    cleanTitle.toLowerCase().includes('syllogism') ||
+    courseNode.path.toLowerCase().includes('syllogism') ||
+    courseNode.slug.toLowerCase().includes('syllogism');
+  if (isSyllogism) {
+    return SYLLOGISM_CHAPTER_TASKS;
+  }
+
+  const normalizedIneqPath = courseNode.path.toLowerCase();
+  const isLogicalInequality =
+    normalizedIneqPath.includes('02_logical_reasoning/inequality') ||
+    (cleanTitle.toLowerCase() === 'inequality' &&
+      normalizedIneqPath.includes('01_reasoning_ability'));
+  if (isLogicalInequality) {
+    return INEQUALITY_CHAPTER_TASKS;
+  }
+
+  const isVennDiagram =
+    !courseNode.path.toLowerCase().includes('syllogism') &&
+    (courseNode.path.toLowerCase().includes('venn_diagram') ||
+      courseNode.slug.toLowerCase() === 'venn_diagram' ||
+      cleanTitle.toLowerCase() === 'venn diagram');
+  if (isVennDiagram) {
+    return VENN_DIAGRAM_CHAPTER_TASKS;
+  }
+
+  const normalizedScPath = courseNode.path.toLowerCase();
+  const isStatementConclusion =
+    normalizedScPath.includes('02_logical_reasoning/statement_conclusion') ||
+    courseNode.slug.toLowerCase() === 'statement_conclusion' ||
+    cleanTitle.toLowerCase() === 'statement conclusion';
+  if (isStatementConclusion) {
+    return STATEMENT_CONCLUSION_CHAPTER_TASKS;
+  }
+
+  const normalizedSaPath = courseNode.path.toLowerCase();
+  const isStatementAssumption =
+    normalizedSaPath.includes('02_logical_reasoning/statement_assumption') ||
+    courseNode.slug.toLowerCase() === 'statement_assumption' ||
+    cleanTitle.toLowerCase() === 'statement assumption';
+  if (isStatementAssumption) {
+    return STATEMENT_ASSUMPTION_CHAPTER_TASKS;
+  }
+
+  const normalizedSargPath = courseNode.path.toLowerCase();
+  const isStatementArgument =
+    normalizedSargPath.includes('02_logical_reasoning/statement_argument') ||
+    courseNode.slug.toLowerCase() === 'statement_argument' ||
+    cleanTitle.toLowerCase() === 'statement argument';
+  if (isStatementArgument) {
+    return STATEMENT_ARGUMENT_CHAPTER_TASKS;
+  }
+
+  const normalizedSinfPath = courseNode.path.toLowerCase();
+  const isStatementInference =
+    normalizedSinfPath.includes('02_logical_reasoning/statement_inference') ||
+    courseNode.slug.toLowerCase() === 'statement_inference' ||
+    cleanTitle.toLowerCase() === 'statement inference';
+  if (isStatementInference) {
+    return STATEMENT_INFERENCE_CHAPTER_TASKS;
   }
 
   const isAlphabetTest =
@@ -921,6 +1472,28 @@ export function compileInteractiveTasks(
 
   if (isAnalogy) {
     return WORD_ANALOGY_TASKS;
+  }
+
+  // Hydrate DB-stored `practice_embed` interactive tasks if present on activeLesson
+  const dbTasks: InteractiveTaskItem[] = [];
+  for (const sec of activeLesson?.sections || []) {
+    for (const b of sec.blocks || []) {
+      if (b.block_type === 'practice_embed' && b.payload && typeof b.payload === 'object') {
+        const p = b.payload as Record<string, unknown>;
+        if (typeof p.type === 'string' && p.data && typeof p.data === 'object') {
+          dbTasks.push({
+            id: typeof p.id === 'string' ? p.id : `task-${b.id}`,
+            type: p.type as InteractiveTaskItem['type'],
+            title: typeof p.title === 'string' ? p.title : b.title || 'Interactive Task',
+            instructions: typeof p.instructions === 'string' ? p.instructions : '',
+            data: p.data as InteractiveTaskItem['data'],
+          });
+        }
+      }
+    }
+  }
+  if (dbTasks.length > 0) {
+    return dbTasks;
   }
 
   const dynamicTasks: InteractiveTaskItem[] = [];

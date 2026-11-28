@@ -28,6 +28,71 @@ import {
   ALL_ALPHABET_PYQS,
   resolveAlphabetSubtopicKey,
 } from '@/lib/lms/alphabet-test-data';
+import {
+  WORD_FORMATION_SUBTOPIC_BUNDLES,
+  ALL_WORD_FORMATION_PYQS,
+  resolveWordFormationSubtopicKey,
+} from '@/lib/lms/word-formation-data';
+import {
+  DICTIONARY_ORDER_SUBTOPIC_BUNDLES,
+  ALL_DICTIONARY_ORDER_PYQS,
+  resolveDictionaryOrderSubtopicKey,
+} from '@/lib/lms/dictionary-order-data';
+import {
+  MATH_OPS_SUBTOPIC_BUNDLES,
+  ALL_MATH_OPS_PYQS,
+  resolveMathOpsSubtopicKey,
+} from '@/lib/lms/mathematical-operations-data';
+import {
+  BLOOD_RELATIONS_SUBTOPIC_BUNDLES,
+  ALL_BLOOD_RELATIONS_PYQS,
+  resolveBloodRelationsSubtopicKey,
+} from '@/lib/lms/blood-relations-data';
+import {
+  DIRECTION_DISTANCE_SUBTOPIC_BUNDLES,
+  ALL_DIRECTION_DISTANCE_PYQS,
+  resolveDirectionDistanceSubtopicKey,
+} from '@/lib/lms/direction-distance-data';
+import {
+  RANKING_ORDER_SUBTOPIC_BUNDLES,
+  ALL_RANKING_ORDER_PYQS,
+  resolveRankingOrderSubtopicKey,
+} from '@/lib/lms/ranking-order-data';
+import {
+  LOGICAL_SEQUENCE_SUBTOPIC_BUNDLES,
+  ALL_LOGICAL_SEQUENCE_PYQS,
+  resolveLogicalSequenceSubtopicKey,
+} from '@/lib/lms/logical-sequence-data';
+import {
+  SYLLOGISM_SUBTOPIC_BUNDLES,
+  ALL_SYLLOGISM_PYQS,
+  resolveSyllogismSubtopicKey,
+} from '@/lib/lms/syllogism-data';
+import {
+  INEQUALITY_SUBTOPIC_BUNDLES,
+  ALL_INEQUALITY_PYQS,
+  resolveInequalitySubtopicKey,
+} from '@/lib/lms/inequality-data';
+import {
+  VENN_DIAGRAM_SUBTOPIC_BUNDLES,
+  ALL_VENN_DIAGRAM_PYQS,
+  resolveVennDiagramSubtopicKey,
+} from '@/lib/lms/venn-diagram-data';
+import {
+  STATEMENT_CONCLUSION_SUBTOPIC_BUNDLES,
+  ALL_STATEMENT_CONCLUSION_PYQS,
+  resolveStatementConclusionSubtopicKey,
+} from '@/lib/lms/statement-conclusion-data';
+import {
+  STATEMENT_ASSUMPTION_SUBTOPIC_BUNDLES,
+  ALL_STATEMENT_ASSUMPTION_PYQS,
+  resolveStatementAssumptionSubtopicKey,
+} from '@/lib/lms/statement-assumption-data';
+import {
+  STATEMENT_ARGUMENT_SUBTOPIC_BUNDLES,
+  ALL_STATEMENT_ARGUMENT_PYQS,
+  resolveStatementArgumentSubtopicKey,
+} from '@/lib/lms/statement-argument-data';
 import { toggleBookmarkAction } from '@/app/learn/actions';
 import { QuestionNavigator, type QuestionNavItem } from './QuestionNavigator';
 import { QuestionCard, type QuestionFeedbackState } from './QuestionCard';
@@ -56,6 +121,19 @@ export function DedicatedPYQExplorer({
   );
   const seriesKey = resolveSeriesSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
   const codingKey = resolveCodingSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const wordFormationKey = resolveWordFormationSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const dictionaryOrderKey = resolveDictionaryOrderSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const mathOpsKey = resolveMathOpsSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const bloodRelationsKey = resolveBloodRelationsSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const directionDistanceKey = resolveDirectionDistanceSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const rankingOrderKey = resolveRankingOrderSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const logicalSequenceKey = resolveLogicalSequenceSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const syllogismKey = resolveSyllogismSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const inequalityKey = resolveInequalitySubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const vennDiagramKey = resolveVennDiagramSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const statementConclusionKey = resolveStatementConclusionSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const statementAssumptionKey = resolveStatementAssumptionSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
+  const statementArgumentKey = resolveStatementArgumentSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
   const alphabetKey = resolveAlphabetSubtopicKey(`${topicTitle || ''} ${topicPath || ''}`);
 
   const isAnalogyTopic = Boolean(
@@ -74,6 +152,66 @@ export function DedicatedPYQExplorer({
     topicTitle?.toLowerCase().includes('coding') ||
       topicPath?.toLowerCase().includes('coding_decoding')
   );
+  const isWordFormationTopic = Boolean(
+    !topicPath?.toLowerCase().includes('alphabet_test') &&
+      (topicTitle?.toLowerCase() === 'word formation' ||
+        topicPath?.toLowerCase().includes('/word_formation'))
+  );
+  const isDictionaryOrderTopic = Boolean(
+    !topicPath?.toLowerCase().includes('alphabet_test') &&
+      (topicTitle?.toLowerCase() === 'dictionary order' ||
+        topicPath?.toLowerCase().includes('/dictionary_order'))
+  );
+  const isVerbalMathOpsTopic = Boolean(
+    topicPath?.toLowerCase().includes('01_verbal_reasoning/mathematical_operations')
+  );
+  const isBloodRelationsTopic = Boolean(
+    topicTitle?.toLowerCase().includes('blood relation') ||
+      topicPath?.toLowerCase().includes('blood_relations')
+  );
+  const isDirectionDistanceTopic = Boolean(
+    topicTitle?.toLowerCase().includes('direction distance') ||
+      topicTitle?.toLowerCase().includes('direction sense') ||
+      topicPath?.toLowerCase().includes('direction_distance')
+  );
+  const isRankingOrderTopic = Boolean(
+    !topicPath?.toLowerCase().includes('dictionary_order') &&
+      !topicPath?.toLowerCase().includes('alphabet_test') &&
+      (topicTitle?.toLowerCase().includes('ranking order') ||
+        topicTitle?.toLowerCase().includes('ranking & order') ||
+        topicPath?.toLowerCase().includes('ranking_order'))
+  );
+  const isLogicalSequenceTopic = Boolean(
+    topicTitle?.toLowerCase().includes('logical sequence') ||
+      topicTitle?.toLowerCase().includes('logical sequencing') ||
+      topicPath?.toLowerCase().includes('logical_sequence')
+  );
+  const isSyllogismTopic = Boolean(
+    topicTitle?.toLowerCase().includes('syllogism') ||
+      topicPath?.toLowerCase().includes('syllogism')
+  );
+  const isInequalityTopic = Boolean(
+    topicPath?.toLowerCase().includes('02_logical_reasoning/inequality') ||
+      (topicTitle?.toLowerCase() === 'inequality' &&
+        topicPath?.toLowerCase().includes('01_reasoning_ability'))
+  );
+  const isVennDiagramTopic = Boolean(
+    !topicPath?.toLowerCase().includes('syllogism') &&
+      (topicPath?.toLowerCase().includes('venn_diagram') ||
+        topicTitle?.toLowerCase() === 'venn diagram')
+  );
+  const isStatementConclusionTopic = Boolean(
+    topicPath?.toLowerCase().includes('02_logical_reasoning/statement_conclusion') ||
+      topicTitle?.toLowerCase() === 'statement conclusion'
+  );
+  const isStatementAssumptionTopic = Boolean(
+    topicPath?.toLowerCase().includes('02_logical_reasoning/statement_assumption') ||
+      topicTitle?.toLowerCase() === 'statement assumption'
+  );
+  const isStatementArgumentTopic = Boolean(
+    topicPath?.toLowerCase().includes('02_logical_reasoning/statement_argument') ||
+      topicTitle?.toLowerCase() === 'statement argument'
+  );
   const isAlphabetTestTopic = Boolean(
     topicTitle?.toLowerCase().includes('alphabet test') ||
       topicPath?.toLowerCase().includes('alphabet_test')
@@ -85,11 +223,37 @@ export function DedicatedPYQExplorer({
     if (classificationKey) return CLASSIFICATION_SUBTOPIC_BUNDLES[classificationKey].pyqs;
     if (seriesKey) return SERIES_SUBTOPIC_BUNDLES[seriesKey].pyqs;
     if (codingKey) return CODING_SUBTOPIC_BUNDLES[codingKey].pyqs;
+    if (wordFormationKey) return WORD_FORMATION_SUBTOPIC_BUNDLES[wordFormationKey].pyqs;
+    if (dictionaryOrderKey) return DICTIONARY_ORDER_SUBTOPIC_BUNDLES[dictionaryOrderKey].pyqs;
+    if (mathOpsKey) return MATH_OPS_SUBTOPIC_BUNDLES[mathOpsKey].pyqs;
+    if (bloodRelationsKey) return BLOOD_RELATIONS_SUBTOPIC_BUNDLES[bloodRelationsKey].pyqs;
+    if (directionDistanceKey) return DIRECTION_DISTANCE_SUBTOPIC_BUNDLES[directionDistanceKey].pyqs;
+    if (rankingOrderKey) return RANKING_ORDER_SUBTOPIC_BUNDLES[rankingOrderKey].pyqs;
+    if (logicalSequenceKey) return LOGICAL_SEQUENCE_SUBTOPIC_BUNDLES[logicalSequenceKey].pyqs;
+    if (syllogismKey) return SYLLOGISM_SUBTOPIC_BUNDLES[syllogismKey].pyqs;
+    if (inequalityKey) return INEQUALITY_SUBTOPIC_BUNDLES[inequalityKey].pyqs;
+    if (vennDiagramKey) return VENN_DIAGRAM_SUBTOPIC_BUNDLES[vennDiagramKey].pyqs;
+    if (statementConclusionKey) return STATEMENT_CONCLUSION_SUBTOPIC_BUNDLES[statementConclusionKey].pyqs;
+    if (statementAssumptionKey) return STATEMENT_ASSUMPTION_SUBTOPIC_BUNDLES[statementAssumptionKey].pyqs;
+    if (statementArgumentKey) return STATEMENT_ARGUMENT_SUBTOPIC_BUNDLES[statementArgumentKey].pyqs;
     if (alphabetKey) return ALPHABET_SUBTOPIC_BUNDLES[alphabetKey].pyqs;
     if (isAnalogyTopic) return WORD_ANALOGY_PYQS;
     if (isClassificationTopic) return ALL_CLASSIFICATION_PYQS;
     if (isSeriesTopic) return ALL_SERIES_PYQS;
     if (isCodingTopic) return ALL_CODING_PYQS;
+    if (isWordFormationTopic) return ALL_WORD_FORMATION_PYQS;
+    if (isDictionaryOrderTopic) return ALL_DICTIONARY_ORDER_PYQS;
+    if (isVerbalMathOpsTopic) return ALL_MATH_OPS_PYQS;
+    if (isBloodRelationsTopic) return ALL_BLOOD_RELATIONS_PYQS;
+    if (isDirectionDistanceTopic) return ALL_DIRECTION_DISTANCE_PYQS;
+    if (isRankingOrderTopic) return ALL_RANKING_ORDER_PYQS;
+    if (isLogicalSequenceTopic) return ALL_LOGICAL_SEQUENCE_PYQS;
+    if (isSyllogismTopic) return ALL_SYLLOGISM_PYQS;
+    if (isInequalityTopic) return ALL_INEQUALITY_PYQS;
+    if (isVennDiagramTopic) return ALL_VENN_DIAGRAM_PYQS;
+    if (isStatementConclusionTopic) return ALL_STATEMENT_CONCLUSION_PYQS;
+    if (isStatementAssumptionTopic) return ALL_STATEMENT_ASSUMPTION_PYQS;
+    if (isStatementArgumentTopic) return ALL_STATEMENT_ARGUMENT_PYQS;
     if (isAlphabetTestTopic) return ALL_ALPHABET_PYQS;
     return [];
   }, [
@@ -98,11 +262,37 @@ export function DedicatedPYQExplorer({
     classificationKey,
     seriesKey,
     codingKey,
+    wordFormationKey,
+    dictionaryOrderKey,
+    mathOpsKey,
+    bloodRelationsKey,
+    directionDistanceKey,
+    rankingOrderKey,
+    logicalSequenceKey,
+    syllogismKey,
+    inequalityKey,
+    vennDiagramKey,
+    statementConclusionKey,
+    statementAssumptionKey,
+    statementArgumentKey,
     alphabetKey,
     isAnalogyTopic,
     isClassificationTopic,
     isSeriesTopic,
     isCodingTopic,
+    isWordFormationTopic,
+    isDictionaryOrderTopic,
+    isVerbalMathOpsTopic,
+    isBloodRelationsTopic,
+    isDirectionDistanceTopic,
+    isRankingOrderTopic,
+    isLogicalSequenceTopic,
+    isSyllogismTopic,
+    isInequalityTopic,
+    isVennDiagramTopic,
+    isStatementConclusionTopic,
+    isStatementAssumptionTopic,
+    isStatementArgumentTopic,
     isAlphabetTestTopic,
   ]);
 

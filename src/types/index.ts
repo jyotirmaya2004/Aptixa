@@ -1,5 +1,5 @@
 export type {
-  Question,
+  Question as SchemaQuestion,
   RawChapterQuestion,
   Category,
   Book,
@@ -8,6 +8,24 @@ export type {
   CurrentAffairs,
   Attempt,
 } from '@/lib/schema';
+// Re-export Question from schema for backward compatibility where needed
+export type { Question } from '@/lib/schema';
+
+export * from './adaptive';
+export * from './proctoring';
+export * from './quiz';
+export * from './import';
+export * from './user';
+export type {
+  QuestionOption,
+  QuestionExplanation,
+  QuestionDifficulty,
+  QuestionType,
+  QuestionReview,
+  QuestionFilterParams,
+  Subject,
+  Topic,
+} from './question';
 
 /**
  * Examination Mode

@@ -26,9 +26,12 @@ interface TaxonomyData {
 }
 
 let cachedTaxonomy: TaxonomyData | null = null;
+let nodeByPathMap: Map<string, CourseNode> | null = null;
+let nodeByIdMap: Map<string, CourseNode> | null = null;
+let childrenByParentIdMap: Map<string | null, CourseNode[]> | null = null;
 
 export function loadTaxonomy(): TaxonomyData {
-  if (cachedTaxonomy && process.env.NODE_ENV === 'production') {
+  if (cachedTaxonomy) {
     return cachedTaxonomy;
   }
 
@@ -36,11 +39,46 @@ export function loadTaxonomy(): TaxonomyData {
   try {
     const raw = fs.readFileSync(filePath, 'utf-8');
     cachedTaxonomy = JSON.parse(raw) as TaxonomyData;
+
+    // Build sub-millisecond lookup indexes
+    nodeByPathMap = new Map<string, CourseNode>();
+    nodeByIdMap = new Map<string, CourseNode>();
+    childrenByParentIdMap = new Map<string | null, CourseNode[]>();
+
+    for (const node of cachedTaxonomy.flat_nodes) {
+      nodeByPathMap.set(node.path, node);
+      nodeByIdMap.set(node.id, node);
+
+      const parentKey = node.parent_id;
+      let existing = childrenByParentIdMap.get(parentKey);
+      if (!existing) {
+        existing = [];
+        childrenByParentIdMap.set(parentKey, existing);
+      }
+      existing.push(node);
+    }
+
     return cachedTaxonomy;
   } catch (err) {
     console.error('Failed to load course taxonomy:', err);
     return { branches: [], flat_nodes: [] };
   }
+}
+
+export function getStaticCourseNodeByPath(nodePath: string): CourseNode | null {
+  loadTaxonomy();
+  return nodeByPathMap?.get(nodePath) || null;
+}
+
+export function getStaticCourseNodeById(nodeId: string): CourseNode | null {
+  loadTaxonomy();
+  return nodeByIdMap?.get(nodeId) || null;
+}
+
+export function getStaticChildNodes(parentId: string | null): CourseNode[] {
+  loadTaxonomy();
+  const children = childrenByParentIdMap?.get(parentId) || [];
+  return children;
 }
 
 export function getMasterBranches(): CourseNode[] {

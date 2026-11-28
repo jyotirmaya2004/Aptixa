@@ -3,7 +3,6 @@
 import React, { useRef } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { gsap, useGSAP } from '@/lib/gsap';
 import type { Category } from '@/types';
 
 export interface CategorySectionProps {
@@ -12,37 +11,6 @@ export interface CategorySectionProps {
 
 export function CategorySection({ categories }: CategorySectionProps) {
   const containerRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('.track-header', {
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: 'top 85%',
-          },
-          y: 20,
-          opacity: 0,
-          duration: 0.9,
-          ease: 'power3.out',
-        });
-
-        gsap.from('.track-row', {
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: 'top 80%',
-          },
-          y: 24,
-          opacity: 0,
-          duration: 0.8,
-          ease: 'power3.out',
-          stagger: 0.08,
-        });
-      });
-    },
-    { scope: containerRef }
-  );
 
   return (
     <section ref={containerRef} className="py-12 sm:py-20 lg:py-24 bg-transparent relative">
