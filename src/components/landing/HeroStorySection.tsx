@@ -1,10 +1,18 @@
 'use client';
 
 import React, { useRef } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { ArrowDown, ArrowRight } from 'lucide-react';
-import { VectorArtwork } from './VectorArtwork';
 import { gsap, LANDING_MM_CONDITIONS, prepareSvgStrokeDraw, useGSAP } from './MotionPrimitives';
+
+const HeroLottieAnimation = dynamic(
+  () => import('./HeroLottieAnimation').then((mod) => mod.HeroLottieAnimation),
+  {
+    ssr: false,
+    loading: () => <div className="w-full h-full" aria-hidden="true" />,
+  }
+);
 
 export function HeroStorySection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -28,6 +36,16 @@ export function HeroStorySection() {
             duration: 0.55,
             stagger: 0.08,
           })
+          .from(
+            '.hero-lottie-entrance',
+            {
+              y: 16,
+              opacity: 0,
+              duration: 0.75,
+              clearProps: 'opacity,transform',
+            },
+            '-=0.45'
+          )
           .to(
             underlinePath ? [underlinePath] : [],
             {
@@ -35,20 +53,15 @@ export function HeroStorySection() {
               duration: 0.75,
               ease: 'power2.out',
             },
-            '-=0.35'
+            '-=0.45'
           );
-      });
 
-      mm.add(LANDING_MM_CONDITIONS.desktopMotion, () => {
-        gsap.to('.hero-parallax-scene', {
-          y: -36,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: root,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.6,
-          },
+        gsap.to('.hero-lottie-float', {
+          y: -7,
+          duration: 3.4,
+          ease: 'sine.inOut',
+          repeat: -1,
+          yoyo: true,
         });
       });
     },
@@ -68,21 +81,15 @@ export function HeroStorySection() {
       aria-labelledby="hero-heading"
       className="relative min-h-[calc(100svh-5rem)] flex items-center bg-[#FFFFFF] overflow-hidden py-10 sm:py-14 lg:py-16"
     >
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute -top-24 right-[-6%] w-[460px] h-[460px] rounded-full bg-[#EFF6FF]/85" />
-        <div className="absolute bottom-[-12%] left-[-6%] w-[340px] h-[340px] rounded-full bg-[#FFF1DA]/55" />
-      </div>
-
       <div className="relative mx-auto max-w-[1220px] w-full px-6 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-6 space-y-6 max-w-xl">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-6 lg:pl-6 space-y-6 max-w-xl">
             <h1
               id="hero-heading"
               className="hero-stagger text-[clamp(2.35rem,5.4vw,5rem)] font-semibold tracking-[-0.035em] leading-[1.04] text-[#0F172A]"
             >
-              Learn smarter.
-              <br />
-              <span className="relative inline-block text-[#1E3A8A]">
+              <span className="block whitespace-nowrap">Learn smarter.</span>
+              <span className="relative inline-block whitespace-nowrap text-[#1E3A8A]">
                 Prepare better.
                 <svg
                   className="absolute -bottom-2 left-0 w-full h-3.5 text-[#DF6951] pointer-events-none"
@@ -125,13 +132,11 @@ export function HeroStorySection() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="hero-parallax-scene relative aspect-[4/3] w-full max-w-[560px] mx-auto">
-              <VectorArtwork
-                name="heroStudy"
-                label="The Knowledge Explorer — student sitting on books with floating educational objects"
-                className="w-full h-full"
-              />
+          <div className="lg:col-span-6 flex justify-center lg:justify-end">
+            <div className="hero-lottie-entrance w-full max-w-[290px] sm:max-w-[360px] lg:max-w-[460px] aspect-square">
+              <div className="hero-lottie-float w-full h-full">
+                <HeroLottieAnimation />
+              </div>
             </div>
           </div>
         </div>

@@ -77,8 +77,8 @@ html {
   scrollbar-gutter: stable;
 }
 
-/* Complete Animation & Transition Neutralization for non-landing views */
-body:not(.landing-active) *,
+/* Complete Animation & Transition Neutralization for non-landing views (except VectorArtwork animations) */
+body:not(.landing-active) *:not(.va-float):not(.va-float-delay):not(.va-pulse):not(.va-spin):not(.va-bar):not(.va-dash),
 body:not(.landing-active) *::before,
 body:not(.landing-active) *::after {
   animation-duration: 0.001ms !important;
@@ -97,6 +97,10 @@ body:not(.landing-active) *::after {
     transition-duration: 0.001ms !important;
     transition-delay: 0ms !important;
   }
+}
+
+body.landing-active {
+  background-color: #FFFFFF;
 }
 
 .landing-inter {

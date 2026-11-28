@@ -17,7 +17,7 @@ export function VectorArtwork({ name, label, className = 'w-full h-full' }: Vect
       xmlns="http://www.w3.org/2000/svg"
       role="img"
       aria-label={label}
-      className={`${className} select-none overflow-visible`}
+      className={`${className} select-none overflow-hidden rounded-2xl`}
     >
       <style>{`
         @keyframes floatSlow {

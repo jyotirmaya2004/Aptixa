@@ -71,12 +71,15 @@ export function LottieIllustration({
         >
           <DotLottieReact
             src={src}
-            loop={!prefersReducedMotion}
-            autoplay={!prefersReducedMotion}
+            loop={false}
+            autoplay={false}
             speed={speed}
             dotLottieRefCallback={(dotLottie) => {
               if (!dotLottie) return;
-              dotLottie.addEventListener('load', () => setLottieLoaded(true));
+              dotLottie.addEventListener('load', () => {
+                dotLottie.pause();
+                setLottieLoaded(true);
+              });
               dotLottie.addEventListener('loadError', () => setLottieFailed(true));
             }}
             aria-label={label}

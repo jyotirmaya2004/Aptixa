@@ -5,10 +5,11 @@ import Link from 'next/link';
 import {
   Search,
   ChevronRight,
-  Folder,
   FileText,
   ArrowRight,
 } from 'lucide-react';
+import { resolveSubjectVectorKey } from '@/lib/landing/assets';
+import { VectorArtwork } from '@/components/landing/VectorArtwork';
 import { CourseNode, Lesson, MemoryMap, ScenarioExample } from '@/lib/lms/types';
 import { PYQItem } from './practice/PYQPracticePanel';
 import { PracticeQuestionItem } from './practice/LessonPracticeEngine';
@@ -257,29 +258,33 @@ export function SyllabusNavigator({
                 ))}
               </div>
             ) : (
-              // Case 2: Subfolder Directory (Disciplines or Subjects) — Opening Subfolder Pages, Zero Lines, Zero Boxes
-              <div className="space-y-3 pt-1">
-                {filteredNodes.map((child) => {
+              // Case 2: Subfolder Directory (Disciplines, Subjects, Chapters) — 3-Column Open Card Grid matching /learn
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12 items-start pt-2">
+                {filteredNodes.map((child, idx) => {
                   const cleanChildTitle = sanitizeTitle(child.title);
+                  const vectorKey = resolveSubjectVectorKey(child.slug, idx);
+
                   return (
                     <Link
                       key={child.id}
                       href={`/learn/${child.path}`}
-                      className="group py-2.5 px-0 flex items-center justify-between transition-none block select-none"
+                      className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] rounded-2xl"
                     >
-                      <div className="flex items-center gap-3.5 truncate">
-                        <Folder className="w-5 h-5 text-[#858B9B] group-hover:text-[#DF6951] shrink-0 transition-colors" aria-hidden="true" />
-                        <div className="truncate">
-                          <h3 className="font-serif text-xl sm:text-2xl text-[#171B3A] group-hover:text-[#DF6951] font-medium leading-snug truncate transition-colors">
-                            {cleanChildTitle}
-                          </h3>
-                        </div>
+                      <div className="aspect-[4/3] w-full">
+                        <VectorArtwork
+                          name={vectorKey}
+                          label={`${cleanChildTitle} educational illustration`}
+                        />
                       </div>
-                      <div className="flex items-center gap-3 shrink-0 ml-4">
-                        <span className="font-mono text-[11px] text-[#858B9B] uppercase">
-                          {child.node_type}
-                        </span>
-                        <ChevronRight className="w-4 h-4 text-[#858B9B] group-hover:text-[#DF6951] group-hover:translate-x-1 transition-all" aria-hidden="true" />
+
+                      <div className="pt-3 flex items-center justify-center gap-2 text-center">
+                        <h3 className="text-[18px] font-semibold tracking-[-0.015em] text-[#0F172A] group-hover:text-[#1E3A8A] transition-colors">
+                          {cleanChildTitle}
+                        </h3>
+                        <ArrowRight
+                          className="w-4 h-4 text-[#DF6951] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shrink-0"
+                          aria-hidden="true"
+                        />
                       </div>
                     </Link>
                   );

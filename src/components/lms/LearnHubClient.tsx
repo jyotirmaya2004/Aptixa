@@ -15,6 +15,7 @@ interface BranchItem {
   path: string;
   description: string;
   category: string;
+  topicCount: number;
 }
 
 interface LearnHubClientProps {
@@ -24,7 +25,6 @@ interface LearnHubClientProps {
 export function LearnHubClient({ branches }: LearnHubClientProps) {
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  // Filter branches by search query
   const filteredBranches = useMemo(() => {
     if (!searchQuery.trim()) return branches;
     const q = searchQuery.toLowerCase();
@@ -40,12 +40,8 @@ export function LearnHubClient({ branches }: LearnHubClientProps) {
 
   return (
     <div className="space-y-10 py-4 sm:py-6">
-      {/* Header + Search */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <h1 className="text-[clamp(1.85rem,4vw,3.4rem)] font-semibold tracking-[-0.03em] leading-[1.08] text-[#0F172A]">
-          Explore the learning world.
-        </h1>
-
+      {/* Search */}
+      <div className="flex justify-end">
         <div className="relative w-full md:w-72 shrink-0">
           <Search
             className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#858B9B] pointer-events-none"
@@ -75,14 +71,14 @@ export function LearnHubClient({ branches }: LearnHubClientProps) {
                 href={`/learn/${branch.path}`}
                 className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] rounded-2xl"
               >
-                <div className="aspect-[4/3] w-full transition-transform duration-300 group-hover:-translate-y-1.5">
+                <div className="aspect-[4/3] w-full">
                   <VectorArtwork
                     name={vectorKey}
                     label={`${cleanTitle} educational illustration`}
                   />
                 </div>
 
-                <div className="pt-3 flex items-center justify-between gap-2">
+                <div className="pt-3 flex items-center justify-center gap-2 text-center">
                   <h2 className="text-[18px] font-semibold tracking-[-0.015em] text-[#0F172A] group-hover:text-[#1E3A8A] transition-colors">
                     {cleanTitle}
                   </h2>

@@ -1,17 +1,66 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { VectorArtwork } from './VectorArtwork';
 import { gsap, LANDING_MM_CONDITIONS, ScrollTrigger, useGSAP } from './MotionPrimitives';
 import { cn } from '@/lib/utils';
+import type { LandingVectorKey } from '@/lib/landing/assets';
 
-const STAGES = [
-  { id: 'explanation', label: 'Explanation', word: 'Understand.' },
-  { id: 'mindmap', label: 'Mind Map', word: 'Visualize.' },
-  { id: 'example', label: 'Solved Example', word: 'Verify.' },
-  { id: 'practice', label: 'Practice Question', word: 'Practice.' },
-  { id: 'activity', label: 'Interactive Activity', word: 'Master.' },
-] as const;
+interface FlowStage {
+  id: string;
+  step: string;
+  word: string;
+  title: string;
+  subtitle: string;
+  vectorKey: LandingVectorKey;
+  href: string;
+  cta: string;
+}
+
+const FLOW_STAGES: FlowStage[] = [
+  {
+    id: 'understand',
+    step: '01',
+    word: 'Understand.',
+    title: 'Structured Concept Lessons',
+    subtitle: 'Clear visual slides, core axioms, and formula breakdowns.',
+    vectorKey: 'readingBook',
+    href: '/learn',
+    cta: 'Explore lessons',
+  },
+  {
+    id: 'visualize',
+    step: '02',
+    word: 'Visualize.',
+    title: 'Mind Maps & Interactive Tasks',
+    subtitle: 'Connected concept nodes, pattern matching, and active recall.',
+    vectorKey: 'puzzleSolved',
+    href: '/learn',
+    cta: 'View concept maps',
+  },
+  {
+    id: 'practice',
+    step: '03',
+    word: 'Practice.',
+    title: 'Adaptive Practice Studio',
+    subtitle: 'Targeted MCQ sessions with instant 6-part solution breakdowns.',
+    vectorKey: 'onlineTest',
+    href: '/practice',
+    cta: 'Start practicing',
+  },
+  {
+    id: 'master',
+    step: '04',
+    word: 'Master.',
+    title: 'Commission PYQs & Retention',
+    subtitle: 'Previous-year exam archives paired with spaced-repetition mastery.',
+    vectorKey: 'completedSteps',
+    href: '/pyq',
+    cta: 'Open PYQ archive',
+  },
+];
 
 export function LearningMethodsSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -30,11 +79,11 @@ export function LearningMethodsSection() {
         const st = ScrollTrigger.create({
           trigger: pinTarget,
           start: 'top top+=82',
-          end: '+=900',
+          end: '+=760',
           pin: true,
           scrub: 0.4,
           onUpdate: (self) => {
-            const idx = Math.min(4, Math.floor(self.progress * 4.99));
+            const idx = Math.min(FLOW_STAGES.length - 1, Math.floor(self.progress * 3.99));
             setActiveStage((prev) => (prev !== idx ? idx : prev));
           },
         });
@@ -45,7 +94,7 @@ export function LearningMethodsSection() {
     { scope: sectionRef }
   );
 
-  const stage = STAGES[activeStage] ?? STAGES[0]!;
+  const stage = FLOW_STAGES[activeStage] ?? FLOW_STAGES[0]!;
 
   return (
     <section
@@ -57,7 +106,7 @@ export function LearningMethodsSection() {
         ref={pinStageRef}
         className="mx-auto max-w-[1220px] px-6 lg:px-12 py-16 lg:py-12 flex flex-col justify-center lg:min-h-[calc(100vh-5.5rem)]"
       >
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 lg:mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <h2
             id="methods-heading"
             className="text-[clamp(1.85rem,4vw,3.25rem)] font-semibold tracking-[-0.03em] leading-[1.08] text-[#0F172A]"
@@ -66,8 +115,9 @@ export function LearningMethodsSection() {
             <span className="text-[#1E3A8A]">Master.</span>
           </h2>
 
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Learning stages">
-            {STAGES.map((item, idx) => {
+          {/* 4-Stage Architecture Flow Switcher */}
+          <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Aptixa learning flow">
+            {FLOW_STAGES.map((item, idx) => {
               const isActive = idx === activeStage;
               return (
                 <button
@@ -77,120 +127,51 @@ export function LearningMethodsSection() {
                   aria-selected={isActive}
                   onClick={() => setActiveStage(idx)}
                   className={cn(
-                    'px-3.5 py-2 rounded-full text-[12px] font-medium transition-colors duration-200 cursor-pointer',
+                    'inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-medium transition-colors duration-200 cursor-pointer',
                     isActive
                       ? 'bg-[#0F172A] text-white'
                       : 'bg-[#F8F9FF] text-[#475569] hover:bg-[#EEF2FF] hover:text-[#0F172A]'
                   )}
                 >
-                  {item.label}
+                  <span className={cn('text-[11px] font-semibold', isActive ? 'text-[#DF6951]' : 'text-[#94A3B8]')}>
+                    {item.step}
+                  </span>
+                  <span>{item.word.replace('.', '')}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
+        {/* Flow Content + Illustration */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-4 space-y-4">
-            <span className="inline-block text-[12px] font-semibold uppercase tracking-[0.06em] text-[#DF6951]">
-              {stage.word}
+          <div className="lg:col-span-5 space-y-5">
+            <span className="inline-block text-[12px] font-semibold uppercase tracking-[0.08em] text-[#DF6951]">
+              Stage {stage.step} · {stage.word}
             </span>
-            <p className="text-[clamp(1.4rem,2.4vw,2rem)] font-semibold tracking-[-0.02em] text-[#0F172A]">
-              Barometer : Pressure
+            <h3 className="text-[clamp(1.5rem,2.6vw,2.25rem)] font-semibold tracking-[-0.025em] leading-[1.15] text-[#0F172A]">
+              {stage.title}
+            </h3>
+            <p className="text-[16px] text-[#475569] leading-[1.6] max-w-md">
+              {stage.subtitle}
             </p>
-            <div className="flex items-center gap-2 pt-2">
-              {STAGES.map((s, i) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => setActiveStage(i)}
-                  aria-label={s.label}
-                  className={cn(
-                    'h-1.5 rounded-full transition-all duration-300 cursor-pointer',
-                    i === activeStage ? 'w-9 bg-[#DF6951]' : i < activeStage ? 'w-5 bg-[#1E3A8A]' : 'w-4 bg-[#E2E8F0]'
-                  )}
-                />
-              ))}
+            <div className="pt-2">
+              <Link
+                href={stage.href}
+                className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#1E3A8A] hover:text-[#DF6951] transition-colors"
+              >
+                <span>{stage.cta}</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-8">
-            <div className="relative h-[320px] sm:h-[360px] flex items-center justify-center rounded-3xl bg-[#F8F9FF] p-5 sm:p-8 overflow-hidden">
-              {activeStage === 0 && (
-                <div className="w-full h-full grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
-                  <div className="h-[220px] sm:h-[260px]">
-                    <VectorArtwork name="conceptAnswered" label="Axiom explanation scene" />
-                  </div>
-                  <div className="space-y-2 text-center sm:text-left">
-                    <span className="text-[12px] font-semibold text-[#DF6951] uppercase tracking-[0.06em]">
-                      Governing Rule
-                    </span>
-                    <p className="text-[22px] font-semibold text-[#0F172A]">
-                      Instrument → Quantity
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {activeStage === 1 && (
-                <svg viewBox="0 0 560 280" className="w-full h-full max-h-[280px]" role="img" aria-label="Concept mind map">
-                  <line x1="280" y1="140" x2="115" y2="62" stroke="#1E3A8A" strokeWidth="2" />
-                  <line x1="280" y1="140" x2="445" y2="62" stroke="#DF6951" strokeWidth="2" />
-                  <line x1="280" y1="140" x2="115" y2="218" stroke="#94A3B8" strokeWidth="2" />
-                  <line x1="280" y1="140" x2="445" y2="218" stroke="#1E3A8A" strokeWidth="2" />
-                  <rect x="195" y="116" width="170" height="48" rx="24" fill="#0F172A" />
-                  <text x="280" y="145" textAnchor="middle" fill="#FFFFFF" fontSize="13.5" fontWeight="600" fontFamily="Inter, sans-serif">
-                    Instrument : Unit
-                  </text>
-                  {[
-                    { x: 35, y: 38, t: 'Odometer → Mileage', bg: '#EFF6FF', fg: '#1E3A8A' },
-                    { x: 365, y: 38, t: 'Barometer → Pressure', bg: '#FFF1DA', fg: '#DF6951' },
-                    { x: 35, y: 194, t: 'Ammeter → Current', bg: '#FFFFFF', fg: '#0F172A' },
-                    { x: 365, y: 194, t: 'Hygrometer → Humidity', bg: '#EFF6FF', fg: '#1E3A8A' },
-                  ].map((node) => (
-                    <g key={node.t}>
-                      <rect x={node.x} y={node.y} width="160" height="44" rx="12" fill={node.bg} />
-                      <text x={node.x + 80} y={node.y + 27} textAnchor="middle" fill={node.fg} fontSize="13" fontWeight="600" fontFamily="Inter, sans-serif">
-                        {node.t}
-                      </text>
-                    </g>
-                  ))}
-                </svg>
-              )}
-
-              {activeStage === 2 && (
-                <div className="w-full max-w-md space-y-2.5">
-                  {[
-                    { label: 'Pressure', tag: 'Measured quantity', ok: true },
-                    { label: 'Mercury', tag: 'Liquid element', ok: false },
-                    { label: 'Weather', tag: 'Condition', ok: false },
-                    { label: 'Temperature', tag: 'Thermometer pair', ok: false },
-                  ].map((item) => (
-                    <div
-                      key={item.label}
-                      className={cn(
-                        'flex items-center justify-between px-4 py-3 rounded-xl text-[13.5px]',
-                        item.ok ? 'bg-[#ECFDF5] text-[#065F46] font-semibold' : 'bg-white text-[#64748B]'
-                      )}
-                    >
-                      <span>{item.label}</span>
-                      <span>{item.tag}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {activeStage === 3 && (
-                <div className="h-[240px] w-full max-w-[360px]">
-                  <VectorArtwork name="onlineTest" label="Interactive practice question view" />
-                </div>
-              )}
-
-              {activeStage === 4 && (
-                <div className="h-[240px] w-full max-w-[360px]">
-                  <VectorArtwork name="completedSteps" label="Interactive concept mastery activity" />
-                </div>
-              )}
+          <div className="lg:col-span-7">
+            <div className="aspect-[4/3] w-full max-w-[520px] mx-auto">
+              <VectorArtwork
+                name={stage.vectorKey}
+                label={`${stage.title} illustration`}
+              />
             </div>
           </div>
         </div>

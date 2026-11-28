@@ -1,44 +1,16 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { CURATED_LANDING_SUBJECTS, type LandingSubjectSpec } from '@/lib/landing/assets';
 import { VectorArtwork } from './VectorArtwork';
-import { gsap, LANDING_MM_CONDITIONS, useGSAP } from './MotionPrimitives';
 
 export function ExploreSubjectsSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-
   const resolvedSubjects: LandingSubjectSpec[] = CURATED_LANDING_SUBJECTS;
-
-  useGSAP(
-    () => {
-      const root = sectionRef.current;
-      if (!root) return;
-
-      const mm = gsap.matchMedia();
-      mm.add(LANDING_MM_CONDITIONS.anyMotion, () => {
-        gsap.from('.world-subject-node', {
-          y: 22,
-          opacity: 0.2,
-          duration: 0.5,
-          stagger: 0.08,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: '.world-subjects-stage',
-            start: 'top 86%',
-            once: true,
-          },
-        });
-      });
-    },
-    { scope: sectionRef }
-  );
 
   return (
     <section
-      ref={sectionRef}
       aria-labelledby="world-heading"
       className="relative py-20 sm:py-24 lg:py-28 bg-[#F8F9FF] overflow-hidden"
     >
@@ -82,12 +54,12 @@ export function ExploreSubjectsSection() {
                   />
                 </div>
 
-                <div className="pt-3 flex items-center justify-between gap-2">
+                <div className="pt-3 flex items-center justify-center gap-2 text-center">
                   <h3 className="text-[18px] font-semibold tracking-[-0.015em] text-[#0F172A] group-hover:text-[#1E3A8A] transition-colors">
                     {item.title}
                   </h3>
                   <ArrowRight
-                    className="w-4 h-4 text-[#DF6951] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200"
+                    className="w-4 h-4 text-[#DF6951] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shrink-0"
                     aria-hidden="true"
                   />
                 </div>

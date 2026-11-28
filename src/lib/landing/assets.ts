@@ -66,7 +66,37 @@ export function resolveSubjectVectorKey(slug: string, index = 0): LandingVectorK
   if (SLUG_VECTOR_MAP[slug]) {
     return SLUG_VECTOR_MAP[slug];
   }
+
+  const s = slug.toLowerCase();
+  if (/bank|financ|econom|rbi|budget|monet|fiscal|tax|commerce/.test(s)) return 'bankingFinance';
+  if (/current|affair|news|event|award|sport/.test(s)) return 'conceptAnswered';
+  if (/computer|software|hardware|network|cyber|internet|database|os|ms_office/.test(s)) return 'onlineTest';
+  if (/english|verbal|grammar|vocab|comprehension|reading|idiom|synonym|antonym/.test(s)) return 'readingBook';
+  if (/data|graph|chart|stat|probab|percent|ratio|profit|interest|average|growth/.test(s)) return 'growthAnalytics';
+  if (/quant|math|number|arith|algebr|geometr|mensur|trigon|time|speed|work|pipe|boat/.test(s)) return 'mathematics';
+  if (/reason|logic|puzzle|analogy|syllog|coding|series|blood|direction|seating|non_verbal|analytical/.test(s)) return 'puzzleSolved';
+  if (/geograph|world|global|gk|knowledge|country|capital|environment|ecology/.test(s)) return 'aroundWorld';
+  if (/history|polity|constit|science|physics|chem|bio|stud|culture|heritage/.test(s)) return 'logicTarget';
+  if (/exam|prep|mock|pyq|test|revision|strategy|practice/.test(s)) return 'completedSteps';
+
   return ALL_LANDING_VECTOR_KEYS[index % ALL_LANDING_VECTOR_KEYS.length] ?? 'mathematics';
+}
+
+const SLUG_LOTTIE_MAP: Record<string, string> = {
+  '01_Reasoning_Ability': '/animations/subjects/reasoning-ability.json',
+  '02_Quantitative_Aptitude': '/animations/subjects/quantitative-aptitude.json',
+  '03_Mathematics': '/animations/subjects/mathematics.json',
+  '04_General_Studies': '/animations/subjects/general-studies.json',
+  '05_General_Knowledge': '/animations/subjects/general-knowledge.json',
+  '06_English_Language': '/animations/subjects/english-language.json',
+  '07_Computer_Awareness': '/animations/subjects/computer-awareness.json',
+  '08_Current_Affairs': '/animations/subjects/current-affairs.json',
+  '09_Banking_and_Financial_Awareness': '/animations/subjects/banking-finance.json',
+  '10_Exam_Specific_Preparation': '/animations/subjects/exam-preparation.json',
+};
+
+export function resolveSubjectLottieSrc(slug: string): string {
+  return SLUG_LOTTIE_MAP[slug] ?? '/animations/subjects/reasoning-ability.json';
 }
 
 export const CURATED_LANDING_SUBJECTS: LandingSubjectSpec[] = [
