@@ -56,7 +56,7 @@ export function SignInClient() {
       setErrorMessage(null);
       const supabase = createClient();
       const origin = typeof window !== 'undefined' ? window.location.origin : '';
-      const { error } = await supabase.auth.signInWithOAuth({
+      const { data, error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
           redirectTo: `${origin}/auth/callback?next=${encodeURIComponent(redirectPath)}`,
@@ -65,6 +65,8 @@ export function SignInClient() {
       if (error) {
         setErrorMessage(error.message);
         setIsGooglePending(false);
+      } else if (data?.url) {
+        window.location.assign(data.url);
       }
     } catch {
       setErrorMessage('Google authentication could not be initiated.');

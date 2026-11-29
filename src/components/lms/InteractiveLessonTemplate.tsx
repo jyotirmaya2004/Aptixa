@@ -80,12 +80,12 @@ export function InteractiveLessonTemplate({
   // Lock body scroll in fullscreen
   useEffect(() => {
     if (isFullscreen && !isStandaloneFullScreen) {
-      const original = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       return () => {
-        document.body.style.overflow = original;
+        document.body.style.overflow = '';
       };
     }
+    document.body.style.overflow = '';
   }, [isFullscreen, isStandaloneFullScreen]);
 
   // Extract learning objectives

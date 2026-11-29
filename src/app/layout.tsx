@@ -89,7 +89,7 @@ export default function RootLayout({
       lang="en"
       className={`${ebGaramond.variable} ${inter.variable} ${outfit.variable} ${plusJakarta.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F8F9FF] text-[#181E4B] selection:bg-[#181E4B] selection:text-white relative overflow-x-hidden">
+      <body className="min-h-full flex flex-col bg-[#F8F9FF] text-[#181E4B] selection:bg-[#181E4B] selection:text-white relative overflow-x-clip">
 
 
         {/* Global Persistent Header */}

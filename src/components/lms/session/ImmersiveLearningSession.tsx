@@ -133,13 +133,12 @@ export function ImmersiveLearningSession({
   }, [topicTitle, courseNode, activeLesson, scenarios]);
 
   useEffect(() => {
-    const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     document.body.classList.add('fullscreen-session-active');
     document.body.setAttribute('data-fullscreen-session', 'true');
 
     return () => {
-      document.body.style.overflow = originalOverflow;
+      document.body.style.overflow = '';
       document.body.classList.remove('fullscreen-session-active');
       document.body.removeAttribute('data-fullscreen-session');
     };

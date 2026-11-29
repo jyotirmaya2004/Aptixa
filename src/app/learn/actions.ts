@@ -22,6 +22,10 @@ import { getStatementConclusionQuestionEvaluation } from '@/lib/lms/statement-co
 import { getStatementAssumptionQuestionEvaluation } from '@/lib/lms/statement-assumption-data';
 import { getStatementArgumentQuestionEvaluation } from '@/lib/lms/statement-argument-data';
 import { getStatementInferenceQuestionEvaluation } from '@/lib/lms/statement-inference-data';
+import { getCauseEffectQuestionEvaluation } from '@/lib/lms/cause-effect-data';
+import { getAssertionReasonQuestionEvaluation } from '@/lib/lms/assertion-reason-data';
+import { getCourseOfActionQuestionEvaluation } from '@/lib/lms/course-of-action-data';
+import { getLogicalConsistencyQuestionEvaluation } from '@/lib/lms/logical-consistency-data';
 import { calculateSM2 } from '@/lib/lms/spaced-repetition';
 
 export interface ActionResponse<T = unknown> {
@@ -122,7 +126,11 @@ export async function evaluatePracticeAnswerAction(
         getStatementConclusionQuestionEvaluation(questionId, selectedOptionId) ||
         getStatementAssumptionQuestionEvaluation(questionId, selectedOptionId) ||
         getStatementArgumentQuestionEvaluation(questionId, selectedOptionId) ||
-        getStatementInferenceQuestionEvaluation(questionId, selectedOptionId);
+        getStatementInferenceQuestionEvaluation(questionId, selectedOptionId) ||
+        getCauseEffectQuestionEvaluation(questionId, selectedOptionId) ||
+        getAssertionReasonQuestionEvaluation(questionId, selectedOptionId) ||
+        getCourseOfActionQuestionEvaluation(questionId, selectedOptionId) ||
+        getLogicalConsistencyQuestionEvaluation(questionId, selectedOptionId);
       if (localEval) {
         return {
           success: true,
@@ -298,7 +306,11 @@ export async function evaluateTestBatchAction(
           getStatementConclusionQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
           getStatementAssumptionQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
           getStatementArgumentQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getStatementInferenceQuestionEvaluation(sub.questionId, sub.selectedOptionId || '');
+          getStatementInferenceQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
+          getCauseEffectQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
+          getAssertionReasonQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
+          getCourseOfActionQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
+          getLogicalConsistencyQuestionEvaluation(sub.questionId, sub.selectedOptionId || '');
         if (localEval) {
           results[sub.questionId] = {
             ...localEval,
