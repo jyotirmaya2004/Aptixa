@@ -27,6 +27,12 @@ export function DirectSessionClient(props: DirectSessionClientProps) {
     // Clean topic path (strip trailing /session if present)
     const cleanTopicPath = props.topicPath.replace(/\/session$/, '');
 
+    const branchSlug = cleanTopicPath.split('/')[0];
+    if (branchSlug && cleanTopicPath.includes('/')) {
+      router.push(`/learn/${branchSlug}`);
+      return;
+    }
+
     // If currently on a /session route, navigate back to the standard topic overview
     if (typeof window !== 'undefined' && window.location.pathname.endsWith('/session')) {
       router.push(`/learn/${cleanTopicPath}`);

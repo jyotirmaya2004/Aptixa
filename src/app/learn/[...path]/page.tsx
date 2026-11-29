@@ -33,8 +33,11 @@ interface PageProps {
 
 export default async function LearnPathPage({ params }: PageProps) {
   const { path: rawPathSegments } = await params;
-  const isDirectSession = rawPathSegments[rawPathSegments.length - 1] === 'session';
-  const pathSegments = isDirectSession ? rawPathSegments.slice(0, -1) : rawPathSegments;
+  const isSessionSuffix = rawPathSegments[rawPathSegments.length - 1] === 'session';
+  const pathSegments = isSessionSuffix ? rawPathSegments.slice(0, -1) : rawPathSegments;
+  const isDirectSession =
+    isSessionSuffix ||
+    pathSegments.length >= 3;
   const fullPath = pathSegments.join('/');
 
   // 1. Instant Static Taxonomy Resolution (Zero DB Round-Trips for Folder Structure)

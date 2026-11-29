@@ -196,20 +196,24 @@ export async function signInAction(data: SignInInput) {
   // Clear rate limit on successful authentication
   clearRateLimit(`login:${rateLimitKey}`);
 
-  // 4. Update last_active_at timestamp in profiles
+  // 4. Update last_active_at timestamp in profiles (non-blocking)
   if (userId) {
-    const admin = createAdminClient();
-    await admin
-      .from('profiles')
-      .update({ last_active_at: new Date().toISOString() })
-      .eq('id', userId);
+    try {
+      const admin = createAdminClient();
+      await admin
+        .from('profiles')
+        .update({ last_active_at: new Date().toISOString() })
+        .eq('id', userId);
 
-    // Record session metadata
-    await admin.from('user_sessions').insert({
-      user_id: userId,
-      user_agent: userAgent.substring(0, 255),
-      last_active_at: new Date().toISOString(),
-    });
+      // Record session metadata
+      await admin.from('user_sessions').insert({
+        user_id: userId,
+        user_agent: userAgent.substring(0, 255),
+        last_active_at: new Date().toISOString(),
+      });
+    } catch {
+      // Non-critical session telemetry failure should not block sign-in
+    }
   }
 
   // 5. Security Audit Log

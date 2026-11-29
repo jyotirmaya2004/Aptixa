@@ -18,6 +18,7 @@ import { ImmersiveLearningSession } from './session/ImmersiveLearningSession';
 import type { FallbackUnitContent } from './InteractiveLessonTemplate';
 import { sanitizeTitle } from '@/lib/lms/exam-taxonomy';
 import { resolveTagsForCourseNode, balanceQuestionsByTag } from '@/lib/question-bank/tags';
+import { ReasoningOrbitalHub } from './ReasoningOrbitalHub';
 
 interface SyllabusNavigatorProps {
   childNodes: CourseNode[];
@@ -182,20 +183,6 @@ export function SyllabusNavigator({
           )}
         </div>
 
-        {/* Clean Search Input - Zero Underline Borders, Zero Boxes */}
-        {!isLeafTopic && childNodes.length > 5 && (
-          <div className="relative max-w-xl pb-1">
-            <Search className="absolute left-0 top-2 w-4 h-4 text-[#A3A8B5] pointer-events-none" aria-hidden="true" />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={`Search items in ${cleanParentTitle}...`}
-              className="w-full pl-6 pr-4 py-1.5 text-sm font-sans bg-transparent text-[#171B3A] placeholder-[#858B9B] border-0 focus:outline-none transition-none"
-            />
-          </div>
-        )}
-
         {/* Curricular Items Listing — Zero Horizontal Lines, Zero Boxes */}
         {isLeafTopic ? (
           // Leaf Topic View: 5 Integrated Modes Direct Access (No 14-Step Clutter)
@@ -258,38 +245,10 @@ export function SyllabusNavigator({
                 ))}
               </div>
             ) : (
-              // Case 2: Subfolder Directory (Disciplines, Subjects, Chapters) — 3-Column Open Card Grid matching /learn
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12 items-start pt-2">
-                {filteredNodes.map((child, idx) => {
-                  const cleanChildTitle = sanitizeTitle(child.title);
-                  const vectorKey = resolveSubjectVectorKey(child.slug, idx);
-
-                  return (
-                    <Link
-                      key={child.id}
-                      href={`/learn/${child.path}`}
-                      className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] rounded-2xl"
-                    >
-                      <div className="aspect-[4/3] w-full">
-                        <VectorArtwork
-                          name={vectorKey}
-                          label={`${cleanChildTitle} educational illustration`}
-                        />
-                      </div>
-
-                      <div className="pt-3 flex items-center justify-center gap-2 text-center">
-                        <h3 className="text-[18px] font-semibold tracking-[-0.015em] text-[#0F172A] group-hover:text-[#1E3A8A] transition-colors">
-                          {cleanChildTitle}
-                        </h3>
-                        <ArrowRight
-                          className="w-4 h-4 text-[#DF6951] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shrink-0"
-                          aria-hidden="true"
-                        />
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
+              <ReasoningOrbitalHub
+                centerTitle={cleanParentTitle}
+                nodes={filteredNodes}
+              />
             )}
           </div>
         ) : (
