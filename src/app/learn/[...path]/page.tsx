@@ -169,6 +169,10 @@ export default async function LearnPathPage({ params }: PageProps) {
     childNodes = childNodes.filter((c) => c.node_type !== 'unit');
   }
 
+  const isLeafTopicNode =
+    childNodes.length > 0 && childNodes.every((c) => c.node_type === 'unit');
+  const shouldOpenDirectSession = isDirectSession || isLeafTopicNode;
+
   let isDeliveryUnitRoute = false;
   let activeUnitSlug = '';
   let fallbackDeliveryContent: { summary: string; sections: { heading: string; body: string }[] } | null = null;
@@ -202,7 +206,7 @@ export default async function LearnPathPage({ params }: PageProps) {
   let scenarios: import('@/lib/lms/types').ScenarioExample[] = [];
   let pyqs: import('@/components/lms/practice/PYQPracticePanel').PYQItem[] = [];
 
-  if (isDirectSession) {
+  if (shouldOpenDirectSession) {
     lessons = await getLessonsForNode(courseNode.id, fullPath);
     if (lessons.length > 0 && lessons[0]) {
       activeLesson = await getLessonWithFullContent(lessons[0].id);
@@ -310,8 +314,8 @@ export default async function LearnPathPage({ params }: PageProps) {
   const { prev: prevTopic, next: nextTopic } = getAdjacentTopics(fullPath);
   const cleanHeaderTitle = sanitizeTitle(courseNode.title);
 
-  // If visited via dedicated session route (/session)
-  if (isDirectSession) {
+  // If visited via dedicated session route (/session) or leaf topic
+  if (shouldOpenDirectSession) {
     return (
       <DirectSessionClient
         topicTitle={cleanHeaderTitle}
