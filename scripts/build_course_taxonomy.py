@@ -300,30 +300,3 @@ if __name__ == "__main__":
     with open(out_json, "w", encoding="utf-8") as f:
         json.dump({"branches": trees, "flat_nodes": flat_nodes}, f, indent=2)
     print(f"Wrote course taxonomy to {out_json}")
-
-    # Generate SQL seed file: supabase/migrations/005_seed_all_courses.sql
-    out_sql = "supabase/migrations/005_seed_all_courses.sql"
-    with open(out_sql, "w", encoding="utf-8") as f:
-        f.write("-- Aptixa Master Course Taxonomy Database Seed\n")
-        f.write("-- Complete Competitive Examination Learning System (10 Branches, Pure Serial Numbers)\n\n")
-        
-        # Write inserts in chunks of 100
-        batch_size = 100
-        for i in range(0, len(flat_nodes), batch_size):
-            batch = flat_nodes[i:i+batch_size]
-            f.write("INSERT INTO public.course_nodes (id, parent_id, course_branch, serial_number, slug, title, node_type, depth, path, description, display_order)\nVALUES\n")
-            values = []
-            for item in batch:
-                p_id = f"'{item['parent_id']}'" if item['parent_id'] else "NULL"
-                desc = item['description'].replace("'", "''")
-                title = item['title'].replace("'", "''")
-                val = f"  ('{item['id']}', {p_id}, '{item['course_branch']}', '{item['serial_number']}', '{item['slug']}', '{title}', '{item['node_type']}', {item['depth']}, '{item['path']}', '{desc}', {item['display_order']})"
-                values.append(val)
-            f.write(",\n".join(values))
-            f.write("\nON CONFLICT (path) DO UPDATE SET\n")
-            f.write("  title = EXCLUDED.title,\n")
-            f.write("  serial_number = EXCLUDED.serial_number,\n")
-            f.write("  description = EXCLUDED.description,\n")
-            f.write("  node_type = EXCLUDED.node_type;\n\n")
-            
-    print(f"Wrote PostgreSQL seed file to {out_sql}")

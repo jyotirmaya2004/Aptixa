@@ -4,12 +4,11 @@ import { ScenarioExample } from './types';
  * Standard competitive examination domains for real-world contextualization.
  */
 export const EXAMINATION_SCENARIO_DOMAINS = [
-  'Banking & Commercial Credit (SBI/IBPS)',
-  'Railway Transport Logistics (RRB NTPC)',
-  'Civil Administration & Public Policy (UPSC/OPSC)',
+  'Campus Recruitment & Tech Hiring (TCS/Infosys)',
+  'Enterprise Operations & Logistics',
+  'Risk & Vendor Compliance Audit (Accenture/Deloitte)',
   'Corporate Finance & Market Economics',
-  'Defense & Strategic Operations (CDS/NDA)',
-  'Information Technology & System Security',
+  'Software Systems & Throughput Engineering',
 ] as const;
 
 export type ScenarioDomain = typeof EXAMINATION_SCENARIO_DOMAINS[number];
@@ -34,10 +33,10 @@ export function getBenchmarkScenariosForPath(path: string): ScenarioExample[] {
         id: 'bench-train-1',
         course_node_id: null,
         lesson_id: null,
-        title: 'Rajdhani Express Signal & Platform Clearance',
-        domain: 'Railway Transport Logistics (RRB NTPC)',
+        title: 'Freight Corridor & Platform Clearance',
+        domain: 'Enterprise Operations & Logistics',
         narrative:
-          'A 240-meter long Rajdhani Express is traveling at 72 km/h on the Howrah-Puri mainline. Section controller Rajesh must calculate the exact time in seconds the train takes to clear a 360-meter platform at Bhubaneswar junction, and verify whether a track maintenance window of 35 seconds is safe.',
+          'A 240-meter long cargo express is traveling at 72 km/h on a dedicated corridor. Logistics coordinator Rajesh must calculate the exact time in seconds the train takes to clear a 360-meter loading bay, and verify whether a track maintenance window of 35 seconds is safe.',
         concept_applied: 'Platform Clearance Time & Unit Conversion (km/h to m/s)',
         worked_solution:
           'Step 1: Convert speed: 72 km/h * (5/18) = 20 m/s.\nStep 2: Total clearance distance = Length of train + Length of platform = 240m + 360m = 600m.\nStep 3: Time taken = Total distance / Speed = 600m / 20 m/s = 30 seconds.\nStep 4: Window margin = 35s - 30s = 5 seconds buffer.',
@@ -56,9 +55,9 @@ export function getBenchmarkScenariosForPath(path: string): ScenarioExample[] {
         course_node_id: null,
         lesson_id: null,
         title: 'Audit Discrepancy & Vendor Compliance',
-        domain: 'Banking & Commercial Credit (SBI/IBPS)',
+        domain: 'Risk & Vendor Compliance Audit (Accenture/Deloitte)',
         narrative:
-          'During an internal statutory audit of an SBI branch, the lead auditor establishes two preliminary statements: "All approved vendors are tax-compliant entities" and "Some tax-compliant entities are high-risk accounts". Risk analyst Ananya must determine whether it definitively follows that "Some approved vendors are high-risk accounts".',
+          'During an internal compliance audit at an enterprise consultancy, the lead auditor establishes two preliminary statements: "All approved vendors are tax-compliant entities" and "Some tax-compliant entities are high-risk accounts". Risk analyst Ananya must determine whether it definitively follows that "Some approved vendors are high-risk accounts".',
         concept_applied: 'Categorical Syllogism Fallacy of Undistributed Middle (A + I propositions)',
         worked_solution:
           'Step 1: Premise 1 is Universal Affirmative (A): All V are T.\nStep 2: Premise 2 is Particular Affirmative (I): Some T are H.\nStep 3: The middle term "tax-compliant entities" (T) is predicate in an A proposition (undistributed) and subject in an I proposition (undistributed).\nStep 4: Under classical Aristotelian & Venn analytical rules, no definite conclusion can be drawn between subject and predicate when the middle term is undistributed in both premises. Conclusion does NOT follow.',

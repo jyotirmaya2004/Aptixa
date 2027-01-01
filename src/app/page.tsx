@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { LandingPageClient } from '@/components/sections/LandingPageClient';
-import { Footer } from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
   title: 'Aptixa — Interactive Concept Learning & Exam Preparation',
@@ -56,7 +55,6 @@ export default function HomePage() {
       <main className="flex-1">
         <LandingPageClient />
       </main>
-      <Footer />
     </div>
   );
 }

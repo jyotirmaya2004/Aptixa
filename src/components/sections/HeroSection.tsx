@@ -50,7 +50,7 @@ export function HeroSection() {
             {/* Direct Action Row */}
             <div className="hero-fade pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
               <Link
-                href="/practice"
+                href="/placement/all"
                 className="inline-flex items-center justify-center gap-2 px-7 sm:px-8 py-3.5 sm:py-4 rounded-xl bg-[#F1A501] hover:bg-[#E09600] text-white font-sans text-sm sm:text-base font-semibold shadow-[0_8px_20px_rgba(241,165,1,0.22)] hover:shadow-[0_12px_26px_rgba(241,165,1,0.3)] hover:-translate-y-0.5 transition-all duration-200"
               >
                 <span>Start Practice</span>

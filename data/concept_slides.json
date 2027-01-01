@@ -1,0 +1,498 @@
+{
+  "topics": [
+    {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "slug": "analogy",
+      "title": "Analogy",
+      "exam_category": "Verbal & Logical Reasoning",
+      "description": "Master structural mapping, relationship types, and competitive exam analogies through visual concept slides.",
+      "is_published": true,
+      "created_at": "2026-11-30T00:00:00.000Z"
+    }
+  ],
+  "slides": [
+    {
+      "id": "00000000-0000-0000-0000-000000000101",
+      "topic_id": "00000000-0000-0000-0000-000000000001",
+      "position": 1,
+      "theme": "light",
+      "notes": "Title slide",
+      "visual_type": "title",
+      "content": {
+        "eyebrow": "Verbal & Logical Reasoning",
+        "title": "Analogy",
+        "subtitle": "Seeing the same structure in two different worlds."
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000102",
+      "topic_id": "00000000-0000-0000-0000-000000000001",
+      "position": 2,
+      "theme": "light",
+      "notes": "Core formula",
+      "visual_type": "formula",
+      "content": {
+        "heading": "What is an Analogy",
+        "a": "A",
+        "b": "B",
+        "c": "C",
+        "d": "D",
+        "relationLabel": "Same relationship",
+        "caption": "A relates to B in the exact way C relates to D."
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000103",
+      "topic_id": "00000000-0000-0000-0000-000000000001",
+      "position": 3,
+      "theme": "light",
+      "notes": "Source, Mapping & Target",
+      "visual_type": "mapping",
+      "content": {
+        "heading": "Source, Mapping & Target",
+        "sourceLabel": "Source",
+        "mappingLabel": "Mapping",
+        "targetLabel": "Target",
+        "pairs": [
+          {
+            "source": "Pump",
+            "mapping": "generates pressure",
+            "target": "Heart"
+          },
+          {
+            "source": "Pipes",
+            "mapping": "carry fluid",
+            "target": "Arteries"
+          },
+          {
+            "source": "Water",
+            "mapping": "circulates",
+            "target": "Blood"
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000104",
+      "topic_id": "00000000-0000-0000-0000-000000000001",
+      "position": 4,
+      "theme": "light",
+      "notes": "Analogy vs Simile vs Metaphor",
+      "visual_type": "compare",
+      "content": {
+        "heading": "Analogy vs Simile vs Metaphor",
+        "columns": [
+          {
+            "title": "Simile",
+            "lead": "Surface likeness",
+            "body": "Compares using like or as. Brave as a lion."
+          },
+          {
+            "title": "Metaphor",
+            "lead": "Direct identity",
+            "body": "States one thing is another. Time is a thief."
+          },
+          {
+            "title": "Analogy",
+            "lead": "Structural transfer",
+            "body": "Maps a system of relations to explain or reason."
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000105",
+      "topic_id": "00000000-0000-0000-0000-000000000001",
+      "position": 5,
+      "theme": "light",
+      "notes": "Gradient descent in fog",
+      "visual_type": "stepwise_example",
+      "content": {
+        "heading": "Gradient Descent as a Hill in Fog",
+        "steps": [
+          {
+            "left": "Hiker in thick fog",
+            "right": "Model with no global view"
+          },
+          {
+            "left": "Slope under your feet",
+            "right": "Local gradient of loss"
+          },
+          {
+            "left": "One step downhill",
+            "right": "Parameter update"
+          },
+          {
+            "left": "Step size",
+            "right": "Learning rate"
+          },
+          {
+            "left": "Valley floor",
+            "right": "Minimum loss"
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000106",
+      "topic_id": "00000000-0000-0000-0000-000000000001",
+      "position": 6,
+      "theme": "light",
+      "notes": "Exam analogy types overview",
+      "visual_type": "list_reveal",
+      "content": {
+        "heading": "Core Exam Analogy Types",
+        "items": [
+          {
+            "label": "Synonym",
+            "detail": "Abundant : Plentiful :: Brief : Concise"
+          },
+          {
+            "label": "Antonym",
+            "detail": "Expand : Contract :: Ascend : Descend"
+          },
+          {
+            "label": "Tool & User",
+            "detail": "Scalpel : Surgeon :: Chisel : Sculptor"
+          },
+          {
+            "label": "Part & Whole",
+            "detail": "Petal : Flower :: Chapter : Book"
+          },
+          {
+            "label": "Cause & Effect",
+            "detail": "Spark : Fire :: Virus : Infection"
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000107",
+      "topic_id": "00000000-0000-0000-0000-000000000001",
+      "position": 7,
+      "theme": "light",
+      "notes": "Synonym & Degree",
+      "visual_type": "compare",
+      "content": {
+        "heading": "Synonym vs Degree of Intensity",
+        "columns": [
+          {
+            "title": "Synonym",
+            "lead": "Same meaning",
+            "body": "Calm : Serene :: Lethargic : Sluggish."
+          },
+          {
+            "title": "Degree",
+            "lead": "Intensity jump",
+            "body": "Warm : Hot :: Breeze : Gale."
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000108",
+      "topic_id": "00000000-0000-0000-0000-000000000001",
+      "position": 8,
+      "theme": "light",
+      "notes": "Worker, Tool & Workplace",
+      "visual_type": "mapping",
+      "content": {
+        "heading": "Worker, Tool & Workplace",
+        "sourceLabel": "Worker",
+        "mappingLabel": "Uses",
+        "targetLabel": "Workplace",
+        "pairs": [
+          {
+            "source": "Chef",
+            "mapping": "Knife",
+            "target": "Kitchen"
+          },
+          {
+            "source": "Astronomer",
+            "mapping": "Telescope",
+            "target": "Observatory"
+          },
+          {
+            "source": "Judge",
+            "mapping": "Gavel",
+            "target": "Courtroom"
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000109",
+      "topic_id": "00000000-0000-0000-0000-000000000001",
+      "position": 9,
+      "theme": "light",
+      "notes": "Part-Whole & Member-Group",
+      "visual_type": "compare",
+      "content": {
+        "heading": "Part–Whole vs Member–Group",
+        "columns": [
+          {
+            "title": "Part : Whole",
+            "lead": "Structural piece",
+            "body": "Rung : Ladder :: Key : Keyboard."
+          },
+          {
+            "title": "Member : Group",
+            "lead": "Collective noun",
+            "body": "Wolf : Pack :: Ship : Fleet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000110",
+      "topic_id": "00000000-0000-0000-0000-000000000001",
+      "position": 10,
+      "theme": "light",
+      "notes": "Cause & Effect",
+      "visual_type": "formula",
+      "content": {
+        "heading": "Cause and Effect",
+        "a": "Drought",
+        "b": "Famine",
+        "c": "Friction",
+        "d": "Heat",
+        "relationLabel": "Produces",
+        "caption": "The first term directly triggers the second."
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000111",
+      "topic_id": "00000000-0000-0000-0000-000000000001",
+      "position": 11,
+      "theme": "light",
+      "notes": "Study & Specialist",
+      "visual_type": "list_reveal",
+      "content": {
+        "heading": "Study & Specialist",
+        "items": [
+          {
+            "label": "Ornithology",
+            "detail": "Study of Birds"
+          },
+          {
+            "label": "Entomology",
+            "detail": "Study of Insects"
+          },
+          {
+            "label": "Mycology",
+            "detail": "Study of Fungi"
+          },
+          {
+            "label": "Seismology",
+            "detail": "Study of Earthquakes"
+          },
+          {
+            "label": "Numismatics",
+            "detail": "Study of Coins"
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000112",
+      "topic_id": "00000000-0000-0000-0000-000000000001",
+      "position": 12,
+      "theme": "light",
+      "notes": "Number Analogy patterns",
+      "visual_type": "stepwise_example",
+      "content": {
+        "heading": "Number Analogy Patterns",
+        "steps": [
+          {
+            "left": "Square + 1",
+            "right": "5 : 26 :: 7 : 50"
+          },
+          {
+            "left": "Cube - n",
+            "right": "3 : 24 :: 4 : 60"
+          },
+          {
+            "left": "Digit sum",
+            "right": "24 : 6 :: 35 : 8"
+          },
+          {
+            "left": "Prime shift",
+            "right": "11 : 13 :: 17 : 19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000113",
+      "topic_id": "00000000-0000-0000-0000-000000000001",
+      "position": 13,
+      "theme": "light",
+      "notes": "Alphabet Analogy",
+      "visual_type": "formula",
+      "content": {
+        "heading": "Alphabet Shift Analogy",
+        "a": "ACE",
+        "b": "BDF",
+        "c": "GIK",
+        "d": "HJL",
+        "relationLabel": "+1 per letter",
+        "caption": "Each letter shifts forward by one position in the alphabet."
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000114",
+      "topic_id": "00000000-0000-0000-0000-000000000001",
+      "position": 14,
+      "theme": "light",
+      "notes": "3-step solving method",
+      "visual_type": "stepwise_example",
+      "content": {
+        "heading": "How to Solve Any Analogy",
+        "steps": [
+          {
+            "left": "Step 01 — Bridge",
+            "right": "Form a crisp sentence linking A to B"
+          },
+          {
+            "left": "Step 02 — Direction",
+            "right": "Check order: Part:Whole is not Whole:Part"
+          },
+          {
+            "left": "Step 03 — Narrow",
+            "right": "Eliminate options that break the exact bridge"
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000115",
+      "topic_id": "00000000-0000-0000-0000-000000000001",
+      "position": 15,
+      "theme": "light",
+      "notes": "Common exam traps",
+      "visual_type": "list_reveal",
+      "content": {
+        "heading": "Common Exam Traps",
+        "items": [
+          {
+            "label": "Reversed Order",
+            "detail": "A : B is Cause : Effect, option is Effect : Cause"
+          },
+          {
+            "label": "Part-of-Speech Mismatch",
+            "detail": "Noun : Adjective paired with Verb : Noun"
+          },
+          {
+            "label": "Surface Association",
+            "detail": "Words from the same theme without the same relation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000116",
+      "topic_id": "00000000-0000-0000-0000-000000000001",
+      "position": 16,
+      "theme": "light",
+      "notes": "Quick check 1",
+      "visual_type": "quiz",
+      "content": {
+        "heading": "Quick Check 01",
+        "question": "Thermometer : Temperature :: Hygrometer : ?",
+        "options": [
+          "Pressure",
+          "Humidity",
+          "Altitude",
+          "Wind Speed"
+        ],
+        "correctIndex": 1,
+        "explanation": "A thermometer measures temperature; a hygrometer measures humidity."
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000117",
+      "topic_id": "00000000-0000-0000-0000-000000000001",
+      "position": 17,
+      "theme": "light",
+      "notes": "Quick check 2",
+      "visual_type": "quiz",
+      "content": {
+        "heading": "Quick Check 02",
+        "question": "8 : 65 :: 11 : ?",
+        "options": [
+          "120",
+          "122",
+          "132",
+          "110"
+        ],
+        "correctIndex": 1,
+        "explanation": "Pattern is n² + 1: 8² + 1 = 65, so 11² + 1 = 122."
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000118",
+      "topic_id": "00000000-0000-0000-0000-000000000001",
+      "position": 18,
+      "theme": "light",
+      "notes": "Quick check 3",
+      "visual_type": "quiz",
+      "content": {
+        "heading": "Quick Check 03",
+        "question": "Odometer : Distance :: Anemometer : ?",
+        "options": [
+          "Current",
+          "Wind Speed",
+          "Rainfall",
+          "Depth"
+        ],
+        "correctIndex": 1,
+        "explanation": "An odometer measures distance; an anemometer measures wind speed."
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000119",
+      "topic_id": "00000000-0000-0000-0000-000000000001",
+      "position": 19,
+      "theme": "light",
+      "notes": "Quick check 4",
+      "visual_type": "quiz",
+      "content": {
+        "heading": "Quick Check 04",
+        "question": "Breeze : Cyclone :: Drizzle : ?",
+        "options": [
+          "Cloud",
+          "Downpour",
+          "Mist",
+          "Snow"
+        ],
+        "correctIndex": 1,
+        "explanation": "Degree of intensity: a cyclone is an extreme breeze; a downpour is an extreme drizzle."
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000120",
+      "topic_id": "00000000-0000-0000-0000-000000000001",
+      "position": 20,
+      "theme": "light",
+      "notes": "Qualities of a Good Analogy",
+      "visual_type": "takeaway",
+      "content": {
+        "heading": "Qualities of a Good Analogy",
+        "items": [
+          {
+            "word": "Structural",
+            "line": "Aligns relationships, not surface appearances."
+          },
+          {
+            "word": "Clear",
+            "line": "Uses a familiar source to illuminate an unfamiliar target."
+          },
+          {
+            "word": "Bounded",
+            "line": "Knows where the comparison stops."
+          }
+        ]
+      }
+    }
+  ]
+}

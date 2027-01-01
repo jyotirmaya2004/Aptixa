@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Previous Year Questions (PYQ) Archive — Aptixa',
   description:
-    'Browse, filter by topic tags, and practice verified Previous Year Questions from UPSC, SSC CGL, RRB NTPC, IBPS PO, and State PSC examinations.',
+    'Browse, filter by topic tags, and practice verified Previous Year Questions from TCS NQT, Infosys, Accenture, Wipro, Capgemini, AMCAT, and CoCubes placement drives.',
 };
 
 interface PyqPageProps {

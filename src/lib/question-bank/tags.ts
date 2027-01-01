@@ -1,4 +1,4 @@
-import type { SupabaseClient } from '@supabase/supabase-js';
+import { randomUUID } from 'node:crypto';
 import type { TagType } from '@/types/question';
 
 /**
@@ -654,15 +654,12 @@ export function balanceQuestionsByTag<
 }
 
 /**
- * Upserts tags into `public.question_tags` and synchronizes `public.question_tag_mapping`
- * for a single question.
+ * Normalizes and upserts tags into a JSON tag catalog array for a single question.
  */
-export async function syncTagsForQuestion(
-  supabase: SupabaseClient,
-  questionId: string,
-  rawTagNames: string[],
-  options?: { replaceExisting?: boolean }
-): Promise<Array<{ id: string; name: string; slug: string; tag_type: TagType }>> {
+export function syncTagsForQuestion(
+  tagCatalog: Array<{ id: string; name: string; slug: string; tag_type?: TagType; question_count?: number }>,
+  rawTagNames: string[]
+): Array<{ id: string; name: string; slug: string; tag_type: TagType }> {
   const uniqueBySlug = new Map<string, { name: string; slug: string; tag_type: TagType }>();
 
   for (const raw of rawTagNames) {
@@ -677,39 +674,30 @@ export async function syncTagsForQuestion(
     }
   }
 
-  if (options?.replaceExisting) {
-    await supabase.from('question_tag_mapping').delete().eq('question_id', questionId);
-  }
-
   if (uniqueBySlug.size === 0) {
     return [];
   }
 
-  const tagPayloads = Array.from(uniqueBySlug.values());
-  const slugs = tagPayloads.map((t) => t.slug);
-
-  // Upsert tags by unique slug
-  await supabase
-    .from('question_tags')
-    .upsert(tagPayloads, { onConflict: 'slug', ignoreDuplicates: true });
-
-  const { data: tagRows, error: tagFetchErr } = await supabase
-    .from('question_tags')
-    .select('id, name, slug, tag_type')
-    .in('slug', slugs);
-
-  if (tagFetchErr || !tagRows || tagRows.length === 0) {
-    return [];
+  const resolved: Array<{ id: string; name: string; slug: string; tag_type: TagType }> = [];
+  for (const payload of uniqueBySlug.values()) {
+    let existing = tagCatalog.find((t) => t.slug === payload.slug);
+    if (!existing) {
+      existing = {
+        id: randomUUID(),
+        name: payload.name,
+        slug: payload.slug,
+        tag_type: payload.tag_type,
+        question_count: 0,
+      };
+      tagCatalog.push(existing);
+    }
+    resolved.push({
+      id: existing.id,
+      name: existing.name,
+      slug: existing.slug,
+      tag_type: (existing.tag_type as TagType) || payload.tag_type,
+    });
   }
 
-  const mappings = tagRows.map((t) => ({
-    question_id: questionId,
-    tag_id: t.id,
-  }));
-
-  await supabase
-    .from('question_tag_mapping')
-    .upsert(mappings, { onConflict: 'question_id,tag_id', ignoreDuplicates: true });
-
-  return tagRows as Array<{ id: string; name: string; slug: string; tag_type: TagType }>;
+  return resolved;
 }

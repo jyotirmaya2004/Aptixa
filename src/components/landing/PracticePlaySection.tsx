@@ -142,7 +142,7 @@ export function PracticePlaySection() {
 
               <div className="pt-1 flex justify-end">
                 <Link
-                  href="/practice"
+                  href="/placement/all"
                   className="inline-flex items-center gap-2 text-[14px] font-medium text-[#1E3A8A] hover:text-[#DF6951] transition-colors"
                 >
                   <span>Open Practice Studio</span>

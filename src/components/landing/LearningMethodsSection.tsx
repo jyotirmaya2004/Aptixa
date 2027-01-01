@@ -47,7 +47,7 @@ const FLOW_STAGES: FlowStage[] = [
     title: 'Adaptive Practice Studio',
     subtitle: 'Targeted MCQ sessions with instant 6-part solution breakdowns.',
     vectorKey: 'onlineTest',
-    href: '/practice',
+    href: '/placement/all',
     cta: 'Start practicing',
   },
   {

@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { getMasterBranches } from '@/lib/courses/taxonomy';
 import { getUserWeakTopics } from '@/lib/lms/service';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
+import { DEFAULT_LOCAL_USER_ID } from '@/lib/lms/user-progress';
 import { LearningLayout } from '@/components/lms/LearningLayout';
 import { BranchHeatmap, BranchMasteryData } from '@/components/lms/progress/BranchHeatmap';
 import { WeakTopicRadar } from '@/components/lms/progress/WeakTopicRadar';
@@ -15,14 +15,9 @@ export const metadata: Metadata = {
 };
 
 export default async function LearnProgressPage() {
-  const supabase = await createServerSupabaseClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
   const [rawBranches, weakTopics] = await Promise.all([
     Promise.resolve(getMasterBranches()),
-    getUserWeakTopics(user?.id),
+    getUserWeakTopics(DEFAULT_LOCAL_USER_ID),
   ]);
 
   const treeNodes: TreeNodeItem[] = rawBranches.map((b) => ({

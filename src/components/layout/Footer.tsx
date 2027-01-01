@@ -97,7 +97,7 @@ export function Footer() {
             </h4>
             <ul className="space-y-3 text-sm font-sans text-slate-400">
               <li>
-                <Link href="/practice" className="hover:text-white transition-colors">
+                <Link href="/placement/all" className="hover:text-white transition-colors">
                   Practice Studio
                 </Link>
               </li>
@@ -141,8 +141,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/current-affairs" className="hover:text-white transition-colors">
-                  Daily Current Affairs
+                <Link href="/placement" className="hover:text-white transition-colors">
+                  Company Placement Prep
                 </Link>
               </li>
             </ul>

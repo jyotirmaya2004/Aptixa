@@ -35,10 +35,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     },
     {
-      url: `${baseUrl}/current-affairs`,
-      lastModified: new Date('2026-10-13'),
-      changeFrequency: 'daily',
-      priority: 0.8,
+      url: `${baseUrl}/placement`,
+      lastModified: new Date('2027-01-01'),
+      changeFrequency: 'weekly',
+      priority: 0.85,
     },
   ];
 }

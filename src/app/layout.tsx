@@ -89,6 +89,14 @@ export default function RootLayout({
       lang="en"
       className={`${ebGaramond.variable} ${inter.variable} ${outfit.variable} ${plusJakarta.variable} h-full antialiased`}
     >
+      <head>
+        <link
+          rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+          crossOrigin="anonymous"
+          referrerPolicy="no-referrer"
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-[#F8F9FF] text-[#181E4B] selection:bg-[#181E4B] selection:text-white relative overflow-x-clip">
 
 

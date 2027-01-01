@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 
 const EXAM_STEPS = [
   { key: 'concept', label: 'Concept', vector: 'conceptAnswered' as const, href: '/learn' },
-  { key: 'practice', label: 'Practice', vector: 'onlineTest' as const, href: '/practice' },
+  { key: 'practice', label: 'Practice', vector: 'onlineTest' as const, href: '/placement/all' },
   { key: 'pyqs', label: 'PYQs', vector: 'puzzleSolved' as const, href: '/pyq' },
   { key: 'mock', label: 'Mock Test', vector: 'logicTarget' as const, href: '/quiz/quantitative' },
   { key: 'review', label: 'Review', vector: 'growthAnalytics' as const, href: '/learn/progress' },

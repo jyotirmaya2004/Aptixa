@@ -1,0 +1,187 @@
+{
+  "courses": [
+    {
+      "id": "b04d4d56-6cbc-5b6d-a631-b2981c26ad86",
+      "title": "Reasoning Ability",
+      "slug": "01_Reasoning_Ability",
+      "serial_number": "01",
+      "description": "Verbal, logical, analytical, critical, deductive, inductive and quantitative reasoning.",
+      "category": "Reasoning & Logic",
+      "icon_name": null,
+      "display_order": 1,
+      "is_published": true,
+      "created_at": "2027-01-01T14:06:16.592Z",
+      "updated_at": "2027-01-01T14:06:16.592Z"
+    },
+    {
+      "id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "title": "Quantitative Aptitude",
+      "slug": "02_Quantitative_Aptitude",
+      "serial_number": "02",
+      "description": "Arithmetic, speed calculation, algebra, geometry, mensuration and data interpretation.",
+      "category": "Aptitude & Calculation",
+      "icon_name": null,
+      "display_order": 2,
+      "is_published": true,
+      "created_at": "2027-01-01T14:06:16.592Z",
+      "updated_at": "2027-01-01T14:06:16.592Z"
+    },
+    {
+      "id": "661c86b3-9140-5595-bd92-db2f97b4d1a6",
+      "title": "Mathematics",
+      "slug": "03_Mathematics",
+      "serial_number": "03",
+      "description": "Foundations, linear algebra, calculus, coordinate geometry, discrete math and analysis.",
+      "category": "Advanced Mathematics",
+      "icon_name": null,
+      "display_order": 3,
+      "is_published": true,
+      "created_at": "2027-01-01T14:06:16.592Z",
+      "updated_at": "2027-01-01T14:06:16.592Z"
+    },
+    {
+      "id": "58499995-d8db-5a18-bfca-a04f4767624c",
+      "title": "General Studies",
+      "slug": "04_General_Studies",
+      "serial_number": "04",
+      "description": "UPSC-oriented foundation: Indian history, polity, geography, economy, science & technology.",
+      "category": "Core General Studies",
+      "icon_name": null,
+      "display_order": 4,
+      "is_published": true,
+      "created_at": "2027-01-01T14:06:16.592Z",
+      "updated_at": "2027-01-01T14:06:16.592Z"
+    },
+    {
+      "id": "f3743383-9704-57df-aa6d-83a728e072ef",
+      "title": "General Knowledge",
+      "slug": "05_General_Knowledge",
+      "serial_number": "05",
+      "description": "Indian GK, Odisha State GK (history, polity, geography, literature), world GK and awards.",
+      "category": "General Knowledge",
+      "icon_name": null,
+      "display_order": 5,
+      "is_published": true,
+      "created_at": "2027-01-01T14:06:16.592Z",
+      "updated_at": "2027-01-01T14:06:16.592Z"
+    },
+    {
+      "id": "67cb5a67-a912-5d43-81db-f9b780e38e8b",
+      "title": "English Language",
+      "slug": "06_English_Language",
+      "serial_number": "06",
+      "description": "Grammar, vocabulary, reading comprehension, sentence correction and verbal ability.",
+      "category": "Language & Verbal",
+      "icon_name": null,
+      "display_order": 6,
+      "is_published": true,
+      "created_at": "2027-01-01T14:06:16.592Z",
+      "updated_at": "2027-01-01T14:06:16.592Z"
+    },
+    {
+      "id": "1f50bff9-1bd0-5390-b2bc-f7c8ab86a59e",
+      "title": "Computer Awareness",
+      "slug": "07_Computer_Awareness",
+      "serial_number": "07",
+      "description": "Hardware, operating systems, networking, DBMS, cybersecurity, digital literacy and AI basics.",
+      "category": "Information Technology",
+      "icon_name": null,
+      "display_order": 7,
+      "is_published": true,
+      "created_at": "2027-01-01T14:06:16.592Z",
+      "updated_at": "2027-01-01T14:06:16.592Z"
+    },
+    {
+      "id": "cec5c63c-1917-5d01-8675-92ec35a33b3e",
+      "title": "Current Affairs",
+      "slug": "08_Current_Affairs",
+      "serial_number": "08",
+      "description": "Daily dispatches, monthly digests, national schemes, summits, economic surveys and state updates.",
+      "category": "Current Affairs",
+      "icon_name": null,
+      "display_order": 8,
+      "is_published": true,
+      "created_at": "2027-01-01T14:06:16.592Z",
+      "updated_at": "2027-01-01T14:06:16.592Z"
+    },
+    {
+      "id": "a9a2e75e-54f8-53e8-98dc-e6bbd141a9b8",
+      "title": "Banking & Financial Awareness",
+      "slug": "09_Banking_and_Financial_Awareness",
+      "serial_number": "09",
+      "description": "RBI guidelines, monetary policy, financial markets, digital banking, Basel norms and insurance.",
+      "category": "Banking & Finance",
+      "icon_name": null,
+      "display_order": 9,
+      "is_published": true,
+      "created_at": "2027-01-01T14:06:16.592Z",
+      "updated_at": "2027-01-01T14:06:16.592Z"
+    }
+  ],
+  "lessons": [],
+  "examSyllabusMappings": [],
+  "memoryMaps": [],
+  "scenarioExamples": [],
+  "flashcardDecks": [
+    {
+      "id": "deck-quant-formulas",
+      "course_node_id": null,
+      "lesson_id": null,
+      "title": "High-Frequency Quantitative Aptitude Formulas",
+      "description": "Essential equations for Time & Work, Speed Distance, Compound Interest, and Alligations.",
+      "category": "Quantitative Aptitude",
+      "card_count": 14,
+      "display_order": 1,
+      "is_published": true,
+      "cards": [
+        {
+          "id": "card-q1",
+          "deck_id": "deck-quant-formulas",
+          "front_text": "What is the formula for the difference between CI and SI for 2 years at rate R%?",
+          "front_latex": "CI - SI",
+          "back_text": "Difference = P * (R / 100)^2",
+          "back_latex": "P \\cdot \\left(\\frac{R}{100}\\right)^2",
+          "hint": "Applies strictly when compounding annually for t = 2 years.",
+          "trick": "Remember \"P-R-square over ten-thousand\".",
+          "display_order": 1
+        },
+        {
+          "id": "card-q2",
+          "deck_id": "deck-quant-formulas",
+          "front_text": "What is the relative speed of two trains moving in opposite directions at speeds S1 and S2?",
+          "front_latex": "S_{rel}",
+          "back_text": "Relative Speed = S1 + S2",
+          "back_latex": "S_1 + S_2",
+          "hint": "Sum velocities when approaching each other.",
+          "trick": "Opposite speeds add up; same direction speeds subtract.",
+          "display_order": 2
+        }
+      ]
+    },
+    {
+      "id": "deck-reasoning-syllogisms",
+      "course_node_id": null,
+      "lesson_id": null,
+      "title": "Syllogistic Deduction & Venn Axioms",
+      "description": "Formal logic rules, complementary pairs (Either-Or cases), and standard categorical statements.",
+      "category": "Reasoning & Logic",
+      "card_count": 10,
+      "display_order": 2,
+      "is_published": true,
+      "cards": [
+        {
+          "id": "card-r1",
+          "deck_id": "deck-reasoning-syllogisms",
+          "front_text": "What conditions are required for an \"Either-Or\" complementary pair?",
+          "front_latex": null,
+          "back_text": "1. Both individual conclusions are false.\n2. Same subject and predicate.\n3. Complementary pair: (Some + No) or (All + Some Not).",
+          "back_latex": null,
+          "hint": "All + No is NEVER an Either-Or pair.",
+          "trick": "Rule of SOS: Some-No or All-SomeNot only.",
+          "display_order": 1
+        }
+      ]
+    }
+  ],
+  "examTopicWeightages": []
+}

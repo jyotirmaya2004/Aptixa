@@ -1,8 +1,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import dns from 'node:dns';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { getQuestions as getQuestionBankQuestions } from '@/lib/question-bank/service';
 import { balanceQuestionsByTag, normalizeTagSlug } from '@/lib/question-bank/tags';
+import { getPlacementQuizQuestions } from '@/lib/placement/service';
 import {
   CategorySchema,
   BookSchema,
@@ -304,61 +305,35 @@ export function resolveCleanSlug(input: string): string {
   return s.replace(/_/g, '-');
 }
 
-function hasSupabaseConnection(): boolean {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
-  const key =
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.SUPABASE_SECRET_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  return Boolean(
-    url &&
-    key &&
-    !url.includes('placeholder-project') &&
-    key !== 'placeholder-anon-key'
-  );
-}
-
 /**
- * Directly queries questions from the live Supabase PostgreSQL database.
+ * Queries questions from the local JSON question bank (`data/question_bank.json`).
  * Supports topic/subject queries as well as equal-tag-basis and PYQ filtering.
  */
-export async function getExamSessionQuestionsFromDb(
+export async function getExamSessionQuestionsFromJsonBank(
   categoryOrChapter: string,
   limit = 25,
   difficultyFilter?: string,
   options?: { tags?: string[]; pyqOnly?: boolean }
 ): Promise<Question[]> {
-  if (!hasSupabaseConnection()) return [];
-
   try {
-    const supabase = createAdminClient();
     const cleanKey = resolveCleanSlug(categoryOrChapter);
     const requestedTags = Array.from(
       new Set((options?.tags || []).map((t) => normalizeTagSlug(t)).filter(Boolean))
     );
 
-    let tagMatchedIds: string[] | null = null;
-    if (requestedTags.length > 0) {
-      const { data: tagRows } = await supabase
-        .from('question_tags')
-        .select('id')
-        .in('slug', requestedTags);
+    const { questions: bankQuestions } = await getQuestionBankQuestions({
+      status: 'published',
+      is_pyq: options?.pyqOnly || cleanKey === 'pyq' ? true : undefined,
+      tags: requestedTags.length > 0 ? requestedTags : undefined,
+      difficulty:
+        difficultyFilter && difficultyFilter.toLowerCase() !== 'all'
+          ? (difficultyFilter.toLowerCase() as 'easy' | 'medium' | 'hard')
+          : undefined,
+      limit: Math.min(Math.max(limit * 4, 80), 300),
+    });
 
-      const tagIds = (tagRows || []).map((t) => t.id);
-      if (tagIds.length === 0) {
-        return [];
-      }
-
-      const { data: mapRows } = await supabase
-        .from('question_tag_mapping')
-        .select('question_id')
-        .in('tag_id', tagIds)
-        .limit(500);
-
-      tagMatchedIds = Array.from(new Set((mapRows || []).map((m) => m.question_id)));
-      if (tagMatchedIds.length === 0) {
-        return [];
-      }
+    if (!bankQuestions || bankQuestions.length === 0) {
+      return [];
     }
 
     const subjectMap: Record<string, string> = {
@@ -375,104 +350,46 @@ export async function getExamSessionQuestionsFromDb(
       technical: 'technical',
       'cs-tech': 'technical',
     };
-
     const targetSubject = subjectMap[cleanKey];
-    let query = supabase
-      .from('questions')
-      .select(`
-        id,
-        question_text,
-        difficulty,
-        is_pyq,
-        topic_id,
-        topics!inner (
-          id,
-          name,
-          subjects!inner (
-            id,
-            name,
-            slug
-          )
-        ),
-        question_options (id, option_text, option_order),
-        question_answers (correct_option_id),
-        question_explanations (explanation, solution),
-        question_tag_mapping (
-          question_tags (id, name, slug)
-        )
-      `)
-      .eq('status', 'published');
 
-    if (options?.pyqOnly || cleanKey === 'pyq') {
-      query = query.eq('is_pyq', true);
-    }
-
-    if (tagMatchedIds) {
-      query = query.in('id', tagMatchedIds.slice(0, 400));
-    } else if (targetSubject) {
-      query = query.eq('topics.subjects.slug', targetSubject);
-    } else if (cleanKey === 'mixed' || cleanKey === 'all' || cleanKey === 'tag-practice' || cleanKey === 'pyq') {
-      // Query questions across entire database (optionally filtered by tags or pyq)
-    } else {
+    const filtered = bankQuestions.filter((q) => {
+      if (requestedTags.length > 0 || cleanKey === 'mixed' || cleanKey === 'all' || cleanKey === 'tag-practice' || cleanKey === 'pyq') {
+        return true;
+      }
+      if (targetSubject) {
+        return q.subject?.slug?.includes(targetSubject);
+      }
       const topicNames = SLUG_TO_TOPIC_NAMES[cleanKey];
       if (topicNames && topicNames.length > 0) {
-        query = query.in('topics.name', topicNames);
-      } else {
-        const words = cleanKey.replace(/-/g, ' ').split(/\s+/).filter((w) => w.length > 2);
-        if (words.length > 0) {
-          query = query.ilike('topics.name', `%${words[0]}%`);
-        }
+        return q.topic?.name ? topicNames.includes(q.topic.name) : false;
       }
-    }
-
-    if (difficultyFilter && difficultyFilter.toLowerCase() !== 'all') {
-      query = query.eq('difficulty', difficultyFilter.toLowerCase());
-    }
-
-    // Fetch a pool to enable equal-tag balancing and randomized shuffling
-    const fetchLimit = Math.min(Math.max(limit * 4, 80), 300);
-    const { data: rows, error } = await query.limit(fetchLimit);
-
-    if (error || !rows || rows.length === 0) {
-      return [];
-    }
+      const words = cleanKey.replace(/-/g, ' ').split(/\s+/).filter((w) => w.length > 2);
+      if (words.length > 0 && q.topic?.name) {
+        return q.topic.name.toLowerCase().includes(words[0]!);
+      }
+      return true;
+    });
 
     type TransformedWithTags = Question & { tags?: Array<{ slug: string }> };
-
-    const transformed: TransformedWithTags[] = (rows as unknown as Array<Record<string, unknown>>).map((q) => {
-      const rawOptions = (q['question_options'] as Array<{ id: string; option_text: string; option_order: number }>) || [];
-      const sortedOptions = [...rawOptions].sort((a, b) => a.option_order - b.option_order);
-      const rawAnswers = (q['question_answers'] as Array<{ correct_option_id: string }>) || [];
-      const correctId = rawAnswers[0]?.correct_option_id;
+    const transformed: TransformedWithTags[] = filtered.map((q) => {
+      const sortedOptions = [...(q.options || [])].sort((a, b) => a.option_order - b.option_order);
+      const correctId = q.correct_answers?.[0];
       let correctIdx = sortedOptions.findIndex((o) => o.id === correctId);
       if (correctIdx < 0) correctIdx = 0;
-
-      const expRaw = q['question_explanations'];
-      const expObj = (Array.isArray(expRaw) ? expRaw[0] : expRaw) as { explanation?: string; solution?: string } | null;
-
-      const topicObj = q['topics'] as { name: string; subjects?: { name: string; slug: string } } | null;
-      const categoryName = topicObj?.subjects?.name || 'Quantitative Aptitude';
-      const topicName = topicObj?.name || 'General Aptitude';
-
-      const diffRaw = (q['difficulty'] as string) || 'Medium';
+      const diffRaw = q.difficulty || 'medium';
       const difficulty = (diffRaw.charAt(0).toUpperCase() + diffRaw.slice(1).toLowerCase()) as 'Easy' | 'Medium' | 'Hard';
 
-      const rawTagMappings = (q['question_tag_mapping'] as Array<{ question_tags?: { slug: string } | null }>) || [];
-      const qTags = rawTagMappings
-        .map((m) => m.question_tags)
-        .filter((t): t is { slug: string } => Boolean(t));
-
       return {
-        id: q['id'] as string,
-        category: categoryName,
-        topic: topicName,
+        id: q.id,
+        category: q.subject?.name || 'Quantitative Aptitude',
+        topic: q.topic?.name || 'General Aptitude',
         difficulty: ['Easy', 'Medium', 'Hard'].includes(difficulty) ? difficulty : 'Medium',
-        question: q['question_text'] as string,
+        question: q.question_text,
         options: sortedOptions.length > 0 ? sortedOptions.map((o) => o.option_text) : ['Option 1', 'Option 2'],
         correctOption: correctIdx,
-        explanation: expObj?.explanation || expObj?.solution || undefined,
-        source: topicName,
-        tags: qTags,
+        explanation: q.explanation?.explanation || q.explanation?.solution || undefined,
+        source: q.topic?.name || 'Aptixa Question Bank',
+        tags: (q.tags || []).map((t) => ({ slug: t.slug })),
       };
     });
 
@@ -494,7 +411,7 @@ export async function getExamSessionQuestionsFromDb(
 
 /**
  * Aggregate and randomly select questions for an exam or practice session.
- * Prioritizes live Supabase PostgreSQL database, with seamless local file fallback.
+ * Reads from the local JSON question bank and static JSON chapter files.
  */
 export async function getExamSessionQuestions(
   categoryOrChapter: string,
@@ -502,28 +419,40 @@ export async function getExamSessionQuestions(
   difficultyFilter?: string,
   options?: { tags?: string[]; pyqOnly?: boolean }
 ): Promise<Question[]> {
-  // 1. Fetch from live Supabase PostgreSQL database
+  const normalized = normalizeDataPath(categoryOrChapter);
+  const cleanSlug = resolveCleanSlug(normalized);
+
+  // 0. Placement company/track quiz sessions (e.g. "placement", "placement-accenture", "placement/tcs")
+  if (cleanSlug === 'placement' || cleanSlug.startsWith('placement-') || cleanSlug.startsWith('placement/')) {
+    const companySlug =
+      cleanSlug === 'placement'
+        ? 'all'
+        : cleanSlug.replace(/^placement[-/]/, '');
+    const placementQs = await getPlacementQuizQuestions(companySlug, limit);
+    if (placementQs.length > 0) {
+      return placementQs;
+    }
+  }
+
   try {
-    const dbQuestions = await getExamSessionQuestionsFromDb(
+    const bankQuestions = await getExamSessionQuestionsFromJsonBank(
       categoryOrChapter,
       limit,
       difficultyFilter,
       options
     );
-    if (dbQuestions && dbQuestions.length > 0) {
+    if (bankQuestions && bankQuestions.length > 0) {
       if (options?.tags && options.tags.length > 1) {
-        return dbQuestions.slice(0, limit);
+        return bankQuestions.slice(0, limit);
       }
-      const shuffled = shuffleArray(dbQuestions);
+      const shuffled = shuffleArray(bankQuestions);
       return shuffled.slice(0, limit);
     }
   } catch {
-    // Fall through to local fallback
+    // Fall through to static chapter JSON
   }
 
-  // 2. Resilient fallback to local static JSON if offline or DB query returns empty
-  const normalized = normalizeDataPath(categoryOrChapter);
-  const cleanSlug = resolveCleanSlug(normalized);
+  // 2. Resilient fallback to local static JSON
   let questions: Question[] = [];
 
   const localFile = SLUG_TO_LOCAL_FILE[cleanSlug] || (normalized.endsWith('.json') ? normalized : undefined);

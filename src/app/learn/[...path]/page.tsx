@@ -1,5 +1,8 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { getPublishedTopicBySlug } from '@/lib/concept-slides/service';
+import ConceptSlideViewer from '@/components/concept-slides/ConceptSlideViewer';
 import {
   getLessonsForNode,
   getLessonWithFullContent,
@@ -31,8 +34,52 @@ interface PageProps {
   }>;
 }
 
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { path: rawPathSegments } = await params;
+  if (rawPathSegments.length === 1 && rawPathSegments[0]) {
+    const deck = await getPublishedTopicBySlug(rawPathSegments[0]);
+    if (deck) {
+      return {
+        title: `${deck.topic.title} — Concept Slides | Aptixa`,
+        description: deck.topic.description,
+        openGraph: {
+          title: `${deck.topic.title} — Concept Slides | Aptixa`,
+          description: deck.topic.description,
+          type: 'article',
+        },
+      };
+    }
+  }
+  return {
+    title: 'Learn | Aptixa',
+  };
+}
+
 export default async function LearnPathPage({ params }: PageProps) {
   const { path: rawPathSegments } = await params;
+
+  if (rawPathSegments.length === 1 && rawPathSegments[0]) {
+    const deck = await getPublishedTopicBySlug(rawPathSegments[0]);
+    if (deck) {
+      const jsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'LearningResource',
+        name: deck.topic.title,
+        description: deck.topic.description,
+        educationalLevel: deck.topic.exam_category,
+        learningResourceType: 'Presentation',
+      };
+      return (
+        <>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          />
+          <ConceptSlideViewer topic={deck.topic} slides={deck.slides} backHref="/learn" />
+        </>
+      );
+    }
+  }
   const isSessionSuffix = rawPathSegments[rawPathSegments.length - 1] === 'session';
   const pathSegments = isSessionSuffix ? rawPathSegments.slice(0, -1) : rawPathSegments;
   const isDirectSession =

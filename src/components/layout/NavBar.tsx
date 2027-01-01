@@ -5,13 +5,11 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { Menu, X, User } from 'lucide-react';
-import { createClient } from '@/lib/supabase/client';
+import { Menu, X } from 'lucide-react';
 
 export function NavBar() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [userEmail, setUserEmail] = useState<string | null>(null);
   const [isFullscreenSession, setIsFullscreenSession] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
@@ -44,8 +42,8 @@ export function NavBar() {
     { href: '/learn', label: 'Learn' },
     { href: '/lessons', label: 'Lessons' },
     { href: '/pyq', label: 'PYQ Archive' },
-    { href: '/current-affairs', label: 'Current Affairs' },
-    { href: '/practice', label: 'Customize Test' },
+    { href: '/placement', label: 'Placement Prep' },
+    { href: '/placement/all', label: 'Practice Hub' },
   ];
 
   const isLinkActive = (href: string) => {
@@ -53,28 +51,6 @@ export function NavBar() {
     const cleanHref = href.split('?')[0] || '';
     return pathname === cleanHref || pathname.startsWith(cleanHref + '/');
   };
-
-  // Check client-side authentication status
-  useEffect(() => {
-    try {
-      const supabase = createClient();
-      supabase.auth.getUser().then(({ data }) => {
-        setUserEmail(data?.user?.email || null);
-      });
-
-      const {
-        data: { subscription },
-      } = supabase.auth.onAuthStateChange((_event, session) => {
-        setUserEmail(session?.user?.email || null);
-      });
-
-      return () => {
-        subscription.unsubscribe();
-      };
-    } catch {
-      // Fallback
-    }
-  }, []);
 
   // Autohide mobile menu when clicking any spot outside in the UI
   useEffect(() => {
@@ -184,29 +160,14 @@ export function NavBar() {
             })}
           </nav>
 
-          {/* User Profile or Sign In CTA */}
+          {/* Progress Dossier CTA */}
           <div className="flex items-center pl-2">
-            {userEmail ? (
-              <Link
-                href="/profile"
-                className="flex items-center gap-2.5 py-1 px-3 rounded-full hover:bg-black/5 transition-colors group cursor-pointer"
-                aria-label="Candidate Profile"
-              >
-                <div className="h-8 w-8 rounded-full bg-[#181E4B] text-white flex items-center justify-center font-serif text-xs font-bold uppercase transition-transform group-hover:scale-105">
-                  {userEmail.substring(0, 2).toUpperCase()}
-                </div>
-                <span className="font-sans text-sm font-semibold text-[#181E4B] group-hover:text-[#DF6951] transition-colors">
-                  Dossier
-                </span>
-              </Link>
-            ) : (
-              <Link
-                href="/login"
-                className="px-4 py-2 rounded-xl bg-[#181E4B] hover:bg-[#0F172A] text-white font-sans text-xs font-bold uppercase tracking-wider transition-colors shadow-xs"
-              >
-                Sign In
-              </Link>
-            )}
+            <Link
+              href="/learn/progress"
+              className="px-4 py-2 rounded-xl bg-[#181E4B] hover:bg-[#0F172A] text-white font-sans text-xs font-bold uppercase tracking-wider transition-colors shadow-xs"
+            >
+              Progress
+            </Link>
           </div>
         </div>
 
@@ -255,24 +216,13 @@ export function NavBar() {
             })}
 
             <div className="pt-3 border-t border-slate-100">
-              {userEmail ? (
-                <Link
-                  href="/profile"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg font-sans text-base font-semibold text-[#181E4B] hover:bg-slate-50"
-                >
-                  <User size={18} className="text-[#DF6951]" aria-hidden="true" />
-                  <span>Candidate Dossier & Settings</span>
-                </Link>
-              ) : (
-                <Link
-                  href="/login"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block text-center w-full py-2.5 rounded-xl bg-[#181E4B] text-white font-sans text-xs font-bold uppercase tracking-wider mt-2"
-                >
-                  Sign In
-                </Link>
-              )}
+              <Link
+                href="/learn/progress"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block text-center w-full py-2.5 rounded-xl bg-[#181E4B] text-white font-sans text-xs font-bold uppercase tracking-wider mt-2"
+              >
+                Progress
+              </Link>
             </div>
           </div>
         </div>

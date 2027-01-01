@@ -5,6 +5,8 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { VisualSequence } from './session-data';
 import { SlideRenderer } from './SlideTemplates';
 import { cn } from '@/lib/utils';
+import ConceptSlideViewer from '@/components/concept-slides/ConceptSlideViewer';
+import { ANALOGY_CONCEPT_DECK } from '@/lib/concept-slides/analogy-seed';
 
 interface VisualLessonSequencerProps {
   sequences: VisualSequence[];
@@ -15,9 +17,11 @@ interface VisualLessonSequencerProps {
 
 export function VisualLessonSequencer({
   sequences,
+  topicTitle,
   onCompleteSequence,
   onJumpToMode,
 }: VisualLessonSequencerProps) {
+  const isAnalogyTopic = topicTitle?.toLowerCase().includes('analogy') ?? false;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [revealedMap, setRevealedMap] = useState<Record<string, boolean>>({});
   const [stepCountMap, setStepCountMap] = useState<Record<string, number>>({});
@@ -84,6 +88,7 @@ export function VisualLessonSequencer({
   }, [currentSeq, toggleRevealForCurrent, stepCountMap, handleNext]);
 
   useEffect(() => {
+    if (isAnalogyTopic) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
       if (['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(tag)) {
@@ -104,7 +109,17 @@ export function VisualLessonSequencer({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [handleNext, handlePrev, handleSpaceOrEnterAction]);
+  }, [isAnalogyTopic, handleNext, handlePrev, handleSpaceOrEnterAction]);
+
+  if (isAnalogyTopic) {
+    return (
+      <ConceptSlideViewer
+        topic={ANALOGY_CONCEPT_DECK.topic}
+        slides={ANALOGY_CONCEPT_DECK.slides}
+        onExit={() => onJumpToMode?.('task')}
+      />
+    );
+  }
 
   if (!currentSeq) {
     return (

@@ -46,9 +46,9 @@ export default function RevisionQueuePage() {
     },
     {
       id: 'rev-3',
-      title: 'Harappan Town Planning, Citadel Architecture & Drainage Systems',
-      discipline: 'General Studies',
-      path: '04_General_Studies/01_Indian_History/01_Ancient_Indian_History/Indus_Valley_Civilization/Town_Planning',
+      title: 'Time & Work: Efficiency Ratios & Alternate Day Cycles',
+      discipline: 'Quantitative Aptitude',
+      path: '02_Quantitative_Aptitude/03_Time_and_Work/Efficiency_and_Wages',
       lastReviewed: '1 day ago',
       repetition: 1,
       easeFactor: 2.4,

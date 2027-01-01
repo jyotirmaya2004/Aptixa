@@ -67,7 +67,7 @@ export function FinalCtaSection() {
             </Link>
 
             <Link
-              href="/login"
+              href="/placement"
               className="group inline-flex items-center justify-center px-8 py-4 rounded-full bg-[#F8F9FF] hover:bg-[#EEF2FF] text-[#0F172A] text-[15px] font-medium transition-all duration-200 min-h-[50px]"
             >
               <span>Sign in</span>

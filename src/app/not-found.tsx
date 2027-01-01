@@ -52,7 +52,7 @@ export default function NotFound() {
         <div className="w-full max-w-md rounded-[20px] bg-white border border-slate-200/80 p-4 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
           <div className="grid grid-cols-2 gap-2 text-left">
             <Link
-              href="/practice"
+              href="/placement/all"
               className="flex items-center gap-2 p-2 rounded-[10px] hover:bg-slate-50 transition-colors"
             >
               <SlidersHorizontal size={14} className="text-[#DF6951] shrink-0" />
@@ -62,12 +62,12 @@ export default function NotFound() {
             </Link>
 
             <Link
-              href="/current-affairs"
+              href="/placement"
               className="flex items-center gap-2 p-2 rounded-[10px] hover:bg-slate-50 transition-colors"
             >
               <Compass size={14} className="text-[#F1A501] shrink-0" />
               <span className="font-sans text-xs font-semibold text-[#181E4B]">
-                Current Affairs
+                Placement Prep
               </span>
             </Link>
           </div>

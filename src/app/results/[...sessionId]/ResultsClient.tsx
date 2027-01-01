@@ -6,7 +6,6 @@ import { Footer } from '@/components/layout/Footer';
 import { MathRenderer } from '@/components/ui/MathRenderer';
 import type { Question } from '@/types';
 import { calculateExamScore } from '@/lib/scoring';
-import { recordUserQuizAttemptAction } from '@/lib/auth/actions';
 import {
   CheckCircle2,
   XCircle,
@@ -87,21 +86,6 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
   } = calculateExamScore(effectiveQuestions, answers);
 
   const recordedRef = useRef(false);
-  useEffect(() => {
-    if (!session || recordedRef.current) return;
-    recordedRef.current = true;
-
-    recordUserQuizAttemptAction({
-      quizId: cleanSessionId,
-      quizTitle: session.topic || `${cleanSessionId.replace(/-/g, ' ').toUpperCase()} Practice`,
-      score,
-      totalQuestions: effectiveQuestions.length,
-      correctAnswers: correct,
-      incorrectAnswers: wrong,
-      timeTaken: session.timeRemaining ? Math.max(1, effectiveQuestions.length * 60 - session.timeRemaining) : 60,
-    }).catch(() => {});
-  }, [session, cleanSessionId, score, effectiveQuestions.length, correct, wrong]);
-
   // Active filter state ('all' | 'wrong' | 'correct' | 'skipped')
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
 

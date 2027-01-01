@@ -36,3 +36,9 @@ supabase/.temp/
 supabase/.branches/
 __pycache__/
 *.pyc
+
+# Raw source archives & runtime local state
+Placement material/
+data/placement_materials.json
+data/user_progress.json
+.Rhistory

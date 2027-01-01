@@ -28,15 +28,13 @@ export default function StudyPlanPage() {
   }));
 
   const sampleSessions = buildInterleavedStudySchedule('sample-plan', {
-    targetExam: 'SBI PO & SSC CGL Combined Track',
+    targetExam: 'TCS NQT, Infosys & Accenture Placement Track',
     dailyHours: 2.5,
     startDate: '2026-11-23',
     endDate: '2026-12-07',
     focusBranchSlugs: [
       'Reasoning Ability',
       'Quantitative Aptitude',
-      'General Studies',
-      'English Language',
     ],
   });
 

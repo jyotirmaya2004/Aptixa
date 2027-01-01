@@ -1,11 +1,12 @@
 'use client';
 
 import React, { useEffect } from 'react';
-import { HeroStorySection } from '@/components/landing/HeroStorySection';
-import { ExploreSubjectsSection } from '@/components/landing/ExploreSubjectsSection';
-import { LearningMethodsSection } from '@/components/landing/LearningMethodsSection';
-import { LearningProgressSection } from '@/components/landing/LearningProgressSection';
-import { FinalCtaSection } from '@/components/landing/FinalCtaSection';
+import { ZomiaHeroSection } from '@/components/landing/ZomiaHeroSection';
+import { ZomiaProcessSection } from '@/components/landing/ZomiaProcessSection';
+import { ZomiaOfferSection } from '@/components/landing/ZomiaOfferSection';
+import { ZomiaClientsAndTestimonials } from '@/components/landing/ZomiaClientsAndTestimonials';
+import { ZomiaDownloadAndFooter } from '@/components/landing/ZomiaDownloadAndFooter';
+import { ScrollToTopButton } from '@/components/landing/ZomiaPrimitives';
 import { ScrollTrigger } from '@/components/landing/MotionPrimitives';
 
 export function LandingPageClient() {
@@ -22,16 +23,13 @@ export function LandingPageClient() {
   }, []);
 
   return (
-    <div className="landing-experience landing-inter bg-[#FFFFFF] text-[#0F172A] overflow-x-clip">
-      <HeroStorySection />
-      <div className="h-20 sm:h-28 bg-gradient-to-b from-[#FFFFFF] to-[#F8F9FF]" aria-hidden="true" />
-      <ExploreSubjectsSection />
-      <div className="h-20 sm:h-28 bg-gradient-to-b from-[#F8F9FF] to-[#FFFFFF]" aria-hidden="true" />
-      <LearningMethodsSection />
-      <div className="h-20 sm:h-28 bg-gradient-to-b from-[#FFFFFF] to-[#F8F9FF]" aria-hidden="true" />
-      <LearningProgressSection />
-      <div className="h-20 sm:h-28 bg-gradient-to-b from-[#F8F9FF] to-[#FFFFFF]" aria-hidden="true" />
-      <FinalCtaSection />
+    <div className="landing-experience bg-[#FFFFFF] text-[#0F1535] overflow-x-clip">
+      <ZomiaHeroSection />
+      <ZomiaProcessSection />
+      <ZomiaOfferSection />
+      <ZomiaClientsAndTestimonials />
+      <ZomiaDownloadAndFooter />
+      <ScrollToTopButton />
     </div>
   );
 }

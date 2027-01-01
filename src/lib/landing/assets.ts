@@ -1,19 +1,9 @@
 import { WORD_ANALOGY_PRACTICE_QUESTIONS } from '@/lib/lms/word-analogy-data';
 
-const DEFAULT_SUPABASE_URL = 'https://fszgvzgpckiqtzxlpsqa.supabase.co';
-
-function getStorageBase(): string {
-  const base = (process.env.NEXT_PUBLIC_SUPABASE_URL || DEFAULT_SUPABASE_URL).replace(/\/+$/, '');
-  if (!base || base.includes('placeholder-project.supabase.co')) {
-    return `${DEFAULT_SUPABASE_URL}/storage/v1/object/public/subject-animations`;
-  }
-  return `${base}/storage/v1/object/public/subject-animations`;
-}
-
 export const LANDING_LOTTIE_ASSETS = {
-  heroLearning: `${getStorageBase()}/learning-study.lottie`,
-  practiceOnlineTest: `${getStorageBase()}/reasoning-analytics.lottie`,
-  completedSteps: `${getStorageBase()}/academic-concepts.lottie`,
+  heroLearning: '/animations/hero-reading-studying.lottie',
+  practiceOnlineTest: '/animations/hero-reading-studying.lottie',
+  completedSteps: '/animations/hero-reading-studying.lottie',
 } as const;
 
 export type LandingVectorKey =
@@ -113,22 +103,10 @@ export const CURATED_LANDING_SUBJECTS: LandingSubjectSpec[] = [
     href: '/learn/01_Reasoning_Ability',
   },
   {
-    slug: '06_English_Language',
-    title: 'English Language',
-    vectorKey: 'readingBook',
-    href: '/learn/06_English_Language',
-  },
-  {
-    slug: '05_General_Knowledge',
-    title: 'General Awareness',
-    vectorKey: 'aroundWorld',
-    href: '/learn/05_General_Knowledge',
-  },
-  {
-    slug: '04_General_Studies',
-    title: 'General Studies',
-    vectorKey: 'logicTarget',
-    href: '/learn/04_General_Studies',
+    slug: 'placement-prep',
+    title: 'Company Placement Prep',
+    vectorKey: 'completedSteps',
+    href: '/placement',
   },
 ];
 

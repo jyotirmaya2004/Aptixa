@@ -1,7 +1,12 @@
 'use server';
 
-import { createServerSupabaseClient } from '@/lib/supabase/server';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { randomUUID } from 'node:crypto';
+import { getQuestionById } from '@/lib/question-bank/service';
+import {
+  DEFAULT_LOCAL_USER_ID,
+  getUserProgressStore,
+  saveUserProgressStore,
+} from '@/lib/lms/user-progress';
 import { getWordAnalogyQuestionEvaluation } from '@/lib/lms/word-analogy-data';
 import { getAnalogySubtopicQuestionEvaluation } from '@/lib/lms/analogy-subtopics-data';
 import { getClassificationQuestionEvaluation } from '@/lib/lms/classification-data';
@@ -34,51 +39,6 @@ export interface ActionResponse<T = unknown> {
   error?: string;
 }
 
-/**
- * Record student progress on a lesson.
- */
-export async function recordLessonProgressAction(
-  lessonId: string,
-  timeSpentSeconds: number,
-  isCompleted: boolean = false
-): Promise<ActionResponse> {
-  try {
-    const supabase = await createServerSupabaseClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-
-    if (!user) {
-      // Guest users: graceful pass
-      return { success: true };
-    }
-
-    const admin = createAdminClient();
-    const status = isCompleted ? 'completed' : 'in_progress';
-    const completedAt = isCompleted ? new Date().toISOString() : null;
-
-    const { error } = await admin.from('student_lesson_progress').upsert(
-      {
-        user_id: user.id,
-        lesson_id: lessonId,
-        status,
-        time_spent_seconds: timeSpentSeconds,
-        last_accessed_at: new Date().toISOString(),
-        completed_at: completedAt,
-      },
-      { onConflict: 'user_id,lesson_id' }
-    );
-
-    if (error) {
-      return { success: false, error: error.message };
-    }
-
-    return { success: true };
-  } catch (err: unknown) {
-    return { success: false, error: (err as Error).message };
-  }
-}
-
 export interface PracticeEvaluationPayload {
   isCorrect: boolean;
   explanation: string | null;
@@ -87,8 +47,81 @@ export interface PracticeEvaluationPayload {
   correctOptionIds?: string[];
 }
 
+function evaluateLocalLmsQuestion(questionId: string, selectedOptionId: string) {
+  return (
+    getWordAnalogyQuestionEvaluation(questionId, selectedOptionId) ||
+    getAnalogySubtopicQuestionEvaluation(questionId, selectedOptionId) ||
+    getClassificationQuestionEvaluation(questionId, selectedOptionId) ||
+    getSeriesQuestionEvaluation(questionId, selectedOptionId) ||
+    getCodingQuestionEvaluation(questionId, selectedOptionId) ||
+    getAlphabetQuestionEvaluation(questionId, selectedOptionId) ||
+    getWordFormationQuestionEvaluation(questionId, selectedOptionId) ||
+    getDictionaryOrderQuestionEvaluation(questionId, selectedOptionId) ||
+    getMathOpsQuestionEvaluation(questionId, selectedOptionId) ||
+    getBloodRelationsQuestionEvaluation(questionId, selectedOptionId) ||
+    getDirectionDistanceQuestionEvaluation(questionId, selectedOptionId) ||
+    getRankingOrderQuestionEvaluation(questionId, selectedOptionId) ||
+    getLogicalSequenceQuestionEvaluation(questionId, selectedOptionId) ||
+    getSyllogismQuestionEvaluation(questionId, selectedOptionId) ||
+    getInequalityQuestionEvaluation(questionId, selectedOptionId) ||
+    getVennDiagramQuestionEvaluation(questionId, selectedOptionId) ||
+    getStatementConclusionQuestionEvaluation(questionId, selectedOptionId) ||
+    getStatementAssumptionQuestionEvaluation(questionId, selectedOptionId) ||
+    getStatementArgumentQuestionEvaluation(questionId, selectedOptionId) ||
+    getStatementInferenceQuestionEvaluation(questionId, selectedOptionId) ||
+    getCauseEffectQuestionEvaluation(questionId, selectedOptionId) ||
+    getAssertionReasonQuestionEvaluation(questionId, selectedOptionId) ||
+    getCourseOfActionQuestionEvaluation(questionId, selectedOptionId) ||
+    getLogicalConsistencyQuestionEvaluation(questionId, selectedOptionId)
+  );
+}
+
 /**
- * Submit an answer to a practice question, evaluating correctness on the server.
+ * Record student progress on a lesson into local JSON storage.
+ */
+export async function recordLessonProgressAction(
+  lessonId: string,
+  timeSpentSeconds: number,
+  isCompleted: boolean = false
+): Promise<ActionResponse> {
+  try {
+    const store = await getUserProgressStore();
+    const now = new Date().toISOString();
+    const status = isCompleted ? 'completed' : 'in_progress';
+    const existingIdx = store.lessonProgress.findIndex(
+      (p) => p.user_id === DEFAULT_LOCAL_USER_ID && p.lesson_id === lessonId
+    );
+
+    if (existingIdx >= 0) {
+      const existing = store.lessonProgress[existingIdx]!;
+      store.lessonProgress[existingIdx] = {
+        ...existing,
+        status,
+        time_spent_seconds: timeSpentSeconds,
+        last_accessed_at: now,
+        completed_at: isCompleted ? now : existing.completed_at,
+      };
+    } else {
+      store.lessonProgress.push({
+        id: randomUUID(),
+        user_id: DEFAULT_LOCAL_USER_ID,
+        lesson_id: lessonId,
+        status,
+        time_spent_seconds: timeSpentSeconds,
+        last_accessed_at: now,
+        completed_at: isCompleted ? now : null,
+      });
+    }
+
+    await saveUserProgressStore(store);
+    return { success: true };
+  } catch (err: unknown) {
+    return { success: false, error: (err as Error).message };
+  }
+}
+
+/**
+ * Submit an answer to a practice question, evaluating correctness on the server via JSON store.
  */
 export async function evaluatePracticeAnswerAction(
   questionId: string,
@@ -97,40 +130,11 @@ export async function evaluatePracticeAnswerAction(
   lessonId?: string
 ): Promise<ActionResponse<PracticeEvaluationPayload>> {
   try {
-    const admin = createAdminClient();
+    const bankQuestion = await getQuestionById(questionId, true);
+    const correctOptionIds = bankQuestion?.correct_answers || [];
 
-    // Query correct answer(s) from server-side database
-    const { data: answers, error: ansError } = await admin
-      .from('question_answers')
-      .select('correct_option_id')
-      .eq('question_id', questionId);
-
-    if (ansError || !answers || answers.length === 0) {
-      const localEval =
-        getWordAnalogyQuestionEvaluation(questionId, selectedOptionId) ||
-        getAnalogySubtopicQuestionEvaluation(questionId, selectedOptionId) ||
-        getClassificationQuestionEvaluation(questionId, selectedOptionId) ||
-        getSeriesQuestionEvaluation(questionId, selectedOptionId) ||
-        getCodingQuestionEvaluation(questionId, selectedOptionId) ||
-        getAlphabetQuestionEvaluation(questionId, selectedOptionId) ||
-        getWordFormationQuestionEvaluation(questionId, selectedOptionId) ||
-        getDictionaryOrderQuestionEvaluation(questionId, selectedOptionId) ||
-        getMathOpsQuestionEvaluation(questionId, selectedOptionId) ||
-        getBloodRelationsQuestionEvaluation(questionId, selectedOptionId) ||
-        getDirectionDistanceQuestionEvaluation(questionId, selectedOptionId) ||
-        getRankingOrderQuestionEvaluation(questionId, selectedOptionId) ||
-        getLogicalSequenceQuestionEvaluation(questionId, selectedOptionId) ||
-        getSyllogismQuestionEvaluation(questionId, selectedOptionId) ||
-        getInequalityQuestionEvaluation(questionId, selectedOptionId) ||
-        getVennDiagramQuestionEvaluation(questionId, selectedOptionId) ||
-        getStatementConclusionQuestionEvaluation(questionId, selectedOptionId) ||
-        getStatementAssumptionQuestionEvaluation(questionId, selectedOptionId) ||
-        getStatementArgumentQuestionEvaluation(questionId, selectedOptionId) ||
-        getStatementInferenceQuestionEvaluation(questionId, selectedOptionId) ||
-        getCauseEffectQuestionEvaluation(questionId, selectedOptionId) ||
-        getAssertionReasonQuestionEvaluation(questionId, selectedOptionId) ||
-        getCourseOfActionQuestionEvaluation(questionId, selectedOptionId) ||
-        getLogicalConsistencyQuestionEvaluation(questionId, selectedOptionId);
+    if (correctOptionIds.length === 0) {
+      const localEval = evaluateLocalLmsQuestion(questionId, selectedOptionId);
       if (localEval) {
         return {
           success: true,
@@ -144,9 +148,7 @@ export async function evaluatePracticeAnswerAction(
       return { success: false, error: 'Question answer key not found' };
     }
 
-    const correctOptionIds = answers.map((a) => a.correct_option_id);
     const primaryCorrectId = correctOptionIds[0] || '';
-    // Support comma-separated multi-select answers if passed
     const selectedIds = selectedOptionId.includes(',')
       ? selectedOptionId.split(',').map((s) => s.trim()).filter(Boolean)
       : [selectedOptionId];
@@ -154,50 +156,46 @@ export async function evaluatePracticeAnswerAction(
       selectedIds.length === correctOptionIds.length &&
       correctOptionIds.every((id) => selectedIds.includes(id));
 
-    // Fetch explanation & solution
-    const { data: expl } = await admin
-      .from('question_explanations')
-      .select('explanation, solution')
-      .eq('question_id', questionId)
-      .maybeSingle();
-
-    // If authenticated, record student attempt
-    const supabase = await createServerSupabaseClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-
-    if (user && selectedIds[0]) {
-      await admin.from('student_question_attempts').insert({
-        user_id: user.id,
+    if (selectedIds[0]) {
+      const store = await getUserProgressStore();
+      const now = new Date().toISOString();
+      store.questionAttempts.push({
+        id: randomUUID(),
+        user_id: DEFAULT_LOCAL_USER_ID,
         question_id: questionId,
         lesson_id: lessonId || null,
         selected_option_id: selectedIds[0],
         is_correct: isCorrect,
         time_taken_seconds: timeTakenSeconds,
+        created_at: now,
       });
 
-      // If incorrect, log to mistakes table
       if (!isCorrect) {
-        await admin.from('student_mistakes').upsert(
-          {
-            user_id: user.id,
-            question_id: questionId,
-            wrong_option_id: selectedIds[0],
-            mistake_category: 'conceptual',
-            last_reviewed_at: new Date().toISOString(),
-          },
-          { onConflict: 'user_id,question_id' }
+        const mIdx = store.mistakes.findIndex(
+          (m) => m.user_id === DEFAULT_LOCAL_USER_ID && m.question_id === questionId
         );
+        const mistakeRecord = {
+          user_id: DEFAULT_LOCAL_USER_ID,
+          question_id: questionId,
+          wrong_option_id: selectedIds[0],
+          mistake_category: 'conceptual',
+          last_reviewed_at: now,
+        };
+        if (mIdx >= 0) {
+          store.mistakes[mIdx] = mistakeRecord;
+        } else {
+          store.mistakes.push(mistakeRecord);
+        }
       }
+      await saveUserProgressStore(store);
     }
 
     return {
       success: true,
       data: {
         isCorrect,
-        explanation: expl?.explanation || null,
-        solution: expl?.solution || null,
+        explanation: bankQuestion?.explanation?.explanation || null,
+        solution: bankQuestion?.explanation?.solution || null,
         correctOptionId: primaryCorrectId,
         correctOptionIds,
       },
@@ -215,51 +213,21 @@ export async function evaluateTestBatchAction(
   lessonId?: string
 ): Promise<ActionResponse<Record<string, PracticeEvaluationPayload>>> {
   try {
-    const admin = createAdminClient();
     const questionIds = submissions.map((s) => s.questionId).filter(Boolean);
     if (questionIds.length === 0) {
       return { success: true, data: {} };
     }
 
-    const [ansRes, expRes] = await Promise.all([
-      admin
-        .from('question_answers')
-        .select('question_id, correct_option_id')
-        .in('question_id', questionIds),
-      admin
-        .from('question_explanations')
-        .select('question_id, explanation, solution')
-        .in('question_id', questionIds),
-    ]);
-
-    const answerMap = new Map<string, string[]>();
-    for (const row of ansRes.data || []) {
-      const list = answerMap.get(row.question_id) || [];
-      list.push(row.correct_option_id);
-      answerMap.set(row.question_id, list);
-    }
-
-    const explMap = new Map<string, { explanation: string | null; solution: string | null }>();
-    for (const row of expRes.data || []) {
-      explMap.set(row.question_id, {
-        explanation: row.explanation || null,
-        solution: row.solution || null,
-      });
-    }
-
     const results: Record<string, PracticeEvaluationPayload> = {};
-    const supabase = await createServerSupabaseClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-
-    const attemptRows: Array<Record<string, unknown>> = [];
+    const store = await getUserProgressStore();
+    const now = new Date().toISOString();
+    let hasNewAttempts = false;
 
     for (const sub of submissions) {
-      const dbCorrectIds = answerMap.get(sub.questionId);
-      const expl = explMap.get(sub.questionId);
+      const bankQuestion = await getQuestionById(sub.questionId, true);
+      const dbCorrectIds = bankQuestion?.correct_answers || [];
 
-      if (dbCorrectIds && dbCorrectIds.length > 0) {
+      if (dbCorrectIds.length > 0) {
         const selectedIds = sub.selectedOptionId
           ? sub.selectedOptionId.split(',').map((s) => s.trim()).filter(Boolean)
           : [];
@@ -269,48 +237,30 @@ export async function evaluateTestBatchAction(
 
         results[sub.questionId] = {
           isCorrect,
-          explanation: expl?.explanation || null,
-          solution: expl?.solution || null,
+          explanation: bankQuestion?.explanation?.explanation || null,
+          solution: bankQuestion?.explanation?.solution || null,
           correctOptionId: dbCorrectIds[0] || '',
           correctOptionIds: dbCorrectIds,
         };
 
-        if (user && selectedIds[0]) {
-          attemptRows.push({
-            user_id: user.id,
+        if (selectedIds[0]) {
+          store.questionAttempts.push({
+            id: randomUUID(),
+            user_id: DEFAULT_LOCAL_USER_ID,
             question_id: sub.questionId,
             lesson_id: lessonId || null,
             selected_option_id: selectedIds[0],
             is_correct: isCorrect,
             time_taken_seconds: 0,
+            created_at: now,
           });
+          hasNewAttempts = true;
         }
       } else {
-        const localEval =
-          getWordAnalogyQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getAnalogySubtopicQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getClassificationQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getSeriesQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getCodingQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getAlphabetQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getWordFormationQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getDictionaryOrderQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getMathOpsQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getBloodRelationsQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getDirectionDistanceQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getRankingOrderQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getLogicalSequenceQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getSyllogismQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getInequalityQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getVennDiagramQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getStatementConclusionQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getStatementAssumptionQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getStatementArgumentQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getStatementInferenceQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getCauseEffectQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getAssertionReasonQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getCourseOfActionQuestionEvaluation(sub.questionId, sub.selectedOptionId || '') ||
-          getLogicalConsistencyQuestionEvaluation(sub.questionId, sub.selectedOptionId || '');
+        const localEval = evaluateLocalLmsQuestion(
+          sub.questionId,
+          sub.selectedOptionId || ''
+        );
         if (localEval) {
           results[sub.questionId] = {
             ...localEval,
@@ -322,8 +272,8 @@ export async function evaluateTestBatchAction(
       }
     }
 
-    if (user && attemptRows.length > 0) {
-      await admin.from('student_question_attempts').insert(attemptRows);
+    if (hasNewAttempts) {
+      await saveUserProgressStore(store);
     }
 
     return { success: true, data: results };
@@ -341,36 +291,30 @@ export async function toggleBookmarkAction(
   note?: string
 ): Promise<ActionResponse<{ isBookmarked: boolean }>> {
   try {
-    const supabase = await createServerSupabaseClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+    const store = await getUserProgressStore();
+    const existingIdx = store.bookmarks.findIndex(
+      (b) =>
+        b.user_id === DEFAULT_LOCAL_USER_ID &&
+        b.entity_type === entityType &&
+        b.entity_id === entityId
+    );
 
-    if (!user) {
-      return { success: false, error: 'Authentication required to bookmark' };
-    }
-
-    const admin = createAdminClient();
-    const { data: existing } = await admin
-      .from('student_bookmarks')
-      .select('id')
-      .eq('user_id', user.id)
-      .eq('entity_type', entityType)
-      .eq('entity_id', entityId)
-      .maybeSingle();
-
-    if (existing) {
-      await admin.from('student_bookmarks').delete().eq('id', existing.id);
+    if (existingIdx >= 0) {
+      store.bookmarks.splice(existingIdx, 1);
+      await saveUserProgressStore(store);
       return { success: true, data: { isBookmarked: false } };
-    } else {
-      await admin.from('student_bookmarks').insert({
-        user_id: user.id,
-        entity_type: entityType,
-        entity_id: entityId,
-        note: note || null,
-      });
-      return { success: true, data: { isBookmarked: true } };
     }
+
+    store.bookmarks.push({
+      id: randomUUID(),
+      user_id: DEFAULT_LOCAL_USER_ID,
+      entity_type: entityType,
+      entity_id: entityId,
+      note: note || null,
+      created_at: new Date().toISOString(),
+    });
+    await saveUserProgressStore(store);
+    return { success: true, data: { isBookmarked: true } };
   } catch (err: unknown) {
     return { success: false, error: (err as Error).message };
   }
@@ -385,36 +329,21 @@ export async function updateRevisionScheduleAction(
   quality: number
 ): Promise<ActionResponse> {
   try {
-    const supabase = await createServerSupabaseClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-
-    if (!user) {
-      return { success: true };
-    }
-
-    const admin = createAdminClient();
-    const { data: current } = await admin
-      .from('student_revision_schedule')
-      .select('*')
-      .eq('user_id', user.id)
-      .eq('lesson_id', lessonId)
-      .maybeSingle();
-
-    const currentRep = current?.repetition_number ?? 0;
-    const currentInt = current?.interval_days ?? 1;
-    const currentEase = current?.ease_factor ? Number(current.ease_factor) : 2.5;
+    const store = await getUserProgressStore();
+    const existingIdx = store.revisionSchedules.findIndex(
+      (r) => r.user_id === DEFAULT_LOCAL_USER_ID && r.lesson_id === lessonId
+    );
+    const current = existingIdx >= 0 ? store.revisionSchedules[existingIdx] : undefined;
 
     const sm2 = calculateSM2({
       quality,
-      repetitionNumber: currentRep,
-      intervalDays: currentInt,
-      easeFactor: currentEase,
+      repetitionNumber: current?.repetition_number ?? 0,
+      intervalDays: current?.interval_days ?? 1,
+      easeFactor: current?.ease_factor ? Number(current.ease_factor) : 2.5,
     });
 
-    await admin.from('student_revision_schedule').upsert({
-      user_id: user.id,
+    const record = {
+      user_id: DEFAULT_LOCAL_USER_ID,
       course_node_id: courseNodeId,
       lesson_id: lessonId,
       next_review_at: sm2.nextReviewAt.toISOString(),
@@ -422,8 +351,15 @@ export async function updateRevisionScheduleAction(
       ease_factor: sm2.easeFactor,
       repetition_number: sm2.repetitionNumber,
       last_reviewed_at: new Date().toISOString(),
-    });
+    };
 
+    if (existingIdx >= 0) {
+      store.revisionSchedules[existingIdx] = record;
+    } else {
+      store.revisionSchedules.push(record);
+    }
+
+    await saveUserProgressStore(store);
     return { success: true };
   } catch (err: unknown) {
     return { success: false, error: (err as Error).message };
@@ -470,15 +406,12 @@ export async function fetchChildNodesAction(
 
     let foundChildren: import('@/lib/courses/taxonomy').CourseNode[] = [];
     if (parentId) {
-      // 1. Try finding children by parent_id (excluding units first if chapters/topics exist)
       foundChildren = taxData.flat_nodes.filter(
         (c) => c.parent_id === parentId && c.node_type !== 'unit'
       );
-      // 2. If no non-unit children, include delivery units so all modules/subfolders are visible
       if (foundChildren.length === 0) {
         foundChildren = taxData.flat_nodes.filter((c) => c.parent_id === parentId);
       }
-      // 3. If parentId was a branch ID or slug, check branches
       if (foundChildren.length === 0) {
         const branch = taxData.branches.find(
           (b) => b.id === parentId || b.slug === parentId || b.path === parentId
@@ -496,7 +429,6 @@ export async function fetchChildNodesAction(
       }
     }
 
-    // Determine if child has further subfolders/topics
     const childHasKidsMap = new Map<string, boolean>();
     for (const c of foundChildren) {
       const hasKids =
@@ -537,22 +469,11 @@ export async function updateFlashcardSM2Action(
   quality: number
 ): Promise<ActionResponse<{ nextReviewAt: string }>> {
   try {
-    const supabase = await createServerSupabaseClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-
-    if (!user) {
-      return { success: true, data: { nextReviewAt: new Date().toISOString() } };
-    }
-
-    const admin = createAdminClient();
-    const { data: existing } = await admin
-      .from('user_flashcard_progress')
-      .select('*')
-      .eq('user_id', user.id)
-      .eq('flashcard_item_id', flashcardItemId)
-      .maybeSingle();
+    const store = await getUserProgressStore();
+    const existingIdx = store.flashcardProgress.findIndex(
+      (p) => p.user_id === DEFAULT_LOCAL_USER_ID && p.flashcard_item_id === flashcardItemId
+    );
+    const existing = existingIdx >= 0 ? store.flashcardProgress[existingIdx] : undefined;
 
     const sm2Result = calculateSM2({
       quality,
@@ -561,24 +482,25 @@ export async function updateFlashcardSM2Action(
       easeFactor: existing?.ease_factor || 2.5,
     });
 
-    const { error } = await admin.from('user_flashcard_progress').upsert(
-      {
-        user_id: user.id,
-        flashcard_item_id: flashcardItemId,
-        repetition_number: sm2Result.repetitionNumber,
-        interval_days: sm2Result.intervalDays,
-        ease_factor: sm2Result.easeFactor,
-        next_review_at: sm2Result.nextReviewAt.toISOString(),
-        last_reviewed_at: new Date().toISOString(),
-        total_reviews: (existing?.total_reviews || 0) + 1,
-      },
-      { onConflict: 'user_id,flashcard_item_id' }
-    );
+    const record = {
+      id: existing?.id || randomUUID(),
+      user_id: DEFAULT_LOCAL_USER_ID,
+      flashcard_item_id: flashcardItemId,
+      repetition_number: sm2Result.repetitionNumber,
+      interval_days: sm2Result.intervalDays,
+      ease_factor: sm2Result.easeFactor,
+      next_review_at: sm2Result.nextReviewAt.toISOString(),
+      last_reviewed_at: new Date().toISOString(),
+      total_reviews: (existing?.total_reviews || 0) + 1,
+    };
 
-    if (error) {
-      return { success: false, error: error.message };
+    if (existingIdx >= 0) {
+      store.flashcardProgress[existingIdx] = record;
+    } else {
+      store.flashcardProgress.push(record);
     }
 
+    await saveUserProgressStore(store);
     return { success: true, data: { nextReviewAt: sm2Result.nextReviewAt.toISOString() } };
   } catch (err: unknown) {
     return { success: false, error: (err as Error).message };
@@ -593,28 +515,13 @@ export async function toggleStudySessionCompleteAction(
   isCompleted: boolean
 ): Promise<ActionResponse> {
   try {
-    const supabase = await createServerSupabaseClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-
-    if (!user) {
-      return { success: true };
+    const store = await getUserProgressStore();
+    const session = store.studyPlanSessions.find((s) => s.id === sessionId);
+    if (session) {
+      session.is_completed = isCompleted;
+      session.completed_at = isCompleted ? new Date().toISOString() : null;
+      await saveUserProgressStore(store);
     }
-
-    const admin = createAdminClient();
-    const { error } = await admin
-      .from('study_plan_sessions')
-      .update({
-        is_completed: isCompleted,
-        completed_at: isCompleted ? new Date().toISOString() : null,
-      })
-      .eq('id', sessionId);
-
-    if (error) {
-      return { success: false, error: error.message };
-    }
-
     return { success: true };
   } catch (err: unknown) {
     return { success: false, error: (err as Error).message };
@@ -630,60 +537,54 @@ export async function saveStudyPlanAction(
   focusBranches: string[]
 ): Promise<ActionResponse<{ planId: string }>> {
   try {
-    const supabase = await createServerSupabaseClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-
-    if (!user) {
-      return { success: false, error: 'Authentication required to persist study plans.' };
-    }
-
-    const admin = createAdminClient();
+    const store = await getUserProgressStore();
     const startDate = new Date();
     const endDate = new Date();
     endDate.setDate(startDate.getDate() + 30);
 
-    const { data: plan, error: planError } = await admin
-      .from('study_plans')
-      .insert({
-        user_id: user.id,
-        plan_name: `${targetExam} Mastery Plan`,
-        target_exam: targetExam,
-        start_date: startDate.toISOString().split('T')[0],
-        end_date: endDate.toISOString().split('T')[0],
-        daily_hours: dailyHours,
-        is_active: true,
-      })
-      .select('id')
-      .single();
+    const planId = randomUUID();
+    const startStr = startDate.toISOString().split('T')[0] || '';
+    const endStr = endDate.toISOString().split('T')[0] || '';
 
-    if (planError || !plan) {
-      return { success: false, error: planError?.message || 'Failed to create plan' };
-    }
+    store.studyPlans.push({
+      id: planId,
+      user_id: DEFAULT_LOCAL_USER_ID,
+      plan_name: `${targetExam} Mastery Plan`,
+      target_exam: targetExam,
+      start_date: startStr,
+      end_date: endStr,
+      daily_hours: dailyHours,
+      is_active: true,
+      created_at: new Date().toISOString(),
+    });
 
     const { buildInterleavedStudySchedule } = await import('@/lib/lms/study-plan');
-    const sessions = buildInterleavedStudySchedule(plan.id, {
+    const sessions = buildInterleavedStudySchedule(planId, {
       targetExam,
       dailyHours,
-      startDate: startDate.toISOString().split('T')[0] || '',
-      endDate: endDate.toISOString().split('T')[0] || '',
+      startDate: startStr,
+      endDate: endStr,
       focusBranchSlugs: focusBranches,
     });
 
-    const sessionInserts = sessions.map((s) => ({
-      plan_id: plan.id,
-      scheduled_date: s.scheduled_date,
-      node_title: s.node_title,
-      node_path: s.node_path,
-      session_type: s.session_type,
-      duration_minutes: s.duration_minutes,
-      is_completed: false,
-    }));
+    for (const s of sessions) {
+      store.studyPlanSessions.push({
+        id: randomUUID(),
+        plan_id: planId,
+        course_node_id: s.course_node_id ?? null,
+        lesson_id: s.lesson_id ?? null,
+        scheduled_date: s.scheduled_date,
+        node_title: s.node_title,
+        node_path: s.node_path,
+        session_type: s.session_type,
+        duration_minutes: s.duration_minutes,
+        is_completed: false,
+        completed_at: null,
+      });
+    }
 
-    await admin.from('study_plan_sessions').insert(sessionInserts);
-
-    return { success: true, data: { planId: plan.id } };
+    await saveUserProgressStore(store);
+    return { success: true, data: { planId } };
   } catch (err: unknown) {
     return { success: false, error: (err as Error).message };
   }

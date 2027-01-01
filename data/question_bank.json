@@ -1,0 +1,292 @@
+{
+  "subjects": [
+    {
+      "id": "a0000000-0000-0000-0000-000000000001",
+      "name": "Quantitative Aptitude",
+      "slug": "quantitative-aptitude",
+      "description": "Mathematical foundations, arithmetic, algebra, and numerical reasoning",
+      "created_at": "2027-01-01T14:06:16.831Z"
+    },
+    {
+      "id": "a0000000-0000-0000-0000-000000000002",
+      "name": "Logical Reasoning",
+      "slug": "logical-reasoning",
+      "description": "Analytical reasoning, pattern recognition, and deductions",
+      "created_at": "2027-01-01T14:06:16.831Z"
+    },
+    {
+      "id": "a0000000-0000-0000-0000-000000000003",
+      "name": "Verbal Ability",
+      "slug": "verbal-ability",
+      "description": "Grammar, reading comprehension, and vocabulary",
+      "created_at": "2027-01-01T14:06:16.831Z"
+    }
+  ],
+  "topics": [
+    {
+      "id": "b0000000-0000-0000-0000-000000000001",
+      "subject_id": "a0000000-0000-0000-0000-000000000001",
+      "parent_topic_id": null,
+      "name": "Arithmetic",
+      "description": "Basic numerical calculations and applications",
+      "created_at": "2027-01-01T14:06:16.831Z"
+    },
+    {
+      "id": "b0000000-0000-0000-0000-000000000002",
+      "subject_id": "a0000000-0000-0000-0000-000000000001",
+      "parent_topic_id": "b0000000-0000-0000-0000-000000000001",
+      "name": "Time and Work",
+      "description": "Work rate, team efficiency, and pipe cistern problems",
+      "created_at": "2027-01-01T14:06:16.831Z"
+    },
+    {
+      "id": "b0000000-0000-0000-0000-000000000003",
+      "subject_id": "a0000000-0000-0000-0000-000000000001",
+      "parent_topic_id": "b0000000-0000-0000-0000-000000000001",
+      "name": "Percentages",
+      "description": "Profit, loss, discounts, and compound interest",
+      "created_at": "2027-01-01T14:06:16.831Z"
+    },
+    {
+      "id": "b0000000-0000-0000-0000-000000000004",
+      "subject_id": "a0000000-0000-0000-0000-000000000002",
+      "parent_topic_id": null,
+      "name": "Deductive Logic",
+      "description": "Syllogisms and direct logic statements",
+      "created_at": "2027-01-01T14:06:16.831Z"
+    },
+    {
+      "id": "b0000000-0000-0000-0000-000000000005",
+      "subject_id": "a0000000-0000-0000-0000-000000000003",
+      "parent_topic_id": null,
+      "name": "Reading Comprehension",
+      "description": "Passage analysis and contextual deduction",
+      "created_at": "2027-01-01T14:06:16.831Z"
+    }
+  ],
+  "tags": [
+    {
+      "id": "tag-1",
+      "name": "Core Aptitude",
+      "slug": "core-aptitude",
+      "tag_type": "concept",
+      "question_count": 2
+    },
+    {
+      "id": "tag-2",
+      "name": "Campus Placement 2026",
+      "slug": "campus-placement-2026",
+      "tag_type": "exam",
+      "question_count": 1
+    }
+  ],
+  "questions": [
+    {
+      "id": "d0000000-0000-0000-0000-000000000001",
+      "topic_id": "b0000000-0000-0000-0000-000000000002",
+      "question_text": "A can finish a work in 18 days and B can do the same work in 15 days. B worked for 10 days and left the job. In how many days, can A alone finish the remaining work?",
+      "question_type": "single_choice",
+      "difficulty": "medium",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "language": "en",
+      "status": "published",
+      "image_url": null,
+      "passage_context": null,
+      "created_at": "2027-01-01T14:06:16.831Z",
+      "updated_at": "2027-01-01T14:06:16.831Z",
+      "options": [
+        {
+          "id": "opt-1",
+          "question_id": "d0000000-0000-0000-0000-000000000001",
+          "option_text": "5 days",
+          "option_order": 1
+        },
+        {
+          "id": "opt-2",
+          "question_id": "d0000000-0000-0000-0000-000000000001",
+          "option_text": "5.5 days",
+          "option_order": 2
+        },
+        {
+          "id": "opt-3",
+          "question_id": "d0000000-0000-0000-0000-000000000001",
+          "option_text": "6 days",
+          "option_order": 3
+        },
+        {
+          "id": "opt-4",
+          "question_id": "d0000000-0000-0000-0000-000000000001",
+          "option_text": "8 days",
+          "option_order": 4
+        }
+      ],
+      "correct_answers": [
+        "opt-3"
+      ],
+      "explanation": {
+        "id": "exp-1",
+        "question_id": "d0000000-0000-0000-0000-000000000001",
+        "explanation": "B's 10 days work = 10/15 = 2/3. Remaining work = 1 - 2/3 = 1/3. A completes 1 work in 18 days. Thus 1/3 work is completed in (1/3) * 18 = 6 days.",
+        "solution": "Step 1: Calculate B's work = 2/3.\nStep 2: Remaining = 1/3.\nStep 3: Days needed by A = 1/3 * 18 = 6 days."
+      },
+      "tags": [
+        {
+          "id": "tag-1",
+          "name": "Core Aptitude",
+          "slug": "core-aptitude"
+        },
+        {
+          "id": "tag-2",
+          "name": "Campus Placement 2026",
+          "slug": "campus-placement-2026"
+        }
+      ],
+      "source": {
+        "id": "src-1",
+        "question_id": "d0000000-0000-0000-0000-000000000001",
+        "source_type": "manual",
+        "source_reference": "Aptixa Quantitative Lessons — Chapter 24",
+        "created_by": "system_admin",
+        "created_at": "2027-01-01T14:06:16.831Z"
+      },
+      "reviews": []
+    },
+    {
+      "id": "d0000000-0000-0000-0000-000000000002",
+      "topic_id": "b0000000-0000-0000-0000-000000000003",
+      "question_text": "Which of the following statements about successive discounts of 20% and 10% are mathematically TRUE?",
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "marks": 2,
+      "negative_marks": 0.5,
+      "language": "en",
+      "status": "published",
+      "image_url": null,
+      "passage_context": null,
+      "created_at": "2027-01-01T14:06:16.831Z",
+      "updated_at": "2027-01-01T14:06:16.831Z",
+      "options": [
+        {
+          "id": "opt-11",
+          "question_id": "d0000000-0000-0000-0000-000000000002",
+          "option_text": "The effective single discount is 28%",
+          "option_order": 1
+        },
+        {
+          "id": "opt-12",
+          "question_id": "d0000000-0000-0000-0000-000000000002",
+          "option_text": "The effective single discount is less than the sum of individual discounts (30%)",
+          "option_order": 2
+        },
+        {
+          "id": "opt-13",
+          "question_id": "d0000000-0000-0000-0000-000000000002",
+          "option_text": "The order of applying the discounts affects the final selling price",
+          "option_order": 3
+        },
+        {
+          "id": "opt-14",
+          "question_id": "d0000000-0000-0000-0000-000000000002",
+          "option_text": "The effective multiplier on the marked price is 0.72",
+          "option_order": 4
+        }
+      ],
+      "correct_answers": [
+        "opt-11",
+        "opt-12",
+        "opt-14"
+      ],
+      "explanation": {
+        "id": "exp-2",
+        "question_id": "d0000000-0000-0000-0000-000000000002",
+        "explanation": "Successive discount formula: d1 + d2 - (d1*d2)/100 = 20 + 10 - 2 = 28%. Multiplier is (1 - 0.20)*(1 - 0.10) = 0.72. Commutative property holds.",
+        "solution": "Effective discount = 28%. Multiplier = 0.72."
+      },
+      "tags": [
+        {
+          "id": "tag-1",
+          "name": "Core Aptitude",
+          "slug": "core-aptitude"
+        }
+      ],
+      "source": {
+        "id": "src-2",
+        "question_id": "d0000000-0000-0000-0000-000000000002",
+        "source_type": "manual",
+        "source_reference": "Aptixa Competitive Question Pool",
+        "created_by": "system_admin",
+        "created_at": "2027-01-01T14:06:16.831Z"
+      },
+      "reviews": []
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "audit-1798816818184-au4oo",
+      "user_id": "student-test-01",
+      "action": "SUBMIT_QUIZ_ATTEMPT",
+      "entity_id": "att-1798816818183-og64s",
+      "details": {
+        "quiz_id": "quiz-001",
+        "score": 0.5
+      },
+      "created_at": "2027-01-01T15:20:18.184Z"
+    },
+    {
+      "id": "audit-1798816711908-7kqie",
+      "user_id": "student-test-01",
+      "action": "SUBMIT_QUIZ_ATTEMPT",
+      "entity_id": "att-1798816711908-fp5t8",
+      "details": {
+        "quiz_id": "quiz-001",
+        "score": 0.5
+      },
+      "created_at": "2027-01-01T15:18:31.908Z"
+    },
+    {
+      "id": "audit-1798816243956-4bm9x",
+      "user_id": "student-test-01",
+      "action": "SUBMIT_QUIZ_ATTEMPT",
+      "entity_id": "att-1798816243956-24voi",
+      "details": {
+        "quiz_id": "quiz-001",
+        "score": 0.5
+      },
+      "created_at": "2027-01-01T15:10:43.956Z"
+    },
+    {
+      "id": "audit-1798812994138-pea24",
+      "user_id": "student-test-01",
+      "action": "SUBMIT_QUIZ_ATTEMPT",
+      "entity_id": "att-1798812994137-pehpq",
+      "details": {
+        "quiz_id": "quiz-001",
+        "score": 0.5
+      },
+      "created_at": "2027-01-01T14:16:34.138Z"
+    },
+    {
+      "id": "audit-1798812937718-sct43",
+      "user_id": "student-test-01",
+      "action": "SUBMIT_QUIZ_ATTEMPT",
+      "entity_id": "att-1798812937717-x602b",
+      "details": {
+        "quiz_id": "quiz-001",
+        "score": 0.5
+      },
+      "created_at": "2027-01-01T14:15:37.718Z"
+    },
+    {
+      "id": "audit-1798812376836-aowuv",
+      "user_id": "student-test-01",
+      "action": "SUBMIT_QUIZ_ATTEMPT",
+      "entity_id": "att-1798812376836-asb39",
+      "details": {
+        "quiz_id": "quiz-001",
+        "score": 0.5
+      },
+      "created_at": "2027-01-01T14:06:16.836Z"
+    }
+  ]
+}
