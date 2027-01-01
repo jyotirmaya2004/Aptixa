@@ -1,10 +1,9 @@
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
-  Search,
-  ChevronRight,
   FileText,
   ArrowRight,
 } from 'lucide-react';
@@ -51,7 +50,7 @@ export function SyllabusNavigator({
   breadcrumbs = [],
   fallbackDeliveryContent,
 }: SyllabusNavigatorProps) {
-  const [query, setQuery] = useState('');
+  const router = useRouter();
   const [isFullScreen, setIsFullScreen] = useState(false);
   const [activeSessionTopic, setActiveSessionTopic] = useState<{
     title: string;
@@ -105,19 +104,6 @@ export function SyllabusNavigator({
     }
     document.body.style.overflow = '';
   }, [isFullScreen]);
-
-  // Filter primary nodes by search query
-  const filteredNodes = useMemo(() => {
-    if (!query.trim()) return childNodes;
-    const q = query.toLowerCase();
-    return childNodes.filter((child) => {
-      return (
-        child.title.toLowerCase().includes(q) ||
-        child.slug.toLowerCase().includes(q) ||
-        (child.description && child.description.toLowerCase().includes(q))
-      );
-    });
-  }, [childNodes, query]);
 
   // Fallback default course node
   const resolvedCourseNode: CourseNode = courseNode || {
@@ -201,6 +187,10 @@ export function SyllabusNavigator({
                   <div
                     key={item.mode}
                     onClick={() => {
+                      if (!activeLesson && practiceQuestions.length === 0 && pyqs.length === 0) {
+                        router.push(`/learn/${parentPath}/session`);
+                        return;
+                      }
                       enterBrowserFullscreen();
                       setSessionInitialMode(item.mode as 'lesson' | 'task' | 'questions' | 'pyq');
                       setIsFullScreen(true);
@@ -218,12 +208,12 @@ export function SyllabusNavigator({
               </div>
             </div>
           </div>
-        ) : filteredNodes.length > 0 ? (
+        ) : childNodes.length > 0 ? (
           <div className="space-y-2">
             {isTopicListing ? (
               // Case 1: Chapter Topics List — Direct Link to Dedicated Immersive Study Session
               <div className="space-y-3 pt-1">
-                {filteredNodes.map((topic) => (
+                {childNodes.map((topic) => (
                   <Link
                     key={topic.id}
                     href={`/learn/${topic.path}/session`}
@@ -247,7 +237,7 @@ export function SyllabusNavigator({
             ) : (
               <ReasoningOrbitalHub
                 centerTitle={cleanParentTitle}
-                nodes={filteredNodes}
+                nodes={childNodes}
               />
             )}
           </div>

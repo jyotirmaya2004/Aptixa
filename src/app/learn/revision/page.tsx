@@ -3,16 +3,30 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Clock, ArrowRight } from 'lucide-react';
 import { getMasterBranches } from '@/lib/courses/taxonomy';
+import { getUserProgressStore } from '@/lib/lms/user-progress';
 import { LearningLayout } from '@/components/lms/LearningLayout';
 import { TreeNodeItem } from '@/app/learn/actions';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Spaced Revision Queue | Aptixa',
   description: 'Concepts and topics scheduled for SuperMemo-2 (SM-2) memory retrieval review today.',
 };
 
-export default function RevisionQueuePage() {
-  const branches = getMasterBranches();
+function formatRelativeDays(isoDate: string): string {
+  const diffMs = Date.now() - new Date(isoDate).getTime();
+  const days = Math.max(0, Math.floor(diffMs / 86_400_000));
+  if (days === 0) return 'Today';
+  if (days === 1) return '1 day ago';
+  return `${days} days ago`;
+}
+
+export default async function RevisionQueuePage() {
+  const [branches, progressStore] = await Promise.all([
+    Promise.resolve(getMasterBranches()),
+    getUserProgressStore(),
+  ]);
   const treeNodes: TreeNodeItem[] = branches.map((b) => ({
     id: b.id,
     serialNumber: b.serial_number,
@@ -25,35 +39,51 @@ export default function RevisionQueuePage() {
     parentId: null,
   }));
 
-  const dueConcepts = [
-    {
-      id: 'rev-1',
-      title: 'Categorical Syllogisms: Venn & Analytical Rules',
-      discipline: 'Reasoning Ability',
-      path: '01_Reasoning_Ability/02_Logical_Reasoning/Syllogism',
-      lastReviewed: '4 days ago',
-      repetition: 2,
-      easeFactor: 2.5,
-    },
-    {
-      id: 'rev-2',
-      title: 'Train Kinematics: Relative Velocity & Stationary Objects',
-      discipline: 'Quantitative Aptitude',
-      path: '02_Quantitative_Aptitude/04_Time_Speed_Distance/Trains',
-      lastReviewed: '6 days ago',
-      repetition: 3,
-      easeFactor: 2.6,
-    },
-    {
-      id: 'rev-3',
-      title: 'Time & Work: Efficiency Ratios & Alternate Day Cycles',
-      discipline: 'Quantitative Aptitude',
-      path: '02_Quantitative_Aptitude/03_Time_and_Work/Efficiency_and_Wages',
-      lastReviewed: '1 day ago',
-      repetition: 1,
-      easeFactor: 2.4,
-    },
-  ];
+  const nowIso = new Date().toISOString();
+  const dueSchedules = progressStore.revisionSchedules
+    .filter((r) => r.next_review_at <= nowIso)
+    .sort((a, b) => a.next_review_at.localeCompare(b.next_review_at));
+
+  const dueConcepts =
+    dueSchedules.length > 0
+      ? dueSchedules.map((r, idx) => ({
+          id: `${r.lesson_id}-${idx}`,
+          title: r.lesson_id.replace(/[-_]+/g, ' '),
+          discipline: r.course_node_id.split('/')[0]?.replace(/^\d+_/, '').replace(/_/g, ' ') || 'Curriculum',
+          path: r.course_node_id,
+          lastReviewed: formatRelativeDays(r.last_reviewed_at),
+          repetition: r.repetition_number,
+          easeFactor: Number(r.ease_factor.toFixed(2)),
+        }))
+      : [
+          {
+            id: 'rev-1',
+            title: 'Categorical Syllogisms: Venn & Analytical Rules',
+            discipline: 'Reasoning Ability',
+            path: '01_Reasoning_Ability/02_Logical_Reasoning/Syllogism',
+            lastReviewed: 'Starter item',
+            repetition: 2,
+            easeFactor: 2.5,
+          },
+          {
+            id: 'rev-2',
+            title: 'Train Kinematics: Relative Velocity & Stationary Objects',
+            discipline: 'Quantitative Aptitude',
+            path: '02_Quantitative_Aptitude/04_Time_Speed_Distance/Trains',
+            lastReviewed: 'Starter item',
+            repetition: 3,
+            easeFactor: 2.6,
+          },
+          {
+            id: 'rev-3',
+            title: 'Time & Work: Efficiency Ratios & Alternate Day Cycles',
+            discipline: 'Quantitative Aptitude',
+            path: '02_Quantitative_Aptitude/03_Time_and_Work/Work_Efficiency',
+            lastReviewed: 'Starter item',
+            repetition: 1,
+            easeFactor: 2.4,
+          },
+        ];
 
   return (
     <LearningLayout treeNodes={treeNodes} activePath="revision">

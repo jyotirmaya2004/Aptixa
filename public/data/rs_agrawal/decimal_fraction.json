@@ -2415,20 +2415,6 @@
       "answer": "2"
     },
     {
-      "id": "decimal-fractions-170",
-      "chapter": "Decimal Fractions",
-      "question_number": 170,
-      "question": "+ − − ×",
-      "options": {
-        "a": "0.039",
-        "b": "0.235",
-        "c": "0.25",
-        "d": "4"
-      },
-      "correct_option": "d",
-      "answer": "4"
-    },
-    {
       "id": "decimal-fractions-171",
       "chapter": "Decimal Fractions",
       "question_number": 171,

@@ -142,7 +142,6 @@ test('Quiz Evaluation Engine - Server-Side Scoring with Negative Marking', async
 
   const evaluation = await evaluateQuizSubmission(
     'quiz-001',
-    'student-test-01',
     responses,
     new Date().toISOString()
   );
@@ -235,7 +234,7 @@ test('Learning Feedback - Structured 6-Part Explanation Parser', () => {
   assert.equal(structured.relatedConcepts.length, 2);
 });
 
-test('PPT Presentation Engine - Compiles Subject-Adaptive Templates from Supabase Lesson', () => {
+test('PPT Presentation Engine - Compiles Subject-Adaptive Templates from LMS Lesson', () => {
   const quantSlides = compileVisualSequences(
     'Problems on Trains',
     {
@@ -641,7 +640,7 @@ test('Alphabet Test - All 5 Subtopics, Interactive Lessons & 80 Questions Covere
     assert.ok(sequences.some((s) => s.type === 'exam_trap'), `${key} needs exam_trap`);
     assert.ok(sequences.some((s) => s.type === 'active_recall'), `${key} needs active_recall`);
 
-    // Verify Supabase-hydrated lesson with logic_pattern & practice_embed blocks preserves full slides
+    // Verify JSON-hydrated lesson with logic_pattern & practice_embed blocks preserves full slides
     const dbHydratedLesson = {
       id: bundle.lessonId,
       course_node_id: bundle.nodeId,

@@ -12,12 +12,10 @@ import {
   XCircle,
 } from 'lucide-react';
 import type { ExtendedPYQItem } from '@/lib/lms/service';
-import type { QuestionTag } from '@/types/question';
 import { cn } from '@/lib/utils';
 
 interface PyqArchiveClientProps {
   initialPyqs: ExtendedPYQItem[];
-  allTags: QuestionTag[];
   initialTag?: string;
   initialExam?: string;
   initialYear?: string;

@@ -180,15 +180,12 @@ export async function getExamSyllabusMappings(
 }
 
 export async function getStudentLessonProgress(
-  userId: string,
   lessonId: string
 ): Promise<StudentLessonProgress | null> {
   try {
     const progressStore = await getUserProgressStore();
     return (
-      progressStore.lessonProgress.find(
-        (p) => p.user_id === userId && p.lesson_id === lessonId
-      ) || null
+      progressStore.lessonProgress.find((p) => p.lesson_id === lessonId) || null
     );
   } catch {
     return null;
@@ -494,7 +491,7 @@ export async function getFlashcardDeckById(deckId: string): Promise<FlashcardDec
   }
 }
 
-export async function getUserDueFlashcards(userId: string): Promise<FlashcardItem[]> {
+export async function getUserDueFlashcards(): Promise<FlashcardItem[]> {
   try {
     const [progressStore, decks] = await Promise.all([
       getUserProgressStore(),
@@ -509,7 +506,7 @@ export async function getUserDueFlashcards(userId: string): Promise<FlashcardIte
     }
 
     const due = progressStore.flashcardProgress
-      .filter((p) => p.user_id === userId && p.next_review_at <= nowIso)
+      .filter((p) => p.next_review_at <= nowIso)
       .sort((a, b) => a.next_review_at.localeCompare(b.next_review_at));
 
     const items: FlashcardItem[] = [];
@@ -523,12 +520,10 @@ export async function getUserDueFlashcards(userId: string): Promise<FlashcardIte
   }
 }
 
-export async function getUserStudyPlan(userId: string): Promise<StudyPlan | null> {
+export async function getUserStudyPlan(): Promise<StudyPlan | null> {
   try {
     const progressStore = await getUserProgressStore();
-    const plan = progressStore.studyPlans.find(
-      (p) => p.user_id === userId && p.is_active
-    );
+    const plan = progressStore.studyPlans.find((p) => p.is_active);
     if (!plan) return null;
     const sessions = progressStore.studyPlanSessions
       .filter((s) => s.plan_id === plan.id)
@@ -561,7 +556,7 @@ export async function getExamWeightages(
   }
 }
 
-export async function getUserWeakTopics(userId?: string): Promise<WeakTopicItem[]> {
+export async function getUserWeakTopics(): Promise<WeakTopicItem[]> {
   const defaultWeakTopics: WeakTopicItem[] = [
     {
       id: 'w1',
@@ -589,14 +584,10 @@ export async function getUserWeakTopics(userId?: string): Promise<WeakTopicItem[
     },
   ];
 
-  if (!userId) {
-    return defaultWeakTopics;
-  }
-
   try {
     const progressStore = await getUserProgressStore();
     const userTopics = progressStore.topicProgress
-      .filter((t) => t.user_id === userId)
+      .slice()
       .sort((a, b) => a.mastery_score - b.mastery_score)
       .slice(0, 5);
 

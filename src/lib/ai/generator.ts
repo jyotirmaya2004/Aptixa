@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { env } from '@/lib/env';
 import { validateQuestionPayload, type ManualQuestionInput } from '@/lib/validators/question';
 import type { QuestionDifficulty, QuestionType } from '@/types/question';
 
@@ -43,13 +44,11 @@ const GeneratedMcqSchema = z.object({
 const GeneratedResponseSchema = z.array(GeneratedMcqSchema);
 
 export async function generateMCQsWithAI(
-  params: AIGenerationParams,
-  _userId: string = 'admin'
+  params: AIGenerationParams
 ): Promise<AIGenerationJobResult> {
-  void _userId;
-  const nvidiaKey = process.env.NVIDIA_API_KEY || (process.env.AI_API_KEY?.startsWith('nvapi-') ? process.env.AI_API_KEY : undefined);
-  const geminiKey = process.env.AI_API_KEY && !process.env.AI_API_KEY.startsWith('nvapi-') ? process.env.AI_API_KEY : undefined;
-  const modelName = process.env.NVIDIA_MODEL || (nvidiaKey ? 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning' : 'gemini-2.0-flash');
+  const nvidiaKey = env.NVIDIA_API_KEY || (env.AI_API_KEY?.startsWith('nvapi-') ? env.AI_API_KEY : undefined);
+  const geminiKey = env.AI_API_KEY && !env.AI_API_KEY.startsWith('nvapi-') ? env.AI_API_KEY : undefined;
+  const modelName = env.NVIDIA_MODEL || (nvidiaKey ? 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning' : 'gemini-2.0-flash');
   const jobId = `ai-job-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
 
   let rawGenerated: z.infer<typeof GeneratedResponseSchema> = [];

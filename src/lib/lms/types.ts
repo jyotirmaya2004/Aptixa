@@ -228,7 +228,6 @@ export interface ExamSyllabusMapping {
 
 export interface StudentLessonProgress {
   id: string;
-  user_id: string;
   lesson_id: string;
   status: 'not_started' | 'in_progress' | 'completed';
   time_spent_seconds: number;
@@ -238,7 +237,6 @@ export interface StudentLessonProgress {
 
 export interface StudentTopicProgress {
   id: string;
-  user_id: string;
   course_node_id: string;
   mastery_score: number;
   total_attempted: number;
@@ -249,7 +247,6 @@ export interface StudentTopicProgress {
 
 export interface StudentRevisionSchedule {
   id: string;
-  user_id: string;
   course_node_id: string | null;
   lesson_id: string | null;
   next_review_at: string;
@@ -339,7 +336,6 @@ export interface FlashcardItem {
 
 export interface UserFlashcardProgress {
   id: string;
-  user_id: string;
   flashcard_item_id: string;
   repetition_number: number;
   interval_days: number;
@@ -351,7 +347,6 @@ export interface UserFlashcardProgress {
 
 export interface StudyPlan {
   id: string;
-  user_id: string;
   plan_name: string;
   target_exam: string;
   start_date: string;

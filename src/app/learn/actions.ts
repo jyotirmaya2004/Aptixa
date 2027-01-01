@@ -3,7 +3,6 @@
 import { randomUUID } from 'node:crypto';
 import { getQuestionById } from '@/lib/question-bank/service';
 import {
-  DEFAULT_LOCAL_USER_ID,
   getUserProgressStore,
   saveUserProgressStore,
 } from '@/lib/lms/user-progress';
@@ -89,7 +88,7 @@ export async function recordLessonProgressAction(
     const now = new Date().toISOString();
     const status = isCompleted ? 'completed' : 'in_progress';
     const existingIdx = store.lessonProgress.findIndex(
-      (p) => p.user_id === DEFAULT_LOCAL_USER_ID && p.lesson_id === lessonId
+      (p) => p.lesson_id === lessonId
     );
 
     if (existingIdx >= 0) {
@@ -104,7 +103,6 @@ export async function recordLessonProgressAction(
     } else {
       store.lessonProgress.push({
         id: randomUUID(),
-        user_id: DEFAULT_LOCAL_USER_ID,
         lesson_id: lessonId,
         status,
         time_spent_seconds: timeSpentSeconds,
@@ -136,6 +134,34 @@ export async function evaluatePracticeAnswerAction(
     if (correctOptionIds.length === 0) {
       const localEval = evaluateLocalLmsQuestion(questionId, selectedOptionId);
       if (localEval) {
+        if (selectedOptionId) {
+          const store = await getUserProgressStore();
+          const now = new Date().toISOString();
+          store.questionAttempts.push({
+            id: randomUUID(),
+            question_id: questionId,
+            lesson_id: lessonId || null,
+            selected_option_id: selectedOptionId,
+            is_correct: localEval.isCorrect,
+            time_taken_seconds: timeTakenSeconds,
+            created_at: now,
+          });
+          if (!localEval.isCorrect) {
+            const mIdx = store.mistakes.findIndex((m) => m.question_id === questionId);
+            const mistakeRecord = {
+              question_id: questionId,
+              wrong_option_id: selectedOptionId,
+              mistake_category: 'conceptual',
+              last_reviewed_at: now,
+            };
+            if (mIdx >= 0) {
+              store.mistakes[mIdx] = mistakeRecord;
+            } else {
+              store.mistakes.push(mistakeRecord);
+            }
+          }
+          await saveUserProgressStore(store);
+        }
         return {
           success: true,
           data: {
@@ -161,7 +187,6 @@ export async function evaluatePracticeAnswerAction(
       const now = new Date().toISOString();
       store.questionAttempts.push({
         id: randomUUID(),
-        user_id: DEFAULT_LOCAL_USER_ID,
         question_id: questionId,
         lesson_id: lessonId || null,
         selected_option_id: selectedIds[0],
@@ -172,10 +197,9 @@ export async function evaluatePracticeAnswerAction(
 
       if (!isCorrect) {
         const mIdx = store.mistakes.findIndex(
-          (m) => m.user_id === DEFAULT_LOCAL_USER_ID && m.question_id === questionId
+          (m) => m.question_id === questionId
         );
         const mistakeRecord = {
-          user_id: DEFAULT_LOCAL_USER_ID,
           question_id: questionId,
           wrong_option_id: selectedIds[0],
           mistake_category: 'conceptual',
@@ -246,7 +270,6 @@ export async function evaluateTestBatchAction(
         if (selectedIds[0]) {
           store.questionAttempts.push({
             id: randomUUID(),
-            user_id: DEFAULT_LOCAL_USER_ID,
             question_id: sub.questionId,
             lesson_id: lessonId || null,
             selected_option_id: selectedIds[0],
@@ -262,12 +285,25 @@ export async function evaluateTestBatchAction(
           sub.selectedOptionId || ''
         );
         if (localEval) {
+          const isCorrect = Boolean(sub.selectedOptionId && localEval.isCorrect);
           results[sub.questionId] = {
             ...localEval,
-            isCorrect: Boolean(sub.selectedOptionId && localEval.isCorrect),
+            isCorrect,
             solution: null,
             correctOptionIds: [localEval.correctOptionId],
           };
+          if (sub.selectedOptionId) {
+            store.questionAttempts.push({
+              id: randomUUID(),
+              question_id: sub.questionId,
+              lesson_id: lessonId || null,
+              selected_option_id: sub.selectedOptionId,
+              is_correct: isCorrect,
+              time_taken_seconds: 0,
+              created_at: now,
+            });
+            hasNewAttempts = true;
+          }
         }
       }
     }
@@ -293,10 +329,7 @@ export async function toggleBookmarkAction(
   try {
     const store = await getUserProgressStore();
     const existingIdx = store.bookmarks.findIndex(
-      (b) =>
-        b.user_id === DEFAULT_LOCAL_USER_ID &&
-        b.entity_type === entityType &&
-        b.entity_id === entityId
+      (b) => b.entity_type === entityType && b.entity_id === entityId
     );
 
     if (existingIdx >= 0) {
@@ -307,7 +340,6 @@ export async function toggleBookmarkAction(
 
     store.bookmarks.push({
       id: randomUUID(),
-      user_id: DEFAULT_LOCAL_USER_ID,
       entity_type: entityType,
       entity_id: entityId,
       note: note || null,
@@ -331,7 +363,7 @@ export async function updateRevisionScheduleAction(
   try {
     const store = await getUserProgressStore();
     const existingIdx = store.revisionSchedules.findIndex(
-      (r) => r.user_id === DEFAULT_LOCAL_USER_ID && r.lesson_id === lessonId
+      (r) => r.lesson_id === lessonId
     );
     const current = existingIdx >= 0 ? store.revisionSchedules[existingIdx] : undefined;
 
@@ -343,7 +375,6 @@ export async function updateRevisionScheduleAction(
     });
 
     const record = {
-      user_id: DEFAULT_LOCAL_USER_ID,
       course_node_id: courseNodeId,
       lesson_id: lessonId,
       next_review_at: sm2.nextReviewAt.toISOString(),
@@ -471,7 +502,7 @@ export async function updateFlashcardSM2Action(
   try {
     const store = await getUserProgressStore();
     const existingIdx = store.flashcardProgress.findIndex(
-      (p) => p.user_id === DEFAULT_LOCAL_USER_ID && p.flashcard_item_id === flashcardItemId
+      (p) => p.flashcard_item_id === flashcardItemId
     );
     const existing = existingIdx >= 0 ? store.flashcardProgress[existingIdx] : undefined;
 
@@ -484,7 +515,6 @@ export async function updateFlashcardSM2Action(
 
     const record = {
       id: existing?.id || randomUUID(),
-      user_id: DEFAULT_LOCAL_USER_ID,
       flashcard_item_id: flashcardItemId,
       repetition_number: sm2Result.repetitionNumber,
       interval_days: sm2Result.intervalDays,
@@ -548,7 +578,6 @@ export async function saveStudyPlanAction(
 
     store.studyPlans.push({
       id: planId,
-      user_id: DEFAULT_LOCAL_USER_ID,
       plan_name: `${targetExam} Mastery Plan`,
       target_exam: targetExam,
       start_date: startStr,

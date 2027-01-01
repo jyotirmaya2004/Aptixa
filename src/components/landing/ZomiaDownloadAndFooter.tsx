@@ -24,7 +24,7 @@ export function ZomiaDownloadAndFooter() {
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
     const parsed = newsletterSchema.safeParse({ email });
     if (!parsed.success) {
@@ -32,9 +32,25 @@ export function ZomiaDownloadAndFooter() {
       setMessage(parsed.error.issues[0]?.message ?? 'Invalid email address.');
       return;
     }
-    setStatus('success');
-    setMessage('Subscribed! You will receive exam & syllabus updates.');
-    setEmail('');
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: parsed.data.email }),
+      });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        setStatus('error');
+        setMessage(data.error ?? 'Failed to subscribe. Please try again.');
+        return;
+      }
+      setStatus('success');
+      setMessage('Subscribed! You will receive exam & syllabus updates.');
+      setEmail('');
+    } catch {
+      setStatus('error');
+      setMessage('Network error. Please try again.');
+    }
   };
 
   return (
@@ -65,6 +81,7 @@ export function ZomiaDownloadAndFooter() {
             <div className="lg:col-span-6">
               <SectionEyebrow label="Track Progress" />
               <SignatureHeading
+                id="zomia-cta-heading"
                 as="h2"
                 lightText="Track"
                 boldText="Your Mastery Very Easily"

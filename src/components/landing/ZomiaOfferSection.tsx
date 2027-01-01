@@ -85,6 +85,7 @@ export function ZomiaOfferSection() {
           <div className="lg:col-span-6">
             <SectionEyebrow label="What We Offer" />
             <SignatureHeading
+              id="zomia-offer-heading"
               as="h2"
               lightText="Manage"
               boldText="Your Daily Study Very Easily"

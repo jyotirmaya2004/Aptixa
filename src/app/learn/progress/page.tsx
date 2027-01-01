@@ -2,22 +2,62 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { getMasterBranches } from '@/lib/courses/taxonomy';
 import { getUserWeakTopics } from '@/lib/lms/service';
-import { DEFAULT_LOCAL_USER_ID } from '@/lib/lms/user-progress';
+import { getUserProgressStore } from '@/lib/lms/user-progress';
 import { LearningLayout } from '@/components/lms/LearningLayout';
 import { BranchHeatmap, BranchMasteryData } from '@/components/lms/progress/BranchHeatmap';
 import { WeakTopicRadar } from '@/components/lms/progress/WeakTopicRadar';
 import { StreakBadge } from '@/components/lms/progress/StreakBadge';
 import { TreeNodeItem } from '@/app/learn/actions';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'Curriculum Progress & Topic Mastery | Aptixa',
   description: 'Detailed discipline heatmaps, syllabus coverage metrics, and priority weak topic radars.',
 };
 
+function computeActivityStreaks(isoDates: string[]): { current: number; longest: number } {
+  const daySet = new Set(
+    isoDates
+      .map((d) => d.split('T')[0])
+      .filter((d): d is string => Boolean(d))
+  );
+  if (daySet.size === 0) return { current: 0, longest: 0 };
+
+  const sortedDays = Array.from(daySet).sort();
+  let longest = 1;
+  let run = 1;
+  for (let i = 1; i < sortedDays.length; i++) {
+    const prev = new Date(`${sortedDays[i - 1]}T00:00:00Z`).getTime();
+    const curr = new Date(`${sortedDays[i]}T00:00:00Z`).getTime();
+    if (curr - prev === 86_400_000) {
+      run++;
+      if (run > longest) longest = run;
+    } else {
+      run = 1;
+    }
+  }
+
+  let current = 0;
+  const cursor = new Date();
+  cursor.setUTCHours(0, 0, 0, 0);
+  const todayStr = cursor.toISOString().split('T')[0]!;
+  if (!daySet.has(todayStr)) {
+    cursor.setUTCDate(cursor.getUTCDate() - 1);
+  }
+  while (daySet.has(cursor.toISOString().split('T')[0]!)) {
+    current++;
+    cursor.setUTCDate(cursor.getUTCDate() - 1);
+  }
+
+  return { current, longest };
+}
+
 export default async function LearnProgressPage() {
-  const [rawBranches, weakTopics] = await Promise.all([
+  const [rawBranches, weakTopics, progressStore] = await Promise.all([
     Promise.resolve(getMasterBranches()),
-    getUserWeakTopics(DEFAULT_LOCAL_USER_ID),
+    getUserWeakTopics(),
+    getUserProgressStore(),
   ]);
 
   const treeNodes: TreeNodeItem[] = rawBranches.map((b) => ({
@@ -32,19 +72,37 @@ export default async function LearnProgressPage() {
     parentId: null,
   }));
 
-  const branchMastery: BranchMasteryData[] = rawBranches.map((b, idx) => {
-    // Deterministic mock mastery distribution for portfolio demonstration
-    const mockCompleted = [12, 18, 9, 22, 14, 16, 8, 11, 7, 5][idx % 10] || 10;
-    const mockTotal = [24, 25, 20, 30, 22, 20, 15, 18, 12, 10][idx % 10] || 20;
-    const pct = Math.round((mockCompleted / mockTotal) * 100);
+  const activityDates: string[] = [
+    ...progressStore.questionAttempts.map((a) => a.created_at),
+    ...progressStore.lessonProgress.map((l) => l.last_accessed_at),
+    ...progressStore.flashcardProgress
+      .map((f) => f.last_reviewed_at)
+      .filter((d): d is string => Boolean(d)),
+  ];
+  const streaks = computeActivityStreaks(activityDates);
+
+  const branchMastery: BranchMasteryData[] = rawBranches.map((b) => {
+    const branchTopics = progressStore.topicProgress.filter(
+      (t) =>
+        t.path.startsWith(b.path) ||
+        t.discipline.toLowerCase() === b.title.toLowerCase()
+    );
+    const totalTopics = Math.max(b.children?.length || 0, branchTopics.length, 1);
+    const completedTopics = branchTopics.filter((t) => t.mastery_score >= 70).length;
+    const avgMastery =
+      branchTopics.length > 0
+        ? Math.round(
+            branchTopics.reduce((sum, t) => sum + t.mastery_score, 0) / branchTopics.length
+          )
+        : 0;
 
     return {
       slug: b.slug,
       title: b.title,
       serialNumber: b.serial_number,
-      totalTopics: mockTotal,
-      completedTopics: mockCompleted,
-      masteryPercentage: pct,
+      totalTopics,
+      completedTopics,
+      masteryPercentage: avgMastery,
     };
   });
 
@@ -64,7 +122,10 @@ export default async function LearnProgressPage() {
             </p>
           </div>
 
-          <StreakBadge currentStreakDays={7} longestStreakDays={14} />
+          <StreakBadge
+            currentStreakDays={streaks.current}
+            longestStreakDays={streaks.longest}
+          />
         </div>
 
         {/* Priority Weak Topic Alert Radar */}

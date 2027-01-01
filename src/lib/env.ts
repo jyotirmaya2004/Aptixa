@@ -5,10 +5,10 @@ const EnvSchema = z.object({
   NEXT_PUBLIC_APP_URL: z.string().url().optional().default('https://aptixa.jyotirmayabehera.com'),
   NEWSDATA_API_KEY: z.string().optional(),
   AI_API_KEY: z.string().optional(),
-  ADMIN_PASSWORD: z.string().min(4).optional().default('aptixa_admin_2026'),
+  NVIDIA_API_KEY: z.string().optional(),
+  NVIDIA_MODEL: z.string().optional(),
   GROQ_API_KEY: z.string().optional(),
   GROQ_MODEL: z.string().optional().default('llama-3.3-70b-versatile'),
-  NEXT_PUBLIC_PROCTORING_ENABLED: z.string().optional().default('true'),
 });
 
 export const env = EnvSchema.parse({
@@ -16,8 +16,8 @@ export const env = EnvSchema.parse({
   NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
   NEWSDATA_API_KEY: process.env.NEWSDATA_API_KEY,
   AI_API_KEY: process.env.AI_API_KEY || process.env.GEMINI_API_KEY,
-  ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || 'aptixa_admin_2026',
+  NVIDIA_API_KEY: process.env.NVIDIA_API_KEY,
+  NVIDIA_MODEL: process.env.NVIDIA_MODEL,
   GROQ_API_KEY: process.env.GROQ_API_KEY,
   GROQ_MODEL: process.env.GROQ_MODEL || 'llama-3.3-70b-versatile',
-  NEXT_PUBLIC_PROCTORING_ENABLED: process.env.NEXT_PUBLIC_PROCTORING_ENABLED || 'true',
 });

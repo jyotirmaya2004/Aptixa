@@ -72,7 +72,12 @@ export function normalizeRawQuestion(
     }
   }
 
-  if (raw.correctOption !== undefined) {
+  if (
+    raw.correctOption !== undefined &&
+    Number.isInteger(raw.correctOption) &&
+    raw.correctOption >= 0 &&
+    raw.correctOption < optionsArray.length
+  ) {
     correctIndex = raw.correctOption;
   }
 

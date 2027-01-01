@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, RotateCw, CheckCircle2, Lightbulb, Sparkles } from 'lucide-react';
 import { FlashcardDeck, FlashcardItem } from '@/lib/lms/types';
+import { updateFlashcardSM2Action } from '@/app/learn/actions';
 
 interface FlashcardSessionClientProps {
   deck: FlashcardDeck;
@@ -20,8 +21,10 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
   const activeCard = items[currentIndex];
 
   const handleRate = React.useCallback(
-    (_quality: number) => {
-      void _quality; // Parameter reserved for server action integration
+    (quality: number) => {
+      if (activeCard) {
+        void updateFlashcardSM2Action(activeCard.id, quality);
+      }
       setReviewedCount((r) => r + 1);
       setIsFlipped(false);
       setShowHint(false);
@@ -32,7 +35,7 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
         setIsComplete(true);
       }
     },
-    [currentIndex, items.length]
+    [activeCard, currentIndex, items.length]
   );
 
   useEffect(() => {

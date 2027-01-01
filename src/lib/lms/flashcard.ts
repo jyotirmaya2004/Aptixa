@@ -12,7 +12,7 @@ export function createDefaultCurricularDecks(): FlashcardDeck[] {
       title: 'High-Frequency Quantitative Aptitude Formulas',
       description: 'Essential equations for Time & Work, Speed Distance, Compound Interest, and Alligations.',
       category: 'Quantitative Aptitude',
-      card_count: 14,
+      card_count: 2,
       display_order: 1,
       is_published: true,
       cards: [
@@ -47,7 +47,7 @@ export function createDefaultCurricularDecks(): FlashcardDeck[] {
       title: 'Syllogistic Deduction & Venn Axioms',
       description: 'Formal logic rules, complementary pairs (Either-Or cases), and standard categorical statements.',
       category: 'Reasoning & Logic',
-      card_count: 10,
+      card_count: 1,
       display_order: 2,
       is_published: true,
       cards: [

@@ -1,4 +1,3 @@
-import { randomUUID } from 'node:crypto';
 import type { TagType } from '@/types/question';
 
 /**
@@ -683,7 +682,7 @@ export function syncTagsForQuestion(
     let existing = tagCatalog.find((t) => t.slug === payload.slug);
     if (!existing) {
       existing = {
-        id: randomUUID(),
+        id: globalThis.crypto.randomUUID(),
         name: payload.name,
         slug: payload.slug,
         tag_type: payload.tag_type,

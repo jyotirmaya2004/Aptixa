@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: FlashcardSessionPageProps): P
 export default async function FlashcardSessionPage({ params }: FlashcardSessionPageProps) {
   const resolved = await params;
   const decks = createDefaultCurricularDecks();
-  const deck = decks.find((d) => d.id === resolved.deckId) || decks[0];
+  const deck = decks.find((d) => d.id === resolved.deckId);
 
   if (!deck) {
     notFound();

@@ -31,7 +31,6 @@ export interface QuizQuestionItem {
 
 export interface QuizAttempt {
   id: string;
-  user_id: string;
   quiz_id: string;
   score: number;
   started_at: string;

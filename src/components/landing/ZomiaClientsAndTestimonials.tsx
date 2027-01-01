@@ -96,6 +96,7 @@ export function ZomiaClientsAndTestimonials() {
             <div className="lg:col-span-5">
               <SectionEyebrow label="Learner Feedback" />
               <SignatureHeading
+                id="zomia-testimonials-heading"
                 as="h2"
                 lightText="What Our"
                 boldText="Learners Say About Us"

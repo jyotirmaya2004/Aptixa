@@ -39,6 +39,7 @@ export function SectionEyebrow({
 }
 
 interface SignatureHeadingProps {
+  id?: string;
   lightText: string;
   boldText: string;
   as?: 'h1' | 'h2';
@@ -46,6 +47,7 @@ interface SignatureHeadingProps {
 }
 
 export function SignatureHeading({
+  id,
   lightText,
   boldText,
   as = 'h2',
@@ -53,7 +55,7 @@ export function SignatureHeading({
 }: SignatureHeadingProps) {
   const Tag = as;
   return (
-    <Tag className={className}>
+    <Tag id={id} className={className}>
       <span className="font-light">{lightText} </span>
       <span className="font-bold">{boldText}</span>
     </Tag>

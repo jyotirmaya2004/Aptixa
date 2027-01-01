@@ -70,9 +70,23 @@ def slugify(text: str) -> str:
     return s or "general"
 
 
+PROMO_PATTERNS = [
+    r"Join\s+Telegram\s+(?:Channel|Group)(?:\s+for\s+more\s+updates)?\s*:\s*https?://t\.me/\S*",
+    r"Join\s+Telegram\s+(?:Channel|Group)\b[^.\n]*",
+    r"500\+\s*Free\s+Mock\s+Test\s+visit\s*:\s*(?:https?://|www\.)\S*",
+    r"Free\s+Placement\s+Preparation\s+Online\s+Course\s+with\s+Free\s+Mock\s+Test\s+visit\s*:\s*(?:https?://|www\.)\S*",
+    r"\bPro\s+Material\s+Series\b",
+    r"https?://\S+",
+    r"\bwww\.[A-Za-z0-9.-]+\.[A-Za-z]{2,}\S*",
+    r"\b(?:FreshersNow\.com|PrepInsta\.com|MyPlacementPrep\.com|AllIndiaJobs\.in|MatterHere\.com|PlacementPapers\.net)\b",
+]
+
+
 def clean_text(text: str) -> str:
-    # Remove zero-width chars, null bytes, and normalize whitespace
-    text = text.replace("\u200b", "").replace("\ufeff", "").replace("\xa0", " ").replace("\x00", "")
+    # Remove zero-width chars, null bytes, replacement chars, and normalize whitespace
+    text = text.replace("\u200b", "").replace("\ufeff", "").replace("\xa0", " ").replace("\x00", "").replace("\ufffd", " ")
+    for pat in PROMO_PATTERNS:
+        text = re.sub(pat, " ", text, flags=re.IGNORECASE)
     text = re.sub(r"\r\n?", "\n", text)
     # Collapse excessive blank lines
     text = re.sub(r"\n{4,}", "\n\n\n", text)

@@ -76,7 +76,7 @@ export function getBenchmarkScenariosForPath(path: string): ScenarioExample[] {
         course_node_id: null,
         lesson_id: null,
         title: 'Municipal Drainage & Urban Water Resource Management',
-        domain: 'Civil Administration & Public Policy (UPSC/OPSC)',
+        domain: 'Enterprise Operations & Logistics',
         narrative:
           'Archaeological survey officers examining Lothal dockyards and Mohenjo-daro citadel infrastructure are assessing the public engineering standards of the Bronze Age. The research panel needs to correlate the baked brick sewage gradients with modern urban flood mitigation standards.',
         concept_applied: 'Harappan Orthogonal Grid Architecture & Hydraulic Engineering',

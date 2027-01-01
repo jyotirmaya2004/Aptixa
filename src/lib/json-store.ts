@@ -3,17 +3,19 @@ import path from 'node:path';
 
 const STORE_DIR = path.join(process.cwd(), 'data');
 const memoryCache = new Map<string, unknown>();
+const writeQueues = new Map<string, Promise<void>>();
 
 /**
  * Reads a JSON store file from `data/<filename>`, caching it in memory.
- * If the file does not exist yet, initializes it using `getDefault()` and persists it.
+ * Returns a deep clone so in-memory mutations do not desync the cache from disk.
+ * If the file does not exist yet (`ENOENT`), initializes it using `getDefault()` and persists it.
  */
 export async function readJsonStore<T>(
   filename: string,
   getDefault: () => T | Promise<T>
 ): Promise<T> {
   if (memoryCache.has(filename)) {
-    return memoryCache.get(filename) as T;
+    return structuredClone(memoryCache.get(filename) as T);
   }
 
   const fullPath = path.join(STORE_DIR, filename);
@@ -21,24 +23,44 @@ export async function readJsonStore<T>(
     const raw = await fs.readFile(fullPath, 'utf-8');
     const parsed = JSON.parse(raw) as T;
     memoryCache.set(filename, parsed);
-    return parsed;
-  } catch {
-    const initial = await getDefault();
-    await writeJsonStore(filename, initial);
-    return initial;
+    return structuredClone(parsed);
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === 'ENOENT') {
+      const initial = await getDefault();
+      await writeJsonStore(filename, initial);
+      return structuredClone(initial);
+    }
+    throw err;
   }
 }
 
 /**
- * Persists a JSON store object to `data/<filename>` and updates the in-memory cache.
+ * Persists a JSON store object to `data/<filename>` atomically and updates the in-memory cache.
+ * Serializes concurrent writes to the same filename via an async queue.
  */
 export async function writeJsonStore<T>(filename: string, data: T): Promise<void> {
-  memoryCache.set(filename, data);
-  await fs.mkdir(STORE_DIR, { recursive: true });
-  const fullPath = path.join(STORE_DIR, filename);
-  const tmpPath = `${fullPath}.tmp`;
-  await fs.writeFile(tmpPath, JSON.stringify(data, null, 2), 'utf-8');
-  await fs.rename(tmpPath, fullPath);
+  const prev = writeQueues.get(filename) ?? Promise.resolve();
+  const next = prev
+    .catch(() => {})
+    .then(async () => {
+      const snapshot = structuredClone(data);
+      await fs.mkdir(STORE_DIR, { recursive: true });
+      const fullPath = path.join(STORE_DIR, filename);
+      const uniqueSuffix = `${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2, 8)}`;
+      const tmpPath = `${fullPath}.${uniqueSuffix}.tmp`;
+      await fs.writeFile(tmpPath, JSON.stringify(snapshot, null, 2), 'utf-8');
+      await fs.rename(tmpPath, fullPath);
+      memoryCache.set(filename, snapshot);
+    });
+
+  writeQueues.set(filename, next);
+  try {
+    await next;
+  } finally {
+    if (writeQueues.get(filename) === next) {
+      writeQueues.delete(filename);
+    }
+  }
 }
 
 /**

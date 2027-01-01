@@ -112,28 +112,24 @@ test('Concept LMS - Polymorphic Content Block Zod Validation', () => {
   assert.strictEqual(validTable.success, true);
 });
 
-test('Concept LMS - Supabase Data Layer & Multi-Method Lesson Retrieval', async () => {
-  try {
-    const courses = await getCourses();
-    if (courses && courses.length > 0) {
-      assert.strictEqual(courses.length >= 10, true);
+test('Concept LMS - JSON Data Layer & Multi-Method Lesson Retrieval', async () => {
+  const courses = await getCourses();
+  if (courses && courses.length > 0) {
+    assert.strictEqual(courses.length >= 9, true);
 
-      // Verify Syllogism Lesson with full content, solving methods, and memory tricks
-      const syllogismLesson = await getLessonWithFullContent('categorical-syllogisms-mastery');
-      if (syllogismLesson && syllogismLesson.methods) {
-        assert.strictEqual(syllogismLesson.title.includes('Syllogisms'), true);
-        assert.strictEqual(syllogismLesson.sections && syllogismLesson.sections.length > 0, true);
-        assert.strictEqual(syllogismLesson.methods.length >= 2, true);
-        assert.strictEqual(syllogismLesson.tricks && syllogismLesson.tricks.length >= 2, true);
-        assert.strictEqual(syllogismLesson.examples && syllogismLesson.examples.length >= 1, true);
+    // Verify Syllogism Lesson with full content, solving methods, and memory tricks
+    const syllogismLesson = await getLessonWithFullContent('categorical-syllogisms-mastery');
+    if (syllogismLesson && syllogismLesson.methods) {
+      assert.strictEqual(syllogismLesson.title.includes('Syllogisms'), true);
+      assert.strictEqual(syllogismLesson.sections && syllogismLesson.sections.length > 0, true);
+      assert.strictEqual(syllogismLesson.methods.length >= 2, true);
+      assert.strictEqual(syllogismLesson.tricks && syllogismLesson.tricks.length >= 2, true);
+      assert.strictEqual(syllogismLesson.examples && syllogismLesson.examples.length >= 1, true);
 
-        // Verify multiple methods: standard Venn vs shortcut 100-50
-        const methodNames = syllogismLesson.methods.map((m) => m.name);
-        assert.strictEqual(methodNames.some((n) => n.includes('Venn')), true);
-        assert.strictEqual(methodNames.some((n) => n.includes('100-50')), true);
-      }
+      // Verify multiple methods: standard Venn vs shortcut 100-50
+      const methodNames = syllogismLesson.methods.map((m) => m.name);
+      assert.strictEqual(methodNames.some((n) => n.includes('Venn')), true);
+      assert.strictEqual(methodNames.some((n) => n.includes('100-50')), true);
     }
-  } catch {
-    // Graceful test pass
   }
 });

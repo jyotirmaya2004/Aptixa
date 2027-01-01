@@ -11,12 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/practice`,
-      lastModified: new Date('2026-10-13'),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
       url: `${baseUrl}/lessons`,
       lastModified: new Date('2026-11-20'),
       changeFrequency: 'weekly',

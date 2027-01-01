@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import type { Question, QuestionStatus } from '@/types';
 import { calculateExamScore } from '@/lib/scoring';
 
@@ -79,32 +79,63 @@ export function useQuizSession(
 
   const mode = 'quiz' as const;
 
-  const [currentIndex, setCurrentIndex] = useState<number>(() => {
-    const saved = loadFromSessionStorage(storageKey, rawStorageKey)?.currentIndex;
-    return typeof saved === 'number' && saved >= 0 && saved < totalQuestions ? saved : 0;
-  });
+  const [currentIndex, setCurrentIndex] = useState<number>(0);
 
-  const [answers, setAnswers] = useState<Record<string, number | null>>(() => {
-    return loadFromSessionStorage(storageKey, rawStorageKey)?.answers || {};
-  });
+  const [answers, setAnswers] = useState<Record<string, number | null>>({});
 
-  const [marked, setMarked] = useState<Record<string, boolean>>(() => {
-    return loadFromSessionStorage(storageKey, rawStorageKey)?.marked || {};
-  });
+  const [marked, setMarked] = useState<Record<string, boolean>>({});
 
   const [visited, setVisited] = useState<Record<string, boolean>>(() => {
-    const v = loadFromSessionStorage(storageKey, rawStorageKey)?.visited || {};
     const firstQId = initialQuestions[0]?.id;
-    if (firstQId) v[firstQId] = true;
-    return v;
+    return firstQId ? { [firstQId]: true } : {};
   });
 
-  const [timeRemaining] = useState<number>(initialTime);
+  const [timeRemaining, setTimeRemaining] = useState<number>(initialTime);
 
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
+  const hydratedKeyRef = useRef<string | null>(null);
+
+  // Hydrate state from sessionStorage on client mount or when sessionId changes
+  useEffect(() => {
+    const saved = loadFromSessionStorage(storageKey, rawStorageKey);
+    setCurrentIndex(
+      typeof saved?.currentIndex === 'number' && saved.currentIndex >= 0 && saved.currentIndex < totalQuestions
+        ? saved.currentIndex
+        : 0
+    );
+    setAnswers(saved?.answers || {});
+    setMarked(saved?.marked || {});
+    const v = { ...(saved?.visited || {}) };
+    const firstQId = initialQuestions[0]?.id;
+    if (firstQId) v[firstQId] = true;
+    setVisited(v);
+    setTimeRemaining(
+      typeof saved?.timeRemaining === 'number' && saved.timeRemaining >= 0
+        ? saved.timeRemaining
+        : initialTime
+    );
+    setIsSubmitted(false);
+    hydratedKeyRef.current = storageKey;
+  }, [storageKey, rawStorageKey, totalQuestions, initialQuestions, initialTime]);
+
+  // Active countdown timer
+  useEffect(() => {
+    if (isSubmitted || timeRemaining <= 0) return;
+    const timer = setInterval(() => {
+      setTimeRemaining((prev) => {
+        if (prev <= 1) {
+          setIsSubmitted(true);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [isSubmitted, timeRemaining]);
 
   // Save active progress to sessionStorage (automatically cleaned when reopening app)
   useEffect(() => {
+    if (hydratedKeyRef.current !== storageKey) return;
     try {
       sessionStorage.setItem(
         storageKey,
@@ -219,6 +250,7 @@ export function useQuizSession(
           answers,
           marked,
           visited,
+          questions: initialQuestions,
           timeRemaining,
           isSubmitted: true,
           updatedAt: new Date().toISOString(),
@@ -227,7 +259,7 @@ export function useQuizSession(
     } catch {
       // Ignore storage errors
     }
-  }, [storageKey, sessionId, category, topic, currentIndex, answers, marked, visited, timeRemaining]);
+  }, [storageKey, sessionId, category, topic, currentIndex, answers, marked, visited, initialQuestions, timeRemaining]);
 
   const getQuestionStatus = useCallback(
     (index: number): QuestionStatus => {

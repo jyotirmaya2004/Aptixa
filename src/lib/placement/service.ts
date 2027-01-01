@@ -24,19 +24,6 @@ export const PlacementMaterialMetaSchema = z.object({
   sectionCount: z.number(),
 });
 
-export const PlacementMaterialSchema = z.object({
-  id: z.string(),
-  company: z.string(),
-  companySlug: z.string(),
-  title: z.string(),
-  category: z.string(),
-  fileType: z.string(),
-  sourceFile: z.string(),
-  wordCount: z.number(),
-  excerpt: z.string(),
-  sections: z.array(z.string()),
-});
-
 export const PlacementIndexSchema = z.object({
   generatedAt: z.string(),
   totalMaterials: z.number(),
@@ -59,12 +46,10 @@ export const PlacementQuestionSchema = z.object({
 
 export type PlacementCompanySummary = z.infer<typeof PlacementCompanySummarySchema>;
 export type PlacementMaterialMeta = z.infer<typeof PlacementMaterialMetaSchema>;
-export type PlacementMaterial = z.infer<typeof PlacementMaterialSchema>;
 export type PlacementIndex = z.infer<typeof PlacementIndexSchema>;
 export type PlacementQuestion = z.infer<typeof PlacementQuestionSchema>;
 
 let cachedIndex: PlacementIndex | null = null;
-let cachedMaterials: PlacementMaterial[] | null = null;
 let cachedQuestions: PlacementQuestion[] | null = null;
 
 export async function getPlacementIndex(): Promise<PlacementIndex> {
@@ -83,30 +68,6 @@ export async function getPlacementIndex(): Promise<PlacementIndex> {
       materials: [],
     };
   }
-}
-
-export async function getPlacementMaterialsByCompany(
-  companySlug: string
-): Promise<PlacementMaterialMeta[]> {
-  const index = await getPlacementIndex();
-  const normalized = companySlug.trim().toLowerCase();
-  return index.materials.filter((m) => m.companySlug === normalized);
-}
-
-export async function getPlacementMaterialById(
-  id: string
-): Promise<PlacementMaterial | null> {
-  if (!cachedMaterials) {
-    try {
-      const filePath = path.join(process.cwd(), 'data', 'placement_materials.json');
-      const raw = await fs.readFile(filePath, 'utf-8');
-      const parsed = z.object({ materials: z.array(PlacementMaterialSchema) }).parse(JSON.parse(raw));
-      cachedMaterials = parsed.materials;
-    } catch {
-      cachedMaterials = [];
-    }
-  }
-  return cachedMaterials.find((m) => m.id === id) || null;
 }
 
 export async function getAllPlacementQuestions(): Promise<PlacementQuestion[]> {

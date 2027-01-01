@@ -12,17 +12,26 @@ import type {
 } from '@/types/import';
 import { createQuestion, getSubjects, getTopics } from '@/lib/question-bank/service';
 import type { ManualQuestionInput } from '@/lib/validators/question';
+import { readJsonStore, writeJsonStore } from '@/lib/json-store';
 
-// In-memory jobs and rows store
-const inMemoryImportStore = {
-  jobs: new Map<string, QuestionImportJob>(),
-  rows: new Map<string, ImportRow[]>(),
-};
+interface ImportStore {
+  jobs: Record<string, QuestionImportJob>;
+  rows: Record<string, ImportRow[]>;
+}
+
+const IMPORT_STORE_FILE = 'import_jobs.json';
+
+async function getImportStore(): Promise<ImportStore> {
+  return readJsonStore<ImportStore>(IMPORT_STORE_FILE, () => ({ jobs: {}, rows: {} }));
+}
+
+async function saveImportStore(store: ImportStore): Promise<void> {
+  await writeJsonStore(IMPORT_STORE_FILE, store);
+}
 
 export async function stageImportFile(
   fileName: string,
-  buffer: Buffer,
-  userId: string = 'admin'
+  buffer: Buffer
 ): Promise<{
   job: QuestionImportJob;
   validation: ImportValidationResult;
@@ -41,6 +50,7 @@ export async function stageImportFile(
   }
 
   const validation = validateImportRecords(records);
+  const invalidSet = new Set(validation.invalidRecords);
 
   const jobId = crypto.randomUUID();
   const job: QuestionImportJob = {
@@ -51,14 +61,12 @@ export async function stageImportFile(
     successful_rows: validation.validRecords.length,
     failed_rows: validation.invalidRecords.length,
     status: 'staged',
-    created_by: userId,
+    created_by: 'local',
     created_at: new Date().toISOString(),
   };
 
   const importRows: ImportRow[] = records.map((rec, index) => {
-    const isInvalid = validation.invalidRecords.some(
-      (inv) => inv.question.question_key === rec.question.question_key
-    );
+    const isInvalid = invalidSet.has(rec);
     return {
       id: crypto.randomUUID(),
       job_id: jobId,
@@ -70,23 +78,25 @@ export async function stageImportFile(
     };
   });
 
-  inMemoryImportStore.jobs.set(jobId, job);
-  inMemoryImportStore.rows.set(jobId, importRows);
+  const store = await getImportStore();
+  store.jobs[jobId] = job;
+  store.rows[jobId] = importRows;
+  await saveImportStore(store);
 
   return { job, validation };
 }
 
 export async function commitImportJob(
-  jobId: string,
-  userId: string = 'admin'
+  jobId: string
 ): Promise<{
   success: boolean;
   importedCount: number;
   failedCount: number;
   errors: string[];
 }> {
-  const job = inMemoryImportStore.jobs.get(jobId);
-  const rows = inMemoryImportStore.rows.get(jobId);
+  const store = await getImportStore();
+  const job = store.jobs[jobId];
+  const rows = store.rows[jobId];
 
   if (!job || !rows) {
     throw new Error(`Import job "${jobId}" not found or expired.`);
@@ -96,9 +106,6 @@ export async function commitImportJob(
   const subjects = await getSubjects();
   const topics = await getTopics();
 
-  const defaultSubject = subjects[0];
-  const defaultTopic = topics[0];
-
   let importedCount = 0;
   let failedCount = 0;
   const errors: string[] = [];
@@ -107,18 +114,21 @@ export async function commitImportJob(
     const rec = row.payload;
     const q = rec.question;
 
-    // Resolve subject & topic
     const matchedSubject = subjects.find(
       (s) => s.name.toLowerCase() === q.subject.toLowerCase() || s.slug === q.subject.toLowerCase()
-    ) || defaultSubject;
+    );
 
     const matchedTopic = topics.find(
-      (t) => t.name.toLowerCase() === q.topic.toLowerCase()
-    ) || defaultTopic;
+      (t) =>
+        t.name.toLowerCase() === q.topic.toLowerCase() &&
+        (!matchedSubject || t.subject_id === matchedSubject.id)
+    );
 
     if (!matchedSubject || !matchedTopic) {
       failedCount++;
-      errors.push(`Row ${row.row_number}: Unable to resolve subject/topic hierarchy.`);
+      errors.push(
+        `Row ${row.row_number}: Unknown subject "${q.subject}" or topic "${q.topic}".`
+      );
       continue;
     }
 
@@ -133,7 +143,7 @@ export async function commitImportJob(
       marks: q.marks,
       negative_marks: q.negative_marks,
       language: q.language || 'en',
-      status: 'approved', // Bulk imports commit to approved state for staging review
+      status: 'approved',
       image_url: q.image_reference || null,
       options: rec.options.map((opt) => ({
         option_key: opt.option_key,
@@ -147,7 +157,7 @@ export async function commitImportJob(
       source_reference: q.source_reference || `Import Job ${job.file_name}`,
     };
 
-    const res = await createQuestion(input, userId);
+    const res = await createQuestion(input);
     if (res.success) {
       importedCount++;
       row.validation_status = 'imported';
@@ -160,6 +170,7 @@ export async function commitImportJob(
   job.status = failedCount > 0 && importedCount === 0 ? 'failed' : 'completed';
   job.successful_rows = importedCount;
   job.failed_rows = failedCount;
+  await saveImportStore(store);
 
   return {
     success: importedCount > 0,
@@ -169,27 +180,13 @@ export async function commitImportJob(
   };
 }
 
-export function getImportJob(jobId: string): { job: QuestionImportJob; rows: ImportRow[] } | null {
-  const job = inMemoryImportStore.jobs.get(jobId);
-  const rows = inMemoryImportStore.rows.get(jobId) || [];
-  if (!job) return null;
-  return { job, rows };
-}
-
-export function generateErrorReportCsv(jobId: string): string {
-  const data = getImportJob(jobId);
-  if (!data) return 'Error: Job not found';
-
-  const invalidRows = data.rows.filter((r) => r.validation_status === 'invalid');
-  const headers = ['Row Number', 'Question Key', 'Question Text', 'Validation Error'];
-  const csvLines = [headers.join(',')];
-
-  for (const r of invalidRows) {
-    const qKey = r.payload.question.question_key;
-    const qText = `"${r.payload.question.question_text.replace(/"/g, '""')}"`;
-    const errMsg = `"${(r.error_message || 'Validation failed').replace(/"/g, '""')}"`;
-    csvLines.push([r.row_number, qKey, qText, errMsg].join(','));
-  }
-
-  return csvLines.join('\n');
+export async function getImportJob(jobId: string): Promise<{
+  job: QuestionImportJob | null;
+  rows: ImportRow[];
+}> {
+  const store = await getImportStore();
+  return {
+    job: store.jobs[jobId] || null,
+    rows: store.rows[jobId] || [],
+  };
 }

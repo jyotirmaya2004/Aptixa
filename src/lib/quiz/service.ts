@@ -6,45 +6,64 @@ import type {
 } from '@/types/quiz';
 import type { QuestionDifficulty } from '@/types/question';
 import { getQuestions, logAudit } from '@/lib/question-bank/service';
+import { readJsonStore, writeJsonStore } from '@/lib/json-store';
 
-const inMemoryQuizStore = {
-  quizzes: [
-    {
-      id: 'quiz-001',
-      title: 'Diagnostic Quantitative Assessment 2026',
-      description: 'Standardized assessment covering arithmetic, percentages, and time & work.',
-      duration: 20, // 20 minutes
-      total_marks: 3.0,
-      status: 'published',
-      created_at: new Date().toISOString(),
-      questions: [
-        {
-          id: 'qq-1',
-          quiz_id: 'quiz-001',
-          question_id: 'd0000000-0000-0000-0000-000000000001',
-          marks: 1.0,
-          question_order: 1,
-        },
-        {
-          id: 'qq-2',
-          quiz_id: 'quiz-001',
-          question_id: 'd0000000-0000-0000-0000-000000000002',
-          marks: 2.0,
-          question_order: 2,
-        },
-      ],
-    },
-  ] as Quiz[],
-  attempts: [] as QuizAttempt[],
-};
+interface QuizStore {
+  quizzes: Quiz[];
+  attempts: QuizAttempt[];
+}
+
+const QUIZZES_STORE_FILE = 'quizzes.json';
+
+function createInitialQuizStore(): QuizStore {
+  return {
+    quizzes: [
+      {
+        id: 'quiz-001',
+        title: 'Diagnostic Quantitative Assessment 2026',
+        description: 'Standardized assessment covering arithmetic, percentages, and time & work.',
+        duration: 20,
+        total_marks: 3.0,
+        status: 'published',
+        created_at: new Date().toISOString(),
+        questions: [
+          {
+            id: 'qq-1',
+            quiz_id: 'quiz-001',
+            question_id: 'd0000000-0000-0000-0000-000000000001',
+            marks: 1.0,
+            question_order: 1,
+          },
+          {
+            id: 'qq-2',
+            quiz_id: 'quiz-001',
+            question_id: 'd0000000-0000-0000-0000-000000000002',
+            marks: 2.0,
+            question_order: 2,
+          },
+        ],
+      },
+    ],
+    attempts: [],
+  };
+}
+
+async function getQuizStore(): Promise<QuizStore> {
+  return readJsonStore<QuizStore>(QUIZZES_STORE_FILE, createInitialQuizStore);
+}
+
+async function saveQuizStore(store: QuizStore): Promise<void> {
+  await writeJsonStore(QUIZZES_STORE_FILE, store);
+}
 
 export async function getPublishedQuizzes(): Promise<Quiz[]> {
-  return inMemoryQuizStore.quizzes.filter((q) => q.status === 'published');
+  const store = await getQuizStore();
+  return store.quizzes.filter((q) => q.status === 'published');
 }
 
 export async function getQuizById(id: string): Promise<Quiz | null> {
-  const quiz = inMemoryQuizStore.quizzes.find((q) => q.id === id);
-  return quiz || null;
+  const store = await getQuizStore();
+  return store.quizzes.find((q) => q.id === id) || null;
 }
 
 /**
@@ -125,7 +144,9 @@ export async function createDynamicAssessment(params: {
     })),
   };
 
-  inMemoryQuizStore.quizzes.unshift(quiz);
+  const store = await getQuizStore();
+  store.quizzes.unshift(quiz);
+  await saveQuizStore(store);
   return quiz;
 }
 
@@ -135,11 +156,11 @@ export async function createDynamicAssessment(params: {
  */
 export async function evaluateQuizSubmission(
   quizId: string,
-  userId: string,
-  responses: Record<string, string | string[]>, // question_id -> selected_option_id(s)
+  responses: Record<string, string | string[]>,
   startedAt: string
 ): Promise<QuizEvaluationResult> {
-  const quiz = await getQuizById(quizId);
+  const store = await getQuizStore();
+  const quiz = store.quizzes.find((q) => q.id === quizId);
   if (!quiz) throw new Error('Quiz not found.');
 
   const { questions: allQuestions } = await getQuestions();
@@ -147,6 +168,7 @@ export async function evaluateQuizSubmission(
   let correctCount = 0;
   let incorrectCount = 0;
   let unattemptedCount = 0;
+  let evaluatedMaxScore = 0;
 
   const topicBreakdown: Record<string, { total: number; correct: number }> = {};
   const difficultyBreakdown: Record<string, { total: number; correct: number }> = {};
@@ -166,14 +188,16 @@ export async function evaluateQuizSubmission(
     const q = allQuestions.find((item) => item.id === qq.question_id);
     if (!q) continue;
 
+    evaluatedMaxScore += qq.marks;
+
     const topicName = q.topic?.name || 'General';
     const diff = q.difficulty || 'medium';
 
     if (!topicBreakdown[topicName]) topicBreakdown[topicName] = { total: 0, correct: 0 };
     if (!difficultyBreakdown[diff]) difficultyBreakdown[diff] = { total: 0, correct: 0 };
 
-    (topicBreakdown[topicName] as { total: number; correct: number }).total++;
-    (difficultyBreakdown[diff] as { total: number; correct: number }).total++;
+    topicBreakdown[topicName]!.total++;
+    difficultyBreakdown[diff]!.total++;
 
     const userSelected = responses[q.id];
     const correctAnswers = q.correct_answers || [];
@@ -205,11 +229,11 @@ export async function evaluateQuizSubmission(
     if (isCorrect) {
       correctCount++;
       totalScore += qq.marks;
-      (topicBreakdown[topicName] as { total: number; correct: number }).correct++;
-      (difficultyBreakdown[diff] as { total: number; correct: number }).correct++;
+      topicBreakdown[topicName]!.correct++;
+      difficultyBreakdown[diff]!.correct++;
     } else {
       incorrectCount++;
-      totalScore = Math.max(0, totalScore - q.negative_marks);
+      totalScore -= q.negative_marks;
     }
 
     const singleSelection = Array.isArray(userSelected) ? userSelected[0] : userSelected;
@@ -223,21 +247,24 @@ export async function evaluateQuizSubmission(
     });
   }
 
+  totalScore = Math.max(0, totalScore);
+
   const attempt: QuizAttempt = {
     id: attemptId,
-    user_id: userId,
     quiz_id: quizId,
     score: Number(totalScore.toFixed(2)),
     started_at: startedAt,
     submitted_at: new Date().toISOString(),
     quiz,
+    responses: userResponsesList,
   };
 
-  inMemoryQuizStore.attempts.unshift(attempt);
-  await logAudit('SUBMIT_QUIZ_ATTEMPT', attemptId, { quiz_id: quizId, score: totalScore }, userId);
+  store.attempts.unshift(attempt);
+  await saveQuizStore(store);
+  await logAudit('SUBMIT_QUIZ_ATTEMPT', attemptId, { quiz_id: quizId, score: totalScore });
 
   const totalQuestions = (quiz.questions || []).length;
-  const maxScore = quiz.total_marks || totalQuestions;
+  const maxScore = evaluatedMaxScore > 0 ? evaluatedMaxScore : quiz.total_marks || totalQuestions;
   const percentage = maxScore > 0 ? Number(((totalScore / maxScore) * 100).toFixed(1)) : 0;
 
   return {
@@ -255,8 +282,9 @@ export async function evaluateQuizSubmission(
   };
 }
 
-export async function getAttemptHistory(userId: string): Promise<QuizAttempt[]> {
-  return inMemoryQuizStore.attempts.filter((a) => a.user_id === userId);
+export async function getAttemptHistory(): Promise<QuizAttempt[]> {
+  const store = await getQuizStore();
+  return store.attempts;
 }
 
 export const getStudentAssessment = getQuizDeliveryForStudent;

@@ -7,12 +7,10 @@ import { getPlacementQuizQuestions } from '@/lib/placement/service';
 import {
   CategorySchema,
   BookSchema,
-  CurrentAffairsSchema,
   AttemptSchema,
   normalizeRawQuestion,
   type Category,
   type Book,
-  type CurrentAffairs,
   type Attempt,
   type Question,
   type RawChapterQuestion,
@@ -94,7 +92,8 @@ export const getLessonById = getBookById;
  */
 export async function getChapterQuestions(file: string): Promise<Question[]> {
   try {
-    const raw = await readJsonFile<Record<string, unknown>>(file);
+    const resolvedFile = SLUG_TO_LOCAL_FILE[file] || file;
+    const raw = await readJsonFile<Record<string, unknown>>(resolvedFile);
     let questionsRaw: RawChapterQuestion[] = [];
 
     if (Array.isArray(raw.questions)) {
@@ -112,7 +111,7 @@ export async function getChapterQuestions(file: string): Promise<Question[]> {
     }
 
     const category =
-      (raw.book as string) || (file.includes('arun_sharma') ? 'logical' : 'quantitative');
+      (raw.book as string) || (resolvedFile.includes('arun_sharma') ? 'logical' : 'quantitative');
     const topic = (raw.chapter as string) || (raw.title as string) || 'Aptitude Practice';
 
     return questionsRaw.map((q) => normalizeRawQuestion(q, category, topic));
@@ -145,14 +144,6 @@ export async function getQuestions(categoryFilter?: string): Promise<Question[]>
   } catch {
     return [];
   }
-}
-
-/**
- * Fetch Current Affairs articles
- */
-export async function getCurrentAffairs(): Promise<CurrentAffairs> {
-  const raw = await readJsonFile<unknown>('dailyCurrentAffairs.json');
-  return CurrentAffairsSchema.parse(raw);
 }
 
 /**
@@ -329,7 +320,7 @@ export async function getExamSessionQuestionsFromJsonBank(
         difficultyFilter && difficultyFilter.toLowerCase() !== 'all'
           ? (difficultyFilter.toLowerCase() as 'easy' | 'medium' | 'hard')
           : undefined,
-      limit: Math.min(Math.max(limit * 4, 80), 300),
+      limit: 10000,
     });
 
     if (!bankQuestions || bankQuestions.length === 0) {

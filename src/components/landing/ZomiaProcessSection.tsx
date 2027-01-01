@@ -66,6 +66,7 @@ export function ZomiaProcessSection() {
         <div className="max-w-2xl mb-14 sm:mb-16">
           <SectionEyebrow label="Working Process" light />
           <SignatureHeading
+            id="zomia-process-heading"
             as="h2"
             lightText="How Does"
             boldText="Aptixa Work"

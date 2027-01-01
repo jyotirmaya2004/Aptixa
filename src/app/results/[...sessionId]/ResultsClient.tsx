@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, useEffect, useRef } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { Footer } from '@/components/layout/Footer';
 import { MathRenderer } from '@/components/ui/MathRenderer';
@@ -50,8 +50,9 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
     }
   }, [sessionId]);
 
-  const [session] = useState<SavedSession | null>(() => {
-    if (typeof window === 'undefined') return null;
+  const [session, setSession] = useState<SavedSession | null>(null);
+
+  useEffect(() => {
     try {
       const key1 = `aptixa_session_${cleanSessionId}`;
       const key2 = `aptixa_session_${sessionId}`;
@@ -61,11 +62,11 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
         sessionStorage.getItem(key1) ||
         sessionStorage.getItem(key2) ||
         sessionStorage.getItem(key3);
-      return saved ? JSON.parse(saved) : null;
+      setSession(saved ? (JSON.parse(saved) as SavedSession) : null);
     } catch {
-      return null;
+      setSession(null);
     }
-  });
+  }, [cleanSessionId, sessionId]);
 
   const answers = useMemo(() => session?.answers || {}, [session]);
 
@@ -85,7 +86,6 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
     percentage,
   } = calculateExamScore(effectiveQuestions, answers);
 
-  const recordedRef = useRef(false);
   // Active filter state ('all' | 'wrong' | 'correct' | 'skipped')
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
 

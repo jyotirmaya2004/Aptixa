@@ -63,7 +63,7 @@ export function LottieIllustration({
         <VectorArtwork name={fallbackVector} label={label} />
       </div>
 
-      {isVisible && !lottieFailed && (
+      {isVisible && !lottieFailed && !prefersReducedMotion && (
         <div
           className={`absolute inset-0 transition-opacity duration-300 ${
             lottieLoaded ? 'opacity-100' : 'opacity-0'

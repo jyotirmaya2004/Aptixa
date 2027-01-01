@@ -227,7 +227,7 @@ export interface InteractiveTaskItem {
   };
 }
 
-function buildSequencesFromSupabaseLesson(
+function buildSequencesFromLmsLesson(
   cleanTitle: string,
   activeLesson: Lesson,
   courseNode: CourseNode,
@@ -295,7 +295,7 @@ function buildSequencesFromSupabaseLesson(
     });
   }
 
-  // 2. Map Supabase Lesson Sections & Blocks into appropriate Templates
+  // 2. Map LMS Lesson Sections & Blocks into appropriate Templates
   for (const sec of activeLesson.sections || []) {
     for (const b of sec.blocks || []) {
       const p = (b.payload || {}) as Record<string, unknown>;
@@ -775,7 +775,7 @@ export function compileVisualSequences(
       activeLesson.methods?.length ||
       activeLesson.examples?.length)
   ) {
-    const built = buildSequencesFromSupabaseLesson(
+    const built = buildSequencesFromLmsLesson(
       cleanTitle,
       activeLesson,
       courseNode,

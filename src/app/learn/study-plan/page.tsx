@@ -2,19 +2,25 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { ShieldCheck } from 'lucide-react';
 import { getMasterBranches } from '@/lib/courses/taxonomy';
+import { getUserStudyPlan } from '@/lib/lms/service';
 import { LearningLayout } from '@/components/lms/LearningLayout';
 import { StudyPlanCalendar } from '@/components/lms/study-plan/StudyPlanCalendar';
 import { DailySessionCard } from '@/components/lms/study-plan/DailySessionCard';
 import { buildInterleavedStudySchedule } from '@/lib/lms/study-plan';
 import { TreeNodeItem } from '@/app/learn/actions';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'Strategic Study Plan | Aptixa',
   description: 'AI-calibrated, interleaved study schedule aligning syllabus topics with competitive examination targets.',
 };
 
-export default function StudyPlanPage() {
-  const branches = getMasterBranches();
+export default async function StudyPlanPage() {
+  const [branches, activePlan] = await Promise.all([
+    Promise.resolve(getMasterBranches()),
+    getUserStudyPlan(),
+  ]);
   const treeNodes: TreeNodeItem[] = branches.map((b) => ({
     id: b.id,
     serialNumber: b.serial_number,
@@ -27,18 +33,25 @@ export default function StudyPlanPage() {
     parentId: null,
   }));
 
-  const sampleSessions = buildInterleavedStudySchedule('sample-plan', {
-    targetExam: 'TCS NQT, Infosys & Accenture Placement Track',
-    dailyHours: 2.5,
-    startDate: '2026-11-23',
-    endDate: '2026-12-07',
-    focusBranchSlugs: [
-      'Reasoning Ability',
-      'Quantitative Aptitude',
-    ],
-  });
+  const today = new Date();
+  const end = new Date(today);
+  end.setDate(today.getDate() + 14);
+  const startDate = today.toISOString().split('T')[0]!;
+  const endDate = end.toISOString().split('T')[0]!;
 
-  const todaySession = sampleSessions[0];
+  const sessions =
+    activePlan?.sessions && activePlan.sessions.length > 0
+      ? activePlan.sessions
+      : buildInterleavedStudySchedule('default-plan', {
+          targetExam: 'TCS NQT, Infosys & Accenture Placement Track',
+          dailyHours: 2.5,
+          startDate,
+          endDate,
+          focusBranchSlugs: ['Reasoning Ability', 'Quantitative Aptitude'],
+        });
+
+  const todaySession =
+    sessions.find((s) => s.scheduled_date >= startDate && !s.is_completed) || sessions[0];
 
   return (
     <LearningLayout treeNodes={treeNodes} activePath="study-plan">
@@ -72,7 +85,7 @@ export default function StudyPlanPage() {
         )}
 
         {/* Weekly Calendar */}
-        <StudyPlanCalendar sessions={sampleSessions.slice(0, 7)} />
+        <StudyPlanCalendar sessions={sessions.slice(0, 7)} />
 
         {/* Methodology Footer */}
         <div className="p-5 border border-[#E5E7EB] bg-[#F8F9FF] flex items-start gap-3">

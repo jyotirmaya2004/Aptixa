@@ -12,10 +12,8 @@ export type {
 export type { Question } from '@/lib/schema';
 
 export * from './adaptive';
-export * from './proctoring';
 export * from './quiz';
 export * from './import';
-export * from './user';
 export type {
   QuestionOption,
   QuestionExplanation,

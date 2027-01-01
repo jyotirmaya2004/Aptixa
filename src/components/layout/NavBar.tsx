@@ -81,37 +81,6 @@ export function NavBar() {
     return null;
   }
 
-  // On auth pages (login, registration, recovery), render only the brand logo in the identical top-left header position and size
-  const isAuthPage =
-    pathname === '/login' ||
-    pathname === '/register' ||
-    pathname === '/forgot-password' ||
-    pathname.startsWith('/auth/reset-password');
-
-  if (isAuthPage) {
-    return (
-      <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md transition-colors">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-12">
-          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-            <Image
-              src="/images/logo.png"
-              alt=""
-              aria-hidden="true"
-              width={38}
-              height={38}
-              className="h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
-              priority
-            />
-            <span className="font-serif text-2xl sm:text-3xl font-extrabold tracking-tight text-[#181E4B] group-hover:opacity-90 transition-opacity flex items-center">
-              Aptixa
-              <span className="h-2 w-2 rounded-full bg-[#DF6951] self-end mb-1 ml-0.5" aria-hidden="true" />
-            </span>
-          </Link>
-        </div>
-      </header>
-    );
-  }
-
   return (
     <header
       ref={headerRef}
