@@ -136,7 +136,6 @@ export async function getChildNodes(
   return filtered.map(mapStaticNodeToCourseNode);
 }
 
-export async function getLessonsForNode(courseNodeId: string): Promise<Lesson[]> {
 const PATH_TO_LMS_LESSON_ID: Array<[RegExp, string]> = [
   [/02_Quantitative_Aptitude\/(01_Number_System|14_Approximation_and_Simplification)/i, 'lesson-quant-number-system'],
   [/02_Quantitative_Aptitude\/02_Arithmetic/i, 'lesson-quant-arithmetic'],
