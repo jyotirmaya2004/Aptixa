@@ -118,10 +118,1430 @@
       "updated_at": "2027-01-01T14:06:16.592Z"
     }
   ],
-  "lessons": [],
+  "lessons": [
+    {
+      "id": "lesson-quant-number-system",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "title": "Number System & Rapid Simplification Mastery",
+      "slug": "number-system-simplification-mastery",
+      "summary": "Core number theory invariants: divisibility rules, modular remainders, cyclicity of unit digits, factorial trailing zeroes, and algebraic simplification.",
+      "duration_minutes": 35,
+      "is_published": true,
+      "sections": [
+        {
+          "id": "sec-ns-1",
+          "title": "Divisibility & Remainder Invariants",
+          "content": "Every composite divisor can be broken into coprime factors (e.g., 72 = 8 × 9, 88 = 8 × 11). Always test the most restrictive constraint (last 3 digits for 8, alternating sum for 11) before solving digit-sum equations for 3 or 9."
+        },
+        {
+          "id": "sec-ns-2",
+          "title": "Cyclicity, Factorials & Approximation",
+          "content": "Unit digits of powers repeat every 4 steps (or 1/2 for 0, 1, 5, 6, 4, 9). Trailing zeroes in n! equal the Legendre sum of floor(n / 5^k). In simplification, replace algebraic cubes and squares with standard identities before computing."
+        }
+      ],
+      "methods": [
+        {
+          "id": "meth-ns-1",
+          "name": "Modular & Negative Remainder Method",
+          "description": "Replace large bases with small positive or negative remainders modulo the divisor before exponentiation."
+        },
+        {
+          "id": "meth-ns-2",
+          "name": "Legendre's Prime-Power Formula",
+          "description": "Find the highest power of prime p in n! by summing floor(n/p) + floor(n/p^2) + ... until the quotient is 0."
+        }
+      ],
+      "tricks": [
+        {
+          "id": "trick-ns-1",
+          "title": "72-Rule Split",
+          "content": "Test 8 on the last 3 digits first to lock y, then use 9's digit sum to lock x."
+        },
+        {
+          "id": "trick-ns-2",
+          "title": "Coprime Sum-HCF Shortcut",
+          "content": "When sum S and HCF H are given, valid pairs equal the count of coprime pairs summing to S / H."
+        }
+      ],
+      "examples": [
+        {
+          "id": "ex-ns-1",
+          "problem": "Find the remainder when 7^84 is divided by 342.",
+          "solution": "7^3 = 343 ≡ 1 (mod 342), so 7^84 = (7^3)^28 ≡ 1^28 = 1."
+        }
+      ]
+    },
+    {
+      "id": "lesson-quant-arithmetic",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "title": "Arithmetic Mastery: Percentages, Margins, Ratios & Interest",
+      "slug": "arithmetic-mastery",
+      "summary": "Unifying proportionality across percentages, profit/loss, alligation, averages, and compounding.",
+      "duration_minutes": 40,
+      "is_published": true,
+      "sections": [
+        {
+          "id": "sec-ar-1",
+          "title": "Multiplier Thinking & Successive Changes",
+          "content": "Model every percentage change as a decimal multiplier: +20% is ×1.20, -15% is ×0.85. Successive discounts, markups, and population shifts multiply directly without intermediate rounding."
+        },
+        {
+          "id": "sec-ar-2",
+          "title": "Alligation & Weighted Averages",
+          "content": "Whenever two quantities with rates A and B combine into an average rate M, the mixing ratio is always (B - M) : (M - A). The exact same rule solves mixtures, interest splits, and weighted averages."
+        }
+      ],
+      "methods": [
+        {
+          "id": "meth-ar-1",
+          "name": "MP-to-CP Direct Ratio",
+          "description": "Use MP / CP = (100 + Profit%) / (100 - Discount%) to bypass intermediate selling-price calculations."
+        },
+        {
+          "id": "meth-ar-2",
+          "name": "Replacement Formula",
+          "description": "After k equal replacements of b units from a total of V units, remaining pure fraction = (1 - b/V)^k."
+        }
+      ],
+      "tricks": [
+        {
+          "id": "trick-ar-1",
+          "title": "Equal-SP Profit & Loss",
+          "content": "Selling two items at the same SP with equal x% gain and x% loss always yields a net loss of (x/10)^2 %."
+        },
+        {
+          "id": "trick-ar-2",
+          "title": "Constant-Pulp Invariant",
+          "content": "In evaporation/fresh-to-dry fruit problems, equate the non-water pulp mass before and after."
+        }
+      ],
+      "examples": [
+        {
+          "id": "ex-ar-1",
+          "problem": "CI - SI for 2 years at 12% is Rs. 216. Find Principal.",
+          "solution": "P = 216 / (0.12)^2 = 216 / 0.0144 = Rs. 15,000."
+        }
+      ]
+    },
+    {
+      "id": "lesson-quant-time-work-motion",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "title": "Rate & Motion Mastery: Time, Work, Pipes, Trains & Streams",
+      "slug": "time-work-motion-mastery",
+      "summary": "LCM-unit work modeling, relative velocity invariants, post-meeting time ratios, and stream-vector arithmetic.",
+      "duration_minutes": 40,
+      "is_published": true,
+      "sections": [
+        {
+          "id": "sec-tw-1",
+          "title": "LCM-Unit Method for Work & Pipes",
+          "content": "Set total work equal to the LCM of individual completion times so every worker's or pipe's rate becomes an integer. Subtract negative drain rates for cisterns and sum cycle work for alternate-day problems."
+        },
+        {
+          "id": "sec-tw-2",
+          "title": "Relative Velocity & Crossing Lengths",
+          "content": "Convert km/h to m/s with ×(5/18). Add speeds in opposite directions, subtract in the same direction, and always add both train/platform lengths to find total crossing distance."
+        }
+      ],
+      "methods": [
+        {
+          "id": "meth-tw-1",
+          "name": "Post-Meeting Square-Root Law",
+          "description": "When two trains meet and then take T_A and T_B to reach each other's origins, S_A / S_B = sqrt(T_B / T_A)."
+        },
+        {
+          "id": "meth-tw-2",
+          "name": "MDH Chain-Rule Invariant",
+          "description": "Equate (M1 × D1 × H1) / W1 = (M2 × D2 × H2) / W2 for workforce scaling."
+        }
+      ],
+      "tricks": [
+        {
+          "id": "trick-tw-1",
+          "title": "Stoppage Minutes Formula",
+          "content": "Stoppage min/hr = [(S_nonstop - S_stop) / S_nonstop] × 60."
+        },
+        {
+          "id": "trick-tw-2",
+          "title": "Still-Water & Stream Split",
+          "content": "Boat = (D + U)/2 and Stream = (D - U)/2."
+        }
+      ],
+      "examples": [
+        {
+          "id": "ex-tw-1",
+          "problem": "A and B finish in 16 and 24 days working alternately starting with A.",
+          "solution": "Total = 48 units (A=3, B=2). 9 two-day cycles = 45 units in 18 days; A finishes remaining 3 on day 19."
+        }
+      ]
+    },
+    {
+      "id": "lesson-quant-algebra-series",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "title": "Algebra, Logarithms & Sequence-Series Mastery",
+      "slug": "algebra-sequence-series-mastery",
+      "summary": "Quadratic root invariants, AM-GM optimization, telescoping sums, and AP/GP/HP progressions.",
+      "duration_minutes": 40,
+      "is_published": true,
+      "sections": [
+        {
+          "id": "sec-alg-1",
+          "title": "Quadratic & Identity Invariants",
+          "content": "Symmetric expressions in roots α, β (like α^2 + β^2 or α^3 + β^3) always reduce to polynomials in (α + β) = -b/a and αβ = c/a without ever solving for individual roots."
+        },
+        {
+          "id": "sec-alg-2",
+          "title": "Progressions & Telescoping Sums",
+          "content": "Arithmetic progressions grow linearly (T_n = a + (n-1)d), Geometric progressions grow exponentially (T_n = ar^(n-1)), and Harmonic progressions invert directly to APs."
+        }
+      ],
+      "methods": [
+        {
+          "id": "meth-alg-1",
+          "name": "Symmetric Root Substitution",
+          "description": "Express α^2 + β^2 = (α + β)^2 - 2αβ directly from coefficients."
+        },
+        {
+          "id": "meth-alg-2",
+          "name": "AM >= GM Optimization",
+          "description": "Minimize sums of reciprocals (ax + b/x) or maximize products under fixed sum using AM >= GM."
+        }
+      ],
+      "tricks": [
+        {
+          "id": "trick-alg-1",
+          "title": "S_m = S_n Zero-Sum Shortcut",
+          "content": "In any AP, if S_m = S_n (m != n), then S_{m+n} = 0 immediately."
+        },
+        {
+          "id": "trick-alg-2",
+          "title": "Telescoping Partial Fractions",
+          "content": "Split 1/[k(k+1)] into 1/k - 1/(k+1) so only the first and last terms survive."
+        }
+      ],
+      "examples": [
+        {
+          "id": "ex-alg-1",
+          "problem": "Find minimum of 4x + 9/x for x > 0.",
+          "solution": "AM >= GM gives (4x + 9/x)/2 >= sqrt(36) = 6, so minimum is 12."
+        }
+      ]
+    },
+    {
+      "id": "lesson-quant-combinatorics-probability",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "title": "Combinatorics & Probability Mastery",
+      "slug": "combinatorics-probability-mastery",
+      "summary": "Selection vs. arrangement, block/gap methods, stars-and-bars, derangements, and Bayesian conditioning.",
+      "duration_minutes": 40,
+      "is_published": true,
+      "sections": [
+        {
+          "id": "sec-pc-1",
+          "title": "Select First, Arrange Next",
+          "content": "Never mix selection and arrangement in one step when constraints exist. Choose the valid subset using nCr first, then multiply by k! for ordering."
+        },
+        {
+          "id": "sec-pc-2",
+          "title": "Complements & Conditioning",
+          "content": "For 'at least one' problems, compute 1 - P(none). For conditional probability P(A | B), shrink the sample space strictly to event B."
+        }
+      ],
+      "methods": [
+        {
+          "id": "meth-pc-1",
+          "name": "Block & Gap Methods",
+          "description": "Use Block Method (bundle items into 1 unit) for 'always together'; use Gap Method (place separators first, insert into gaps) for 'never adjacent'."
+        },
+        {
+          "id": "meth-pc-2",
+          "name": "Stars and Bars Distribution",
+          "description": "Distribute n identical items into r distinct bins in C(n + r - 1, r - 1) ways (non-negative) or C(n - 1, r - 1) ways (positive)."
+        }
+      ],
+      "tricks": [
+        {
+          "id": "trick-pc-1",
+          "title": "Circular vs. Necklace",
+          "content": "Distinct circular seatings = (n - 1)!; flip-symmetric necklaces = (n - 1)! / 2."
+        },
+        {
+          "id": "trick-pc-2",
+          "title": "Common Derangements",
+          "content": "Memorize D_2 = 1, D_3 = 2, D_4 = 9, D_5 = 44."
+        }
+      ],
+      "examples": [
+        {
+          "id": "ex-pc-1",
+          "problem": "Probability that leap year has 53 Sundays.",
+          "solution": "366 days = 52 weeks + 2 consecutive days. 2 of 7 pairs include Sunday => 2/7."
+        }
+      ]
+    },
+    {
+      "id": "lesson-quant-geometry-mensuration-trig",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "title": "Geometry, Mensuration & Trigonometry Mastery",
+      "slug": "geometry-mensuration-trigonometry-mastery",
+      "summary": "Circle theorems, triangle centers, 3D volume conservation, and trigonometric identities.",
+      "duration_minutes": 45,
+      "is_published": true,
+      "sections": [
+        {
+          "id": "sec-gmt-1",
+          "title": "Circle & Triangle Invariants",
+          "content": "Chords, tangents, and secants obey power-of-a-point invariants (PA × PB = PT^2). Right triangles have inradius (a + b - c)/2 and circumradius c/2."
+        },
+        {
+          "id": "sec-gmt-2",
+          "title": "3D Scaling & Trigonometric Reciprocals",
+          "content": "When melting/recasting solids, total volume is invariant. In trigonometry, sec θ ± tan θ and cosec θ ± cot θ form reciprocal pairs."
+        }
+      ],
+      "methods": [
+        {
+          "id": "meth-gmt-1",
+          "name": "Power of a Point (Chords & Secants)",
+          "description": "Equate PA × PB = PC × PD for intersecting chords/secants, or PT^2 = PA × PB for tangent-secant."
+        },
+        {
+          "id": "meth-gmt-2",
+          "name": "Volume Conservation Scaling",
+          "description": "Count recast spheres via (R_large / r_small)^3 without computing π."
+        }
+      ],
+      "tricks": [
+        {
+          "id": "trick-gmt-1",
+          "title": "Complementary Elevation Height",
+          "content": "If angles of elevation from distances a and b are complementary, tower height h = sqrt(ab)."
+        },
+        {
+          "id": "trick-gmt-2",
+          "title": "tan θ + cot θ = 2 Identity",
+          "content": "Forces tan θ = cot θ = 1, so tan^n θ + cot^n θ = 2 for every n."
+        }
+      ],
+      "examples": [
+        {
+          "id": "ex-gmt-1",
+          "problem": "Right triangle with legs 6 and 8, hypotenuse 10: find inradius.",
+          "solution": "r = (6 + 8 - 10) / 2 = 2 cm."
+        }
+      ]
+    },
+    {
+      "id": "lesson-quant-di-statistics",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "title": "Data Interpretation & Descriptive Statistics Mastery",
+      "slug": "di-statistics-mastery",
+      "summary": "Chart extraction, CAGR & YoY growth, central tendency, variance scaling, and correlation invariants.",
+      "duration_minutes": 40,
+      "is_published": true,
+      "sections": [
+        {
+          "id": "sec-di-1",
+          "title": "Pie Degrees, Growth & CAGR",
+          "content": "Convert pie chart percentages to degrees via ×3.6°, and degrees to percentages via ÷3.6. For multi-year growth from V_0 to V_n, CAGR = (V_n / V_0)^(1/n) - 1."
+        },
+        {
+          "id": "sec-di-2",
+          "title": "Location vs. Dispersion Invariants",
+          "content": "Adding/subtracting a constant shifts Mean, Median, and Mode equally, while leaving Range, Mean Deviation, and Standard Deviation unchanged. Multiplying by k scales SD by |k| and Variance by k^2."
+        }
+      ],
+      "methods": [
+        {
+          "id": "meth-di-1",
+          "name": "Shortcut Variance Formula",
+          "description": "Compute Variance = (Σx^2 / n) - (Mean)^2 to avoid decimal deviations."
+        },
+        {
+          "id": "meth-di-2",
+          "name": "Combined Variance Pooling",
+          "description": "Pool two groups using [n1(s1^2 + d1^2) + n2(s2^2 + d2^2)] / (n1 + n2)."
+        }
+      ],
+      "tricks": [
+        {
+          "id": "trick-di-1",
+          "title": "Empirical Skew Rule",
+          "content": "Mode = 3 × Median - 2 × Mean."
+        },
+        {
+          "id": "trick-di-2",
+          "title": "First n Natural Numbers SD",
+          "content": "Variance of 1..n is always (n^2 - 1) / 12."
+        }
+      ],
+      "examples": [
+        {
+          "id": "ex-di-1",
+          "problem": "Find variance of 1, 2, 3, 4, 5, 6, 7.",
+          "solution": "(7^2 - 1)/12 = 48/12 = 4, so SD = 2."
+        }
+      ]
+    },
+    {
+      "id": "lesson-reasoning-deductive-inductive",
+      "course_node_id": "b04d4d56-6cbc-5b6d-a631-b2981c26ad86",
+      "title": "Deductive & Inductive Reasoning Mastery",
+      "slug": "deductive-inductive-reasoning-mastery",
+      "summary": "Propositional equivalence, contrapositive testing, quantifier negation, and inductive rule extraction.",
+      "duration_minutes": 40,
+      "is_published": true,
+      "sections": [
+        {
+          "id": "sec-di-r-1",
+          "title": "Deductive Equivalence & Contrapositives",
+          "content": "Every implication P -> Q is identical to its contrapositive ~Q -> ~P, never its converse Q -> P or inverse ~P -> ~Q. 'A only if B' and 'Unless B, not A' both translate to A -> B."
+        },
+        {
+          "id": "sec-di-r-2",
+          "title": "Inductive Generalization & Mill's Methods",
+          "content": "Inductive reasoning extracts generating rules from finite samples (polynomial, exponential, matrix) and tests causal hypotheses via Mill's Methods of Agreement, Difference, and Concomitant Variation."
+        }
+      ],
+      "methods": [
+        {
+          "id": "meth-di-r-1",
+          "name": "Wason Falsification Test",
+          "description": "To verify P -> Q, always test cases where P is true (check Q) and where Q is false (check ~P)."
+        },
+        {
+          "id": "meth-di-r-2",
+          "name": "Knights & Knaves Contradiction Elimination",
+          "description": "Assume a speaker is a Knight; if it forces a contradiction, the speaker must be a Knave."
+        }
+      ],
+      "tricks": [
+        {
+          "id": "trick-di-r-1",
+          "title": "Only-If Translation",
+          "content": "'P only if Q' = P -> Q (never Q -> P)."
+        },
+        {
+          "id": "trick-di-r-2",
+          "title": "Quantifier Flip",
+          "content": "Negating 'All' yields 'Some not'; negating 'Some' yields 'None'."
+        }
+      ],
+      "examples": [
+        {
+          "id": "ex-di-r-1",
+          "problem": "Negate: 'If P, then Q or R'.",
+          "solution": "P ∧ ~Q ∧ ~R."
+        }
+      ]
+    },
+    {
+      "id": "lesson-reasoning-situational-quantitative",
+      "course_node_id": "b04d4d56-6cbc-5b6d-a631-b2981c26ad86",
+      "title": "Situational Judgment & Quantitative Reasoning Mastery",
+      "slug": "situational-quantitative-reasoning-mastery",
+      "summary": "Structured workplace prioritization, ethical escalation, Data Sufficiency (AD/BCE) elimination, and boundary testing.",
+      "duration_minutes": 40,
+      "is_published": true,
+      "sections": [
+        {
+          "id": "sec-sqr-1",
+          "title": "Situational Judgment Framework",
+          "content": "In workplace scenarios, prioritize: (1) Safety, ethics & compliance, (2) Production stability & critical-path unblocking, (3) Transparent communication with actionable alternatives."
+        },
+        {
+          "id": "sec-sqr-2",
+          "title": "Data Sufficiency & Boundary Testing",
+          "content": "In Data Sufficiency, never stop at one positive example—test negative numbers, 0, fractions (0 < x < 1), and 1. You only need to know whether a unique answer exists, not its exact value."
+        }
+      ],
+      "methods": [
+        {
+          "id": "meth-sqr-1",
+          "name": "AD / BCE Elimination Grid",
+          "description": "Test Statement I alone first: if sufficient, eliminate B, C, E; if insufficient, eliminate A, D."
+        },
+        {
+          "id": "meth-sqr-2",
+          "name": "5-Point Domain Stress Test",
+          "description": "Test {-2, -0.5, 0, 0.5, 2} in Quantitative Comparisons before concluding A > B or B > A."
+        }
+      ],
+      "tricks": [
+        {
+          "id": "trick-sqr-1",
+          "title": "Knockout Match Count",
+          "content": "A single-elimination tournament with N teams always takes N - 1 matches."
+        },
+        {
+          "id": "trick-sqr-2",
+          "title": "8-Coin 2-Weighing Split",
+          "content": "Divide N coins into 3 equal-ish groups (3, 3, 2) to maximize information per weighing (log_3 N)."
+        }
+      ],
+      "examples": [
+        {
+          "id": "ex-sqr-1",
+          "problem": "Compare x^2 vs -x^3 for x < 0.",
+          "solution": "x = -1 gives 1 = 1; x = -2 gives 4 < 8 => Cannot be determined."
+        }
+      ]
+    },
+    {
+      "id": "lesson-reasoning-data-info-misc",
+      "course_node_id": "b04d4d56-6cbc-5b6d-a631-b2981c26ad86",
+      "title": "Data Information, Clocks, Calendars & Cubes Mastery",
+      "slug": "data-info-misc-reasoning-mastery",
+      "summary": "Critical-path scheduling, 3-set Venn algebra, clock hand angles, odd-day calendars, and painted cube formulas.",
+      "duration_minutes": 40,
+      "is_published": true,
+      "sections": [
+        {
+          "id": "sec-dim-1",
+          "title": "Clocks, Calendars & Painted Cubes",
+          "content": "Clock angles obey |30H - 5.5M|. Calendar weekdays shift by +1 in ordinary years and +2 in leap years. For an n×n×n painted cube: 3-face = 8, 2-face = 12(n-2), 1-face = 6(n-2)^2, 0-face = (n-2)^3."
+        },
+        {
+          "id": "sec-dim-2",
+          "title": "Information Filtering & Critical-Path Scheduling",
+          "content": "Evaluate primary eligibility criteria before applying exception branches. In dependency graphs, total project duration equals the longest path (critical path) from start to finish."
+        }
+      ],
+      "methods": [
+        {
+          "id": "meth-dim-1",
+          "name": "Odd-Day Modular Calendar Method",
+          "description": "Accumulate odd days mod 7 across centuries (1600->0, 300->1), years, and months to pinpoint any historical weekday."
+        },
+        {
+          "id": "meth-dim-2",
+          "name": "Cube Layer-Exclusion Counting",
+          "description": "When only specific faces are painted, subtract 1 from each painted dimension to count the remaining unpainted block."
+        }
+      ],
+      "tricks": [
+        {
+          "id": "trick-dim-1",
+          "title": "Mirror & Water Clock Times",
+          "content": "Vertical mirror: subtract from 11:60. Horizontal water reflection: subtract from 18:30."
+        },
+        {
+          "id": "trick-dim-2",
+          "title": "Century End-Day Rule",
+          "content": "A century can never end on Tuesday, Thursday, or Saturday."
+        }
+      ],
+      "examples": [
+        {
+          "id": "ex-dim-1",
+          "problem": "Find angle at 5:15.",
+          "solution": "|30(5) - 5.5(15)| = |150 - 82.5| = 67.5°."
+        }
+      ]
+    },
+    {
+      "id": "lesson-reasoning-analytical",
+      "course_node_id": "b04d4d56-6cbc-5b6d-a631-b2981c26ad86",
+      "title": "Analytical Reasoning & Puzzle Solving Mastery",
+      "slug": "analytical-reasoning-puzzles-mastery",
+      "summary": "Anchor-first seating diagrams, parallel-row orientation, floor/box stacking, and multi-attribute grid elimination.",
+      "duration_minutes": 45,
+      "is_published": true,
+      "sections": [
+        {
+          "id": "sec-ana-1",
+          "title": "Linear, Circular & Square Seating",
+          "content": "Always anchor fixed positions (ends, opposites, or middle) first. When facing center, Left = Clockwise and Right = Counter-Clockwise; when facing outward, Left and Right reverse."
+        },
+        {
+          "id": "sec-ana-2",
+          "title": "Floors, Boxes & Multi-Attribute Grids",
+          "content": "Draw numbered slots (1..N) and link adjacent pairs as rigid blocks before branching. In distribution puzzles, cross out negative clues in a matrix to force unique assignments."
+        }
+      ],
+      "methods": [
+        {
+          "id": "meth-ana-1",
+          "name": "2-Case Parallel Branching",
+          "description": "Never guess between 2 symmetric possibilities; maintain 2 compact rows/circles in parallel until one clue eliminates one branch."
+        },
+        {
+          "id": "meth-ana-2",
+          "name": "Coordinate Displacement for Directions",
+          "description": "Track (East, North) coordinates as (x, y) tuples so shortest distance is always sqrt(Δx^2 + Δy^2)."
+        }
+      ],
+      "tricks": [
+        {
+          "id": "trick-ana-1",
+          "title": "Rank Interchange Total",
+          "content": "When A and B swap seats, Total = (A's new rank from left) + (B's old rank from right) - 1."
+        },
+        {
+          "id": "trick-ana-2",
+          "title": "Outward Facing Flip",
+          "content": "Facing outward reverses Left and Right relative to inward-facing seats."
+        }
+      ],
+      "examples": [
+        {
+          "id": "ex-ana-1",
+          "problem": "Row of 40: R is 11th from left, T is 17th from right. How many between?",
+          "solution": "11 + 17 = 28 < 40 => 40 - 28 = 12 between."
+        }
+      ]
+    },
+    {
+      "id": "lesson-reasoning-critical",
+      "course_node_id": "b04d4d56-6cbc-5b6d-a631-b2981c26ad86",
+      "title": "Critical Reasoning & Argument Analysis Mastery",
+      "slug": "critical-reasoning-mastery",
+      "summary": "Premise-conclusion decomposition, the Negation Test for assumptions, causal flaws, and Simpson's/reporting paradoxes.",
+      "duration_minutes": 40,
+      "is_published": true,
+      "sections": [
+        {
+          "id": "sec-cr-1",
+          "title": "Premise, Assumption & Conclusion Structure",
+          "content": "Every argument has Premises (given facts), an unstated Assumption (bridge), and a Conclusion. An assumption is necessary iff negating it collapses the conclusion."
+        },
+        {
+          "id": "sec-cr-2",
+          "title": "Strengthen, Weaken & Paradox Resolution",
+          "content": "To weaken a causal claim, introduce an alternative cause, reverse causality, or missing denominator. To resolve a paradox, find a mechanism where both seemingly contradictory facts hold simultaneously."
+        }
+      ],
+      "methods": [
+        {
+          "id": "meth-cr-1",
+          "name": "The Assumption Negation Test",
+          "description": "Negate a candidate assumption; if the argument's conclusion falls apart, that statement is a necessary assumption."
+        },
+        {
+          "id": "meth-cr-2",
+          "name": "3-Way Causal Flaw Check",
+          "description": "Test every causal claim for: (1) Reverse causality, (2) Common third cause, (3) Survivorship / base-rate bias."
+        }
+      ],
+      "tricks": [
+        {
+          "id": "trick-cr-1",
+          "title": "Reported vs. Actual Metric Trap",
+          "content": "When 'reported' incidents rise after new enforcement, check whether reporting rate rose rather than actual incidents."
+        },
+        {
+          "id": "trick-cr-2",
+          "title": "Inference Must Be Conservative",
+          "content": "Eliminate inference choices with extreme words ('all', 'never', 'guarantees') unless stated in the passage."
+        }
+      ],
+      "examples": [
+        {
+          "id": "ex-cr-1",
+          "problem": "Hospital A has higher overall mortality than B, yet lower in every age/severity group.",
+          "solution": "Simpson's Paradox: Hospital A treats a larger share of high-risk/elderly patients."
+        }
+      ]
+    }
+  ],
   "examSyllabusMappings": [],
-  "memoryMaps": [],
-  "scenarioExamples": [],
+  "memoryMaps": [
+    {
+      "id": "mmap-number-system",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "lesson_id": "lesson-quant-number-system",
+      "title": "Number System Concept Map",
+      "description": "Core pillars of Number System & Simplification.",
+      "graph_data": {
+        "nodes": [
+          {
+            "id": "ns-root",
+            "label": "Number System",
+            "x": 400,
+            "y": 60
+          },
+          {
+            "id": "ns-div",
+            "label": "Divisibility & HCF/LCM",
+            "x": 150,
+            "y": 180
+          },
+          {
+            "id": "ns-rem",
+            "label": "Remainders & Cyclicity",
+            "x": 400,
+            "y": 180
+          },
+          {
+            "id": "ns-fac",
+            "label": "Factors & Factorials",
+            "x": 650,
+            "y": 180
+          }
+        ],
+        "edges": [
+          {
+            "from": "ns-root",
+            "to": "ns-div",
+            "label": "Coprime Split"
+          },
+          {
+            "from": "ns-root",
+            "to": "ns-rem",
+            "label": "Modular Reduction"
+          },
+          {
+            "from": "ns-root",
+            "to": "ns-fac",
+            "label": "Prime Factorization"
+          }
+        ]
+      },
+      "display_order": 1,
+      "is_published": true
+    },
+    {
+      "id": "mmap-arithmetic",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "lesson_id": "lesson-quant-arithmetic",
+      "title": "Arithmetic Proportionality Map",
+      "description": "How multipliers, ratios, and alligation connect across all arithmetic topics.",
+      "graph_data": {
+        "nodes": [
+          {
+            "id": "ar-root",
+            "label": "Arithmetic",
+            "x": 400,
+            "y": 60
+          },
+          {
+            "id": "ar-pct",
+            "label": "Percentages & Profit/Loss",
+            "x": 150,
+            "y": 180
+          },
+          {
+            "id": "ar-mix",
+            "label": "Ratios & Alligation",
+            "x": 400,
+            "y": 180
+          },
+          {
+            "id": "ar-int",
+            "label": "SI & Compound Interest",
+            "x": 650,
+            "y": 180
+          }
+        ],
+        "edges": [
+          {
+            "from": "ar-root",
+            "to": "ar-pct",
+            "label": "Multipliers"
+          },
+          {
+            "from": "ar-root",
+            "to": "ar-mix",
+            "label": "Weighted Mean"
+          },
+          {
+            "from": "ar-root",
+            "to": "ar-int",
+            "label": "Exponential Growth"
+          }
+        ]
+      },
+      "display_order": 2,
+      "is_published": true
+    },
+    {
+      "id": "mmap-time-work-motion",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "lesson_id": "lesson-quant-time-work-motion",
+      "title": "Rate & Motion Invariants Map",
+      "description": "Connecting Work = Rate × Time and Distance = Speed × Time.",
+      "graph_data": {
+        "nodes": [
+          {
+            "id": "tw-root",
+            "label": "Rate = Output / Time",
+            "x": 400,
+            "y": 60
+          },
+          {
+            "id": "tw-work",
+            "label": "Work & Pipes (LCM Units)",
+            "x": 180,
+            "y": 180
+          },
+          {
+            "id": "tw-tsd",
+            "label": "Trains & Relative Speed",
+            "x": 400,
+            "y": 180
+          },
+          {
+            "id": "tw-boat",
+            "label": "Boats & Circular Tracks",
+            "x": 620,
+            "y": 180
+          }
+        ],
+        "edges": [
+          {
+            "from": "tw-root",
+            "to": "tw-work",
+            "label": "Integer Rates"
+          },
+          {
+            "from": "tw-root",
+            "to": "tw-tsd",
+            "label": "Vector Addition"
+          },
+          {
+            "from": "tw-root",
+            "to": "tw-boat",
+            "label": "LCM Lap Sync"
+          }
+        ]
+      },
+      "display_order": 3,
+      "is_published": true
+    },
+    {
+      "id": "mmap-algebra-series",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "lesson_id": "lesson-quant-algebra-series",
+      "title": "Algebra & Progressions Map",
+      "description": "Unifying equations, logarithms, and sequences.",
+      "graph_data": {
+        "nodes": [
+          {
+            "id": "alg-root",
+            "label": "Algebra & Series",
+            "x": 400,
+            "y": 60
+          },
+          {
+            "id": "alg-eq",
+            "label": "Quadratics & Identities",
+            "x": 160,
+            "y": 180
+          },
+          {
+            "id": "alg-log",
+            "label": "Logarithms & Inequalities",
+            "x": 400,
+            "y": 180
+          },
+          {
+            "id": "alg-seq",
+            "label": "AP / GP / HP & Sums",
+            "x": 640,
+            "y": 180
+          }
+        ],
+        "edges": [
+          {
+            "from": "alg-root",
+            "to": "alg-eq",
+            "label": "Vieta Roots"
+          },
+          {
+            "from": "alg-root",
+            "to": "alg-log",
+            "label": "AM >= GM"
+          },
+          {
+            "from": "alg-root",
+            "to": "alg-seq",
+            "label": "Recurrence"
+          }
+        ]
+      },
+      "display_order": 4,
+      "is_published": true
+    },
+    {
+      "id": "mmap-combinatorics-probability",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "lesson_id": "lesson-quant-combinatorics-probability",
+      "title": "Combinatorics & Probability Map",
+      "description": "Decision tree from counting rules to Bayesian probability.",
+      "graph_data": {
+        "nodes": [
+          {
+            "id": "pc-root",
+            "label": "Counting & Chance",
+            "x": 400,
+            "y": 60
+          },
+          {
+            "id": "pc-perm",
+            "label": "Order Matters (nPr)",
+            "x": 160,
+            "y": 180
+          },
+          {
+            "id": "pc-comb",
+            "label": "Selection Only (nCr)",
+            "x": 400,
+            "y": 180
+          },
+          {
+            "id": "pc-prob",
+            "label": "Probability & Bayes",
+            "x": 640,
+            "y": 180
+          }
+        ],
+        "edges": [
+          {
+            "from": "pc-root",
+            "to": "pc-perm",
+            "label": "Block / Gap"
+          },
+          {
+            "from": "pc-root",
+            "to": "pc-comb",
+            "label": "Stars & Bars"
+          },
+          {
+            "from": "pc-root",
+            "to": "pc-prob",
+            "label": "Favorable / Total"
+          }
+        ]
+      },
+      "display_order": 5,
+      "is_published": true
+    },
+    {
+      "id": "mmap-geometry-mensuration-trig",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "lesson_id": "lesson-quant-geometry-mensuration-trig",
+      "title": "Spatial & Trigonometric Invariants Map",
+      "description": "Connecting Euclidean theorems, 3D volumes, and right-triangle trigonometry.",
+      "graph_data": {
+        "nodes": [
+          {
+            "id": "gmt-root",
+            "label": "Spatial & Trig",
+            "x": 400,
+            "y": 60
+          },
+          {
+            "id": "gmt-geo",
+            "label": "Triangles & Circles",
+            "x": 160,
+            "y": 180
+          },
+          {
+            "id": "gmt-men",
+            "label": "2D/3D Mensuration",
+            "x": 400,
+            "y": 180
+          },
+          {
+            "id": "gmt-tri",
+            "label": "Trig & Elevation",
+            "x": 640,
+            "y": 180
+          }
+        ],
+        "edges": [
+          {
+            "from": "gmt-root",
+            "to": "gmt-geo",
+            "label": "Similarity & Chords"
+          },
+          {
+            "from": "gmt-root",
+            "to": "gmt-men",
+            "label": "Volume Scaling"
+          },
+          {
+            "from": "gmt-root",
+            "to": "gmt-tri",
+            "label": "Right-Triangle Ratios"
+          }
+        ]
+      },
+      "display_order": 6,
+      "is_published": true
+    },
+    {
+      "id": "mmap-di-statistics",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "lesson_id": "lesson-quant-di-statistics",
+      "title": "Data Analysis & Dispersion Map",
+      "description": "From chart extraction to central tendency and variance.",
+      "graph_data": {
+        "nodes": [
+          {
+            "id": "di-root",
+            "label": "DI & Statistics",
+            "x": 400,
+            "y": 60
+          },
+          {
+            "id": "di-chart",
+            "label": "Charts & CAGR",
+            "x": 160,
+            "y": 180
+          },
+          {
+            "id": "di-loc",
+            "label": "Mean, Median, Mode",
+            "x": 400,
+            "y": 180
+          },
+          {
+            "id": "di-disp",
+            "label": "Variance, SD & CV",
+            "x": 640,
+            "y": 180
+          }
+        ],
+        "edges": [
+          {
+            "from": "di-root",
+            "to": "di-chart",
+            "label": "Ratios & Degrees"
+          },
+          {
+            "from": "di-root",
+            "to": "di-loc",
+            "label": "3Med - 2Mean"
+          },
+          {
+            "from": "di-root",
+            "to": "di-disp",
+            "label": "Scale Only"
+          }
+        ]
+      },
+      "display_order": 7,
+      "is_published": true
+    },
+    {
+      "id": "mmap-deductive-inductive",
+      "course_node_id": "b04d4d56-6cbc-5b6d-a631-b2981c26ad86",
+      "lesson_id": "lesson-reasoning-deductive-inductive",
+      "title": "Deductive vs Inductive Logic Map",
+      "description": "Truth-preserving deduction vs rule-generalizing induction.",
+      "graph_data": {
+        "nodes": [
+          {
+            "id": "dir-root",
+            "label": "Logical Reasoning",
+            "x": 400,
+            "y": 60
+          },
+          {
+            "id": "dir-ded",
+            "label": "Deductive (Certainty)",
+            "x": 200,
+            "y": 180
+          },
+          {
+            "id": "dir-ind",
+            "label": "Inductive (Generalization)",
+            "x": 600,
+            "y": 180
+          }
+        ],
+        "edges": [
+          {
+            "from": "dir-root",
+            "to": "dir-ded",
+            "label": "Top-Down Rules"
+          },
+          {
+            "from": "dir-root",
+            "to": "dir-ind",
+            "label": "Bottom-Up Patterns"
+          }
+        ]
+      },
+      "display_order": 8,
+      "is_published": true
+    },
+    {
+      "id": "mmap-situational-quantitative",
+      "course_node_id": "b04d4d56-6cbc-5b6d-a631-b2981c26ad86",
+      "lesson_id": "lesson-reasoning-situational-quantitative",
+      "title": "Situational & Quantitative Reasoning Map",
+      "description": "Structured decision-making and sufficiency verification.",
+      "graph_data": {
+        "nodes": [
+          {
+            "id": "sqr-root",
+            "label": "Decision & Quantitative Logic",
+            "x": 400,
+            "y": 60
+          },
+          {
+            "id": "sqr-sit",
+            "label": "Situational Triage",
+            "x": 180,
+            "y": 180
+          },
+          {
+            "id": "sqr-ds",
+            "label": "Data Sufficiency",
+            "x": 400,
+            "y": 180
+          },
+          {
+            "id": "sqr-qc",
+            "label": "Quantitative Comparison",
+            "x": 620,
+            "y": 180
+          }
+        ],
+        "edges": [
+          {
+            "from": "sqr-root",
+            "to": "sqr-sit",
+            "label": "Impact & Ethics"
+          },
+          {
+            "from": "sqr-root",
+            "to": "sqr-ds",
+            "label": "Uniqueness"
+          },
+          {
+            "from": "sqr-root",
+            "to": "sqr-qc",
+            "label": "5-Point Stress Test"
+          }
+        ]
+      },
+      "display_order": 9,
+      "is_published": true
+    },
+    {
+      "id": "mmap-data-info-misc",
+      "course_node_id": "b04d4d56-6cbc-5b6d-a631-b2981c26ad86",
+      "lesson_id": "lesson-reasoning-data-info-misc",
+      "title": "Data Info & Spatial Logic Map",
+      "description": "Structured filtering, scheduling, clocks, calendars, and cubes.",
+      "graph_data": {
+        "nodes": [
+          {
+            "id": "dim-root",
+            "label": "Info & Spatial Logic",
+            "x": 400,
+            "y": 60
+          },
+          {
+            "id": "dim-info",
+            "label": "Venn, Grids & Scheduling",
+            "x": 160,
+            "y": 180
+          },
+          {
+            "id": "dim-time",
+            "label": "Clocks & Calendars",
+            "x": 400,
+            "y": 180
+          },
+          {
+            "id": "dim-cube",
+            "label": "Cubes, Dice & I/O",
+            "x": 640,
+            "y": 180
+          }
+        ],
+        "edges": [
+          {
+            "from": "dim-root",
+            "to": "dim-info",
+            "label": "Critical Path"
+          },
+          {
+            "from": "dim-root",
+            "to": "dim-time",
+            "label": "Modular Cycles"
+          },
+          {
+            "from": "dim-root",
+            "to": "dim-cube",
+            "label": "Layer Symmetry"
+          }
+        ]
+      },
+      "display_order": 10,
+      "is_published": true
+    },
+    {
+      "id": "mmap-analytical-reasoning",
+      "course_node_id": "b04d4d56-6cbc-5b6d-a631-b2981c26ad86",
+      "lesson_id": "lesson-reasoning-analytical",
+      "title": "Analytical Puzzles Strategy Map",
+      "description": "Anchor-first diagrams across seating, floors, and grids.",
+      "graph_data": {
+        "nodes": [
+          {
+            "id": "ana-root",
+            "label": "Analytical Puzzles",
+            "x": 400,
+            "y": 60
+          },
+          {
+            "id": "ana-seat",
+            "label": "Linear, Circular & Square",
+            "x": 160,
+            "y": 180
+          },
+          {
+            "id": "ana-stack",
+            "label": "Floors, Boxes & Schedules",
+            "x": 400,
+            "y": 180
+          },
+          {
+            "id": "ana-grid",
+            "label": "Grids, Relations & Directions",
+            "x": 640,
+            "y": 180
+          }
+        ],
+        "edges": [
+          {
+            "from": "ana-root",
+            "to": "ana-seat",
+            "label": "Anchor Opposites"
+          },
+          {
+            "from": "ana-root",
+            "to": "ana-stack",
+            "label": "2-Case Branching"
+          },
+          {
+            "from": "ana-root",
+            "to": "ana-grid",
+            "label": "Matrix Elimination"
+          }
+        ]
+      },
+      "display_order": 11,
+      "is_published": true
+    },
+    {
+      "id": "mmap-critical-reasoning",
+      "course_node_id": "b04d4d56-6cbc-5b6d-a631-b2981c26ad86",
+      "lesson_id": "lesson-reasoning-critical",
+      "title": "Critical Reasoning Analysis Map",
+      "description": "From argument structure to causal flaws and paradoxes.",
+      "graph_data": {
+        "nodes": [
+          {
+            "id": "cr-root",
+            "label": "Critical Reasoning",
+            "x": 400,
+            "y": 60
+          },
+          {
+            "id": "cr-assump",
+            "label": "Assumptions & Inferences",
+            "x": 160,
+            "y": 180
+          },
+          {
+            "id": "cr-causal",
+            "label": "Strengthen / Weaken",
+            "x": 400,
+            "y": 180
+          },
+          {
+            "id": "cr-fall",
+            "label": "Fallacies & Paradoxes",
+            "x": 640,
+            "y": 180
+          }
+        ],
+        "edges": [
+          {
+            "from": "cr-root",
+            "to": "cr-assump",
+            "label": "Negation Test"
+          },
+          {
+            "from": "cr-root",
+            "to": "cr-causal",
+            "label": "Alt Cause / Base Rate"
+          },
+          {
+            "from": "cr-root",
+            "to": "cr-fall",
+            "label": "Simpson / Equivocation"
+          }
+        ]
+      },
+      "display_order": 12,
+      "is_published": true
+    }
+  ],
+  "scenarioExamples": [
+    {
+      "id": "scen-number-system-1",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "lesson_id": "lesson-quant-number-system",
+      "title": "Distributed Hash-Shard Key Partitioning",
+      "domain": "Software Systems & Throughput Engineering",
+      "narrative": "A backend engineer needs to partition incoming request IDs across 72 database-free JSON shards using modular hashing and verify periodic batch sync intervals (6s, 8s, 12s, 18s).",
+      "concept_applied": "Coprime Divisibility (8 × 9) and LCM Synchronization",
+      "worked_solution": "Step 1: Verify shard alignment mod 8 using last 3 digits and mod 9 using digit sum.\nStep 2: Compute LCM(6, 8, 12, 18) = 72 seconds for full-cluster sync.",
+      "key_insight": "Large modular checks decompose cleanly into coprime prime-power checks.",
+      "display_order": 1,
+      "is_published": true
+    },
+    {
+      "id": "scen-arithmetic-1",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "lesson_id": "lesson-quant-arithmetic",
+      "title": "SaaS Pricing Tier & Margin Optimization",
+      "domain": "Corporate Finance & Market Economics",
+      "narrative": "A product manager marks up enterprise licenses by 40% above unit cost and offers a 25% annual-billing discount while tracking blended ARPU across 40% enterprise and 60% starter seats.",
+      "concept_applied": "Successive Markup/Discount Multiplier & Weighted Average",
+      "worked_solution": "Step 1: Net margin factor = 1.40 × 0.75 = 1.05 (5% net margin).\nStep 2: Blended ARPU = 0.4 × E + 0.6 × S.",
+      "key_insight": "Sequential pricing rules compose multiplicatively, never additively.",
+      "display_order": 2,
+      "is_published": true
+    },
+    {
+      "id": "scen-time-work-motion-1",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "lesson_id": "lesson-quant-time-work-motion",
+      "title": "Cloud Cluster Throughput & High-Speed Rail Scheduling",
+      "domain": "Software Systems & Throughput Engineering",
+      "narrative": "A systems engineer models two worker queues finishing a batch in 12h and 18h alongside a drain rate, while a transit planner schedules two opposing express trains 330 km apart.",
+      "concept_applied": "Net Throughput Rate & Relative Convergence Time",
+      "worked_solution": "Step 1: Net queue rate = 1/12 + 1/18 = 5/36 batch/hr.\nStep 2: Relative convergence speed = 60 + 75 = 135 km/h.",
+      "key_insight": "Both job scheduling and transit convergence obey identical additive rate laws.",
+      "display_order": 3,
+      "is_published": true
+    },
+    {
+      "id": "scen-algebra-series-1",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "lesson_id": "lesson-quant-algebra-series",
+      "title": "Exponential Retry Backoff & Cost Optimization",
+      "domain": "Software Systems & Throughput Engineering",
+      "narrative": "A distributed systems engineer models exponential backoff retries as a Geometric Progression and uses AM-GM inequality to minimize total memory + compute cost under a fixed budget.",
+      "concept_applied": "Geometric Series Bounds & AM-GM Optimization",
+      "worked_solution": "Step 1: Total retry delay = a(r^n - 1)/(r - 1).\nStep 2: Balance quadratic cost terms via AM = GM equality.",
+      "key_insight": "Balanced resource allocation achieves the AM-GM minimum.",
+      "display_order": 4,
+      "is_published": true
+    },
+    {
+      "id": "scen-combinatorics-probability-1",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "lesson_id": "lesson-quant-combinatorics-probability",
+      "title": "Fault-Tolerant Microservice Redundancy & Alert Triage",
+      "domain": "Software Systems & Throughput Engineering",
+      "narrative": "An SRE estimates the probability that at least one of three independent replicas handles a request (1/2, 1/3, 1/4 failure-recovery model) and applies Bayes' theorem to triage true-positive alerts across two server clusters.",
+      "concept_applied": "Complement Probability & Bayesian Posterior Update",
+      "worked_solution": "Step 1: P(at least 1 succeeds) = 1 - P(all fail).\nStep 2: P(Cluster II | Alert) = P(Alert|II)P(II) / P(Alert).",
+      "key_insight": "Complement counting turns multi-branch OR events into a single product.",
+      "display_order": 5,
+      "is_published": true
+    },
+    {
+      "id": "scen-geometry-mensuration-trig-1",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "lesson_id": "lesson-quant-geometry-mensuration-trig",
+      "title": "Drone LiDAR Elevation & Warehouse Volume Optimization",
+      "domain": "Enterprise Operations & Logistics",
+      "narrative": "A warehouse planner calculates maximum diagonal clearance (12m × 9m × 8m) and cylindrical-to-rectangular fluid transfer height while calibrating LiDAR depression angles.",
+      "concept_applied": "3D Space Diagonal, Volume Conservation & Trigonometric Elevation",
+      "worked_solution": "Step 1: Max beam = sqrt(12^2 + 9^2 + 8^2) = 17 m.\nStep 2: Equate cylinder volume to pool area × h.",
+      "key_insight": "Geometric invariants reduce 3D logistics to single-step equations.",
+      "display_order": 6,
+      "is_published": true
+    },
+    {
+      "id": "scen-di-statistics-1",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "lesson_id": "lesson-quant-di-statistics",
+      "title": "Quarterly Revenue Telemetry & Anomaly Variance Audit",
+      "domain": "Corporate Finance & Market Economics",
+      "narrative": "A financial analyst combines two regional sales cohorts (n=40 and n=60) to compute pooled variance and converts 2-year revenue growth into CAGR for board reporting.",
+      "concept_applied": "Pooled Combined Variance & CAGR",
+      "worked_solution": "Step 1: Combined mean = (40×50 + 60×60)/100 = 56.\nStep 2: Combined variance = [40(16+36) + 60(25+16)]/100 = 45.4.",
+      "key_insight": "Pooling subgroups requires adding between-group mean shifts d_i^2 to within-group variances.",
+      "display_order": 7,
+      "is_published": true
+    },
+    {
+      "id": "scen-deductive-inductive-1",
+      "course_node_id": "b04d4d56-6cbc-5b6d-a631-b2981c26ad86",
+      "lesson_id": "lesson-reasoning-deductive-inductive",
+      "title": "Automated Firewall Rule Verification & Root-Cause Triage",
+      "domain": "Software Systems & Throughput Engineering",
+      "narrative": "A security engineer verifies access-control rules ('Port 443 opens ONLY IF TLS is valid') via contrapositive checks while isolating a failing deployment using Mill's Method of Difference.",
+      "concept_applied": "Contrapositive Verification & Causal Difference",
+      "worked_solution": "Step 1: 'Open -> TLS valid' means ~TLS -> ~Open.\nStep 2: Compare failing vs passing builds differing by one config flag.",
+      "key_insight": "Deduction proves invariant safety; induction pinpoints empirical root causes.",
+      "display_order": 8,
+      "is_published": true
+    },
+    {
+      "id": "scen-situational-quantitative-1",
+      "course_node_id": "b04d4d56-6cbc-5b6d-a631-b2981c26ad86",
+      "lesson_id": "lesson-reasoning-situational-quantitative",
+      "title": "Production Incident Triage & Cloud Budget Audit",
+      "domain": "Enterprise Operations & Logistics",
+      "narrative": "An engineering lead balances immediate production rollback during a 30% 500-error spike with a 20% non-SLA cloud cost reduction audit.",
+      "concept_applied": "SLA-First Incident Response & Pareto Cost Triage",
+      "worked_solution": "Step 1: Roll back failing deploy to restore 100% SLA.\nStep 2: Terminate idle non-prod instances to hit 20% savings safely.",
+      "key_insight": "Protect customer-facing invariants first, then optimize internal cost.",
+      "display_order": 9,
+      "is_published": true
+    },
+    {
+      "id": "scen-data-info-misc-1",
+      "course_node_id": "b04d4d56-6cbc-5b6d-a631-b2981c26ad86",
+      "lesson_id": "lesson-reasoning-data-info-misc",
+      "title": "DAG Task Scheduling & RBAC Bitmask Auditing",
+      "domain": "Software Systems & Throughput Engineering",
+      "narrative": "A build pipeline engineer computes the minimum critical-path duration across 5 dependent CI tasks and validates user access using binary bitmask permissions (Read=4, Write=2, Execute=1).",
+      "concept_applied": "Critical-Path DAG Scheduling & Binary Bitmask Filtering",
+      "worked_solution": "Step 1: Longest path A(2) -> C(4) -> D(2) -> E(1) = 9 days.\nStep 2: Permission 6 = 4 + 2 (missing Execute bit 1).",
+      "key_insight": "Dependency graphs and bitmasks turn complex operational rules into exact arithmetic.",
+      "display_order": 10,
+      "is_published": true
+    },
+    {
+      "id": "scen-analytical-reasoning-1",
+      "course_node_id": "b04d4d56-6cbc-5b6d-a631-b2981c26ad86",
+      "lesson_id": "lesson-reasoning-analytical",
+      "title": "Conference Room Seating & Multi-Team Slot Allocation",
+      "domain": "Enterprise Operations & Logistics",
+      "narrative": "An operations coordinator assigns 6 executives across 3 days × 2 slots with precedence constraints while seating 8 board members around a square table.",
+      "concept_applied": "Constraint Propagation & Orientation Mapping",
+      "worked_solution": "Step 1: Lock fixed slots first (Mon 10, Tue, Wed 2).\nStep 2: Apply precedence to remaining slots.",
+      "key_insight": "Always place the most constrained entities first to collapse branching.",
+      "display_order": 11,
+      "is_published": true
+    },
+    {
+      "id": "scen-critical-reasoning-1",
+      "course_node_id": "b04d4d56-6cbc-5b6d-a631-b2981c26ad86",
+      "lesson_id": "lesson-reasoning-critical",
+      "title": "A/B Experiment Review & Simpson's Paradox Audit",
+      "domain": "Software Systems & Throughput Engineering",
+      "narrative": "A data scientist reviews a conversion experiment where Variant A outperforms Variant B on both mobile and desktop segments separately, yet loses in the combined aggregate due to traffic weighting.",
+      "concept_applied": "Simpson's Paradox & Selection-Bias Auditing",
+      "worked_solution": "Step 1: Segment-level rates are invariant; aggregate reversal stems from skewed mobile/desktop sample sizes.\nStep 2: Report stratified metrics.",
+      "key_insight": "Never evaluate aggregate metrics when subgroup weights are imbalanced.",
+      "display_order": 12,
+      "is_published": true
+    }
+  ],
   "flashcardDecks": [
     {
       "id": "deck-quant-formulas",
@@ -179,6 +1599,822 @@
           "hint": "All + No is NEVER an Either-Or pair.",
           "trick": "Rule of SOS: Some-No or All-SomeNot only.",
           "display_order": 1
+        }
+      ]
+    },
+    {
+      "id": "deck-number-system-mastery",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "lesson_id": "lesson-quant-number-system",
+      "title": "Number System & Simplification Formulas",
+      "description": "High-yield theorems for remainders, factor counts, Legendre formula, and algebraic identities.",
+      "category": "Quantitative Aptitude",
+      "card_count": 5,
+      "display_order": 3,
+      "is_published": true,
+      "cards": [
+        {
+          "id": "card-ns-1",
+          "deck_id": "deck-number-system-mastery",
+          "front_text": "What is the formula for the total number of factors of N = p1^a × p2^b × p3^c?",
+          "front_latex": "\\tau(N)",
+          "back_text": "(a + 1)(b + 1)(c + 1)",
+          "back_latex": "(a+1)(b+1)(c+1)",
+          "hint": "Add 1 to each prime exponent and multiply.",
+          "trick": "For even factors, do NOT add 1 to the exponent of 2.",
+          "display_order": 1
+        },
+        {
+          "id": "card-ns-2",
+          "deck_id": "deck-number-system-mastery",
+          "front_text": "State Fermat's Little Theorem for prime p when gcd(a, p) = 1.",
+          "front_latex": "a^{p-1} \\pmod p",
+          "back_text": "a^(p-1) ≡ 1 (mod p), and a^p ≡ a (mod p).",
+          "back_latex": "a^{p-1} \\equiv 1 \\pmod p",
+          "hint": "Applies strictly when p is prime.",
+          "trick": "Exponent reduces modulo (p - 1).",
+          "display_order": 2
+        },
+        {
+          "id": "card-ns-3",
+          "deck_id": "deck-number-system-mastery",
+          "front_text": "How do you compute trailing zeroes in n!?",
+          "front_latex": "v_5(n!)",
+          "back_text": "floor(n/5) + floor(n/25) + floor(n/125) + ...",
+          "back_latex": "\\sum_{k \\ge 1} \\lfloor n / 5^k \\rfloor",
+          "hint": "Count powers of 5 since 2s are always more abundant.",
+          "trick": "Divide successively by 5 and sum the integer quotients.",
+          "display_order": 3
+        },
+        {
+          "id": "card-ns-4",
+          "deck_id": "deck-number-system-mastery",
+          "front_text": "How do you find the largest divisor leaving the same remainder for a, b, c?",
+          "front_latex": "\\text{HCF}(|a-b|, |b-c|, |c-a|)",
+          "back_text": "Take the HCF of all pairwise differences.",
+          "back_latex": "\\gcd(|a-b|, |b-c|)",
+          "hint": "Subtracting eliminates the common remainder.",
+          "trick": "Pairwise differences cancel the unknown remainder r.",
+          "display_order": 4
+        },
+        {
+          "id": "card-ns-5",
+          "deck_id": "deck-number-system-mastery",
+          "front_text": "What is (a + b)^2 + (a - b)^2?",
+          "front_latex": "(a+b)^2 + (a-b)^2",
+          "back_text": "2(a^2 + b^2)",
+          "back_latex": "2(a^2 + b^2)",
+          "hint": "The +2ab and -2ab terms cancel.",
+          "trick": "Sum of squares of sum and difference is always twice (a^2 + b^2).",
+          "display_order": 5
+        }
+      ]
+    },
+    {
+      "id": "deck-arithmetic-mastery",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "lesson_id": "lesson-quant-arithmetic",
+      "title": "Arithmetic High-Yield Formulas",
+      "description": "Essential multipliers, alligation, replacement, and compounding identities.",
+      "category": "Quantitative Aptitude",
+      "card_count": 5,
+      "display_order": 4,
+      "is_published": true,
+      "cards": [
+        {
+          "id": "card-ar-1",
+          "deck_id": "deck-arithmetic-mastery",
+          "front_text": "What is the direct MP / CP ratio given Profit % P and Discount % D?",
+          "front_latex": "\\frac{MP}{CP}",
+          "back_text": "(100 + P) / (100 - D)",
+          "back_latex": "\\frac{100 + P}{100 - D}",
+          "hint": "Equate SP from both CP and MP sides.",
+          "trick": "Profit adds to numerator; discount subtracts from denominator.",
+          "display_order": 1
+        },
+        {
+          "id": "card-ar-2",
+          "deck_id": "deck-arithmetic-mastery",
+          "front_text": "What is the net % change for equal +x% and -x% successive changes?",
+          "front_latex": "\\Delta\\%",
+          "back_text": "Always a decrease of (x^2 / 100)%.",
+          "back_latex": "-\\frac{x^2}{100}\\%",
+          "hint": "(1 + x/100)(1 - x/100) = 1 - x^2/10000.",
+          "trick": "+10% and -10% => -1%.",
+          "display_order": 2
+        },
+        {
+          "id": "card-ar-3",
+          "deck_id": "deck-arithmetic-mastery",
+          "front_text": "Formula for remaining pure component after k replacements of b from V?",
+          "front_latex": "C_k",
+          "back_text": "V × (1 - b / V)^k",
+          "back_latex": "V\\left(1 - \\frac{b}{V}\\right)^k",
+          "hint": "Each step scales remaining purity by (1 - b/V).",
+          "trick": "Compound decay with rate b/V.",
+          "display_order": 3
+        },
+        {
+          "id": "card-ar-4",
+          "deck_id": "deck-arithmetic-mastery",
+          "front_text": "What is the 3-year CI - SI formula at rate R%?",
+          "front_latex": "CI_3 - SI_3",
+          "back_text": "P(R/100)^2 × (3 + R/100)",
+          "back_latex": "P\\left(\\frac{R}{100}\\right)^2\\left(3 + \\frac{R}{100}\\right)",
+          "hint": "Extends the 2-year P(R/100)^2 difference.",
+          "trick": "3 times 2-year diff plus interest on 2nd-year diff.",
+          "display_order": 4
+        },
+        {
+          "id": "card-ar-5",
+          "deck_id": "deck-arithmetic-mastery",
+          "front_text": "In Alligation, how do you get the mixing ratio of Low (L) and High (H) for Mean (M)?",
+          "front_latex": "\\text{Ratio}(L:H)",
+          "back_text": "(H - M) : (M - L)",
+          "back_latex": "(H - M) : (M - L)",
+          "hint": "Cross-subtract around the mean M.",
+          "trick": "Closer to H means larger share of H.",
+          "display_order": 5
+        }
+      ]
+    },
+    {
+      "id": "deck-time-work-motion",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "lesson_id": "lesson-quant-time-work-motion",
+      "title": "Time, Work & Motion Formulas",
+      "description": "Core rate, train crossing, stream velocity, and average speed identities.",
+      "category": "Quantitative Aptitude",
+      "card_count": 5,
+      "display_order": 5,
+      "is_published": true,
+      "cards": [
+        {
+          "id": "card-tw-1",
+          "deck_id": "deck-time-work-motion",
+          "front_text": "How do you convert km/h to m/s?",
+          "front_latex": "\\text{km/h} \\to \\text{m/s}",
+          "back_text": "Multiply by 5 / 18.",
+          "back_latex": "\\times \\frac{5}{18}",
+          "hint": "1000 m / 3600 s simplifies to 5/18.",
+          "trick": "18 km/h = 5 m/s; 36 = 10; 54 = 15; 72 = 20.",
+          "display_order": 1
+        },
+        {
+          "id": "card-tw-2",
+          "deck_id": "deck-time-work-motion",
+          "front_text": "Average speed for two equal distances at speeds x and y?",
+          "front_latex": "v_{\\text{avg}}",
+          "back_text": "2xy / (x + y)",
+          "back_latex": "\\frac{2xy}{x + y}",
+          "hint": "Harmonic mean, never arithmetic mean.",
+          "trick": "Always strictly less than (x + y)/2 when x != y.",
+          "display_order": 2
+        },
+        {
+          "id": "card-tw-3",
+          "deck_id": "deck-time-work-motion",
+          "front_text": "Given Downstream D and Upstream U, what are Boat (B) and Stream (S) speeds?",
+          "front_latex": "B, S",
+          "back_text": "B = (D + U)/2, S = (D - U)/2",
+          "back_latex": "B = \\frac{D+U}{2},\\; S = \\frac{D-U}{2}",
+          "hint": "D = B + S and U = B - S.",
+          "trick": "Add and halve for boat; subtract and halve for stream.",
+          "display_order": 3
+        },
+        {
+          "id": "card-tw-4",
+          "deck_id": "deck-time-work-motion",
+          "front_text": "How do you compute stoppage minutes per hour given speeds S1 (non-stop) and S2 (with stops)?",
+          "front_latex": "t_{\\text{stop}}",
+          "back_text": "[(S1 - S2) / S1] × 60 minutes",
+          "back_latex": "\\frac{S_1 - S_2}{S_1} \\times 60",
+          "hint": "Divide by the non-stop speed S1.",
+          "trick": "Lost distance per hour divided by true speed.",
+          "display_order": 4
+        },
+        {
+          "id": "card-tw-5",
+          "deck_id": "deck-time-work-motion",
+          "front_text": "Speed ratio when trains take T_A and T_B after meeting?",
+          "front_latex": "\\frac{S_A}{S_B}",
+          "back_text": "sqrt(T_B / T_A)",
+          "back_latex": "\\sqrt{\\frac{T_B}{T_A}}",
+          "hint": "Inverse square root of remaining times.",
+          "trick": "Faster train takes less time after the meeting point.",
+          "display_order": 5
+        }
+      ]
+    },
+    {
+      "id": "deck-algebra-series",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "lesson_id": "lesson-quant-algebra-series",
+      "title": "Algebra & Series Formulas",
+      "description": "Quadratic roots, logarithms, AP/GP/HP, and special summation formulas.",
+      "category": "Quantitative Aptitude",
+      "card_count": 5,
+      "display_order": 6,
+      "is_published": true,
+      "cards": [
+        {
+          "id": "card-alg-1",
+          "deck_id": "deck-algebra-series",
+          "front_text": "What is the sum of an infinite GP with |r| < 1?",
+          "front_latex": "S_{\\infty}",
+          "back_text": "a / (1 - r)",
+          "back_latex": "\\frac{a}{1 - r}",
+          "hint": "r^n -> 0 as n -> infinity when |r| < 1.",
+          "trick": "First term divided by (1 minus common ratio).",
+          "display_order": 1
+        },
+        {
+          "id": "card-alg-2",
+          "deck_id": "deck-algebra-series",
+          "front_text": "How are AM, GM, and HM related for two positive numbers?",
+          "front_latex": "AM, GM, HM",
+          "back_text": "GM^2 = AM × HM, and AM >= GM >= HM.",
+          "back_latex": "GM^2 = AM \\cdot HM",
+          "hint": "Equality holds iff both numbers are equal.",
+          "trick": "GM is the geometric mean of AM and HM.",
+          "display_order": 2
+        },
+        {
+          "id": "card-alg-3",
+          "deck_id": "deck-algebra-series",
+          "front_text": "Sum of squares of the first n natural numbers?",
+          "front_latex": "\\sum_{k=1}^n k^2",
+          "back_text": "n(n + 1)(2n + 1) / 6",
+          "back_latex": "\\frac{n(n+1)(2n+1)}{6}",
+          "hint": "Product of n, n+1, and their sum (2n+1) over 6.",
+          "trick": "For n = 10, (10 × 11 × 21)/6 = 385.",
+          "display_order": 3
+        },
+        {
+          "id": "card-alg-4",
+          "deck_id": "deck-algebra-series",
+          "front_text": "How do you find the number of digits in N = a^k?",
+          "front_latex": "\\text{digits}(N)",
+          "back_text": "floor(k × log_10(a)) + 1",
+          "back_latex": "\\lfloor k \\log_{10}(a) \\rfloor + 1",
+          "hint": "Take base-10 logarithm and add 1 to the integer part.",
+          "trick": "log_10(2) ≈ 0.3010, log_10(3) ≈ 0.4771.",
+          "display_order": 4
+        },
+        {
+          "id": "card-alg-5",
+          "deck_id": "deck-algebra-series",
+          "front_text": "If x + 1/x = k, what is x^3 + 1/x^3?",
+          "front_latex": "x^3 + \\frac{1}{x^3}",
+          "back_text": "k^3 - 3k",
+          "back_latex": "k^3 - 3k",
+          "hint": "Expand (x + 1/x)^3 = x^3 + 1/x^3 + 3(x + 1/x).",
+          "trick": "Cube k and subtract 3k.",
+          "display_order": 5
+        }
+      ]
+    },
+    {
+      "id": "deck-combinatorics-probability",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "lesson_id": "lesson-quant-combinatorics-probability",
+      "title": "Combinatorics & Probability Formulas",
+      "description": "Permutations, combinations, stars-and-bars, derangements, and Bayes' theorem.",
+      "category": "Quantitative Aptitude",
+      "card_count": 5,
+      "display_order": 7,
+      "is_published": true,
+      "cards": [
+        {
+          "id": "card-pc-1",
+          "deck_id": "deck-combinatorics-probability",
+          "front_text": "How many diagonals does an n-sided convex polygon have?",
+          "front_latex": "D_n",
+          "back_text": "n(n - 3) / 2",
+          "back_latex": "\\frac{n(n-3)}{2}",
+          "hint": "C(n, 2) pairs minus n sides.",
+          "trick": "For octagon (n=8): 8 × 5 / 2 = 20.",
+          "display_order": 1
+        },
+        {
+          "id": "card-pc-2",
+          "deck_id": "deck-combinatorics-probability",
+          "front_text": "Ways to distribute n identical items into r distinct boxes (>= 0 each)?",
+          "front_latex": "\\binom{n+r-1}{r-1}",
+          "back_text": "C(n + r - 1, r - 1)",
+          "back_latex": "\\binom{n+r-1}{r-1}",
+          "hint": "Place (r - 1) dividers among n stars.",
+          "trick": "If each box needs >= 1, use C(n - 1, r - 1).",
+          "display_order": 2
+        },
+        {
+          "id": "card-pc-3",
+          "deck_id": "deck-combinatorics-probability",
+          "front_text": "What is the derangement count D_4 (no item in its original spot)?",
+          "front_latex": "D_4",
+          "back_text": "9",
+          "back_latex": "4!\\left(\\frac{1}{2!}-\\frac{1}{3!}+\\frac{1}{4!}\\right) = 9",
+          "hint": "12 - 4 + 1 = 9.",
+          "trick": "Sequence: D1=0, D2=1, D3=2, D4=9, D5=44.",
+          "display_order": 3
+        },
+        {
+          "id": "card-pc-4",
+          "deck_id": "deck-combinatorics-probability",
+          "front_text": "How many rectangles (including squares) are on an n × n chessboard?",
+          "front_latex": "R_n",
+          "back_text": "C(n + 1, 2)^2",
+          "back_latex": "\\binom{n+1}{2}^2",
+          "hint": "Choose 2 horizontal and 2 vertical grid lines.",
+          "trick": "For 8×8 board: 36^2 = 1,296.",
+          "display_order": 4
+        },
+        {
+          "id": "card-pc-5",
+          "deck_id": "deck-combinatorics-probability",
+          "front_text": "State Conditional Probability P(A | B).",
+          "front_latex": "P(A \\mid B)",
+          "back_text": "P(A ∩ B) / P(B)",
+          "back_latex": "\\frac{P(A \\cap B)}{P(B)}",
+          "hint": "Requires P(B) > 0.",
+          "trick": "Restrict sample space to B.",
+          "display_order": 5
+        }
+      ]
+    },
+    {
+      "id": "deck-geometry-mensuration-trig",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "lesson_id": "lesson-quant-geometry-mensuration-trig",
+      "title": "Geometry, Mensuration & Trig Formulas",
+      "description": "Right-triangle inradius, tangent-secant, frustum volume, and trig reciprocal identities.",
+      "category": "Quantitative Aptitude",
+      "card_count": 5,
+      "display_order": 8,
+      "is_published": true,
+      "cards": [
+        {
+          "id": "card-gmt-1",
+          "deck_id": "deck-geometry-mensuration-trig",
+          "front_text": "Inradius of a right triangle with legs a, b and hypotenuse c?",
+          "front_latex": "r",
+          "back_text": "(a + b - c) / 2",
+          "back_latex": "\\frac{a + b - c}{2}",
+          "hint": "Area = r × s gives the same result.",
+          "trick": "Legs minus hypotenuse, all divided by 2.",
+          "display_order": 1
+        },
+        {
+          "id": "card-gmt-2",
+          "deck_id": "deck-geometry-mensuration-trig",
+          "front_text": "Given sec θ + tan θ = k, what is sec θ - tan θ?",
+          "front_latex": "\\sec\\theta - \\tan\\theta",
+          "back_text": "1 / k",
+          "back_latex": "\\frac{1}{k}",
+          "hint": "sec^2 θ - tan^2 θ = 1.",
+          "trick": "They are exact multiplicative reciprocals.",
+          "display_order": 2
+        },
+        {
+          "id": "card-gmt-3",
+          "deck_id": "deck-geometry-mensuration-trig",
+          "front_text": "Volume ratio of Cone : Hemisphere : Cylinder with equal radius r and height r?",
+          "front_latex": "V_1 : V_2 : V_3",
+          "back_text": "1 : 2 : 3",
+          "back_latex": "1 : 2 : 3",
+          "hint": "(1/3)πr^3 : (2/3)πr^3 : πr^3.",
+          "trick": "Archimedes' 1:2:3 ratio.",
+          "display_order": 3
+        },
+        {
+          "id": "card-gmt-4",
+          "deck_id": "deck-geometry-mensuration-trig",
+          "front_text": "Length of direct common tangent for circles with radii r1, r2 and center distance d?",
+          "front_latex": "L_{\\text{DCT}}",
+          "back_text": "sqrt(d^2 - (r1 - r2)^2)",
+          "back_latex": "\\sqrt{d^2 - (r_1 - r_2)^2}",
+          "hint": "For transverse tangent, use (r1 + r2)^2.",
+          "trick": "DCT subtracts radii; TCT adds radii.",
+          "display_order": 4
+        },
+        {
+          "id": "card-gmt-5",
+          "deck_id": "deck-geometry-mensuration-trig",
+          "front_text": "Tower height h if elevation angles from distances a and b are complementary?",
+          "front_latex": "h",
+          "back_text": "sqrt(a × b)",
+          "back_latex": "\\sqrt{ab}",
+          "hint": "tan θ × cot θ = 1.",
+          "trick": "Geometric mean of the two distances.",
+          "display_order": 5
+        }
+      ]
+    },
+    {
+      "id": "deck-di-statistics",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "lesson_id": "lesson-quant-di-statistics",
+      "title": "DI & Statistics High-Yield Formulas",
+      "description": "Empirical relation, variance scaling, CV, and CAGR formulas.",
+      "category": "Quantitative Aptitude",
+      "card_count": 5,
+      "display_order": 9,
+      "is_published": true,
+      "cards": [
+        {
+          "id": "card-di-1",
+          "deck_id": "deck-di-statistics",
+          "front_text": "State the empirical relationship between Mean, Median, and Mode.",
+          "front_latex": "\\text{Mode}",
+          "back_text": "Mode = 3 × Median - 2 × Mean",
+          "back_latex": "\\text{Mode} = 3\\,\\text{Median} - 2\\,\\text{Mean}",
+          "hint": "3 Medians minus 2 Means.",
+          "trick": "Notice 3 - 2 = 1.",
+          "display_order": 1
+        },
+        {
+          "id": "card-di-2",
+          "deck_id": "deck-di-statistics",
+          "front_text": "How do SD and Variance change under y = ax + b?",
+          "front_latex": "\\sigma_y, \\sigma_y^2",
+          "back_text": "SD(y) = |a| × SD(x); Var(y) = a^2 × Var(x).",
+          "back_latex": "\\sigma_y = |a|\\sigma_x,\\; \\sigma_y^2 = a^2\\sigma_x^2",
+          "hint": "Additive shift b has zero effect on spread.",
+          "trick": "Independent of origin, dependent on scale.",
+          "display_order": 2
+        },
+        {
+          "id": "card-di-3",
+          "deck_id": "deck-di-statistics",
+          "front_text": "Formula for Coefficient of Variation (CV)?",
+          "front_latex": "CV",
+          "back_text": "(Standard Deviation / Mean) × 100%",
+          "back_latex": "\\frac{\\sigma}{\\mu} \\times 100\\%",
+          "hint": "Unit-free relative dispersion measure.",
+          "trick": "Lower CV means higher consistency.",
+          "display_order": 3
+        },
+        {
+          "id": "card-di-4",
+          "deck_id": "deck-di-statistics",
+          "front_text": "Variance of the first n natural numbers 1, 2, ..., n?",
+          "front_latex": "\\text{Var}(1..n)",
+          "back_text": "(n^2 - 1) / 12",
+          "back_latex": "\\frac{n^2 - 1}{12}",
+          "hint": "For n = 7, (49 - 1)/12 = 4.",
+          "trick": "Memorize denominator 12.",
+          "display_order": 4
+        },
+        {
+          "id": "card-di-5",
+          "deck_id": "deck-di-statistics",
+          "front_text": "Correlation coefficient r from regression slopes b_yx and b_xy?",
+          "front_latex": "r",
+          "back_text": "±sqrt(b_yx × b_xy) (matching sign of slopes)",
+          "back_latex": "\\pm\\sqrt{b_{yx} \\cdot b_{xy}}",
+          "hint": "Geometric mean of both regression slopes.",
+          "trick": "Always lies in [-1, 1].",
+          "display_order": 5
+        }
+      ]
+    },
+    {
+      "id": "deck-deductive-inductive",
+      "course_node_id": "b04d4d56-6cbc-5b6d-a631-b2981c26ad86",
+      "lesson_id": "lesson-reasoning-deductive-inductive",
+      "title": "Deductive & Inductive Logic Rules",
+      "description": "Contrapositive, De Morgan's laws, quantifiers, and Mill's causal methods.",
+      "category": "Reasoning & Logic",
+      "card_count": 5,
+      "display_order": 10,
+      "is_published": true,
+      "cards": [
+        {
+          "id": "card-dir-1",
+          "deck_id": "deck-deductive-inductive",
+          "front_text": "What is the exact contrapositive of P -> Q?",
+          "front_latex": "P \\to Q",
+          "back_text": "~Q -> ~P",
+          "back_latex": "\\neg Q \\to \\neg P",
+          "hint": "Negate both sides and reverse the arrow.",
+          "trick": "Only the contrapositive shares the exact truth table of P -> Q.",
+          "display_order": 1
+        },
+        {
+          "id": "card-dir-2",
+          "deck_id": "deck-deductive-inductive",
+          "front_text": "State De Morgan's Law for ~(P ∧ Q).",
+          "front_latex": "\\neg(P \\land Q)",
+          "back_text": "(~P) ∨ (~Q)",
+          "back_latex": "\\neg P \\lor \\neg Q",
+          "hint": "Distribute negation and flip AND to OR.",
+          "trick": "Break the line, change the sign.",
+          "display_order": 2
+        },
+        {
+          "id": "card-dir-3",
+          "deck_id": "deck-deductive-inductive",
+          "front_text": "How does 'P unless Q' translate into an implication?",
+          "front_latex": "P \\text{ unless } Q",
+          "back_text": "~Q -> P (equivalently ~P -> Q)",
+          "back_latex": "\\neg Q \\to P",
+          "hint": "'Unless' means 'if not'.",
+          "trick": "Replace 'unless' with 'if not'.",
+          "display_order": 3
+        },
+        {
+          "id": "card-dir-4",
+          "deck_id": "deck-deductive-inductive",
+          "front_text": "What is the negation of ∀x ∃y R(x, y)?",
+          "front_latex": "\\neg(\\forall x\\, \\exists y\\, R(x,y))",
+          "back_text": "∃x ∀y ~R(x, y)",
+          "back_latex": "\\exists x\\, \\forall y\\, \\neg R(x,y)",
+          "hint": "Flip every quantifier as negation passes through.",
+          "trick": "∀ <-> ∃ on each step.",
+          "display_order": 4
+        },
+        {
+          "id": "card-dir-5",
+          "deck_id": "deck-deductive-inductive",
+          "front_text": "Which Mill's method compares two cases differing in only one factor?",
+          "front_latex": "\\text{Mill's Method}",
+          "back_text": "Method of Difference",
+          "back_latex": "\\text{Method of Difference}",
+          "hint": "One factor present -> effect present; absent -> absent.",
+          "trick": "Difference = controlled A/B comparison.",
+          "display_order": 5
+        }
+      ]
+    },
+    {
+      "id": "deck-situational-quantitative",
+      "course_node_id": "b04d4d56-6cbc-5b6d-a631-b2981c26ad86",
+      "lesson_id": "lesson-reasoning-situational-quantitative",
+      "title": "Situational & Quantitative Reasoning Rules",
+      "description": "Data Sufficiency traps, boundary testing, and workplace triage rules.",
+      "category": "Reasoning & Logic",
+      "card_count": 5,
+      "display_order": 11,
+      "is_published": true,
+      "cards": [
+        {
+          "id": "card-sqr-1",
+          "deck_id": "deck-situational-quantitative",
+          "front_text": "What 5 test values expose almost all Quantitative Comparison traps?",
+          "front_latex": "\\text{Test Set}",
+          "back_text": "{-2, -0.5, 0, 0.5, 2}",
+          "back_latex": "\\{-2,\\; -0.5,\\; 0,\\; 0.5,\\; 2\\}",
+          "hint": "Fractions between 0 and 1 reverse power inequalities.",
+          "trick": "Always check fractions and negatives.",
+          "display_order": 1
+        },
+        {
+          "id": "card-sqr-2",
+          "deck_id": "deck-situational-quantitative",
+          "front_text": "How many weighings guarantee finding 1 heavier coin among 9 coins?",
+          "front_latex": "\\lceil \\log_3(9) \\rceil",
+          "back_text": "2 weighings (split 3-3-3).",
+          "back_latex": "2",
+          "hint": "Each balance weighing has 3 outcomes: Left, Right, Equal.",
+          "trick": "3^k coins take k weighings.",
+          "display_order": 2
+        },
+        {
+          "id": "card-sqr-3",
+          "deck_id": "deck-situational-quantitative",
+          "front_text": "In Data Sufficiency, when does a 'Yes/No' question count as SUFFICIENT?",
+          "front_latex": "\\text{DS Yes/No}",
+          "back_text": "When the answer is ALWAYS Yes or ALWAYS No.",
+          "back_latex": "\\text{Always Yes OR Always No}",
+          "hint": "A definite 'No' is just as sufficient as a definite 'Yes'.",
+          "trick": "Insufficient only when both Yes and No are possible.",
+          "display_order": 3
+        },
+        {
+          "id": "card-sqr-4",
+          "deck_id": "deck-situational-quantitative",
+          "front_text": "Matches needed in a knockout tournament with N teams?",
+          "front_latex": "M(N)",
+          "back_text": "N - 1",
+          "back_latex": "N - 1",
+          "hint": "Each match eliminates 1 team.",
+          "trick": "Applies regardless of byes.",
+          "display_order": 4
+        },
+        {
+          "id": "card-sqr-5",
+          "deck_id": "deck-situational-quantitative",
+          "front_text": "First step when an exposed secret/API key is found in a repo?",
+          "front_latex": "\\text{Incident Triage}",
+          "back_text": "Revoke/rotate the key immediately, then scrub and audit logs.",
+          "back_latex": "\\text{Rotate} \\to \\text{Audit} \\to \\text{Scrub}",
+          "hint": "Deleting a line in git does not remove commit history.",
+          "trick": "Assume any pushed secret is already read.",
+          "display_order": 5
+        }
+      ]
+    },
+    {
+      "id": "deck-data-info-misc",
+      "course_node_id": "b04d4d56-6cbc-5b6d-a631-b2981c26ad86",
+      "lesson_id": "lesson-reasoning-data-info-misc",
+      "title": "Clocks, Calendars & Cubes Formulas",
+      "description": "Hand angles, mirror/water times, odd days, and painted cube counts.",
+      "category": "Reasoning & Logic",
+      "card_count": 5,
+      "display_order": 12,
+      "is_published": true,
+      "cards": [
+        {
+          "id": "card-dim-1",
+          "deck_id": "deck-data-info-misc",
+          "front_text": "Formula for angle between hour and minute hands at H:M?",
+          "front_latex": "\\theta(H, M)",
+          "back_text": "|30H - 5.5M| (take 360° - θ if > 180°)",
+          "back_latex": "|30H - 5.5M|",
+          "hint": "Hour hand moves 0.5°/min; minute hand moves 6°/min.",
+          "trick": "Relative speed = 5.5°/min.",
+          "display_order": 1
+        },
+        {
+          "id": "card-dim-2",
+          "deck_id": "deck-data-info-misc",
+          "front_text": "Painted cube formulas for an n × n × n cube (3, 2, 1, 0 faces)?",
+          "front_latex": "n \\times n \\times n",
+          "back_text": "3-face: 8; 2-face: 12(n-2); 1-face: 6(n-2)^2; 0-face: (n-2)^3",
+          "back_latex": "8,\\; 12(n-2),\\; 6(n-2)^2,\\; (n-2)^3",
+          "hint": "Sum always equals n^3.",
+          "trick": "Corners (8), Edges (12), Faces (6), Interior (1).",
+          "display_order": 2
+        },
+        {
+          "id": "card-dim-3",
+          "deck_id": "deck-data-info-misc",
+          "front_text": "How do you compute vertical mirror time vs water-image time?",
+          "front_latex": "T_{\\text{mirror}}, T_{\\text{water}}",
+          "back_text": "Mirror: 11:60 - T; Water: 18:30 - T",
+          "back_latex": "11:60 - T,\\; 18:30 - T",
+          "hint": "Use 23:60 for 24h format.",
+          "trick": "11:60 for mirror, 18:30 for water.",
+          "display_order": 3
+        },
+        {
+          "id": "card-dim-4",
+          "deck_id": "deck-data-info-misc",
+          "front_text": "Odd days in 100, 200, 300, and 400 years?",
+          "front_latex": "\\text{Odd Days}",
+          "back_text": "5, 3, 1, 0 respectively.",
+          "back_latex": "5,\\; 3,\\; 1,\\; 0",
+          "hint": "400th year is a leap year, resetting cycle to 0.",
+          "trick": "5-3-1-0 countdown.",
+          "display_order": 4
+        },
+        {
+          "id": "card-dim-5",
+          "deck_id": "deck-data-info-misc",
+          "front_text": "How many times do clock hands coincide vs form 90° in 24 hours?",
+          "front_latex": "0^\\circ, 90^\\circ",
+          "back_text": "Coincide: 22 times; Right angles (90°): 44 times.",
+          "back_latex": "22\\text{ and }44",
+          "hint": "11 and 22 in 12 hours, doubled for 24 hours.",
+          "trick": "11 overlaps, 11 straight (180°), 22 right angles per 12h.",
+          "display_order": 5
+        }
+      ]
+    },
+    {
+      "id": "deck-analytical-reasoning",
+      "course_node_id": "b04d4d56-6cbc-5b6d-a631-b2981c26ad86",
+      "lesson_id": "lesson-reasoning-analytical",
+      "title": "Analytical Puzzles & Seating Rules",
+      "description": "Circular orientation, rank formulas, and coordinate displacement rules.",
+      "category": "Reasoning & Logic",
+      "card_count": 5,
+      "display_order": 13,
+      "is_published": true,
+      "cards": [
+        {
+          "id": "card-ana-1",
+          "deck_id": "deck-analytical-reasoning",
+          "front_text": "Facing the center of a circle, which direction is Left vs Right?",
+          "front_latex": "\\text{Center-Facing}",
+          "back_text": "Left = Clockwise; Right = Counter-Clockwise.",
+          "back_latex": "\\text{Left}=\\text{CW},\\; \\text{Right}=\\text{CCW}",
+          "hint": "Facing outward reverses both.",
+          "trick": "Sit at the 6 o'clock seat mentally: Left goes to 7 (CW).",
+          "display_order": 1
+        },
+        {
+          "id": "card-ana-2",
+          "deck_id": "deck-analytical-reasoning",
+          "front_text": "Total people in a row given Left rank L and Right rank R of one person?",
+          "front_latex": "N(L, R)",
+          "back_text": "L + R - 1",
+          "back_latex": "L + R - 1",
+          "hint": "Subtract 1 so the person isn't counted twice.",
+          "trick": "Also works after position interchange.",
+          "display_order": 2
+        },
+        {
+          "id": "card-ana-3",
+          "deck_id": "deck-analytical-reasoning",
+          "front_text": "People between A (Left rank L) and B (Right rank R) when L + R < N?",
+          "front_latex": "\\text{Between}(L, R)",
+          "back_text": "N - (L + R)",
+          "back_latex": "N - (L + R)",
+          "hint": "Non-overlapping case.",
+          "trick": "If L + R > N + 1 (overlap), between = (L + R) - N - 2.",
+          "display_order": 3
+        },
+        {
+          "id": "card-ana-4",
+          "deck_id": "deck-analytical-reasoning",
+          "front_text": "In a South-facing row, which direction is Left vs Right?",
+          "front_latex": "\\text{South-Facing}",
+          "back_text": "Left = East (viewer's right); Right = West (viewer's left).",
+          "back_latex": "\\text{Left}=\\text{East},\\; \\text{Right}=\\text{West}",
+          "hint": "Exact opposite of a North-facing row.",
+          "trick": "Flip viewer's left/right when facing South.",
+          "display_order": 4
+        },
+        {
+          "id": "card-ana-5",
+          "deck_id": "deck-analytical-reasoning",
+          "front_text": "How do you compute shortest distance after multi-turn pathing?",
+          "front_latex": "d_{\\text{min}}",
+          "back_text": "sqrt(Δx^2 + Δy^2) using (East, North) coordinates.",
+          "back_latex": "\\sqrt{\\Delta x^2 + \\Delta y^2}",
+          "hint": "Track North-South and East-West net displacements separately.",
+          "trick": "Never add path segments unless asked for total distance walked.",
+          "display_order": 5
+        }
+      ]
+    },
+    {
+      "id": "deck-critical-reasoning",
+      "course_node_id": "b04d4d56-6cbc-5b6d-a631-b2981c26ad86",
+      "lesson_id": "lesson-reasoning-critical",
+      "title": "Critical Reasoning & Fallacies",
+      "description": "Negation test, formal/informal fallacies, and statistical paradoxes.",
+      "category": "Reasoning & Logic",
+      "card_count": 5,
+      "display_order": 14,
+      "is_published": true,
+      "cards": [
+        {
+          "id": "card-cr-1",
+          "deck_id": "deck-critical-reasoning",
+          "front_text": "How does the Negation Test verify a necessary assumption?",
+          "front_latex": "\\text{Negation Test}",
+          "back_text": "Negate the option: if it destroys the conclusion, it is a necessary assumption.",
+          "back_latex": "\\neg A \\implies \\text{Conclusion Fails}",
+          "hint": "Use logical negation ('not'), not extreme opposites.",
+          "trick": "Necessary assumptions are required bridges.",
+          "display_order": 1
+        },
+        {
+          "id": "card-cr-2",
+          "deck_id": "deck-critical-reasoning",
+          "front_text": "What is Simpson's Paradox?",
+          "front_latex": "\\text{Simpson's Paradox}",
+          "back_text": "A trend present in every subgroup reverses when subgroups are aggregated due to unequal group weights.",
+          "back_latex": "\\text{Subgroup } A > B \\text{ yet } \\text{Total } A < B",
+          "hint": "Caused by a lurking confounding variable (like case severity).",
+          "trick": "Always check subgroup proportions.",
+          "display_order": 2
+        },
+        {
+          "id": "card-cr-3",
+          "deck_id": "deck-critical-reasoning",
+          "front_text": "Distinguish Straw Man vs. Ad Hominem fallacies.",
+          "front_latex": "\\text{Fallacies}",
+          "back_text": "Straw Man distorts the opponent's argument; Ad Hominem attacks the person instead of the argument.",
+          "back_latex": "\\text{Distort Claim vs. Attack Person}",
+          "hint": "Both avoid refuting the actual claim.",
+          "trick": "Straw = fake claim; Hominem = human attack.",
+          "display_order": 3
+        },
+        {
+          "id": "card-cr-4",
+          "deck_id": "deck-critical-reasoning",
+          "front_text": "What is the Base-Rate / Numerator-Only statistical flaw?",
+          "front_latex": "\\text{Base Rate}",
+          "back_text": "Comparing raw counts (e.g., 20 vs 2) without dividing by total exposure/population.",
+          "back_latex": "\\text{Count} \\neq \\text{Rate}",
+          "hint": "Always ask: 'Out of how many total cases?'",
+          "trick": "Missing denominator invalidates risk comparisons.",
+          "display_order": 4
+        },
+        {
+          "id": "card-cr-5",
+          "deck_id": "deck-critical-reasoning",
+          "front_text": "What is Post Hoc Ergo Propter Hoc?",
+          "front_latex": "X \\text{ before } Y",
+          "back_text": "Assuming X caused Y solely because X happened before Y.",
+          "back_latex": "\\text{Sequence} \\neq \\text{Causation}",
+          "hint": "Superstition and coincidences are classic examples.",
+          "trick": "After this, therefore because of this (invalid).",
+          "display_order": 5
         }
       ]
     }

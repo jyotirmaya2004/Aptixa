@@ -5,10 +5,10 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   FileText,
+  FolderOpen,
   ArrowRight,
+  ChevronRight,
 } from 'lucide-react';
-import { resolveSubjectVectorKey } from '@/lib/landing/assets';
-import { VectorArtwork } from '@/components/landing/VectorArtwork';
 import { CourseNode, Lesson, MemoryMap, ScenarioExample } from '@/lib/lms/types';
 import { PYQItem } from './practice/PYQPracticePanel';
 import { PracticeQuestionItem } from './practice/LessonPracticeEngine';
@@ -17,7 +17,6 @@ import { ImmersiveLearningSession } from './session/ImmersiveLearningSession';
 import type { FallbackUnitContent } from './InteractiveLessonTemplate';
 import { sanitizeTitle } from '@/lib/lms/exam-taxonomy';
 import { resolveTagsForCourseNode, balanceQuestionsByTag } from '@/lib/question-bank/tags';
-import { ReasoningOrbitalHub } from './ReasoningOrbitalHub';
 
 interface SyllabusNavigatorProps {
   childNodes: CourseNode[];
@@ -169,77 +168,94 @@ export function SyllabusNavigator({
           )}
         </div>
 
-        {/* Curricular Items Listing — Zero Horizontal Lines, Zero Boxes */}
+        {/* Curricular Items Listing — Formal Row-by-Row Representation */}
         {isLeafTopic ? (
-          // Leaf Topic View: 5 Integrated Modes Direct Access (No 14-Step Clutter)
-          <div className="space-y-6 pt-2">
-            <div className="space-y-3">
-              <span className="font-mono text-xs uppercase tracking-wider text-[#858B9B] block">
-                Integrated Learning Modes Available in Full-Screen Session
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {[
-                  { mode: 'lesson', label: '1. Lesson Mode', desc: 'Visual Storytelling & Invariant Relations' },
-                  { mode: 'task', label: '2. Task Mode', desc: 'Interactive Relational Application & Ordering' },
-                  { mode: 'questions', label: '3. Questions Mode', desc: 'Diagnostic MCQs (Practice & Timed Test)' },
-                  { mode: 'pyq', label: '4. PYQ Mode', desc: 'Official Commission Examination Archives' },
-                ].map((item) => (
-                  <div
-                    key={item.mode}
-                    onClick={() => {
-                      if (!activeLesson && practiceQuestions.length === 0 && pyqs.length === 0) {
-                        router.push(`/learn/${parentPath}/session`);
-                        return;
-                      }
-                      enterBrowserFullscreen();
-                      setSessionInitialMode(item.mode as 'lesson' | 'task' | 'questions' | 'pyq');
-                      setIsFullScreen(true);
-                    }}
-                    className="p-4 bg-white hover:bg-[#F8F9FF] rounded-xl transition-colors cursor-pointer space-y-1 select-none border border-transparent hover:border-[#E2E5EC]"
-                  >
-                    <span className="font-serif text-base text-[#171B3A] font-medium block">
-                      {item.label}
+          <div className="space-y-3 pt-2">
+            <span className="font-mono text-xs uppercase tracking-wider text-[#858B9B] block">
+              Choose How You Want to Study
+            </span>
+            <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+              {[
+                { num: '01', mode: 'lesson', label: 'Lesson', desc: 'Visual explanations & key ideas' },
+                { num: '02', mode: 'task', label: 'Practice Tasks', desc: 'Interactive exercises & step-by-step activities' },
+                { num: '03', mode: 'questions', label: 'Practice Questions', desc: 'Multiple-choice practice & timed quizzes' },
+                { num: '04', mode: 'pyq', label: 'Past Exam Questions', desc: 'Real questions from previous exams' },
+              ].map((item) => (
+                <button
+                  key={item.mode}
+                  type="button"
+                  onClick={() => {
+                    if (!activeLesson && practiceQuestions.length === 0 && pyqs.length === 0) {
+                      router.push(`/learn/${parentPath}/session`);
+                      return;
+                    }
+                    enterBrowserFullscreen();
+                    setSessionInitialMode(item.mode as 'lesson' | 'task' | 'questions' | 'pyq');
+                    setIsFullScreen(true);
+                  }}
+                  className="w-full group px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-[#F8F9FF] transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center gap-4 min-w-0">
+                    <span className="font-mono text-xs font-semibold text-[#858B9B] group-hover:text-[#DF6951] w-6 shrink-0 transition-colors">
+                      {item.num}
                     </span>
-                    <span className="font-sans text-xs text-[#858B9B] block">
-                      {item.desc}
-                    </span>
+                    <div className="min-w-0">
+                      <span className="font-serif text-base sm:text-lg text-[#171B3A] group-hover:text-[#DF6951] font-medium block transition-colors">
+                        {item.label}
+                      </span>
+                      <span className="font-sans text-xs text-[#858B9B] block truncate">
+                        {item.desc}
+                      </span>
+                    </div>
                   </div>
-                ))}
-              </div>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-sans text-[#171B3A] group-hover:text-[#DF6951] font-medium shrink-0 transition-colors">
+                    <span>Start</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </span>
+                </button>
+              ))}
             </div>
           </div>
         ) : childNodes.length > 0 ? (
-          <div className="space-y-2">
-            {isTopicListing ? (
-              // Case 1: Chapter Topics List — Direct Link to Dedicated Immersive Study Session
-              <div className="space-y-3 pt-1">
-                {childNodes.map((topic) => (
-                  <Link
-                    key={topic.id}
-                    href={`/learn/${topic.path}/session`}
-                    className="group py-3 px-0 flex items-center justify-between cursor-pointer transition-none select-none block"
-                  >
-                    <div className="flex items-center gap-3.5 truncate">
-                      <FileText className="w-4 h-4 text-[#858B9B] group-hover:text-[#DF6951] shrink-0 transition-colors" aria-hidden="true" />
-                      <div className="truncate">
-                        <h3 className="font-serif text-lg sm:text-xl text-[#171B3A] group-hover:text-[#DF6951] font-medium leading-snug truncate transition-colors">
-                          {sanitizeTitle(topic.title)}
-                        </h3>
-                      </div>
-                    </div>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-sans text-[#171B3A] group-hover:text-[#DF6951] font-medium shrink-0 transition-colors ml-4">
-                      <span>Study</span>
-                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+            {childNodes.map((node, idx) => {
+              const cleanTitle = sanitizeTitle(node.title);
+              const href = isTopicListing ? `/learn/${node.path}/session` : `/learn/${node.path}`;
+              const actionLabel = isTopicListing ? 'Study' : 'Open';
+              const RowIcon = isTopicListing ? FileText : FolderOpen;
+
+              return (
+                <Link
+                  key={node.id}
+                  href={href}
+                  className="group px-5 py-4 flex items-center justify-between gap-4 hover:bg-[#F8F9FF] transition-colors cursor-pointer select-none"
+                >
+                  <div className="flex items-center gap-4 min-w-0">
+                    <span className="font-mono text-xs font-semibold text-[#858B9B] group-hover:text-[#DF6951] w-6 shrink-0 transition-colors">
+                      {String(idx + 1).padStart(2, '0')}
                     </span>
-                  </Link>
-                ))}
-              </div>
-            ) : (
-              <ReasoningOrbitalHub
-                centerTitle={cleanParentTitle}
-                nodes={childNodes}
-              />
-            )}
+                    <RowIcon
+                      className="w-4 h-4 text-[#858B9B] group-hover:text-[#DF6951] shrink-0 transition-colors"
+                      aria-hidden="true"
+                    />
+                    <div className="min-w-0">
+                      <h3 className="font-serif text-base sm:text-lg text-[#171B3A] group-hover:text-[#DF6951] font-medium leading-snug truncate transition-colors">
+                        {cleanTitle}
+                      </h3>
+                      {node.description && (
+                        <p className="font-sans text-xs text-[#858B9B] truncate mt-0.5">
+                          {node.description}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-sans text-[#171B3A] group-hover:text-[#DF6951] font-medium shrink-0 transition-colors">
+                    <span>{actionLabel}</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         ) : (
           <div className="py-12 text-center text-sm font-sans text-[#858B9B]">

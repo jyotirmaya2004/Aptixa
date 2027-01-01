@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: ResultsPageProps): Promise<Me
   const displayTitle = cleanSlug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
   return {
     title: `${displayTitle} Performance Report — Aptixa`,
-    description: 'Detailed diagnostic score breakdown and step-by-step examination analysis.',
+    description: 'Detailed score breakdown and step-by-step solutions for your quiz.',
   };
 }
 
@@ -34,7 +34,7 @@ export default async function ResultsPage({ params }: ResultsPageProps) {
   }
 
   const cleanSlug = resolveCleanSlug(cleanSessionId);
-  const questions = await getExamSessionQuestions(cleanSlug, 30);
+  const questions = await getExamSessionQuestions(cleanSlug, 1000);
 
   return <ResultsClient sessionId={cleanSlug} questions={questions} />;
 }

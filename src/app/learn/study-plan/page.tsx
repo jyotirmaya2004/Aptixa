@@ -12,8 +12,8 @@ import { TreeNodeItem } from '@/app/learn/actions';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Strategic Study Plan | Aptixa',
-  description: 'AI-calibrated, interleaved study schedule aligning syllabus topics with competitive examination targets.',
+  title: 'Study Plan | Aptixa',
+  description: 'A personalized daily study schedule aligned with your exam goals.',
 };
 
 export default async function StudyPlanPage() {
@@ -60,17 +60,17 @@ export default async function StudyPlanPage() {
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <span className="font-mono text-[11px] uppercase tracking-widest text-[#A3A8B5] block">
-              Curriculum Orchestration
+              Study Schedule
             </span>
             <span className="font-mono text-[10px] text-[#059669] bg-[#ECFDF5] px-2 py-0.5 border border-[#A7F3D0]">
-              Interleaved Schedule
+              Balanced Schedule
             </span>
           </div>
           <h1 className="font-serif text-3xl md:text-4xl text-[#171B3A] tracking-tight font-normal leading-tight">
-            Competitive Examination Study Planner
+            Your Study Planner
           </h1>
           <p className="font-sans text-sm text-[#858B9B] max-w-2xl leading-relaxed">
-            A scientifically paced syllabus pacing engine. Interleaves new theoretical acquisition with spaced repetition and authentic previous-year question drills to maximize long-term retention.
+            A balanced daily plan that mixes new lessons, quick reviews, and past exam questions to help you remember more.
           </p>
         </div>
 
@@ -78,7 +78,7 @@ export default async function StudyPlanPage() {
         {todaySession && (
           <div className="space-y-3">
             <span className="font-mono text-[10px] uppercase tracking-widest text-[#A3A8B5] block">
-              Today&apos;s Immediate Task
+              Today&apos;s Goal
             </span>
             <DailySessionCard session={todaySession} />
           </div>
@@ -92,10 +92,10 @@ export default async function StudyPlanPage() {
           <ShieldCheck className="w-4 h-4 text-[#1E3A8A] shrink-0 mt-0.5" aria-hidden="true" />
           <div className="space-y-1">
             <span className="font-mono text-[10px] uppercase tracking-wider text-[#1E3A8A] font-semibold block">
-              Pedagogical Framework
+              How Your Plan Works
             </span>
             <p className="font-sans text-xs text-[#858B9B] leading-relaxed">
-              Every day balances 60% fresh conceptual mastery with 40% retrieval practice, based on the SuperMemo-2 (SM-2) algorithm. This prevents the Ebbinghaus forgetting curve without causing study burnout.
+              Each day mixes 60% new topics with 40% review practice, helping you remember what you learn without burning out.
             </p>
           </div>
         </div>

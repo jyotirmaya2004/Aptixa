@@ -102,7 +102,7 @@ function AssessmentEngineInner({
           ...prev,
           [currentQuestion.id]: {
             isCorrect: true,
-            explanation: 'Correct analytical deduction.',
+            explanation: 'Correct answer.',
             correctOptionId: optionId,
           },
         }));
@@ -180,13 +180,13 @@ function AssessmentEngineInner({
   return (
     <div className="space-y-8 py-4">
       {/* Header & Mode Switcher */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[#E5E7EB]">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2">
         <div>
           <h3 className="font-serif text-2xl sm:text-3xl text-[#171B3A] font-normal tracking-tight">
-            Interactive Assessment Experience
+            Practice &amp; Test
           </h3>
           <p className="font-sans text-sm text-[#595E70]">
-            Verify conceptual mastery with instant evaluation or timed exam simulation.
+            Check your understanding with instant feedback or a timed test.
           </p>
         </div>
 
@@ -279,9 +279,9 @@ function AssessmentEngineInner({
         <div className="space-y-3 bg-[#F8F9FF] p-6 rounded-2xl">
           <div className="flex items-center justify-between text-xs font-mono text-[#858B9B]">
             <span className="uppercase tracking-widest text-[#1E3A8A] font-semibold">
-              Item 0{currentIndex + 1}
+              Question {currentIndex + 1}
             </span>
-            <span className="capitalize">{currentQuestion.difficulty} Tier</span>
+            <span className="capitalize">{currentQuestion.difficulty} Level</span>
           </div>
 
           <h4 className="font-serif text-2xl sm:text-3xl text-[#171B3A] font-normal leading-relaxed">
@@ -348,12 +348,12 @@ function AssessmentEngineInner({
               {currentEvaluation.isCorrect ? (
                 <>
                   <CheckCircle2 className="w-5 h-5 text-[#059669]" aria-hidden="true" />
-                  <span>Correct Analytical Deduction</span>
+                  <span>Correct Answer</span>
                 </>
               ) : (
                 <>
                   <ShieldAlert className="w-5 h-5 text-[#DC2626]" aria-hidden="true" />
-                  <span>Incorrect. Review Rationale Below:</span>
+                  <span>Incorrect. See Explanation Below:</span>
                 </>
               )}
             </div>
@@ -367,7 +367,7 @@ function AssessmentEngineInner({
         )}
 
         {/* Bottom Stepper Controls */}
-        <div className="flex items-center justify-between pt-4 border-t border-[#E5E7EB]">
+        <div className="flex items-center justify-between pt-4">
           <button
             type="button"
             onClick={() => setCurrentIndex((prev) => Math.max(0, prev - 1))}
@@ -390,7 +390,7 @@ function AssessmentEngineInner({
                 disabled={isEvaluating}
                 className="px-6 py-2.5 bg-[#DF6951] text-white rounded-xl text-sm font-sans font-medium hover:bg-[#171B3A] transition-none cursor-pointer"
               >
-                {isEvaluating ? 'Evaluating Paper...' : 'Submit & Finish Exam'}
+                {isEvaluating ? 'Checking Answers...' : 'Submit & Finish Exam'}
               </button>
             )}
 
@@ -415,10 +415,10 @@ function AssessmentEngineInner({
               <Award className="w-8 h-8 text-[#DF6951]" aria-hidden="true" />
               <div>
                 <h4 className="font-serif text-2xl text-[#171B3A] font-normal">
-                  Assessment Performance Dossier
+                  Test Summary
                 </h4>
                 <p className="font-sans text-xs text-[#858B9B]">
-                  Time elapsed: {formatTimer(elapsedSeconds)} · {totalCount} Questions Evaluated
+                  Time taken: {formatTimer(elapsedSeconds)} · {totalCount} Questions
                 </p>
               </div>
             </div>

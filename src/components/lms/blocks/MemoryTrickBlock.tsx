@@ -12,10 +12,10 @@ export function MemoryTrickBlock({ tricks }: MemoryTrickBlockProps) {
     <div className="space-y-6">
       <div className="space-y-1">
         <span className="font-mono text-[11px] uppercase tracking-widest text-[#A3A8B5]">
-          Cognitive Anchors & Shortcuts
+          Memory Helpers & Shortcuts
         </span>
         <h3 className="font-serif text-2xl md:text-3xl text-[#171B3A] font-normal tracking-tight">
-          Memory Techniques & Mnemonics
+          Memory Tricks
         </h3>
       </div>
 

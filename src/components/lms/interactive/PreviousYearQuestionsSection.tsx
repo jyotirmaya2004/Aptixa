@@ -118,7 +118,7 @@ export function PreviousYearQuestionsSection({ pyqs }: PreviousYearQuestionsSect
                   <span className="px-2.5 py-1 bg-[#171B3A] text-white font-mono font-medium rounded-md">
                     {q.exam_name} {q.year}
                   </span>
-                  <span className="font-mono text-[#858B9B]">Official Commission Paper</span>
+                  <span className="font-mono text-[#858B9B]">Official Exam Paper</span>
                 </div>
                 <span className="font-mono text-[#A3A8B5]">PYQ 0{qIdx + 1}</span>
               </div>
@@ -173,14 +173,14 @@ export function PreviousYearQuestionsSection({ pyqs }: PreviousYearQuestionsSect
                     onClick={() => toggleReveal(q.id)}
                     className="text-sm font-sans font-medium text-[#DF6951] hover:underline cursor-pointer"
                   >
-                    Reveal Official Answer Key & Rationale →
+                    Show Official Answer & Explanation →
                   </button>
                 ) : (
                   <div className="p-5 bg-[#ECFDF5] rounded-xl space-y-2 text-sm font-sans">
                     <div className="flex items-center gap-2 font-medium text-[#065F46]">
                       <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
                       <span>
-                        Official Commission Key:{' '}
+                        Official Answer:{' '}
                         {(() => {
                           const correctOpt = q.options.find((o) => o.id === q.correct_option_id);
                           if (!correctOpt) return 'Confirmed';

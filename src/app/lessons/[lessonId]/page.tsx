@@ -21,12 +21,12 @@ export async function generateMetadata({
   const lesson = await getLessonById(lessonId);
 
   if (!lesson) {
-    return { title: 'Curricular Lesson Not Found — Aptixa' };
+    return { title: 'Lesson Not Found — Aptixa' };
   }
 
   return {
-    title: `${lesson.title} | Curricular Lessons — Aptixa`,
-    description: `Complete syllabus breakdown, module objectives, and verified question pool for ${lesson.title}.`,
+    title: `${lesson.title} | Lessons — Aptixa`,
+    description: `Complete chapter list and practice questions for ${lesson.title}.`,
   };
 }
 
@@ -70,7 +70,7 @@ export default async function LessonDetailPage({ params }: LessonDetailPageProps
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-[#DF6951]" aria-hidden="true" />
               <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#DF6951]">
-                Modular Syllabus
+                Course Syllabus
               </span>
             </div>
 
@@ -84,17 +84,17 @@ export default async function LessonDetailPage({ params }: LessonDetailPageProps
           </div>
 
           {/* Quick Metrics Bar */}
-          <div className="pt-2 flex flex-wrap items-center gap-6 text-xs font-sans text-slate-500 border-t border-slate-200/60">
+          <div className="pt-2 flex flex-wrap items-center gap-6 text-xs font-sans text-slate-500">
             <div className="flex items-center gap-2">
               <Layers size={14} className="text-[#181E4B]" aria-hidden="true" />
               <span>
-                <strong className="text-[#181E4B] font-semibold">{sortedChapters.length}</strong> Modules
+                <strong className="text-[#181E4B] font-semibold">{sortedChapters.length}</strong> Chapters
               </span>
             </div>
             <div className="flex items-center gap-2">
               <BookOpen size={14} className="text-[#DF6951]" aria-hidden="true" />
               <span>
-                <strong className="text-[#181E4B] font-semibold">{totalMCQs.toLocaleString()}</strong> Available MCQs
+                <strong className="text-[#181E4B] font-semibold">{totalMCQs.toLocaleString()}</strong> Practice Questions
               </span>
             </div>
           </div>
@@ -114,11 +114,11 @@ export default async function LessonDetailPage({ params }: LessonDetailPageProps
                 <div className="min-w-0 space-y-1">
                   <div className="flex items-center gap-2">
                     <span className="font-sans text-[0.6875rem] font-bold uppercase tracking-wider text-[#DF6951]">
-                      Module {ch.chapter_number}
+                      Chapter {ch.chapter_number}
                     </span>
                     <span className="text-slate-300">•</span>
                     <span className="font-sans text-xs font-semibold text-slate-500">
-                      {ch.question_count} MCQs
+                      {ch.question_count} Questions
                     </span>
                   </div>
 
@@ -134,10 +134,10 @@ export default async function LessonDetailPage({ params }: LessonDetailPageProps
                 {/* Practice Button */}
                 <div className="flex items-center shrink-0 pt-2 sm:pt-0">
                   <Link
-                    href={`/quiz/${ch.slug || ch.file || ch.id.replace(/^ch-/, '')}`}
+                    href={`/quiz/${ch.slug || ch.file || ch.id.replace(/^ch-/, '')}?count=all`}
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#181E4B] hover:bg-[#DF6951] text-white font-sans text-xs font-bold uppercase tracking-wider transition-colors duration-200 shadow-sm cursor-pointer"
                   >
-                    <span>Practice Module</span>
+                    <span>Practice Chapter</span>
                     <ArrowRight size={13} aria-hidden="true" />
                   </Link>
                 </div>

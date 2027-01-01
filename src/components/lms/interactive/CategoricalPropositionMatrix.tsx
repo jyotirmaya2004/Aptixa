@@ -89,10 +89,10 @@ export function CategoricalPropositionMatrix() {
     <div className="space-y-8 py-4">
       <div className="space-y-2">
         <h3 className="font-serif text-2xl sm:text-3xl text-[#171B3A] font-normal tracking-tight">
-          The Four Categorical Propositions
+          The Four Statement Types
         </h3>
         <p className="font-sans text-base text-[#595E70] max-w-2xl leading-relaxed">
-          Select a proposition below to examine its formal structure, term distributions, and visual Euler-Venn representation.
+          Select a statement type below to explore its structure, rules, and interactive Venn diagram.
         </p>
       </div>
 

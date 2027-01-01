@@ -952,7 +952,7 @@ export function InteractiveObjectiveExam({
             {isSubmitting && (
               <div className="inline-flex items-center gap-2 text-xs font-mono text-[#5E6282]">
                 <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
-                <span>Evaluating...</span>
+                <span>Checking...</span>
               </div>
             )}
           </div>

@@ -12,8 +12,8 @@ import { TreeNodeItem } from '@/app/learn/actions';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Curriculum Progress & Topic Mastery | Aptixa',
-  description: 'Detailed discipline heatmaps, syllabus coverage metrics, and priority weak topic radars.',
+  title: 'My Progress & Topic Mastery | Aptixa',
+  description: 'Track your subject progress, syllabus coverage, and topics that need extra practice.',
 };
 
 function computeActivityStreaks(isoDates: string[]): { current: number; longest: number } {
@@ -112,13 +112,13 @@ export default async function LearnProgressPage() {
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
           <div className="space-y-3">
             <span className="font-mono text-[11px] uppercase tracking-widest text-[#A3A8B5] block">
-              Syllabus Dossier
+              Progress Overview
             </span>
             <h1 className="font-serif text-3xl md:text-4xl text-[#171B3A] tracking-tight font-normal leading-tight">
-              Curriculum Mastery Dossier
+              Your Learning Progress
             </h1>
             <p className="font-sans text-sm text-[#858B9B] max-w-2xl leading-relaxed">
-              Consolidated evaluation across all 10 curricular branches. Tracks topic retention, question accuracy, and identifies high-risk gaps prior to examination sittings.
+              See how you&apos;re doing across all 10 subjects. Track what you&apos;ve mastered, check your accuracy, and spot weak areas before your exams.
             </p>
           </div>
 

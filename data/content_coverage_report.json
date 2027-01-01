@@ -1,0 +1,1458 @@
+{
+  "generatedAt": "2027-01-01T16:45:55.622Z",
+  "resources": {
+    "questionBank": {
+      "subjects": 3,
+      "topics": 16,
+      "questions": 602
+    },
+    "lmsContent": {
+      "courses": 9,
+      "lessons": 12,
+      "memoryMaps": 12,
+      "scenarioExamples": 12,
+      "flashcardDecks": 14
+    },
+    "conceptSlides": {
+      "topics": 13,
+      "slides": 44
+    },
+    "placementQuestions": 1126,
+    "externalAptitudeQuestions": 208,
+    "rsAgrawalFiles": 35,
+    "rsAgrawalQuestions": 3661,
+    "arunSharmaFiles": 1,
+    "arunSharmaQuestions": 1,
+    "lmsHardcodedTsModules": 24,
+    "totalUniqueKnownStems": 5486
+  },
+  "taxonomy": [
+    {
+      "serial": "01",
+      "slug": "01_Reasoning_Ability",
+      "title": "Reasoning Ability",
+      "subjectCount": 10,
+      "emptySubjectCount": 0,
+      "totalChapters": 62,
+      "subjects": [
+        {
+          "serial": "01.01",
+          "slug": "01_Verbal_Reasoning",
+          "title": "Verbal Reasoning",
+          "chapterCount": 12,
+          "isEmpty": false,
+          "chapters": [
+            {
+              "id": "adcbff85-c4f6-50ca-8214-43d52fcc388c",
+              "slug": "Analogy",
+              "title": "Analogy",
+              "path": "01_Reasoning_Ability/01_Verbal_Reasoning/Analogy",
+              "topicCount": 5
+            },
+            {
+              "id": "ebe20f8c-273b-54e2-ab20-d10722d3a5df",
+              "slug": "Classification",
+              "title": "Classification",
+              "path": "01_Reasoning_Ability/01_Verbal_Reasoning/Classification",
+              "topicCount": 0
+            },
+            {
+              "id": "c45a62ce-a425-57b7-a447-a311751145e6",
+              "slug": "Series_Completion",
+              "title": "Series Completion",
+              "path": "01_Reasoning_Ability/01_Verbal_Reasoning/Series_Completion",
+              "topicCount": 0
+            },
+            {
+              "id": "248adc33-b917-5748-9e89-5880b9a7e96f",
+              "slug": "Coding_Decoding",
+              "title": "Coding Decoding",
+              "path": "01_Reasoning_Ability/01_Verbal_Reasoning/Coding_Decoding",
+              "topicCount": 0
+            },
+            {
+              "id": "212c3117-5814-5a48-b4f9-ea0e2ede6ef7",
+              "slug": "Alphabet_Test",
+              "title": "Alphabet Test",
+              "path": "01_Reasoning_Ability/01_Verbal_Reasoning/Alphabet_Test",
+              "topicCount": 0
+            },
+            {
+              "id": "1ad40111-9e9e-5757-822f-68a42f495db7",
+              "slug": "Word_Formation",
+              "title": "Word Formation",
+              "path": "01_Reasoning_Ability/01_Verbal_Reasoning/Word_Formation",
+              "topicCount": 0
+            },
+            {
+              "id": "12613001-1060-519d-9400-247d7d97105f",
+              "slug": "Dictionary_Order",
+              "title": "Dictionary Order",
+              "path": "01_Reasoning_Ability/01_Verbal_Reasoning/Dictionary_Order",
+              "topicCount": 0
+            },
+            {
+              "id": "8f9b47d2-1309-5369-ba75-e9bceab6d4bc",
+              "slug": "Mathematical_Operations",
+              "title": "Mathematical Operations",
+              "path": "01_Reasoning_Ability/01_Verbal_Reasoning/Mathematical_Operations",
+              "topicCount": 0
+            },
+            {
+              "id": "dec8f200-cf50-55c2-8139-02c36d9ce0d2",
+              "slug": "Blood_Relations",
+              "title": "Blood Relations",
+              "path": "01_Reasoning_Ability/01_Verbal_Reasoning/Blood_Relations",
+              "topicCount": 0
+            },
+            {
+              "id": "516743dc-7436-5844-846a-70896dc7db26",
+              "slug": "Direction_Distance",
+              "title": "Direction Distance",
+              "path": "01_Reasoning_Ability/01_Verbal_Reasoning/Direction_Distance",
+              "topicCount": 0
+            },
+            {
+              "id": "77900614-bb58-5856-a733-0467d9c24eba",
+              "slug": "Ranking_Order",
+              "title": "Ranking Order",
+              "path": "01_Reasoning_Ability/01_Verbal_Reasoning/Ranking_Order",
+              "topicCount": 0
+            },
+            {
+              "id": "53cecd70-4599-5e87-8fdf-a70545fda7ce",
+              "slug": "Logical_Sequence",
+              "title": "Logical Sequence",
+              "path": "01_Reasoning_Ability/01_Verbal_Reasoning/Logical_Sequence",
+              "topicCount": 0
+            }
+          ]
+        },
+        {
+          "serial": "01.02",
+          "slug": "02_Logical_Reasoning",
+          "title": "Logical Reasoning",
+          "chapterCount": 11,
+          "isEmpty": false,
+          "chapters": [
+            {
+              "id": "2f1fca6b-d132-57c3-9b4a-ce94316ad4d4",
+              "slug": "Syllogism",
+              "title": "Syllogism",
+              "path": "01_Reasoning_Ability/02_Logical_Reasoning/Syllogism",
+              "topicCount": 0
+            },
+            {
+              "id": "4a0c8a6b-dfb3-5ae1-93e0-603661cfac9d",
+              "slug": "Inequality",
+              "title": "Inequality",
+              "path": "01_Reasoning_Ability/02_Logical_Reasoning/Inequality",
+              "topicCount": 0
+            },
+            {
+              "id": "1eb9d210-1ce5-54be-b4cf-e4175f5f857e",
+              "slug": "Venn_Diagram",
+              "title": "Venn Diagram",
+              "path": "01_Reasoning_Ability/02_Logical_Reasoning/Venn_Diagram",
+              "topicCount": 0
+            },
+            {
+              "id": "8cc15e2e-b493-5220-87b4-4bb3b1beb17f",
+              "slug": "Statement_Conclusion",
+              "title": "Statement Conclusion",
+              "path": "01_Reasoning_Ability/02_Logical_Reasoning/Statement_Conclusion",
+              "topicCount": 0
+            },
+            {
+              "id": "48541e87-390d-53b6-accf-77ed3439e356",
+              "slug": "Statement_Assumption",
+              "title": "Statement Assumption",
+              "path": "01_Reasoning_Ability/02_Logical_Reasoning/Statement_Assumption",
+              "topicCount": 0
+            },
+            {
+              "id": "bc790a8b-2504-5981-97c2-1d41b3f0dd7c",
+              "slug": "Statement_Argument",
+              "title": "Statement Argument",
+              "path": "01_Reasoning_Ability/02_Logical_Reasoning/Statement_Argument",
+              "topicCount": 0
+            },
+            {
+              "id": "e21c14d0-7d61-5614-b5db-67ed87ba4f4f",
+              "slug": "Statement_Inference",
+              "title": "Statement Inference",
+              "path": "01_Reasoning_Ability/02_Logical_Reasoning/Statement_Inference",
+              "topicCount": 0
+            },
+            {
+              "id": "78ebb63a-5716-5af2-be0c-b4d5832945d7",
+              "slug": "Cause_Effect",
+              "title": "Cause Effect",
+              "path": "01_Reasoning_Ability/02_Logical_Reasoning/Cause_Effect",
+              "topicCount": 0
+            },
+            {
+              "id": "06a66291-91a2-562f-b5c4-db964f665e76",
+              "slug": "Assertion_Reason",
+              "title": "Assertion Reason",
+              "path": "01_Reasoning_Ability/02_Logical_Reasoning/Assertion_Reason",
+              "topicCount": 0
+            },
+            {
+              "id": "df48787a-6e06-5a7a-b3fe-e39845706d5e",
+              "slug": "Course_of_Action",
+              "title": "Course of Action",
+              "path": "01_Reasoning_Ability/02_Logical_Reasoning/Course_of_Action",
+              "topicCount": 0
+            },
+            {
+              "id": "e03280a7-a9dc-59b7-a9e6-26796217c6f1",
+              "slug": "Logical_Consistency",
+              "title": "Logical Consistency",
+              "path": "01_Reasoning_Ability/02_Logical_Reasoning/Logical_Consistency",
+              "topicCount": 0
+            }
+          ]
+        },
+        {
+          "serial": "01.03",
+          "slug": "03_Analytical_Reasoning",
+          "title": "Analytical Reasoning",
+          "chapterCount": 12,
+          "isEmpty": false,
+          "chapters": [
+            {
+              "id": "aafa535a-fac2-5328-a7c3-ee2bfb08fb93",
+              "slug": "Seating_Arrangement",
+              "title": "Seating Arrangement",
+              "path": "01_Reasoning_Ability/03_Analytical_Reasoning/Seating_Arrangement",
+              "topicCount": 0
+            },
+            {
+              "id": "486aa472-ce12-59ff-b564-40511fa0c738",
+              "slug": "Floor_Puzzles",
+              "title": "Floor Puzzles",
+              "path": "01_Reasoning_Ability/03_Analytical_Reasoning/Floor_Puzzles",
+              "topicCount": 0
+            },
+            {
+              "id": "42a26c74-9efa-59ef-9f71-700ff22e0777",
+              "slug": "Box_Puzzles",
+              "title": "Box Puzzles",
+              "path": "01_Reasoning_Ability/03_Analytical_Reasoning/Box_Puzzles",
+              "topicCount": 0
+            },
+            {
+              "id": "0b338bf0-ba28-50ee-a4c5-b4513c250677",
+              "slug": "Scheduling_Puzzles",
+              "title": "Scheduling Puzzles",
+              "path": "01_Reasoning_Ability/03_Analytical_Reasoning/Scheduling_Puzzles",
+              "topicCount": 0
+            },
+            {
+              "id": "65179825-73d3-51bb-8ffb-9abcbed1bcfc",
+              "slug": "Distribution_Puzzles",
+              "title": "Distribution Puzzles",
+              "path": "01_Reasoning_Ability/03_Analytical_Reasoning/Distribution_Puzzles",
+              "topicCount": 0
+            },
+            {
+              "id": "62aea84f-7840-5ffa-8304-537bb5a0032b",
+              "slug": "Selection_Puzzles",
+              "title": "Selection Puzzles",
+              "path": "01_Reasoning_Ability/03_Analytical_Reasoning/Selection_Puzzles",
+              "topicCount": 0
+            },
+            {
+              "id": "a83566c1-8247-51b3-8a2d-513768407f98",
+              "slug": "Comparison_Puzzles",
+              "title": "Comparison Puzzles",
+              "path": "01_Reasoning_Ability/03_Analytical_Reasoning/Comparison_Puzzles",
+              "topicCount": 0
+            },
+            {
+              "id": "6edac44e-26bd-5d59-ba0a-c6425148eb27",
+              "slug": "Ordering_Puzzles",
+              "title": "Ordering Puzzles",
+              "path": "01_Reasoning_Ability/03_Analytical_Reasoning/Ordering_Puzzles",
+              "topicCount": 0
+            },
+            {
+              "id": "94966729-5bf0-50d6-94c6-6a6ef8dc7d20",
+              "slug": "Grouping_Puzzles",
+              "title": "Grouping Puzzles",
+              "path": "01_Reasoning_Ability/03_Analytical_Reasoning/Grouping_Puzzles",
+              "topicCount": 0
+            },
+            {
+              "id": "15bebf97-737f-512a-aba6-0bbfd12dbebb",
+              "slug": "Tabulation_Puzzles",
+              "title": "Tabulation Puzzles",
+              "path": "01_Reasoning_Ability/03_Analytical_Reasoning/Tabulation_Puzzles",
+              "topicCount": 0
+            },
+            {
+              "id": "9af47989-1169-52c1-b60b-a0bcdf7f5e03",
+              "slug": "Input_Output",
+              "title": "Input Output",
+              "path": "01_Reasoning_Ability/03_Analytical_Reasoning/Input_Output",
+              "topicCount": 0
+            },
+            {
+              "id": "06f1c2d2-0abb-5730-b342-1460881e353c",
+              "slug": "Data_Sufficiency",
+              "title": "Data Sufficiency",
+              "path": "01_Reasoning_Ability/03_Analytical_Reasoning/Data_Sufficiency",
+              "topicCount": 0
+            }
+          ]
+        },
+        {
+          "serial": "01.04",
+          "slug": "04_Critical_Reasoning",
+          "title": "Critical Reasoning",
+          "chapterCount": 9,
+          "isEmpty": false,
+          "chapters": [
+            {
+              "id": "64d44152-6981-5cc1-bc35-2ade91c4e8f5",
+              "slug": "Argument_Evaluation",
+              "title": "Argument Evaluation",
+              "path": "01_Reasoning_Ability/04_Critical_Reasoning/Argument_Evaluation",
+              "topicCount": 0
+            },
+            {
+              "id": "2b5a546b-6ff1-5f7f-897e-6f9866f90cc4",
+              "slug": "Assumption_Identification",
+              "title": "Assumption Identification",
+              "path": "01_Reasoning_Ability/04_Critical_Reasoning/Assumption_Identification",
+              "topicCount": 0
+            },
+            {
+              "id": "6f586c79-bd0e-5536-9ec0-a3ce2ca7e41d",
+              "slug": "Strengthen_Argument",
+              "title": "Strengthen Argument",
+              "path": "01_Reasoning_Ability/04_Critical_Reasoning/Strengthen_Argument",
+              "topicCount": 0
+            },
+            {
+              "id": "fa26bae8-5bcc-517f-8b82-790bc2d1614b",
+              "slug": "Weaken_Argument",
+              "title": "Weaken Argument",
+              "path": "01_Reasoning_Ability/04_Critical_Reasoning/Weaken_Argument",
+              "topicCount": 0
+            },
+            {
+              "id": "69f3e9ac-bea6-5794-8473-afa2d6c45e8d",
+              "slug": "Logical_Fallacies",
+              "title": "Logical Fallacies",
+              "path": "01_Reasoning_Ability/04_Critical_Reasoning/Logical_Fallacies",
+              "topicCount": 0
+            },
+            {
+              "id": "bb86d305-8ee9-5d11-9dba-ad0bc18289b1",
+              "slug": "Paradox_Resolution",
+              "title": "Paradox Resolution",
+              "path": "01_Reasoning_Ability/04_Critical_Reasoning/Paradox_Resolution",
+              "topicCount": 0
+            },
+            {
+              "id": "f5783267-d6f9-527c-8e50-fbc01dc865fa",
+              "slug": "Main_Idea",
+              "title": "Main Idea",
+              "path": "01_Reasoning_Ability/04_Critical_Reasoning/Main_Idea",
+              "topicCount": 0
+            },
+            {
+              "id": "27c92c13-dec6-5d89-b552-8ca4b871961a",
+              "slug": "Inference",
+              "title": "Inference",
+              "path": "01_Reasoning_Ability/04_Critical_Reasoning/Inference",
+              "topicCount": 0
+            },
+            {
+              "id": "05b3b4e9-3f4a-5950-9df1-f856a772ccdf",
+              "slug": "Conclusion",
+              "title": "Conclusion",
+              "path": "01_Reasoning_Ability/04_Critical_Reasoning/Conclusion",
+              "topicCount": 0
+            }
+          ]
+        },
+        {
+          "serial": "01.05",
+          "slug": "05_Deductive_Reasoning",
+          "title": "Deductive Reasoning",
+          "chapterCount": 3,
+          "isEmpty": false,
+          "chapters": [
+            {
+              "id": "d8c151fb-dc7a-5a5d-b5ef-fb7ae62778b0",
+              "slug": "Propositional_Logic",
+              "title": "Propositional Logic & Truth Tables",
+              "path": "01_Reasoning_Ability/05_Deductive_Reasoning/Propositional_Logic",
+              "topicCount": 14
+            },
+            {
+              "id": "34126c64-243b-5f71-9aa5-539489dd0009",
+              "slug": "Conditional_and_Biconditional_Rules",
+              "title": "Conditional & Biconditional Inference",
+              "path": "01_Reasoning_Ability/05_Deductive_Reasoning/Conditional_and_Biconditional_Rules",
+              "topicCount": 14
+            },
+            {
+              "id": "3262e95b-abf9-5a56-ad66-cdd4b1a6f0a4",
+              "slug": "Formal_Syllogistic_Deduction",
+              "title": "Formal Syllogisms & Quantifiers",
+              "path": "01_Reasoning_Ability/05_Deductive_Reasoning/Formal_Syllogistic_Deduction",
+              "topicCount": 14
+            }
+          ]
+        },
+        {
+          "serial": "01.06",
+          "slug": "06_Inductive_Reasoning",
+          "title": "Inductive Reasoning",
+          "chapterCount": 3,
+          "isEmpty": false,
+          "chapters": [
+            {
+              "id": "13f7257c-4b3a-5240-846e-747eb45cd8ed",
+              "slug": "Pattern_Generalization",
+              "title": "Pattern Generalization & Rule Induction",
+              "path": "01_Reasoning_Ability/06_Inductive_Reasoning/Pattern_Generalization",
+              "topicCount": 14
+            },
+            {
+              "id": "47b82afe-92c6-5bdd-8afc-932ad4a67ae1",
+              "slug": "Hypothesis_Testing_and_Analogies",
+              "title": "Causal Induction & Mill's Methods",
+              "path": "01_Reasoning_Ability/06_Inductive_Reasoning/Hypothesis_Testing_and_Analogies",
+              "topicCount": 14
+            },
+            {
+              "id": "5d74e993-0aee-5994-9ef8-e734e1bc34be",
+              "slug": "Sequential_Rule_Induction",
+              "title": "Sequential & Symbolic Rule Induction",
+              "path": "01_Reasoning_Ability/06_Inductive_Reasoning/Sequential_Rule_Induction",
+              "topicCount": 14
+            }
+          ]
+        },
+        {
+          "serial": "01.07",
+          "slug": "07_Situational_Reasoning",
+          "title": "Situational Reasoning",
+          "chapterCount": 3,
+          "isEmpty": false,
+          "chapters": [
+            {
+              "id": "e1a994b9-77b1-5eb9-bb7e-c09539667691",
+              "slug": "Workplace_Judgment_and_Prioritization",
+              "title": "Workplace Judgment & Prioritization",
+              "path": "01_Reasoning_Ability/07_Situational_Reasoning/Workplace_Judgment_and_Prioritization",
+              "topicCount": 14
+            },
+            {
+              "id": "873147b7-df09-5165-ae2e-d293b489b6b8",
+              "slug": "Ethical_Dilemmas_and_Escalation",
+              "title": "Ethics, Compliance & Escalation",
+              "path": "01_Reasoning_Ability/07_Situational_Reasoning/Ethical_Dilemmas_and_Escalation",
+              "topicCount": 14
+            },
+            {
+              "id": "3439fb50-329d-5f5a-a989-fd83ba7eb777",
+              "slug": "Crisis_and_Resource_Decision_Making",
+              "title": "Crisis & Resource Decision Making",
+              "path": "01_Reasoning_Ability/07_Situational_Reasoning/Crisis_and_Resource_Decision_Making",
+              "topicCount": 14
+            }
+          ]
+        },
+        {
+          "serial": "01.08",
+          "slug": "08_Quantitative_Reasoning",
+          "title": "Quantitative Reasoning",
+          "chapterCount": 3,
+          "isEmpty": false,
+          "chapters": [
+            {
+              "id": "49760f63-c8eb-57f7-9497-7637a490b482",
+              "slug": "Data_Sufficiency_Reasoning",
+              "title": "Data Sufficiency Analysis",
+              "path": "01_Reasoning_Ability/08_Quantitative_Reasoning/Data_Sufficiency_Reasoning",
+              "topicCount": 14
+            },
+            {
+              "id": "5c807d7b-0a05-5159-9e38-3dd86b3a3b17",
+              "slug": "Quantitative_Comparisons",
+              "title": "Quantitative Comparisons",
+              "path": "01_Reasoning_Ability/08_Quantitative_Reasoning/Quantitative_Comparisons",
+              "topicCount": 14
+            },
+            {
+              "id": "b843cb1f-f221-5cc4-b79d-ff57121aeaa6",
+              "slug": "Logical_Word_Equations",
+              "title": "Logical Word Equations & Puzzles",
+              "path": "01_Reasoning_Ability/08_Quantitative_Reasoning/Logical_Word_Equations",
+              "topicCount": 14
+            }
+          ]
+        },
+        {
+          "serial": "01.09",
+          "slug": "09_Data_Information_Reasoning",
+          "title": "Data Information Reasoning",
+          "chapterCount": 3,
+          "isEmpty": false,
+          "chapters": [
+            {
+              "id": "683c546e-8749-5703-a52b-0c74aec00187",
+              "slug": "Data_Sufficiency_and_Information_Filtering",
+              "title": "Information Filtering & Eligibility Rules",
+              "path": "01_Reasoning_Ability/09_Data_Information_Reasoning/Data_Sufficiency_and_Information_Filtering",
+              "topicCount": 14
+            },
+            {
+              "id": "8fc8dce4-b45e-5ddf-8fdb-8d84d4ac24de",
+              "slug": "Venn_and_Logical_Matrices",
+              "title": "Venn & Multi-Attribute Logical Grids",
+              "path": "01_Reasoning_Ability/09_Data_Information_Reasoning/Venn_and_Logical_Matrices",
+              "topicCount": 14
+            },
+            {
+              "id": "49e8e3cb-2f0a-5cfa-ab8f-87a5b986279d",
+              "slug": "Information_Ordering_and_Scheduling",
+              "title": "Scheduling & Constraint Satisfaction",
+              "path": "01_Reasoning_Ability/09_Data_Information_Reasoning/Information_Ordering_and_Scheduling",
+              "topicCount": 14
+            }
+          ]
+        },
+        {
+          "serial": "01.10",
+          "slug": "10_Miscellaneous_Reasoning",
+          "title": "Miscellaneous Reasoning",
+          "chapterCount": 3,
+          "isEmpty": false,
+          "chapters": [
+            {
+              "id": "0fb01d61-6bb1-5ca2-8f8d-a5d2bba1beea",
+              "slug": "Clocks_and_Calendar_Logic",
+              "title": "Clocks & Calendar Logic",
+              "path": "01_Reasoning_Ability/10_Miscellaneous_Reasoning/Clocks_and_Calendar_Logic",
+              "topicCount": 14
+            },
+            {
+              "id": "878d00d0-14f3-5dea-9caa-6d1fe1235247",
+              "slug": "Input_Output_and_Machine_Logic",
+              "title": "Machine Input-Output Tracing",
+              "path": "01_Reasoning_Ability/10_Miscellaneous_Reasoning/Input_Output_and_Machine_Logic",
+              "topicCount": 14
+            },
+            {
+              "id": "598147ab-51da-528f-8f2a-96166967aa71",
+              "slug": "Cubes_Dice_and_Visual_Logic",
+              "title": "Cubes, Dice & Spatial Logic",
+              "path": "01_Reasoning_Ability/10_Miscellaneous_Reasoning/Cubes_Dice_and_Visual_Logic",
+              "topicCount": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "serial": "02",
+      "slug": "02_Quantitative_Aptitude",
+      "title": "Quantitative Aptitude",
+      "subjectCount": 14,
+      "emptySubjectCount": 0,
+      "totalChapters": 108,
+      "subjects": [
+        {
+          "serial": "02.01",
+          "slug": "01_Number_System",
+          "title": "Number System",
+          "chapterCount": 17,
+          "isEmpty": false,
+          "chapters": [
+            {
+              "id": "271f157d-4a19-5841-943a-0692e01d5d9c",
+              "slug": "Natural_Numbers",
+              "title": "Natural Numbers",
+              "path": "02_Quantitative_Aptitude/01_Number_System/Natural_Numbers",
+              "topicCount": 0
+            },
+            {
+              "id": "a979af81-e1be-5a82-81c9-55763d2829e5",
+              "slug": "Whole_Numbers",
+              "title": "Whole Numbers",
+              "path": "02_Quantitative_Aptitude/01_Number_System/Whole_Numbers",
+              "topicCount": 0
+            },
+            {
+              "id": "f173707b-3256-5cb7-9e91-e35b1309716e",
+              "slug": "Integers",
+              "title": "Integers",
+              "path": "02_Quantitative_Aptitude/01_Number_System/Integers",
+              "topicCount": 0
+            },
+            {
+              "id": "a603570b-5228-54ce-a4c9-5c8b1da364b6",
+              "slug": "Rational_Numbers",
+              "title": "Rational Numbers",
+              "path": "02_Quantitative_Aptitude/01_Number_System/Rational_Numbers",
+              "topicCount": 0
+            },
+            {
+              "id": "eafd1594-fb10-5f3a-8266-6d53946af676",
+              "slug": "Irrational_Numbers",
+              "title": "Irrational Numbers",
+              "path": "02_Quantitative_Aptitude/01_Number_System/Irrational_Numbers",
+              "topicCount": 0
+            },
+            {
+              "id": "6670c9d0-65db-59e2-b47f-326222caf02b",
+              "slug": "Real_Numbers",
+              "title": "Real Numbers",
+              "path": "02_Quantitative_Aptitude/01_Number_System/Real_Numbers",
+              "topicCount": 0
+            },
+            {
+              "id": "32c95e57-146a-5a13-a47a-cafa5604734e",
+              "slug": "Prime_Numbers",
+              "title": "Prime Numbers",
+              "path": "02_Quantitative_Aptitude/01_Number_System/Prime_Numbers",
+              "topicCount": 0
+            },
+            {
+              "id": "b65413b0-f330-5335-91b8-d7adf73ac204",
+              "slug": "Composite_Numbers",
+              "title": "Composite Numbers",
+              "path": "02_Quantitative_Aptitude/01_Number_System/Composite_Numbers",
+              "topicCount": 0
+            },
+            {
+              "id": "91bb3a44-e703-577b-8cb5-fc64d8706df8",
+              "slug": "Even_Odd_Numbers",
+              "title": "Even Odd Numbers",
+              "path": "02_Quantitative_Aptitude/01_Number_System/Even_Odd_Numbers",
+              "topicCount": 0
+            },
+            {
+              "id": "becad7f5-f25f-56e1-9a38-4caa6d657994",
+              "slug": "Divisibility_Rules",
+              "title": "Divisibility Rules",
+              "path": "02_Quantitative_Aptitude/01_Number_System/Divisibility_Rules",
+              "topicCount": 0
+            },
+            {
+              "id": "d0299de7-019b-5988-9a71-8ac60a14b8ec",
+              "slug": "Factors_and_Multiples",
+              "title": "Factors and Multiples",
+              "path": "02_Quantitative_Aptitude/01_Number_System/Factors_and_Multiples",
+              "topicCount": 0
+            },
+            {
+              "id": "f33fffa1-c9c7-56eb-b742-48b40d6ab22e",
+              "slug": "HCF_and_LCM",
+              "title": "HCF and LCM",
+              "path": "02_Quantitative_Aptitude/01_Number_System/HCF_and_LCM",
+              "topicCount": 0
+            },
+            {
+              "id": "f488955f-cb8f-5890-8612-f36ea41af24d",
+              "slug": "Remainder_Theorem",
+              "title": "Remainder Theorem",
+              "path": "02_Quantitative_Aptitude/01_Number_System/Remainder_Theorem",
+              "topicCount": 0
+            },
+            {
+              "id": "8f5a899b-d143-5b71-b22d-414209a2b5c2",
+              "slug": "Unit_Digit",
+              "title": "Unit Digit",
+              "path": "02_Quantitative_Aptitude/01_Number_System/Unit_Digit",
+              "topicCount": 0
+            },
+            {
+              "id": "f7953e8b-f599-584d-984a-eb7780fc30f7",
+              "slug": "Last_Two_Digits",
+              "title": "Last Two Digits",
+              "path": "02_Quantitative_Aptitude/01_Number_System/Last_Two_Digits",
+              "topicCount": 0
+            },
+            {
+              "id": "31c0c267-6505-527f-ab80-442ccbcbfd82",
+              "slug": "Factorial",
+              "title": "Factorial",
+              "path": "02_Quantitative_Aptitude/01_Number_System/Factorial",
+              "topicCount": 0
+            },
+            {
+              "id": "dc1dd84d-626b-5200-b659-12106e36cf68",
+              "slug": "Simplification",
+              "title": "Simplification",
+              "path": "02_Quantitative_Aptitude/01_Number_System/Simplification",
+              "topicCount": 0
+            }
+          ]
+        },
+        {
+          "serial": "02.02",
+          "slug": "02_Arithmetic",
+          "title": "Arithmetic",
+          "chapterCount": 14,
+          "isEmpty": false,
+          "chapters": [
+            {
+              "id": "a7495ae2-ebeb-5e3c-8032-ee6fb28841ba",
+              "slug": "Percentage",
+              "title": "Percentage",
+              "path": "02_Quantitative_Aptitude/02_Arithmetic/Percentage",
+              "topicCount": 0
+            },
+            {
+              "id": "ed67364a-499a-5b96-a648-271c03c33c8f",
+              "slug": "Ratio_and_Proportion",
+              "title": "Ratio and Proportion",
+              "path": "02_Quantitative_Aptitude/02_Arithmetic/Ratio_and_Proportion",
+              "topicCount": 0
+            },
+            {
+              "id": "0109cd7a-1e87-568a-af89-5036d8e62027",
+              "slug": "Average",
+              "title": "Average",
+              "path": "02_Quantitative_Aptitude/02_Arithmetic/Average",
+              "topicCount": 0
+            },
+            {
+              "id": "9689e511-ab76-580c-90f0-68faf3fab49b",
+              "slug": "Profit_and_Loss",
+              "title": "Profit and Loss",
+              "path": "02_Quantitative_Aptitude/02_Arithmetic/Profit_and_Loss",
+              "topicCount": 0
+            },
+            {
+              "id": "4d6e3fa2-1907-503c-a668-a01f1642b0eb",
+              "slug": "Discount",
+              "title": "Discount",
+              "path": "02_Quantitative_Aptitude/02_Arithmetic/Discount",
+              "topicCount": 0
+            },
+            {
+              "id": "d750409d-4c61-56b3-a8d7-9c7f6d25edbe",
+              "slug": "Simple_Interest",
+              "title": "Simple Interest",
+              "path": "02_Quantitative_Aptitude/02_Arithmetic/Simple_Interest",
+              "topicCount": 0
+            },
+            {
+              "id": "2e756084-268c-58ca-a97f-d1a0bbda1dc9",
+              "slug": "Compound_Interest",
+              "title": "Compound Interest",
+              "path": "02_Quantitative_Aptitude/02_Arithmetic/Compound_Interest",
+              "topicCount": 0
+            },
+            {
+              "id": "c3d4f67b-1cf5-52c1-a6a3-15b454460d01",
+              "slug": "Partnership",
+              "title": "Partnership",
+              "path": "02_Quantitative_Aptitude/02_Arithmetic/Partnership",
+              "topicCount": 0
+            },
+            {
+              "id": "018410cc-6b73-5ad5-b046-1bf6ffb920fd",
+              "slug": "Mixture_and_Alligation",
+              "title": "Mixture and Alligation",
+              "path": "02_Quantitative_Aptitude/02_Arithmetic/Mixture_and_Alligation",
+              "topicCount": 0
+            },
+            {
+              "id": "837ef1c6-bb98-5258-a1ae-f4b37889da42",
+              "slug": "Problems_on_Ages",
+              "title": "Problems on Ages",
+              "path": "02_Quantitative_Aptitude/02_Arithmetic/Problems_on_Ages",
+              "topicCount": 0
+            },
+            {
+              "id": "4a6835c3-6e54-5a45-bc39-f7fa00a04901",
+              "slug": "Problems_on_Numbers",
+              "title": "Problems on Numbers",
+              "path": "02_Quantitative_Aptitude/02_Arithmetic/Problems_on_Numbers",
+              "topicCount": 0
+            },
+            {
+              "id": "cc677000-5c90-55db-9cf6-ab7c9962a0e4",
+              "slug": "Problems_on_Units",
+              "title": "Problems on Units",
+              "path": "02_Quantitative_Aptitude/02_Arithmetic/Problems_on_Units",
+              "topicCount": 0
+            },
+            {
+              "id": "841927e1-7c6c-58ec-88e4-53f49f7eaf8f",
+              "slug": "Unitary_Method",
+              "title": "Unitary Method",
+              "path": "02_Quantitative_Aptitude/02_Arithmetic/Unitary_Method",
+              "topicCount": 0
+            },
+            {
+              "id": "baabc65e-48c2-523c-83cb-c266d9156edb",
+              "slug": "Mathematical_Operations",
+              "title": "Mathematical Operations",
+              "path": "02_Quantitative_Aptitude/02_Arithmetic/Mathematical_Operations",
+              "topicCount": 0
+            }
+          ]
+        },
+        {
+          "serial": "02.03",
+          "slug": "03_Time_and_Work",
+          "title": "Time and Work",
+          "chapterCount": 8,
+          "isEmpty": false,
+          "chapters": [
+            {
+              "id": "461f39f3-7b04-585d-b8ec-ce7adbb76fbe",
+              "slug": "Basic_Time_Work",
+              "title": "Basic Time Work",
+              "path": "02_Quantitative_Aptitude/03_Time_and_Work/Basic_Time_Work",
+              "topicCount": 0
+            },
+            {
+              "id": "bf45f7a7-dcec-5488-b893-dfc29ae9ccdc",
+              "slug": "Work_Efficiency",
+              "title": "Work Efficiency",
+              "path": "02_Quantitative_Aptitude/03_Time_and_Work/Work_Efficiency",
+              "topicCount": 0
+            },
+            {
+              "id": "0507d2c2-9ac7-53bf-8f41-3c910ba2de53",
+              "slug": "Work_and_Wages",
+              "title": "Work and Wages",
+              "path": "02_Quantitative_Aptitude/03_Time_and_Work/Work_and_Wages",
+              "topicCount": 0
+            },
+            {
+              "id": "eeb5359a-d727-5aa7-ab35-2917c7e4ce41",
+              "slug": "Alternate_Days",
+              "title": "Alternate Days",
+              "path": "02_Quantitative_Aptitude/03_Time_and_Work/Alternate_Days",
+              "topicCount": 0
+            },
+            {
+              "id": "c6d94339-cad8-5bd1-b937-a1624d4cae60",
+              "slug": "Combined_Work",
+              "title": "Combined Work",
+              "path": "02_Quantitative_Aptitude/03_Time_and_Work/Combined_Work",
+              "topicCount": 0
+            },
+            {
+              "id": "f510a667-7404-5fdc-a838-473aa1b6ac00",
+              "slug": "Pipes_and_Cisterns",
+              "title": "Pipes and Cisterns",
+              "path": "02_Quantitative_Aptitude/03_Time_and_Work/Pipes_and_Cisterns",
+              "topicCount": 0
+            },
+            {
+              "id": "2e174b6d-f4aa-582c-bc58-e8a13e14b4a0",
+              "slug": "Work_and_Time_Ratio",
+              "title": "Work and Time Ratio",
+              "path": "02_Quantitative_Aptitude/03_Time_and_Work/Work_and_Time_Ratio",
+              "topicCount": 0
+            },
+            {
+              "id": "f547a849-3b3a-5ca6-9fc1-c05b33b39585",
+              "slug": "Men_Women_and_Children_Work",
+              "title": "Men Women and Children Work",
+              "path": "02_Quantitative_Aptitude/03_Time_and_Work/Men_Women_and_Children_Work",
+              "topicCount": 0
+            }
+          ]
+        },
+        {
+          "serial": "02.04",
+          "slug": "04_Time_Speed_Distance",
+          "title": "Time Speed Distance",
+          "chapterCount": 9,
+          "isEmpty": false,
+          "chapters": [
+            {
+              "id": "29f7e98d-e74b-5bbd-82f8-52a96c0f84d8",
+              "slug": "Basic_Speed_Distance_Time",
+              "title": "Basic Speed Distance Time",
+              "path": "02_Quantitative_Aptitude/04_Time_Speed_Distance/Basic_Speed_Distance_Time",
+              "topicCount": 0
+            },
+            {
+              "id": "a44ea4ea-3f80-5bf8-90cb-823f4e8617d6",
+              "slug": "Average_Speed",
+              "title": "Average Speed",
+              "path": "02_Quantitative_Aptitude/04_Time_Speed_Distance/Average_Speed",
+              "topicCount": 0
+            },
+            {
+              "id": "6aedd3e0-f85d-5ea1-a04b-96c5726131ed",
+              "slug": "Relative_Speed",
+              "title": "Relative Speed",
+              "path": "02_Quantitative_Aptitude/04_Time_Speed_Distance/Relative_Speed",
+              "topicCount": 0
+            },
+            {
+              "id": "65222aa0-3134-546d-8929-d05cd8aa4245",
+              "slug": "Trains",
+              "title": "Trains",
+              "path": "02_Quantitative_Aptitude/04_Time_Speed_Distance/Trains",
+              "topicCount": 0
+            },
+            {
+              "id": "94c09f51-d11c-5905-88a1-f7a338335063",
+              "slug": "Boats_and_Streams",
+              "title": "Boats and Streams",
+              "path": "02_Quantitative_Aptitude/04_Time_Speed_Distance/Boats_and_Streams",
+              "topicCount": 0
+            },
+            {
+              "id": "1095e771-4081-505c-a7d2-257525d11f1b",
+              "slug": "Races",
+              "title": "Races",
+              "path": "02_Quantitative_Aptitude/04_Time_Speed_Distance/Races",
+              "topicCount": 0
+            },
+            {
+              "id": "5dda3cf8-e900-584a-ac5b-924cd35a725e",
+              "slug": "Circular_Tracks",
+              "title": "Circular Tracks",
+              "path": "02_Quantitative_Aptitude/04_Time_Speed_Distance/Circular_Tracks",
+              "topicCount": 0
+            },
+            {
+              "id": "dfa6581a-f0b0-5c22-bf8c-a2f57c427bf5",
+              "slug": "Meeting_and_Catching",
+              "title": "Meeting and Catching",
+              "path": "02_Quantitative_Aptitude/04_Time_Speed_Distance/Meeting_and_Catching",
+              "topicCount": 0
+            },
+            {
+              "id": "d30f9ffe-34b4-5e42-b8c9-147cfa8e4400",
+              "slug": "Stoppage_and_Delay",
+              "title": "Stoppage and Delay",
+              "path": "02_Quantitative_Aptitude/04_Time_Speed_Distance/Stoppage_and_Delay",
+              "topicCount": 0
+            }
+          ]
+        },
+        {
+          "serial": "02.05",
+          "slug": "05_Algebra",
+          "title": "Algebra",
+          "chapterCount": 9,
+          "isEmpty": false,
+          "chapters": [
+            {
+              "id": "611d7327-7be0-54bd-a9be-14d399ccdb72",
+              "slug": "Algebraic_Identities",
+              "title": "Algebraic Identities",
+              "path": "02_Quantitative_Aptitude/05_Algebra/Algebraic_Identities",
+              "topicCount": 0
+            },
+            {
+              "id": "ea6fae65-2d6f-505c-8174-e25027efb045",
+              "slug": "Algebraic_Expressions",
+              "title": "Algebraic Expressions",
+              "path": "02_Quantitative_Aptitude/05_Algebra/Algebraic_Expressions",
+              "topicCount": 0
+            },
+            {
+              "id": "a4deb0be-e216-5dc8-9815-adb80e5d638c",
+              "slug": "Linear_Equations",
+              "title": "Linear Equations",
+              "path": "02_Quantitative_Aptitude/05_Algebra/Linear_Equations",
+              "topicCount": 0
+            },
+            {
+              "id": "f56a53ad-1353-541f-bc1f-8b4ffdf9a556",
+              "slug": "Quadratic_Equations",
+              "title": "Quadratic Equations",
+              "path": "02_Quantitative_Aptitude/05_Algebra/Quadratic_Equations",
+              "topicCount": 0
+            },
+            {
+              "id": "515e934c-6b65-56de-bd39-45d1aed6302d",
+              "slug": "Polynomials",
+              "title": "Polynomials",
+              "path": "02_Quantitative_Aptitude/05_Algebra/Polynomials",
+              "topicCount": 0
+            },
+            {
+              "id": "8bb47ee2-5c85-569d-9bba-e48d087af758",
+              "slug": "Factorization",
+              "title": "Factorization",
+              "path": "02_Quantitative_Aptitude/05_Algebra/Factorization",
+              "topicCount": 0
+            },
+            {
+              "id": "68b7267d-1071-5b62-bf1a-2946c6d44de5",
+              "slug": "Surds_and_Indices",
+              "title": "Surds and Indices",
+              "path": "02_Quantitative_Aptitude/05_Algebra/Surds_and_Indices",
+              "topicCount": 0
+            },
+            {
+              "id": "7e5a8346-e6df-5cb6-a429-10e4effcf187",
+              "slug": "Exponents_and_Powers",
+              "title": "Exponents and Powers",
+              "path": "02_Quantitative_Aptitude/05_Algebra/Exponents_and_Powers",
+              "topicCount": 0
+            },
+            {
+              "id": "64b592bf-25d9-5b94-aafb-d67bddc4ccdb",
+              "slug": "Inequalities",
+              "title": "Inequalities",
+              "path": "02_Quantitative_Aptitude/05_Algebra/Inequalities",
+              "topicCount": 0
+            }
+          ]
+        },
+        {
+          "serial": "02.06",
+          "slug": "06_Geometry",
+          "title": "Geometry",
+          "chapterCount": 9,
+          "isEmpty": false,
+          "chapters": [
+            {
+              "id": "a2ffb0ab-5c93-52ab-9934-7b169badc0fc",
+              "slug": "Lines_and_Angles",
+              "title": "Lines and Angles",
+              "path": "02_Quantitative_Aptitude/06_Geometry/Lines_and_Angles",
+              "topicCount": 0
+            },
+            {
+              "id": "ddd096fe-7735-5a16-861b-025de043f96d",
+              "slug": "Triangles",
+              "title": "Triangles",
+              "path": "02_Quantitative_Aptitude/06_Geometry/Triangles",
+              "topicCount": 0
+            },
+            {
+              "id": "127bf9d4-c02d-57d3-be24-f914cb0f4fdf",
+              "slug": "Congruence",
+              "title": "Congruence",
+              "path": "02_Quantitative_Aptitude/06_Geometry/Congruence",
+              "topicCount": 0
+            },
+            {
+              "id": "897e3eed-1fce-5617-8a7a-54ac65eb7428",
+              "slug": "Similarity",
+              "title": "Similarity",
+              "path": "02_Quantitative_Aptitude/06_Geometry/Similarity",
+              "topicCount": 0
+            },
+            {
+              "id": "918e1b27-c100-5257-b516-fc46886b925d",
+              "slug": "Quadrilaterals",
+              "title": "Quadrilaterals",
+              "path": "02_Quantitative_Aptitude/06_Geometry/Quadrilaterals",
+              "topicCount": 0
+            },
+            {
+              "id": "90304dc9-95f3-5cc1-a6db-919b8f8c7239",
+              "slug": "Polygons",
+              "title": "Polygons",
+              "path": "02_Quantitative_Aptitude/06_Geometry/Polygons",
+              "topicCount": 0
+            },
+            {
+              "id": "a322f24e-55db-5075-bc01-ef9bbc3a20d6",
+              "slug": "Circles",
+              "title": "Circles",
+              "path": "02_Quantitative_Aptitude/06_Geometry/Circles",
+              "topicCount": 0
+            },
+            {
+              "id": "d507d16e-4e8a-540d-a3e2-f6b6997b5f0a",
+              "slug": "Chords_and_Tangents",
+              "title": "Chords and Tangents",
+              "path": "02_Quantitative_Aptitude/06_Geometry/Chords_and_Tangents",
+              "topicCount": 0
+            },
+            {
+              "id": "9014c783-2953-5bbf-b256-76596d805ed8",
+              "slug": "Geometrical_Theorems",
+              "title": "Geometrical Theorems",
+              "path": "02_Quantitative_Aptitude/06_Geometry/Geometrical_Theorems",
+              "topicCount": 0
+            }
+          ]
+        },
+        {
+          "serial": "02.07",
+          "slug": "07_Mensuration",
+          "title": "Mensuration",
+          "chapterCount": 2,
+          "isEmpty": false,
+          "chapters": [
+            {
+              "id": "1a164bec-44d8-5d21-810a-e0db80a5a7a6",
+              "slug": "2D_Mensuration",
+              "title": "D Mensuration",
+              "path": "02_Quantitative_Aptitude/07_Mensuration/2D_Mensuration",
+              "topicCount": 8
+            },
+            {
+              "id": "51bd6b4d-b770-5cbd-906b-de8a40546a6c",
+              "slug": "3D_Mensuration",
+              "title": "D Mensuration",
+              "path": "02_Quantitative_Aptitude/07_Mensuration/3D_Mensuration",
+              "topicCount": 8
+            }
+          ]
+        },
+        {
+          "serial": "02.08",
+          "slug": "08_Trigonometry",
+          "title": "Trigonometry",
+          "chapterCount": 6,
+          "isEmpty": false,
+          "chapters": [
+            {
+              "id": "c106a59d-bbc3-5c94-8d57-c1d8dd8ea41e",
+              "slug": "Trigonometric_Ratios",
+              "title": "Trigonometric Ratios",
+              "path": "02_Quantitative_Aptitude/08_Trigonometry/Trigonometric_Ratios",
+              "topicCount": 0
+            },
+            {
+              "id": "385324fd-4748-5848-ad21-b8828685c25f",
+              "slug": "Trigonometric_Identities",
+              "title": "Trigonometric Identities",
+              "path": "02_Quantitative_Aptitude/08_Trigonometry/Trigonometric_Identities",
+              "topicCount": 0
+            },
+            {
+              "id": "65ecd402-9380-5358-856f-78ba1abd46ee",
+              "slug": "Standard_Angles",
+              "title": "Standard Angles",
+              "path": "02_Quantitative_Aptitude/08_Trigonometry/Standard_Angles",
+              "topicCount": 0
+            },
+            {
+              "id": "7d6c75f1-11c0-5db3-82ce-71a29b4b1265",
+              "slug": "Heights_and_Distances",
+              "title": "Heights and Distances",
+              "path": "02_Quantitative_Aptitude/08_Trigonometry/Heights_and_Distances",
+              "topicCount": 0
+            },
+            {
+              "id": "851e39b5-b958-5e47-b19d-c5d236c0737c",
+              "slug": "Complementary_Angles",
+              "title": "Complementary Angles",
+              "path": "02_Quantitative_Aptitude/08_Trigonometry/Complementary_Angles",
+              "topicCount": 0
+            },
+            {
+              "id": "b94c567f-96a1-5011-9934-b4bb55bb983b",
+              "slug": "Trigonometric_Equations",
+              "title": "Trigonometric Equations",
+              "path": "02_Quantitative_Aptitude/08_Trigonometry/Trigonometric_Equations",
+              "topicCount": 0
+            }
+          ]
+        },
+        {
+          "serial": "02.09",
+          "slug": "09_Data_Interpretation",
+          "title": "Data Interpretation",
+          "chapterCount": 8,
+          "isEmpty": false,
+          "chapters": [
+            {
+              "id": "c86dcfa6-0d1f-5d6d-9419-3e43547bd6fe",
+              "slug": "Table_DI",
+              "title": "Table DI",
+              "path": "02_Quantitative_Aptitude/09_Data_Interpretation/Table_DI",
+              "topicCount": 0
+            },
+            {
+              "id": "c56a848d-b93e-586f-b92e-2015914334df",
+              "slug": "Bar_Graph",
+              "title": "Bar Graph",
+              "path": "02_Quantitative_Aptitude/09_Data_Interpretation/Bar_Graph",
+              "topicCount": 0
+            },
+            {
+              "id": "1b9bbdb5-0924-5b4e-8747-1e9864ba8562",
+              "slug": "Line_Graph",
+              "title": "Line Graph",
+              "path": "02_Quantitative_Aptitude/09_Data_Interpretation/Line_Graph",
+              "topicCount": 0
+            },
+            {
+              "id": "46c0dd0d-61e8-588c-b12f-14f02db152fd",
+              "slug": "Pie_Chart",
+              "title": "Pie Chart",
+              "path": "02_Quantitative_Aptitude/09_Data_Interpretation/Pie_Chart",
+              "topicCount": 0
+            },
+            {
+              "id": "58464811-3b79-5b7d-ac7d-a81bfe912d04",
+              "slug": "Caselet_DI",
+              "title": "Caselet DI",
+              "path": "02_Quantitative_Aptitude/09_Data_Interpretation/Caselet_DI",
+              "topicCount": 0
+            },
+            {
+              "id": "f38d42de-3539-5915-ad7d-64cfe37ad34d",
+              "slug": "Mixed_DI",
+              "title": "Mixed DI",
+              "path": "02_Quantitative_Aptitude/09_Data_Interpretation/Mixed_DI",
+              "topicCount": 0
+            },
+            {
+              "id": "95af71b5-7866-55b8-b2e7-cc7f4990f11a",
+              "slug": "Missing_DI",
+              "title": "Missing DI",
+              "path": "02_Quantitative_Aptitude/09_Data_Interpretation/Missing_DI",
+              "topicCount": 0
+            },
+            {
+              "id": "1f5a8881-4568-52e4-8866-6ffea96c8681",
+              "slug": "Data_Comparison",
+              "title": "Data Comparison",
+              "path": "02_Quantitative_Aptitude/09_Data_Interpretation/Data_Comparison",
+              "topicCount": 0
+            }
+          ]
+        },
+        {
+          "serial": "02.10",
+          "slug": "10_Probability",
+          "title": "Probability",
+          "chapterCount": 6,
+          "isEmpty": false,
+          "chapters": [
+            {
+              "id": "cae2c095-cc04-585b-8f3d-657fa22a54af",
+              "slug": "Basic_Probability",
+              "title": "Basic Probability",
+              "path": "02_Quantitative_Aptitude/10_Probability/Basic_Probability",
+              "topicCount": 0
+            },
+            {
+              "id": "36226110-8145-5866-8dba-561057df1fea",
+              "slug": "Events",
+              "title": "Events",
+              "path": "02_Quantitative_Aptitude/10_Probability/Events",
+              "topicCount": 0
+            },
+            {
+              "id": "40cd07b1-e158-5c3d-98cd-a71bade69eb2",
+              "slug": "Independent_Events",
+              "title": "Independent Events",
+              "path": "02_Quantitative_Aptitude/10_Probability/Independent_Events",
+              "topicCount": 0
+            },
+            {
+              "id": "b82578b4-5770-560e-82ef-fc3e14c4cd7d",
+              "slug": "Dependent_Events",
+              "title": "Dependent Events",
+              "path": "02_Quantitative_Aptitude/10_Probability/Dependent_Events",
+              "topicCount": 0
+            },
+            {
+              "id": "0763d032-9aaa-5673-a0d5-70993e8d9e31",
+              "slug": "Conditional_Probability",
+              "title": "Conditional Probability",
+              "path": "02_Quantitative_Aptitude/10_Probability/Conditional_Probability",
+              "topicCount": 0
+            },
+            {
+              "id": "3359da9a-080b-57eb-9f9e-5abc59c47635",
+              "slug": "Dice_and_Cards_Probability",
+              "title": "Dice and Cards Probability",
+              "path": "02_Quantitative_Aptitude/10_Probability/Dice_and_Cards_Probability",
+              "topicCount": 0
+            }
+          ]
+        },
+        {
+          "serial": "02.11",
+          "slug": "11_Permutation_and_Combination",
+          "title": "Permutation and Combination",
+          "chapterCount": 4,
+          "isEmpty": false,
+          "chapters": [
+            {
+              "id": "f5fd45b3-5568-5dc3-a8b7-87620aa7cae8",
+              "slug": "Fundamental_Counting_Principle",
+              "title": "Fundamental Counting Principle",
+              "path": "02_Quantitative_Aptitude/11_Permutation_and_Combination/Fundamental_Counting_Principle",
+              "topicCount": 14
+            },
+            {
+              "id": "072751ea-4a3a-5353-a9fb-e28e261dfc54",
+              "slug": "Permutations_and_Arrangements",
+              "title": "Permutations & Linear Arrangements",
+              "path": "02_Quantitative_Aptitude/11_Permutation_and_Combination/Permutations_and_Arrangements",
+              "topicCount": 14
+            },
+            {
+              "id": "5154247d-9171-5aef-ada2-3884bc756560",
+              "slug": "Combinations_and_Selections",
+              "title": "Combinations & Committee Selection",
+              "path": "02_Quantitative_Aptitude/11_Permutation_and_Combination/Combinations_and_Selections",
+              "topicCount": 14
+            },
+            {
+              "id": "4f8b777b-7c03-53b0-8347-8d197ccd261d",
+              "slug": "Circular_and_Restricted_Arrangements",
+              "title": "Circular Permutations & Distribution",
+              "path": "02_Quantitative_Aptitude/11_Permutation_and_Combination/Circular_and_Restricted_Arrangements",
+              "topicCount": 14
+            }
+          ]
+        },
+        {
+          "serial": "02.12",
+          "slug": "12_Sequence_and_Series",
+          "title": "Sequence and Series",
+          "chapterCount": 4,
+          "isEmpty": false,
+          "chapters": [
+            {
+              "id": "c56ca550-6c9d-5c58-94d4-7e57107df0be",
+              "slug": "Arithmetic_Progression",
+              "title": "Arithmetic Progression (AP)",
+              "path": "02_Quantitative_Aptitude/12_Sequence_and_Series/Arithmetic_Progression",
+              "topicCount": 14
+            },
+            {
+              "id": "8c81b506-0d2c-52a8-9ad9-8afa751f0937",
+              "slug": "Geometric_Progression",
+              "title": "Geometric Progression (GP)",
+              "path": "02_Quantitative_Aptitude/12_Sequence_and_Series/Geometric_Progression",
+              "topicCount": 14
+            },
+            {
+              "id": "1f051c1b-6e03-58ce-a053-f1161e6069d6",
+              "slug": "Harmonic_and_Special_Series",
+              "title": "Harmonic & Special Series",
+              "path": "02_Quantitative_Aptitude/12_Sequence_and_Series/Harmonic_and_Special_Series",
+              "topicCount": 14
+            },
+            {
+              "id": "66616ace-9532-54a5-a95c-d93a9a4e8240",
+              "slug": "Logarithms_and_Exponents",
+              "title": "Logarithms & Exponential Identities",
+              "path": "02_Quantitative_Aptitude/12_Sequence_and_Series/Logarithms_and_Exponents",
+              "topicCount": 14
+            }
+          ]
+        },
+        {
+          "serial": "02.13",
+          "slug": "13_Statistics",
+          "title": "Statistics",
+          "chapterCount": 6,
+          "isEmpty": false,
+          "chapters": [
+            {
+              "id": "464051c0-23b2-58cf-b4c0-2563c23faf0e",
+              "slug": "Mean",
+              "title": "Mean",
+              "path": "02_Quantitative_Aptitude/13_Statistics/Mean",
+              "topicCount": 0
+            },
+            {
+              "id": "df298bb5-bbcc-5c45-ba77-597466f07636",
+              "slug": "Median",
+              "title": "Median",
+              "path": "02_Quantitative_Aptitude/13_Statistics/Median",
+              "topicCount": 0
+            },
+            {
+              "id": "376197e9-c296-534a-8d82-844da63b7357",
+              "slug": "Mode",
+              "title": "Mode",
+              "path": "02_Quantitative_Aptitude/13_Statistics/Mode",
+              "topicCount": 0
+            },
+            {
+              "id": "a28f2604-c298-5f6f-b677-44cfcedbe28d",
+              "slug": "Range",
+              "title": "Range",
+              "path": "02_Quantitative_Aptitude/13_Statistics/Range",
+              "topicCount": 0
+            },
+            {
+              "id": "6f2bbeef-95f8-5d2c-bf78-61a8abebd32a",
+              "slug": "Variance",
+              "title": "Variance",
+              "path": "02_Quantitative_Aptitude/13_Statistics/Variance",
+              "topicCount": 0
+            },
+            {
+              "id": "e87273bb-fd2b-5c8f-81c2-7622478e2ab1",
+              "slug": "Standard_Deviation",
+              "title": "Standard Deviation",
+              "path": "02_Quantitative_Aptitude/13_Statistics/Standard_Deviation",
+              "topicCount": 0
+            }
+          ]
+        },
+        {
+          "serial": "02.14",
+          "slug": "14_Approximation_and_Simplification",
+          "title": "Approximation and Simplification",
+          "chapterCount": 6,
+          "isEmpty": false,
+          "chapters": [
+            {
+              "id": "7290aead-2288-5f41-81a3-3e046946159e",
+              "slug": "BODMAS",
+              "title": "BODMAS",
+              "path": "02_Quantitative_Aptitude/14_Approximation_and_Simplification/BODMAS",
+              "topicCount": 0
+            },
+            {
+              "id": "bbb41a6b-1664-5a72-8660-6f96efdc05c7",
+              "slug": "Fractions",
+              "title": "Fractions",
+              "path": "02_Quantitative_Aptitude/14_Approximation_and_Simplification/Fractions",
+              "topicCount": 0
+            },
+            {
+              "id": "fb6a14f6-697a-5675-87e4-22774950f8cf",
+              "slug": "Decimals",
+              "title": "Decimals",
+              "path": "02_Quantitative_Aptitude/14_Approximation_and_Simplification/Decimals",
+              "topicCount": 0
+            },
+            {
+              "id": "d762541f-ff8f-5dda-8e04-181b8e3ab805",
+              "slug": "Square_Root",
+              "title": "Square Root",
+              "path": "02_Quantitative_Aptitude/14_Approximation_and_Simplification/Square_Root",
+              "topicCount": 0
+            },
+            {
+              "id": "71bb5fb0-662f-5873-8a5f-40f2c45008a3",
+              "slug": "Cube_Root",
+              "title": "Cube Root",
+              "path": "02_Quantitative_Aptitude/14_Approximation_and_Simplification/Cube_Root",
+              "topicCount": 0
+            },
+            {
+              "id": "64aac9e4-8d60-5dec-943a-e46e8311f90a",
+              "slug": "Approximation",
+              "title": "Approximation",
+              "path": "02_Quantitative_Aptitude/14_Approximation_and_Simplification/Approximation",
+              "topicCount": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "emptySubjects": []
+}

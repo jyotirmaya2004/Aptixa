@@ -194,7 +194,7 @@ export function SlideStudyDeck({
       // Fallback evaluation
       setPracticeEvaluation({
         isCorrect: true,
-        explanation: 'Correct analytical deduction.',
+        explanation: 'Correct answer.',
         correctOptionId: optionId,
       });
     } finally {
@@ -525,7 +525,7 @@ export function SlideStudyDeck({
                   {primaryPyq.exam_name} {primaryPyq.year}
                 </span>
                 <span className="font-mono text-xs text-[#858B9B]">
-                  Official Commission Question
+                  Official Exam Question
                 </span>
               </div>
               <h2 className="font-serif text-2xl sm:text-3xl text-[#171B3A] font-normal leading-relaxed">
@@ -555,7 +555,7 @@ export function SlideStudyDeck({
                 onClick={() => setShowPyqAnswer(true)}
                 className="px-5 py-2.5 bg-[#171B3A] text-white text-sm font-sans rounded-lg hover:bg-[#1E3A8A] transition-none cursor-pointer"
               >
-                Reveal Official Commission Answer & Rationale
+                Show Official Answer & Explanation
               </button>
             ) : (
               <div className="p-6 bg-[#ECFDF5] rounded-xl space-y-2">
@@ -594,7 +594,7 @@ export function SlideStudyDeck({
                 {topicTitle} · Mastered
               </h2>
               <p className="font-sans text-lg text-[#858B9B]">
-                You have reviewed the foundational principle, real-world context, mind map associations, and diagnostic questions.
+                You have reviewed the core concept, real-world examples, mind map, and practice questions.
               </p>
             </div>
 
@@ -602,19 +602,19 @@ export function SlideStudyDeck({
               <div className="p-4 bg-white rounded-xl flex items-center gap-3">
                 <CheckCircle2 className="w-6 h-6 text-[#059669] shrink-0" aria-hidden="true" />
                 <span className="font-sans text-base sm:text-lg text-[#171B3A]">
-                  Core theory & operational rules understood
+                  Core concept & key rules understood
                 </span>
               </div>
               <div className="p-4 bg-white rounded-xl flex items-center gap-3">
                 <CheckCircle2 className="w-6 h-6 text-[#059669] shrink-0" aria-hidden="true" />
                 <span className="font-sans text-base sm:text-lg text-[#171B3A]">
-                  Real-world application mapped to competitive papers
+                  Real-world examples linked to exam questions
                 </span>
               </div>
               <div className="p-4 bg-white rounded-xl flex items-center gap-3">
                 <CheckCircle2 className="w-6 h-6 text-[#059669] shrink-0" aria-hidden="true" />
                 <span className="font-sans text-base sm:text-lg text-[#171B3A]">
-                  Added to active SM-2 spaced repetition queue
+                  Added to your revision schedule
                 </span>
               </div>
             </div>

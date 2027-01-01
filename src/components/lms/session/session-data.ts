@@ -370,7 +370,7 @@ function buildSequencesFromLmsLesson(
           id: `table-${b.id}`,
           type: 'relationship_viz',
           title: b.title || sec.title,
-          subtitle: 'Structural Mapping',
+          subtitle: 'Key Connections',
           content: {
             heroStatement: b.title || sec.title,
             relationPairs: rows.slice(0, 8).map((r) => ({
@@ -403,12 +403,12 @@ function buildSequencesFromLmsLesson(
         slides.push({
           id: `trap-${b.id}`,
           type: 'exam_trap',
-          title: b.title || 'Elimination & Caution Rules',
-          subtitle: 'Exam Trap & Guardrails',
+          title: b.title || 'Common Traps & Rules',
+          subtitle: 'Watch Out',
           content: {
             heroStatement: (p.rules as string[]).join(' '),
             trapInsight: {
-              trapName: b.title || 'Common Examination Pitfalls',
+              trapName: b.title || 'Common Exam Mistakes',
               fallacyExplanation:
                 'Candidates lose marks by skipping premise polarity and scope checks under time pressure.',
               correctReasoning: (p.rules as string[]).join(' · '),
@@ -542,7 +542,7 @@ function buildSequencesFromLmsLesson(
         id: `cases-${activeLesson.id}`,
         type: 'relationship_viz',
         title: `All ${cleanTitle} Cases`,
-        subtitle: 'Interactive Case Map',
+        subtitle: 'All Cases',
         content: {
           heroStatement: `Switch between every rule & case in ${cleanTitle}.`,
           caseExplorer: {
@@ -625,7 +625,7 @@ function buildSequencesFromLmsLesson(
     id: `summary-${activeLesson.id}`,
     type: 'concept_summary',
     title: 'Concept Summary',
-    subtitle: 'Consolidation & Revision',
+    subtitle: 'Quick Summary',
     content: {
       summaryData: {
         mainConcept: cleanTitle,
@@ -1525,9 +1525,9 @@ export function compileInteractiveTasks(
       data: {
         statementContext: sc.narrative,
         options: [
-          { id: 'opt-2', text: 'Unrelated empirical approximation', isCorrect: false },
+          { id: 'opt-2', text: 'Rough guess without a rule', isCorrect: false },
           { id: 'opt-1', text: sc.concept_applied, isCorrect: true },
-          { id: 'opt-3', text: 'Direct arithmetic guess', isCorrect: false },
+          { id: 'opt-3', text: 'Random number guess', isCorrect: false },
         ],
         explanation: sc.key_insight || sc.worked_solution,
       },
@@ -1542,8 +1542,8 @@ export function compileInteractiveTasks(
     {
       id: 'task-1',
       type: 'match',
-      title: 'Axiom & Formula Connection',
-      instructions: 'Pair each foundational parameter on the left with its operational equation on the right.',
+      title: 'Concept & Formula Match',
+      instructions: 'Match each concept on the left with its formula on the right.',
       data: {
         matchPairs: [
           { id: 'p1', left: 'Direct Variation', right: 'Ratio y/x = Constant (k)' },
@@ -1557,16 +1557,16 @@ export function compileInteractiveTasks(
     {
       id: 'task-2',
       type: 'ordering',
-      title: 'Problem-Solving Pipeline',
-      instructions: 'Arrange the solution phases in optimal order for 30-second question execution.',
+      title: 'Step-by-Step Solving Order',
+      instructions: 'Arrange these steps in the right order to solve a question quickly.',
       data: {
         stepsToOrder: [
-          { id: 's1', text: 'Read the question prompt and identify target unit requirements.', correctOrder: 1 },
-          { id: 's2', text: 'Convert all given quantities into uniform SI units.', correctOrder: 2 },
-          { id: 's3', text: 'Apply the governing invariant formula to eliminate calculation variables.', correctOrder: 3 },
-          { id: 's4', text: 'Verify the result using digit sum or boundary condition test.', correctOrder: 4 },
+          { id: 's1', text: 'Read the question carefully and check what units are needed.', correctOrder: 1 },
+          { id: 's2', text: 'Convert all given values into the same units.', correctOrder: 2 },
+          { id: 's3', text: 'Apply the main formula to simplify and solve.', correctOrder: 3 },
+          { id: 's4', text: 'Double-check your answer using a quick estimate or unit check.', correctOrder: 4 },
         ],
-        explanation: 'Unit conversion must precede formula application to avoid systematic magnitude errors.',
+        explanation: 'Always convert units before applying the formula to avoid calculation errors.',
       },
     },
   ];

@@ -15,10 +15,10 @@ export function ReferenceBlock({ title, payload }: ReferenceBlockProps) {
     <div className="space-y-4">
       <div className="space-y-1">
         <span className="font-mono text-[11px] uppercase tracking-widest text-[#A3A8B5]">
-          Academic Citations
+          Sources
         </span>
         <h3 className="font-serif text-2xl md:text-3xl text-[#171B3A] font-normal tracking-tight">
-          {title || 'Authoritative References & Sources'}
+          {title || 'Recommended Books & Sources'}
         </h3>
       </div>
 

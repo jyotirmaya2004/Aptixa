@@ -27,7 +27,7 @@ export function MemoryMapViewer({ memoryMap }: MemoryMapViewerProps) {
 
   return (
     <div className="border border-[#E5E7EB] bg-white space-y-4 p-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#F1F3F9] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4">
         <div>
           <div className="flex items-center gap-2">
             <Compass className="w-4 h-4 text-[#1E3A8A]" aria-hidden="true" />
@@ -160,7 +160,7 @@ export function MemoryMapViewer({ memoryMap }: MemoryMapViewerProps) {
           <div className="absolute top-4 right-4 max-w-xs w-full bg-white border border-[#E5E7EB] p-4 shadow-sm space-y-2">
             <div className="flex items-center justify-between">
               <span className="font-mono text-[10px] uppercase tracking-wider text-[#A3A8B5]">
-                Node Inspector
+                Topic Details
               </span>
               <button
                 type="button"
@@ -183,7 +183,7 @@ export function MemoryMapViewer({ memoryMap }: MemoryMapViewerProps) {
                 href={`/learn/${activeNode.link_path}`}
                 className="inline-flex items-center gap-1 font-mono text-[11px] text-[#DF6951] hover:underline pt-1"
               >
-                <span>Navigate to Chapter</span>
+                <span>Go to Chapter</span>
                 <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
               </Link>
             )}

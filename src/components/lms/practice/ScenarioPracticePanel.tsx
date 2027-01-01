@@ -21,11 +21,11 @@ export function ScenarioPracticePanel({ scenarios, questions = [] }: ScenarioPra
 
   return (
     <div className="border border-[#E5E7EB] bg-white p-6 space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#F1F3F9] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4">
         <div className="flex items-center gap-2">
           <Briefcase className="w-4 h-4 text-[#D97706]" aria-hidden="true" />
           <h3 className="font-serif text-xl text-[#171B3A] font-medium">
-            Applied Scenario Simulation
+            Real-World Examples
           </h3>
         </div>
         {scenarios.length > 1 && (
@@ -53,7 +53,7 @@ export function ScenarioPracticePanel({ scenarios, questions = [] }: ScenarioPra
         <div className="p-5 bg-[#F8F9FF] border-l-2 border-[#D97706] space-y-3">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[10px] uppercase tracking-widest text-[#D97706] font-semibold">
-              Context Domain: {currentScenario.domain}
+              Category: {currentScenario.domain}
             </span>
             <span className="font-serif text-sm text-[#171B3A] font-medium">
               {currentScenario.title}
@@ -73,7 +73,7 @@ export function ScenarioPracticePanel({ scenarios, questions = [] }: ScenarioPra
       {questions.length > 0 && (
         <div className="space-y-6 pt-2">
           <span className="font-mono text-[10px] uppercase tracking-widest text-[#A3A8B5] block">
-            Contextual Assessment Questions
+            Practice Questions
           </span>
           <div className="space-y-4">
             {questions.map((q, qIdx) => {
@@ -116,7 +116,7 @@ export function ScenarioPracticePanel({ scenarios, questions = [] }: ScenarioPra
                     {isEvaluated && (
                       <span className="font-mono text-xs text-[#059669] flex items-center gap-1">
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#059669]" aria-hidden="true" />
-                        Logged for review
+                        Saved for review
                       </span>
                     )}
                   </div>

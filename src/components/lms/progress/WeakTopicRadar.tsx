@@ -22,13 +22,13 @@ export function WeakTopicRadar({ weakTopics }: WeakTopicRadarProps) {
     return (
       <div className="p-8 border border-[#E5E7EB] bg-white text-center space-y-2">
         <span className="font-mono text-xs uppercase tracking-widest text-[#059669]">
-          Optimal Preparedness
+          All Caught Up
         </span>
         <p className="font-serif text-lg text-[#171B3A]">
-          No Critical Concept Deficits Detected
+          No Weak Topics Found
         </p>
         <p className="font-sans text-xs text-[#858B9B] max-w-md mx-auto">
-          Your practice responses across completed modules meet standardized passing benchmarks. Continue regular spaced revision.
+          You&apos;re doing well across all completed topics. Keep up your regular reviews!
         </p>
       </div>
     );
@@ -40,7 +40,7 @@ export function WeakTopicRadar({ weakTopics }: WeakTopicRadarProps) {
         <div className="flex items-center gap-2">
           <AlertCircle className="w-4 h-4 text-[#D97706]" aria-hidden="true" />
           <h3 className="font-serif text-xl text-[#171B3A] font-medium">
-            Priority Knowledge Gaps
+            Topics to Review
           </h3>
         </div>
         <span className="font-mono text-[10px] uppercase tracking-wider text-[#D97706] bg-[#FEF3C7] px-2 py-0.5 border border-[#FDE68A]">
@@ -49,10 +49,10 @@ export function WeakTopicRadar({ weakTopics }: WeakTopicRadarProps) {
       </div>
 
       <p className="font-sans text-xs text-[#858B9B] leading-relaxed">
-        These chapters exhibit lower retention or accuracy below standard competitive thresholds. Targeted reinforcement is advised.
+        Your accuracy is a bit lower on these topics. A quick review will help boost your score.
       </p>
 
-      <div className="divide-y divide-[#F1F3F9]">
+      <div className="space-y-1">
         {weakTopics.map((topic) => (
           <div
             key={topic.id}

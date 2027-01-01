@@ -70,7 +70,7 @@ export function Footer() {
             </Link>
 
             <p className="font-sans text-sm text-slate-400 leading-[1.8] max-w-sm">
-              Standardized campus placement assessment portal designed for quantitative precision, logical mastery, and high-performance competitive testing.
+              A focused practice platform for campus placements, quantitative aptitude, and logical reasoning.
             </p>
 
             {/* Social Media Links */}
@@ -127,7 +127,7 @@ export function Footer() {
             <ul className="space-y-3 text-sm font-sans text-slate-400">
               <li>
                 <Link href="/lessons" className="hover:text-white transition-colors">
-                  Lessons Index
+                  All Lessons
                 </Link>
               </li>
               <li>
@@ -201,7 +201,7 @@ export function Footer() {
         {/* Bottom Bar: Copyright & Attribution */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-sans text-slate-500">
           <p>
-            All rights reserved © 2026 Aptixa. Placement Standards Platform.
+            All rights reserved © 2026 Aptixa.
           </p>
           <p className="flex items-center gap-1.5">
             <span>Designed & Engineered by</span>

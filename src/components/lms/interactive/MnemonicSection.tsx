@@ -33,10 +33,10 @@ export function MnemonicSection({ tricks }: MnemonicSectionProps) {
       {/* Header */}
       <div className="space-y-1">
         <h3 className="font-serif text-2xl sm:text-3xl text-[#171B3A] font-normal tracking-tight">
-          Memory Techniques & Speed Shortcuts
+          Memory Tricks & Shortcuts
         </h3>
         <p className="font-sans text-base text-[#595E70]">
-          High-yield mnemonics, elimination rules, and recall anchors designed to eliminate scratch work and speed up exam deductions.
+          Easy memory tricks and shortcuts to help you solve faster without extra rough work.
         </p>
       </div>
 
@@ -84,10 +84,10 @@ export function MnemonicSection({ tricks }: MnemonicSectionProps) {
 
               {/* Expandable Explanation & Worked Demonstration */}
               {isExpanded && (
-                <div className="px-5 pb-6 pt-1 space-y-4 border-t border-[#F1F2F6]">
+                <div className="px-5 pb-6 pt-1 space-y-4">
                   <div className="space-y-1.5">
                     <span className="font-mono text-xs uppercase tracking-wider text-[#858B9B]">
-                      Mnemonic Breakdown
+                      How It Works
                     </span>
                     <p className="font-sans text-base sm:text-lg text-[#33384B] leading-relaxed whitespace-pre-line">
                       {trick.description}
@@ -98,7 +98,7 @@ export function MnemonicSection({ tricks }: MnemonicSectionProps) {
                     <div className="p-4 bg-[#F8F9FF] rounded-xl space-y-1">
                       <div className="flex items-center gap-1.5 text-xs font-mono font-semibold text-[#1E3A8A] uppercase">
                         <Zap className="w-4 h-4 text-[#1E3A8A]" aria-hidden="true" />
-                        <span>Practical Application in Questions</span>
+                        <span>Example in a Question</span>
                       </div>
                       <p className="font-sans text-sm sm:text-base text-[#1E3A8A] leading-relaxed">
                         {trick.example}
@@ -108,7 +108,7 @@ export function MnemonicSection({ tricks }: MnemonicSectionProps) {
 
                   <div className="flex items-center gap-2 text-xs font-sans text-[#059669]">
                     <Check className="w-4 h-4 text-[#059669]" aria-hidden="true" />
-                    <span>Added to instant recall checklist</span>
+                    <span>Saved to your quick-revision list</span>
                   </div>
                 </div>
               )}

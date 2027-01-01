@@ -20,9 +20,9 @@ export function FlashcardBlock({ title, payload }: FlashcardBlockProps) {
       ? (payload.cards as FlashcardBlockPayload['cards'])
       : [
           {
-            front: 'What is the primary governing equation for this concept?',
-            back: 'Refer to the standard formulation provided in the formulas section.',
-            hint: 'Review compounding intervals or primary operators.',
+            front: 'What is the main formula for this concept?',
+            back: 'Check the formula shown in the Formulas section.',
+            hint: 'Review the main rule or operators.',
           },
         ],
   };
@@ -37,7 +37,7 @@ export function FlashcardBlock({ title, payload }: FlashcardBlockProps) {
         <div className="flex items-center gap-2">
           <Layers className="w-4 h-4 text-[#1E3A8A]" aria-hidden="true" />
           <span className="font-mono text-[11px] uppercase tracking-widest text-[#1E3A8A] font-medium">
-            Spaced Repetition Deck
+            Revision Flashcards
           </span>
           <span className="font-mono text-[10px] text-[#858B9B]">
             ({data.cards.length} cards)
@@ -53,7 +53,7 @@ export function FlashcardBlock({ title, payload }: FlashcardBlockProps) {
             {isSaved ? (
               <>
                 <Check className="w-3.5 h-3.5 text-[#059669]" aria-hidden="true" />
-                <span className="text-[#065F46]">Added to Revision Queue</span>
+                <span className="text-[#065F46]">Saved to Revision</span>
               </>
             ) : (
               <>
@@ -95,7 +95,7 @@ export function FlashcardBlock({ title, payload }: FlashcardBlockProps) {
               </span>
               {card.hint && (
                 <span className="font-mono text-[10px] text-[#C5A880]">
-                  Cue Included
+                  Hint Included
                 </span>
               )}
             </div>

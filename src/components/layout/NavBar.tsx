@@ -74,6 +74,7 @@ export function NavBar() {
   // Hide entire navbar on quiz views and full-screen learning sessions for distraction-free arena
   if (
     pathname.startsWith('/quiz') ||
+    pathname.startsWith('/placement/') ||
     pathname.includes('/session') ||
     pathname.endsWith('/session') ||
     isFullscreenSession
@@ -184,7 +185,7 @@ export function NavBar() {
               );
             })}
 
-            <div className="pt-3 border-t border-slate-100">
+            <div className="pt-3">
               <Link
                 href="/learn/progress"
                 onClick={() => setMobileMenuOpen(false)}

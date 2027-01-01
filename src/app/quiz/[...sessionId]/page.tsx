@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: QuizPageProps): Promise<Metad
   const cleanSlug = resolveCleanSlug(rawId);
   const displayTitle = cleanSlug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
   return {
-    title: `${displayTitle} Examination Workspace — Aptixa`,
-    description: `Standardized examination workspace for ${displayTitle}.`,
+    title: `${displayTitle} Quiz — Aptixa`,
+    description: `Timed practice quiz for ${displayTitle}.`,
   };
 }
 
@@ -58,9 +58,12 @@ export default async function QuizPage({ params, searchParams }: QuizPageProps) 
     redirect(`/quiz/${cleanSlug}${qs}`);
   }
 
-  const limit = queryCount
-    ? Math.min(Math.max(parseInt(queryCount, 10) || 30, 5), 100)
-    : 30;
+  const limit =
+    queryCount?.toLowerCase() === 'all'
+      ? 1000
+      : queryCount
+        ? Math.min(Math.max(parseInt(queryCount, 10) || 30, 5), 1000)
+        : 30;
 
   const customTimeMinutes = queryTime ? parseInt(queryTime, 10) : undefined;
   const customInitialTimeSeconds =

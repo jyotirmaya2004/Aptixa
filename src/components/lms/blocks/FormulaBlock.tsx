@@ -18,7 +18,7 @@ export function FormulaBlock({ title, payload }: FormulaBlockProps) {
     <div className="space-y-4">
       <div className="space-y-1">
         <span className="font-mono text-[11px] uppercase tracking-widest text-[#A3A8B5]">
-          Mathematical Formulation
+          Formula
         </span>
         <h3 className="font-serif text-xl md:text-2xl text-[#171B3A] font-normal tracking-tight">
           {title || data.formula_name}
@@ -38,7 +38,7 @@ export function FormulaBlock({ title, payload }: FormulaBlockProps) {
       {data.variables && Object.keys(data.variables).length > 0 && (
         <div className="space-y-1.5 pt-1">
           <span className="font-mono text-[10px] uppercase tracking-wider text-[#A3A8B5] block">
-            Variable Definitions
+            What Each Symbol Means
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-sans text-[#858B9B]">
             {Object.entries(data.variables).map(([key, val]) => (

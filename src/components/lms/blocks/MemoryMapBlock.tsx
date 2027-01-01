@@ -17,9 +17,9 @@ export function MemoryMapBlock({ title, payload }: MemoryMapBlockProps) {
 
   const defaultNodes: MemoryMapNode[] = rawNodes.length > 0 ? rawNodes : [
     { id: 'root', label: title || 'Core Concept', x: 250, y: 150, color: '#0F172A', depth: 0, description: 'Central examination concept anchor' },
-    { id: 'principle', label: 'Primary Axiom', x: 100, y: 80, color: '#1E3A8A', depth: 1, description: 'Core foundational law or definition' },
-    { id: 'application', label: 'Problem Variant', x: 400, y: 80, color: '#1E3A8A', depth: 1, description: 'Standard examination question template' },
-    { id: 'shortcut', label: 'Analytical Shortcut', x: 250, y: 240, color: '#C5A880', depth: 2, description: 'Time-saving deduction rule' },
+    { id: 'principle', label: 'Core Rule', x: 100, y: 80, color: '#1E3A8A', depth: 1, description: 'Main rule or definition' },
+    { id: 'application', label: 'Question Type', x: 400, y: 80, color: '#1E3A8A', depth: 1, description: 'Common exam question type' },
+    { id: 'shortcut', label: 'Quick Shortcut', x: 250, y: 240, color: '#C5A880', depth: 2, description: 'Time-saving trick' },
   ];
 
   const defaultEdges: MemoryMapEdge[] = rawEdges.length > 0 ? rawEdges : [
@@ -37,7 +37,7 @@ export function MemoryMapBlock({ title, payload }: MemoryMapBlockProps) {
         <div className="flex items-center gap-2">
           <Network className="w-4 h-4 text-[#1E3A8A]" aria-hidden="true" />
           <span className="font-mono text-[11px] uppercase tracking-widest text-[#858B9B]">
-            Associative Memory Map
+            Concept Mind Map
           </span>
         </div>
         {title && (
@@ -128,7 +128,7 @@ export function MemoryMapBlock({ title, payload }: MemoryMapBlockProps) {
           <div className="absolute bottom-2 left-2 right-2 bg-white/95 backdrop-blur-xs p-3 border border-[#E5E7EB] flex items-start justify-between gap-3 shadow-xs">
             <div className="space-y-0.5">
               <span className="font-mono text-[10px] uppercase tracking-wider text-[#A3A8B5] block">
-                Node Analysis
+                Selected Topic
               </span>
               <p className="font-serif text-xs font-medium text-[#171B3A]">
                 {selectedNode.label}
@@ -152,7 +152,7 @@ export function MemoryMapBlock({ title, payload }: MemoryMapBlockProps) {
 
       <div className="flex items-center gap-1.5 text-[11px] text-[#858B9B]">
         <Info className="w-3.5 h-3.5 text-[#A3A8B5] shrink-0" aria-hidden="true" />
-        <span>Click any node to inspect associations and mnemonic triggers.</span>
+        <span>Click any item to see how it connects and remember it faster.</span>
       </div>
     </div>
   );

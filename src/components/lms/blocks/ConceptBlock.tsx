@@ -26,7 +26,7 @@ export function ConceptBlock({ title, payload }: ConceptBlockProps) {
       {data.key_principle && (
         <div className="font-sans text-xs md:text-sm text-[#858B9B] pl-4 space-y-1">
           <span className="font-mono text-[10px] uppercase tracking-wider text-[#A3A8B5] block">
-            Governing Principle
+            Key Rule
           </span>
           <p className="italic text-[#171B3A]">{data.key_principle}</p>
         </div>

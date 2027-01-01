@@ -94,7 +94,7 @@ export function LessonHeader({
         <div className="py-3 space-y-2 transition-none">
           <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#171B3A] font-semibold">
             <Target className="w-4 h-4 text-[#DF6951]" aria-hidden="true" />
-            <span>Learning Milestones</span>
+            <span>Key Objectives</span>
           </div>
           <ul className="space-y-1.5 list-disc list-inside text-sm text-[#33384B] font-sans leading-relaxed">
             {learningObjectives.map((obj, idx) => (

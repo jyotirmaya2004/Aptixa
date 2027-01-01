@@ -16,7 +16,7 @@ export function FlashcardDeck({ deck, dueCardsCount = 0 }: FlashcardDeckProps) {
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <span className="font-mono text-[10px] uppercase tracking-wider text-[#A3A8B5]">
-            {deck.category || 'Curriculum Deck'}
+            {deck.category || 'Flashcard Deck'}
           </span>
           {dueCardsCount > 0 ? (
             <span className="font-mono text-[10px] bg-[#FEF3C7] text-[#D97706] px-2 py-0.5 border border-[#FDE68A]">
@@ -41,7 +41,7 @@ export function FlashcardDeck({ deck, dueCardsCount = 0 }: FlashcardDeckProps) {
         )}
       </div>
 
-      <div className="flex items-center justify-between pt-3 border-t border-[#F1F3F9]">
+      <div className="flex items-center justify-between pt-3">
         <div className="flex items-center gap-1.5 font-mono text-xs text-[#858B9B]">
           <Layers className="w-3.5 h-3.5 text-[#1E3A8A]" aria-hidden="true" />
           <span>{deck.card_count} Cards</span>
@@ -51,7 +51,7 @@ export function FlashcardDeck({ deck, dueCardsCount = 0 }: FlashcardDeckProps) {
           href={`/learn/flashcards/${deck.id}`}
           className="inline-flex items-center gap-1 font-mono text-xs text-[#DF6951] hover:underline"
         >
-          <span>Start Drill</span>
+          <span>Start Practice</span>
           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
         </Link>
       </div>

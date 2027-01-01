@@ -17,7 +17,7 @@ const TESTIMONIALS = [
   {
     id: 't1',
     quote:
-      'Aptixa transformed how I prepare for quantitative aptitude. The visual concept slides and instant 6-part explanations helped me cut my solving time in half.',
+      'Aptixa transformed how I prepare for quantitative aptitude. The visual concept slides and instant step-by-step explanations helped me cut my solving time in half.',
     name: 'Aarav Kulkarni',
     role: 'SSC CGL Aspirant',
     initials: 'AK',
@@ -26,7 +26,7 @@ const TESTIMONIALS = [
   {
     id: 't2',
     quote:
-      'The PYQ Archive and SM-2 revision queue keep every formula fresh without manual tracking. It feels calm, focused, and built for serious exam preparation.',
+      'The past papers and smart revision reminders keep every formula fresh without manual tracking. It feels calm, focused, and built for serious exam preparation.',
     name: 'Priya Nair',
     role: 'IBPS PO Candidate',
     initials: 'PN',
@@ -64,14 +64,12 @@ export function ZomiaClientsAndTestimonials() {
       <section aria-label="Supported exam tracks" className="bg-[#FFFFFF] py-14 sm:py-16">
         <div className="mx-auto max-w-[1140px] px-5 sm:px-8">
           <div className="flex items-center justify-center gap-4 mb-10">
-            <span className="h-[1px] flex-1 bg-[#E8EEFF]" aria-hidden="true" />
             <p className="text-[18px] sm:text-[20px] font-bold text-[#1E3A8A] text-center">
               Trusted Across 15+ Competitive Exams
             </p>
-            <span className="h-[1px] flex-1 bg-[#E8EEFF]" aria-hidden="true" />
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 items-center justify-items-center pb-12 border-b border-[#E2E8F0]">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 items-center justify-items-center pb-12">
             {EXAM_TRACKS.map((track) => (
               <div
                 key={track.name}
@@ -135,7 +133,7 @@ export function ZomiaClientsAndTestimonials() {
                       aria-hidden="true"
                     />
                   </div>
-                  <div className="border-t border-[#E2E8F0] pt-5 flex items-center gap-4">
+                  <div className="pt-5 flex items-center gap-4">
                     <span
                       className={`inline-flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full text-base font-bold text-white ${t.avatarBg}`}
                     >

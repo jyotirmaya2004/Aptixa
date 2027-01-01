@@ -5,8 +5,8 @@ import {
   getPlacementIndex,
   getPlacementQuestionsByCompany,
 } from '@/lib/placement/service';
-import { Footer } from '@/components/layout/Footer';
-import { CompanyPracticeClient } from '@/components/placement/CompanyPracticeClient';
+import { QuizWorkspaceClient } from '@/app/quiz/[...sessionId]/QuizWorkspaceClient';
+import type { Question } from '@/types';
 
 interface CompanyPageProps {
   params: Promise<{ company: string }>;
@@ -46,18 +46,26 @@ export default async function PlacementCompanyPage({ params }: CompanyPageProps)
     notFound();
   }
 
-  const questions = await getPlacementQuestionsByCompany(slug);
+  const rawQuestions = await getPlacementQuestionsByCompany(slug);
+  const questions: Question[] = rawQuestions.map((q) => ({
+    id: q.id,
+    category: q.category || 'Placement',
+    topic: q.company || companyName,
+    difficulty: 'Medium',
+    question: q.question,
+    options: q.options,
+    correctOption: q.correctOption,
+    explanation: q.explanation ?? undefined,
+    source: q.source,
+  }));
 
   return (
-    <div className="flex-1 flex flex-col min-h-screen bg-[#F8F9FF]">
-      <main className="flex-1 mx-auto max-w-5xl w-full px-6 py-10 sm:py-14 lg:px-12">
-        <CompanyPracticeClient
-          companyName={companyName}
-          companySlug={slug}
-          questions={questions}
-        />
-      </main>
-      <Footer />
-    </div>
+    <QuizWorkspaceClient
+      sessionId={`practice-${slug}`}
+      initialQuestions={questions}
+      title={`${companyName} · Practice`}
+      mode="practice"
+      backHref="/placement"
+    />
   );
 }

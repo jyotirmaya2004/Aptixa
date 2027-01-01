@@ -203,7 +203,7 @@ export default async function LearnPathPage({ params }: PageProps) {
   let pyqs: import('@/components/lms/practice/PYQPracticePanel').PYQItem[] = [];
 
   if (isDirectSession) {
-    lessons = await getLessonsForNode(courseNode.id);
+    lessons = await getLessonsForNode(courseNode.id, fullPath);
     if (lessons.length > 0 && lessons[0]) {
       activeLesson = await getLessonWithFullContent(lessons[0].id);
     }
@@ -218,7 +218,7 @@ export default async function LearnPathPage({ params }: PageProps) {
         descendantNodeIds,
         limit: 300,
       }),
-      getMemoryMapsForNode(courseNode.id),
+      getMemoryMapsForNode(courseNode.id, fullPath),
       getScenariosForNode(courseNode.id, fullPath),
       getPYQsForNode(
         courseNode.id,

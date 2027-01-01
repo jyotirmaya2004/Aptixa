@@ -187,7 +187,7 @@ function QuestionCard({
                 type="button"
                 disabled={Boolean(evaluatedResult)}
                 onClick={() => setSelectedOptionId(opt.id)}
-                className={`w-full text-left flex items-baseline gap-4 py-2 border-b border-[#F1F3F9] transition-none group cursor-pointer ${textColor}`}
+                className={`w-full text-left flex items-baseline gap-4 py-2 transition-none group cursor-pointer ${textColor}`}
               >
                 <span className="font-mono text-xs text-[#A3A8B5] select-none shrink-0 group-hover:text-[#DF6951]">
                   ({String.fromCharCode(65 + oIdx)})
@@ -223,7 +223,7 @@ function QuestionCard({
           {evaluatedResult.explanation && (
             <div className="space-y-1">
               <span className="font-mono text-[10px] uppercase tracking-wider text-[#A3A8B5] block">
-                Official Rationale & Analytical Derivation
+                Explanation & Solution
               </span>
               <p className="font-sans text-xs sm:text-sm text-[#171B3A] leading-relaxed max-w-3xl whitespace-pre-line">
                 {evaluatedResult.explanation}
@@ -242,7 +242,7 @@ function QuestionCard({
             disabled={!selectedOptionId || isSubmitting}
             className="px-5 py-2 border border-[#171B3A] bg-[#171B3A] text-white text-xs font-mono uppercase tracking-wider hover:bg-[#1E3A8A] transition-none disabled:opacity-30 cursor-pointer"
           >
-            {isSubmitting ? 'Evaluating...' : 'Check Answer'}
+            {isSubmitting ? 'Checking...' : 'Check Answer'}
           </button>
         ) : (
           <div className="flex items-center gap-4 ml-auto">
@@ -343,13 +343,13 @@ function PracticeEngineInner({ questions, lessonId }: LessonPracticeEngineProps)
 
     return (
       <div id="section-practice" className="p-8 border border-[#E5E7EB] bg-white space-y-6 scroll-mt-24">
-        <div className="flex items-center justify-between border-b border-[#F1F3F9] pb-4">
+        <div className="flex items-center justify-between pb-4">
           <div className="space-y-0.5">
             <span className="font-mono text-[10px] uppercase tracking-widest text-[#059669]">
-              Diagnostic Assessment Concluded
+              Practice Complete
             </span>
             <h3 className="font-serif text-2xl text-[#171B3A] font-normal">
-              Practice Performance Summary
+              Practice Summary
             </h3>
           </div>
           <span className="font-mono text-sm font-semibold text-[#171B3A]">

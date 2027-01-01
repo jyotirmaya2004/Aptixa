@@ -154,7 +154,7 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-[#DF6951]" aria-hidden="true" />
             <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#DF6951]">
-              Diagnostic Performance Report
+              Quiz Results
             </span>
           </div>
           <span className="font-sans text-xs text-[#5E6282] max-w-xs truncate hidden sm:inline">
@@ -163,11 +163,11 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
         </div>
 
         {/* Minimal Score & Proficiency Banner (Clean, Zero Heavy Boxes) */}
-        <div className="py-6 border-b border-slate-200/80">
+        <div className="py-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-1">
               <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#5E6282]">
-                Candidate Assessment Score
+                Your Score
               </span>
               <div className="flex items-baseline gap-3">
                 <span className="font-serif text-5xl sm:text-6xl font-extrabold text-[#181E4B] tracking-tight">
@@ -204,14 +204,14 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
                 href="/"
                 className="inline-flex items-center gap-1 font-sans text-xs font-bold uppercase tracking-wider text-[#5E6282] hover:text-[#DF6951] transition-colors ml-1"
               >
-                <span>Dashboard</span>
+                <span>Home</span>
                 <ArrowRight size={13} aria-hidden="true" />
               </Link>
             </div>
           </div>
 
           {/* Interactive Metric Pills: Tap Wrong / Correct / Skipped to filter */}
-          <div className="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <div className="mt-8 pt-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
             <span className="font-sans text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1 flex items-center gap-1">
               <Filter size={12} aria-hidden="true" />
               <span>Filter:</span>
@@ -298,7 +298,7 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
                 {activeFilter === 'skipped' && `Skipped Questions (${filteredQuestions.length})`}
               </h2>
               <p className="font-sans text-xs text-[#5E6282] mt-0.5">
-                Tap any question to inspect its step-by-step mathematical derivation
+                Tap any question to view the step-by-step solution
               </p>
             </div>
 
@@ -327,7 +327,7 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
           )}
 
           {/* Clean Ledger Rows (No heavy boxes) */}
-          <div className="divide-y divide-slate-200/70">
+          <div className="space-y-2">
             {filteredQuestions.map(
               ({ question: q, originalIndex, chosen, isCorrect, isWrong, isSkipped }) => {
                 const isExpanded = expandedIds.has(q.id);
@@ -378,7 +378,7 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
                                 ? 'Correct (+1.0)'
                                 : isWrong
                                 ? 'Incorrect (0.0)'
-                                : 'Not Attempted'}
+                                : 'Skipped'}
                             </span>
                           </div>
 
@@ -409,7 +409,7 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
                         </div>
 
                         {/* Unboxed Options List */}
-                        <div className="space-y-1 divide-y divide-slate-100" role="list">
+                        <div className="space-y-1" role="list">
                           {q.options.map((opt, optIdx) => {
                             const isCandidateChosen = chosen === optIdx;
                             const isAnswerKey = optIdx === q.correctOption;
@@ -421,14 +421,14 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
                               textClass = 'text-emerald-950 font-semibold';
                               badge = (
                                 <span className="font-sans text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-600 text-white">
-                                  Correct Key
+                                  Correct Answer
                                 </span>
                               );
                             } else if (isCandidateChosen && !isAnswerKey) {
                               textClass = 'text-rose-950 font-medium';
                               badge = (
                                 <span className="font-sans text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-600 text-white">
-                                  Your Choice
+                                  Your Answer
                                 </span>
                               );
                             }
@@ -461,7 +461,7 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
                         {/* Step-by-Step Mathematical Explanation (Clean callout, no heavy boxes) */}
                         <div className="p-4 sm:p-5 bg-amber-50/60 border-l-2 border-[#F1A501] space-y-2 rounded-r-lg">
                           <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#181E4B] block">
-                            Diagnostic Solution & Derivation:
+                            Step-by-Step Solution:
                           </span>
                           <div className="font-sans text-sm text-[#181E4B] leading-relaxed">
                             <MathRenderer text={q.explanation} />

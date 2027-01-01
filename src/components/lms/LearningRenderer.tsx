@@ -61,11 +61,7 @@ export function LearningRenderer({
         case 'flashcard':
           return <FlashcardBlock key={block.id} title={block.title} payload={block.payload} />;
         default:
-          return (
-            <div key={block.id} className="text-xs text-[#A3A8B5] font-mono">
-              [Content block type &apos;{block.block_type}&apos;]
-            </div>
-          );
+          return null;
       }
     } catch (err) {
       console.warn(`Error rendering block ${block.id} (${block.block_type}):`, err);

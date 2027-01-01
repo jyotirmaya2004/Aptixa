@@ -71,8 +71,8 @@ export function QuestionNavigator({
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
-        aria-label={isOpen ? 'Close question matrix' : `Open question matrix (${items.length} questions)`}
-        title={isOpen ? 'Close matrix' : 'Question matrix'}
+        aria-label={isOpen ? 'Close question list' : `Open question list (${items.length} questions)`}
+        title={isOpen ? 'Close list' : 'Question list'}
         className="p-2 rounded-lg text-[#5E6282] hover:text-[#171B3A] hover:bg-[#EEF1F8]/70 transition-colors cursor-pointer"
       >
         {isOpen ? (

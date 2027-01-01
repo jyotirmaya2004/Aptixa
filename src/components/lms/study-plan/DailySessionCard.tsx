@@ -16,7 +16,7 @@ export function DailySessionCard({ session, onComplete }: DailySessionCardProps)
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#A3A8B5]">
           <Target className="w-3.5 h-3.5 text-[#DF6951]" aria-hidden="true" />
-          <span>Priority Mission</span>
+          <span>Today&apos;s Focus</span>
         </div>
         <span className="font-mono text-[10px] text-[#858B9B] flex items-center gap-1">
           <Clock className="w-3 h-3" aria-hidden="true" />
@@ -26,14 +26,14 @@ export function DailySessionCard({ session, onComplete }: DailySessionCardProps)
 
       <div className="space-y-1">
         <h4 className="font-serif text-base text-[#171B3A] font-medium leading-snug">
-          {session.node_title || 'Core Topic Session'}
+          {session.node_title || 'Study Session'}
         </h4>
         <span className="font-mono text-[10px] text-[#858B9B] uppercase tracking-wider block">
           Format: {session.session_type.replace('_', ' ')}
         </span>
       </div>
 
-      <div className="flex items-center justify-between pt-2 border-t border-[#F1F3F9]">
+      <div className="flex items-center justify-between pt-2">
         {onComplete && !session.is_completed && (
           <button
             type="button"
@@ -46,13 +46,13 @@ export function DailySessionCard({ session, onComplete }: DailySessionCardProps)
         )}
 
         {session.is_completed ? (
-          <span className="font-mono text-xs text-[#059669]">Fulfilled</span>
+          <span className="font-mono text-xs text-[#059669]">Completed</span>
         ) : session.node_path ? (
           <Link
             href={`/learn/${session.node_path}`}
             className="inline-flex items-center gap-1 font-mono text-xs text-[#DF6951] hover:underline ml-auto"
           >
-            <span>Launch Module</span>
+            <span>Start Session</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
         ) : null}

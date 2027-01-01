@@ -29,7 +29,7 @@ export function PYQPracticePanel({ pyqs }: PYQPracticePanelProps) {
 
   return (
     <div className="border border-[#E5E7EB] bg-white p-6 space-y-6">
-      <div className="flex items-center justify-between border-b border-[#F1F3F9] pb-4">
+      <div className="flex items-center justify-between pb-4">
         <div className="flex items-center gap-2">
           <Award className="w-4 h-4 text-[#1E3A8A]" aria-hidden="true" />
           <h3 className="font-serif text-xl text-[#171B3A] font-medium">
@@ -51,7 +51,7 @@ export function PYQPracticePanel({ pyqs }: PYQPracticePanelProps) {
                 <span className="font-mono text-[10px] uppercase tracking-wider text-[#D97706] bg-[#FEF3C7] px-2 py-0.5 border border-[#FDE68A]">
                   {q.exam_name} {q.year}
                 </span>
-                <span className="font-mono text-xs text-[#A3A8B5]">Item {idx + 1}</span>
+                <span className="font-mono text-xs text-[#A3A8B5]">Question {idx + 1}</span>
               </div>
 
               <p className="font-serif text-sm text-[#171B3A] leading-relaxed">
@@ -95,7 +95,7 @@ export function PYQPracticePanel({ pyqs }: PYQPracticePanelProps) {
               {isRevealed && q.explanation && (
                 <div className="p-3 bg-[#F8F9FF] border border-[#E5E7EB] text-xs space-y-1">
                   <span className="font-mono text-[10px] uppercase tracking-wider text-[#A3A8B5] block">
-                    Commission Solution
+                    Official Explanation
                   </span>
                   <p className="font-sans text-[#171B3A] leading-relaxed">
                     {q.explanation}

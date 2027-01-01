@@ -104,13 +104,13 @@ export function PyqArchiveClient({
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
           <span className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-[#DF6951] block">
-            Commission Archives
+            Past Exam Papers
           </span>
           <h1 className="font-serif text-3xl sm:text-5xl text-[#171B3A] font-normal tracking-tight">
             Previous Year Questions
           </h1>
           <p className="font-sans text-sm sm:text-base text-[#5E6282] leading-relaxed">
-            Authentic examination questions indexed by topic, format, and cross-disciplinary tags.
+            Real past exam questions organized by exam, year, and topic.
           </p>
         </div>
 
@@ -121,7 +121,7 @@ export function PyqArchiveClient({
           className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#171B3A] hover:bg-[#DF6951] text-white text-xs font-sans font-semibold uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-40 shrink-0 self-start md:self-auto"
         >
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Start Timed PYQ Set ({filteredPyqs.length})</span>
+          <span>Start Timed Quiz ({filteredPyqs.length})</span>
         </button>
       </div>
 
@@ -215,7 +215,7 @@ export function PyqArchiveClient({
         <div className="bg-white rounded-2xl p-12 text-center border border-black/[0.05] space-y-2">
           <p className="font-serif text-2xl text-[#171B3A]">No matching PYQs found</p>
           <p className="font-sans text-sm text-[#858B9B]">
-            Adjust the tag, examination, or year filter to view archived commission papers.
+            Adjust your filters to view more past exam questions.
           </p>
         </div>
       ) : (
@@ -315,7 +315,7 @@ export function PyqArchiveClient({
                         Official Commission Key & Explanation
                       </span>
                       <p className="font-sans text-sm text-[#474D5E] leading-relaxed">
-                        {q.explanation || 'Verified against official commission key.'}
+                        {q.explanation || 'Verified answer.'}
                       </p>
                     </div>
                   )}

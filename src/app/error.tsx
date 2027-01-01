@@ -63,7 +63,7 @@ export default function ErrorPage({
               type="button"
               onClick={handleCopyDigest}
               className="hover:text-[#171B3A] transition-none cursor-pointer p-0.5"
-              aria-label="Copy error digest"
+              aria-label="Copy error reference"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-[#059669]" /> : <Copy className="w-3.5 h-3.5" />}
             </button>

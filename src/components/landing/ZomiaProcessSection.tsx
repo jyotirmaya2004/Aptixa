@@ -25,9 +25,9 @@ const PROCESS_STEPS = [
   {
     id: 'revision',
     icon: 'fa-solid fa-brain',
-    title: 'SM-2 Memory Retention',
+    title: 'Smart Revision',
     description:
-      'Lock in formulas and axioms with spaced-repetition flashcards and progress analytics.',
+      'Remember key formulas and concepts with smart flashcards and progress tracking.',
     href: '/learn/revision',
   },
 ];

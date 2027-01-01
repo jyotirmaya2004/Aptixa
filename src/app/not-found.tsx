@@ -18,15 +18,15 @@ export default function NotFound() {
         </div>
 
         <span className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-[#DF6951] mb-2 block">
-          Error 404 · Docket Missing
+          Error 404 · Page Not Found
         </span>
 
         <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#181E4B] mb-4">
-          Docket Item Not Located
+          Page Not Found
         </h1>
 
         <p className="font-sans text-sm sm:text-base text-[#5E6282] max-w-lg mx-auto mb-8 leading-relaxed">
-          The requested assessment track, problem set, or curriculum chapter could not be located on the examination server.
+          We couldn&apos;t find the quiz, practice set, or lesson you&apos;re looking for.
         </p>
 
         {/* Primary Action Button */}
@@ -36,7 +36,7 @@ export default function NotFound() {
             className="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-[12px] bg-[#181E4B] hover:bg-[#0F172A] text-white text-xs font-bold uppercase tracking-wider transition-all shadow-[0_8px_20px_rgba(24,30,75,0.18)] hover:-translate-y-0.5"
           >
             <Home size={14} aria-hidden="true" />
-            <span>Return to Dashboard</span>
+            <span>Back to Home</span>
           </Link>
 
           <Link

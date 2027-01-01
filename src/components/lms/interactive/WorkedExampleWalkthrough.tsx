@@ -69,7 +69,7 @@ export function WorkedExampleWalkthrough({ examples }: WorkedExampleWalkthroughP
           Step-by-Step Problem Walkthrough
         </h3>
         <p className="font-sans text-base text-[#595E70]">
-          Work through examination problems sequentially. Reveal each analytical step to verify your deduction before checking the final answer.
+          Work through each problem step by step. Reveal one step at a time to check your thinking before viewing the final answer.
         </p>
       </div>
 
@@ -118,7 +118,7 @@ export function WorkedExampleWalkthrough({ examples }: WorkedExampleWalkthroughP
         {/* Sequential Step Reveals */}
         <div className="space-y-3">
           <div className="flex items-center justify-between text-xs font-mono text-[#858B9B]">
-            <span>Solution Progression</span>
+            <span>Step-by-Step Solution</span>
             <span>
               {Math.min(currentStepIndex, totalSteps)} of {totalSteps} Steps Revealed
             </span>
@@ -128,7 +128,7 @@ export function WorkedExampleWalkthrough({ examples }: WorkedExampleWalkthroughP
             <div className="p-8 text-center bg-white rounded-2xl space-y-3">
               <HelpCircle className="w-8 h-8 text-[#A3A8B5] mx-auto" aria-hidden="true" />
               <p className="font-sans text-sm sm:text-base text-[#595E70] max-w-md mx-auto">
-                Read the problem carefully. Try isolating the key variables, then click below to reveal Step 1.
+                Read the problem carefully. Try solving it first, then click below to see Step 1.
               </p>
               <button
                 type="button"
@@ -211,14 +211,14 @@ export function WorkedExampleWalkthrough({ examples }: WorkedExampleWalkthroughP
             >
               <GitBranch className="w-4 h-4" aria-hidden="true" />
               <span>
-                {showAlternative ? 'Hide Alternative Speed Approach' : 'View Alternative Speed Approach (Shortcut)'}
+                {showAlternative ? 'Hide Shortcut Method' : 'Show Shortcut Method'}
               </span>
             </button>
 
             {showAlternative && (
               <div className="p-5 bg-[#EEF2FF] rounded-xl space-y-2">
                 <span className="font-mono text-xs uppercase tracking-wider text-[#1E3A8A] font-semibold block">
-                  Speed Optimization Analysis
+                  Shortcut Method
                 </span>
                 <p className="font-sans text-base text-[#1E3A8A] leading-relaxed whitespace-pre-line">
                   {currentExample.alternative_solution}
@@ -234,7 +234,7 @@ export function WorkedExampleWalkthrough({ examples }: WorkedExampleWalkthroughP
             <CheckCircle2 className="w-5 h-5 text-[#059669] shrink-0 mt-0.5" aria-hidden="true" />
             <div className="space-y-0.5 text-sm font-sans">
               <span className="font-serif font-semibold text-[#065F46] block text-base">
-                Core Examination Takeaway
+                Key Takeaway
               </span>
               <p className="text-[#065F46] leading-relaxed">
                 {currentExample.key_takeaway}
@@ -245,7 +245,7 @@ export function WorkedExampleWalkthrough({ examples }: WorkedExampleWalkthroughP
 
         {/* Previous / Next Example Buttons */}
         {examples.length > 1 && (
-          <div className="flex items-center justify-between pt-4 border-t border-[#E5E7EB]">
+          <div className="flex items-center justify-between pt-4">
             <button
               type="button"
               onClick={() => handleSwitchExample(Math.max(0, activeExampleIdx - 1))}

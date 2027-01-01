@@ -67,7 +67,7 @@ export function ScenarioBlock({ title, payload }: ScenarioBlockProps) {
       {data.concept_applied && (
         <div className="p-3 bg-white border border-[#E5E7EB] space-y-1">
           <span className="font-mono text-[10px] uppercase tracking-wider text-[#858B9B] block">
-            Applied Examination Concept
+            Concept Used
           </span>
           <p className="font-sans text-xs text-[#171B3A] font-medium">
             {data.concept_applied}
@@ -78,7 +78,7 @@ export function ScenarioBlock({ title, payload }: ScenarioBlockProps) {
       {data.worked_solution && (
         <div className="space-y-2 pt-2">
           <span className="font-mono text-[10px] uppercase tracking-wider text-[#858B9B] block">
-            Analytical Resolution
+            Step-by-Step Solution
           </span>
           <div className="font-mono text-xs text-[#171B3A] bg-white p-3 border border-[#E5E7EB] whitespace-pre-wrap leading-relaxed">
             {data.worked_solution}

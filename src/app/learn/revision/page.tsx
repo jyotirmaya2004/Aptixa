@@ -10,8 +10,8 @@ import { TreeNodeItem } from '@/app/learn/actions';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Spaced Revision Queue | Aptixa',
-  description: 'Concepts and topics scheduled for SuperMemo-2 (SM-2) memory retrieval review today.',
+  title: 'Daily Revision | Aptixa',
+  description: 'Topics and concepts scheduled for review today so you remember them longer.',
 };
 
 function formatRelativeDays(isoDate: string): string {
@@ -91,17 +91,17 @@ export default async function RevisionQueuePage() {
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <span className="font-mono text-[11px] uppercase tracking-widest text-[#A3A8B5] block">
-              Memory Maintenance
+              Daily Review
             </span>
             <span className="font-mono text-[10px] text-[#D97706] bg-[#FEF3C7] px-2 py-0.5 border border-[#FDE68A]">
-              3 Concepts Due Today
+              3 Topics Due Today
             </span>
           </div>
           <h1 className="font-serif text-3xl md:text-4xl text-[#171B3A] tracking-tight font-normal leading-tight">
-            Active Revision Queue
+            Today&apos;s Revision
           </h1>
           <p className="font-sans text-sm text-[#858B9B] max-w-2xl leading-relaxed">
-            The SuperMemo-2 (SM-2) algorithm calculates the precise moment before forgetting occurs. Revising these modules now cements neural associations with minimal cognitive effort.
+            Reviewing topics right before you&apos;re likely to forget them helps lock them into long-term memory with less effort.
           </p>
         </div>
 
@@ -125,8 +125,8 @@ export default async function RevisionQueuePage() {
                   {item.title}
                 </h3>
                 <div className="flex items-center gap-3 font-mono text-[10px] text-[#858B9B] pt-0.5">
-                  <span>Repetition #{item.repetition}</span>
-                  <span>Ease Factor: {item.easeFactor}</span>
+                  <span>Review #{item.repetition}</span>
+                  <span>Familiarity: {item.easeFactor}</span>
                 </div>
               </div>
 
@@ -134,7 +134,7 @@ export default async function RevisionQueuePage() {
                 href={`/learn/${item.path}`}
                 className="px-4 py-2 border border-[#171B3A] text-xs font-mono uppercase tracking-wider text-[#171B3A] hover:bg-[#171B3A] hover:text-white transition-none inline-flex items-center gap-1.5 self-start sm:self-auto shrink-0"
               >
-                <span>Launch Revision</span>
+                <span>Start Revision</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </Link>
             </div>

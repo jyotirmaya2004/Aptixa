@@ -1,0 +1,1245 @@
+{
+  "phase": "Phase 3",
+  "subject": {
+    "id": "a0000000-0000-0000-0000-000000000001",
+    "name": "Quantitative Aptitude",
+    "slug": "quantitative-aptitude"
+  },
+  "topic": {
+    "name": "Time, Work & Motion",
+    "description": "Work efficiency, alternate days, pipes & cisterns, relative velocity, trains, and boats & streams."
+  },
+  "questions": [
+    {
+      "question_text": "Pipe A can fill a tank in 12 hours and Pipe B can fill it in 18 hours. If both are opened together, how long will they take to fill the tank?",
+      "options": [
+        "6.8 hours",
+        "7.2 hours",
+        "7.5 hours",
+        "8.0 hours"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "easy",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "LCM(12, 18) = 36 units. Rate A = 3, Rate B = 2. Combined rate = 5 units/hr. Time = 36 / 5 = 7.2 hours.",
+      "solution": "Step 1: Total capacity = LCM(12, 18) = 36 units.\nStep 2: Combined rate = 3 + 2 = 5 units/hr.\nStep 3: Time = 36 / 5 = 7.2 hours.",
+      "tags": [
+        "Time and Work",
+        "Pipes and Cisterns",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A cyclist covers 45 km in 2 hours 30 minutes. What is his speed in km/h?",
+      "options": [
+        "15 km/h",
+        "16 km/h",
+        "18 km/h",
+        "20 km/h"
+      ],
+      "correct_option_index": 2,
+      "difficulty": "easy",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "Time = 2.5 hours. Speed = 45 / 2.5 = 18 km/h.",
+      "solution": "Step 1: Convert 2 hr 30 min = 2.5 hours.\nStep 2: Speed = 45 / 2.5 = 18 km/h.",
+      "tags": [
+        "Time Speed Distance",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "Convert a speed of 108 km/h into metres per second (m/s).",
+      "options": [
+        "25 m/s",
+        "28 m/s",
+        "30 m/s",
+        "32 m/s"
+      ],
+      "correct_option_index": 2,
+      "difficulty": "easy",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "108 × (5/18) = 6 × 5 = 30 m/s.",
+      "solution": "Step 1: Multiply km/h by 5/18.\nStep 2: 108 × (5/18) = 30 m/s.",
+      "tags": [
+        "Time Speed Distance",
+        "Unit Conversion",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "16 workers can build a boundary wall in 24 days. How many days will 12 workers take to build the same wall?",
+      "options": [
+        "28 days",
+        "30 days",
+        "32 days",
+        "36 days"
+      ],
+      "correct_option_index": 2,
+      "difficulty": "easy",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "M1 × D1 = M2 × D2 => 16 × 24 = 12 × D2 => D2 = 32 days.",
+      "solution": "Step 1: Total man-days = 16 × 24 = 384.\nStep 2: Days for 12 workers = 384 / 12 = 32 days.",
+      "tags": [
+        "Time and Work",
+        "Chain Rule",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A 180-metre long train running at 54 km/h crosses a signal pole. How many seconds does it take?",
+      "options": [
+        "10 s",
+        "12 s",
+        "14 s",
+        "15 s"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "easy",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "Speed = 54 × (5/18) = 15 m/s. Time = 180 / 15 = 12 seconds.",
+      "solution": "Step 1: Speed = 54 × 5/18 = 15 m/s.\nStep 2: Time = 180 / 15 = 12 seconds.",
+      "tags": [
+        "Time Speed Distance",
+        "Trains",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A boat's speed in still water is 14 km/h and the river flows at 4 km/h. How long will it take to go 54 km downstream?",
+      "options": [
+        "2.5 hours",
+        "3 hours",
+        "3.5 hours",
+        "4 hours"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "easy",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "Downstream speed = 14 + 4 = 18 km/h. Time = 54 / 18 = 3 hours.",
+      "solution": "Step 1: Downstream speed = 14 + 4 = 18 km/h.\nStep 2: Time = 54 / 18 = 3 hours.",
+      "tags": [
+        "Time Speed Distance",
+        "Boats and Streams",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "Rohan completes a task in 20 days and Sohan completes it in 30 days. Together, how many days will they need?",
+      "options": [
+        "10 days",
+        "12 days",
+        "14 days",
+        "15 days"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "easy",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "LCM(20, 30) = 60 units. Rates = 3 + 2 = 5 units/day. Time = 60 / 5 = 12 days.",
+      "solution": "Step 1: Total work = 60 units.\nStep 2: Combined rate = 3 + 2 = 5 units/day.\nStep 3: Days = 60 / 5 = 12.",
+      "tags": [
+        "Time and Work",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A car travels from City P to City Q at 40 km/h and returns at 60 km/h. What is its average speed for the round trip?",
+      "options": [
+        "45 km/h",
+        "48 km/h",
+        "50 km/h",
+        "52 km/h"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "easy",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "Harmonic mean = 2xy / (x + y) = (2 × 40 × 60) / (40 + 60) = 4800 / 100 = 48 km/h.",
+      "solution": "Step 1: Use equal-distance formula 2ab / (a + b).\nStep 2: (2 × 40 × 60) / 100 = 48 km/h.",
+      "tags": [
+        "Time Speed Distance",
+        "Average Speed",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A tap fills a cistern in 10 hours while a drain empties it in 15 hours. If both are opened together, in how many hours will the cistern fill?",
+      "options": [
+        "24 hours",
+        "25 hours",
+        "30 hours",
+        "36 hours"
+      ],
+      "correct_option_index": 2,
+      "difficulty": "easy",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "Net rate = 1/10 - 1/15 = (3 - 2)/30 = 1/30 per hour. Time = 30 hours.",
+      "solution": "Step 1: Capacity = LCM(10, 15) = 30 units.\nStep 2: Net rate = 3 - 2 = 1 unit/hr.\nStep 3: Time = 30 hours.",
+      "tags": [
+        "Time and Work",
+        "Pipes and Cisterns",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "Walking at 3/4 of his usual speed, a commuter reaches his office 15 minutes late. What is his usual travel time?",
+      "options": [
+        "30 minutes",
+        "40 minutes",
+        "45 minutes",
+        "60 minutes"
+      ],
+      "correct_option_index": 2,
+      "difficulty": "easy",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "Speed ratio = 3:4 => Time ratio = 4:3. Difference = 1 part = 15 min. Usual time = 3 parts = 45 minutes.",
+      "solution": "Step 1: New time = (4/3) × T.\nStep 2: (4/3)T - T = T/3 = 15 => T = 45 minutes.",
+      "tags": [
+        "Time Speed Distance",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A is twice as fast a worker as B. If B alone can finish a job in 24 days, in how many days can A and B finish it together?",
+      "options": [
+        "6 days",
+        "8 days",
+        "10 days",
+        "12 days"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "easy",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "A takes 12 days, B takes 24 days. Total work = 24 units; combined rate = 2 + 1 = 3 units/day. Days = 24 / 3 = 8 days.",
+      "solution": "Step 1: Efficiency A : B = 2 : 1.\nStep 2: Total work = 24 × 1 = 24 units.\nStep 3: Combined days = 24 / 3 = 8 days.",
+      "tags": [
+        "Time and Work",
+        "Work Efficiency",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "Two runners start from the same point in opposite directions at 6 m/s and 4 m/s. How far apart are they after 5 minutes?",
+      "options": [
+        "2.5 km",
+        "3.0 km",
+        "3.5 km",
+        "4.0 km"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "easy",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "Relative speed = 6 + 4 = 10 m/s. Time = 5 × 60 = 300 s. Distance = 10 × 300 = 3,000 m = 3.0 km.",
+      "solution": "Step 1: Relative speed = 6 + 4 = 10 m/s.\nStep 2: Distance = 10 × 300 s = 3,000 m = 3.0 km.",
+      "tags": [
+        "Time Speed Distance",
+        "Relative Speed",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A boat travels 36 km upstream in 4 hours and 48 km downstream in 3 hours. What is the speed of the stream?",
+      "options": [
+        "2.5 km/h",
+        "3.0 km/h",
+        "3.5 km/h",
+        "4.0 km/h"
+      ],
+      "correct_option_index": 2,
+      "difficulty": "easy",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "Upstream = 36/4 = 9 km/h; Downstream = 48/3 = 16 km/h. Stream = (16 - 9)/2 = 3.5 km/h.",
+      "solution": "Step 1: U = 9 km/h, D = 16 km/h.\nStep 2: Stream speed = (D - U) / 2 = (16 - 9)/2 = 3.5 km/h.",
+      "tags": [
+        "Time Speed Distance",
+        "Boats and Streams",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A and B together earn Rs. 3,600 for a project. A can do it alone in 10 days and B alone in 15 days. What is A's share of the pay?",
+      "options": [
+        "Rs. 1,440",
+        "Rs. 1,800",
+        "Rs. 2,160",
+        "Rs. 2,400"
+      ],
+      "correct_option_index": 2,
+      "difficulty": "easy",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "Efficiency ratio A : B = 1/10 : 1/15 = 3 : 2. A's share = (3/5) × 3600 = Rs. 2,160.",
+      "solution": "Step 1: Wages split by work rate: 3 : 2.\nStep 2: A's share = (3/5) × 3,600 = Rs. 2,160.",
+      "tags": [
+        "Time and Work",
+        "Work and Wages",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A 220-metre train passes a 280-metre platform in 25 seconds. What is the train's speed in km/h?",
+      "options": [
+        "64 km/h",
+        "72 km/h",
+        "78 km/h",
+        "84 km/h"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "easy",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "Total distance = 220 + 280 = 500 m. Speed = 500 / 25 = 20 m/s = 20 × (18/5) = 72 km/h.",
+      "solution": "Step 1: Distance = 220 + 280 = 500 m.\nStep 2: Speed = 500/25 = 20 m/s.\nStep 3: 20 × 18/5 = 72 km/h.",
+      "tags": [
+        "Time Speed Distance",
+        "Trains",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A can finish a job in 16 days and B in 24 days. They work on alternate days starting with A. In how many days will the job be finished?",
+      "options": [
+        "18 days",
+        "19 days",
+        "19.5 days",
+        "20 days"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "medium",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "LCM(16, 24) = 48 units. A = 3/day, B = 2/day. In 2 days, 5 units done. In 18 days (9 cycles), 45 units done. On day 19, A does remaining 3 units. Total = 19 days.",
+      "solution": "Step 1: Total work = 48 units (A=3, B=2).\nStep 2: 2-day cycle = 5 units; 9 cycles (18 days) = 45 units.\nStep 3: Day 19: A completes remaining 3 units. Total = 19 days.",
+      "tags": [
+        "Time and Work",
+        "Alternate Days",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "Two trains of lengths 150 m and 210 m run on parallel tracks in opposite directions at 54 km/h and 36 km/h. How long do they take to completely cross each other?",
+      "options": [
+        "12.4 s",
+        "14.4 s",
+        "15.0 s",
+        "16.2 s"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "medium",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "Total distance = 150 + 210 = 360 m. Relative speed = 54 + 36 = 90 km/h = 25 m/s. Time = 360 / 25 = 14.4 seconds.",
+      "solution": "Step 1: Distance = 360 m.\nStep 2: Relative speed = 90 × 5/18 = 25 m/s.\nStep 3: Time = 360 / 25 = 14.4 s.",
+      "tags": [
+        "Time Speed Distance",
+        "Trains",
+        "Relative Speed"
+      ]
+    },
+    {
+      "question_text": "If 6 men or 8 women can complete a task in 20 days, how many days will 3 men and 6 women take together?",
+      "options": [
+        "12 days",
+        "14 days",
+        "16 days",
+        "18 days"
+      ],
+      "correct_option_index": 2,
+      "difficulty": "medium",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "6M = 8W => 3M = 4W. So 3M + 6W = 4W + 6W = 10W. 8 women take 20 days, so 10 women take (8 × 20) / 10 = 16 days.",
+      "solution": "Step 1: Convert men to women: 3M = 4W.\nStep 2: Total equivalent = 10W.\nStep 3: Days = (8 × 20) / 10 = 16 days.",
+      "tags": [
+        "Time and Work",
+        "Men Women Children",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A train travels at 60 km/h without stoppages and at 45 km/h including stoppages. For how many minutes does it stop per hour?",
+      "options": [
+        "10 min",
+        "12 min",
+        "15 min",
+        "18 min"
+      ],
+      "correct_option_index": 2,
+      "difficulty": "medium",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "Stoppage time per hour = [(60 - 45) / 60] × 60 = 15 minutes.",
+      "solution": "Step 1: Lost distance per hour = 60 - 45 = 15 km.\nStep 2: Time to cover 15 km at 60 km/h = 15/60 hr = 15 minutes.",
+      "tags": [
+        "Time Speed Distance",
+        "Trains",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "Pipe A fills a tank in 15 hours and Pipe B in 20 hours. Both are opened, and after 4 hours Pipe A is closed. How many more hours will Pipe B take to fill the rest?",
+      "options": [
+        "8.67 hours",
+        "10.67 hours",
+        "11.50 hours",
+        "12.00 hours"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "medium",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "LCM(15, 20) = 60 units (A=4, B=3). In 4 hrs, (4+3)×4 = 28 units filled. Remaining = 32 units. B takes 32 / 3 = 10.67 hours.",
+      "solution": "Step 1: Total = 60 units (A=4, B=3).\nStep 2: Work in 4 hrs = 28 units; left = 32 units.\nStep 3: B's time = 32 / 3 ≈ 10.67 hours.",
+      "tags": [
+        "Time and Work",
+        "Pipes and Cisterns",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A thief is spotted by a policeman from 200 m away. The thief runs at 10 km/h and the policeman chases at 12 km/h. How far does the thief run before being caught?",
+      "options": [
+        "800 m",
+        "900 m",
+        "1,000 m",
+        "1,200 m"
+      ],
+      "correct_option_index": 2,
+      "difficulty": "medium",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "Relative speed = 2 km/h. Catch time = 0.2 km / 2 km/h = 0.1 hr. Distance run by thief = 10 × 0.1 = 1 km = 1,000 m.",
+      "solution": "Step 1: Relative speed = 12 - 10 = 2 km/h.\nStep 2: Time = 0.2 / 2 = 0.1 hour.\nStep 3: Thief's distance = 10 × 0.1 = 1 km = 1,000 m.",
+      "tags": [
+        "Time Speed Distance",
+        "Relative Speed",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A and B can do a job in 12 days, B and C in 15 days, and C and A in 20 days. In how many days can A alone finish the job?",
+      "options": [
+        "24 days",
+        "30 days",
+        "36 days",
+        "40 days"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "medium",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "LCM(12, 15, 20) = 60. A+B=5, B+C=4, C+A=3 => 2(A+B+C) = 12 => A+B+C = 6. A = 6 - (B+C) = 2 units/day => 60/2 = 30 days.",
+      "solution": "Step 1: Total = 60 units; A+B+C = (5+4+3)/2 = 6.\nStep 2: Rate of A = 6 - 4 = 2 units/day.\nStep 3: Days for A = 60 / 2 = 30 days.",
+      "tags": [
+        "Time and Work",
+        "Combined Work",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A person rows 24 km downstream and 16 km upstream, taking 4 hours each time. What is the speed of the boat in still water?",
+      "options": [
+        "4 km/h",
+        "5 km/h",
+        "6 km/h",
+        "7 km/h"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "medium",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "Downstream = 24/4 = 6 km/h; Upstream = 16/4 = 4 km/h. Still water speed = (6 + 4)/2 = 5 km/h.",
+      "solution": "Step 1: D = 6 km/h, U = 4 km/h.\nStep 2: Boat speed = (6 + 4)/2 = 5 km/h.",
+      "tags": [
+        "Time Speed Distance",
+        "Boats and Streams",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A contractor hires 30 men to finish a project in 40 days. After 20 days, only 1/3 of the work is done. How many extra men must be hired to finish on time?",
+      "options": [
+        "15",
+        "20",
+        "30",
+        "40"
+      ],
+      "correct_option_index": 2,
+      "difficulty": "medium",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "Use M1 D1 / W1 = M2 D2 / W2 => (30 × 20) / (1/3) = (M2 × 20) / (2/3) => M2 = 60. Extra men = 60 - 30 = 30.",
+      "solution": "Step 1: Remaining work = 2/3 in remaining 20 days.\nStep 2: Double the work in same days requires double the men = 60.\nStep 3: Extra men = 60 - 30 = 30.",
+      "tags": [
+        "Time and Work",
+        "Chain Rule",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A train passes a standing man in 9 seconds and a 240-metre platform in 21 seconds. What is the length of the train?",
+      "options": [
+        "160 m",
+        "180 m",
+        "200 m",
+        "220 m"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "medium",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "Extra 21 - 9 = 12 seconds covers the 240 m platform, so speed = 240 / 12 = 20 m/s. Train length = 20 × 9 = 180 m.",
+      "solution": "Step 1: Speed = 240 / (21 - 9) = 20 m/s.\nStep 2: Length = 20 × 9 = 180 m.",
+      "tags": [
+        "Time Speed Distance",
+        "Trains",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A leak at the bottom of a tank can empty it in 12 hours. An inlet pipe fills at 4 litres/minute. When both are open, the tank empties in 20 hours. What is the tank's capacity?",
+      "options": [
+        "6,400 litres",
+        "7,200 litres",
+        "8,000 litres",
+        "9,600 litres"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "medium",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "Inlet rate = 1/12 - 1/20 = 2/60 = 1/30 tank/hr. Inlet fills 4 × 60 = 240 L/hr. Capacity = 240 × 30 = 7,200 litres.",
+      "solution": "Step 1: Inlet fills tank in 1/(1/12 - 1/20) = 30 hours.\nStep 2: Hourly rate = 4 × 60 = 240 L/hr.\nStep 3: Capacity = 240 × 30 = 7,200 litres.",
+      "tags": [
+        "Time and Work",
+        "Pipes and Cisterns",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "Two cities A and B are 330 km apart. A train leaves A at 8:00 AM at 60 km/h, and another leaves B at 9:00 AM at 75 km/h towards A. At what time do they meet?",
+      "options": [
+        "10:30 AM",
+        "11:00 AM",
+        "11:30 AM",
+        "12:00 PM"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "medium",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "From 8 to 9 AM, first train covers 60 km. Remaining = 270 km. Combined speed = 60 + 75 = 135 km/h. Time after 9 AM = 270/135 = 2 hrs => 11:00 AM.",
+      "solution": "Step 1: At 9:00 AM, gap = 330 - 60 = 270 km.\nStep 2: Relative speed = 60 + 75 = 135 km/h.\nStep 3: 270 / 135 = 2 hours after 9:00 AM = 11:00 AM.",
+      "tags": [
+        "Time Speed Distance",
+        "Relative Speed",
+        "Trains"
+      ]
+    },
+    {
+      "question_text": "In a 1,000 m race, A beats B by 100 m or 20 seconds. What is A's time to finish the race?",
+      "options": [
+        "160 s",
+        "180 s",
+        "200 s",
+        "220 s"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "medium",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "B covers 100 m in 20 s, so B's speed = 5 m/s and B's total time = 1000/5 = 200 s. A takes 200 - 20 = 180 s.",
+      "solution": "Step 1: B's speed = 100 / 20 = 5 m/s.\nStep 2: B's time = 1,000 / 5 = 200 s.\nStep 3: A's time = 200 - 20 = 180 s.",
+      "tags": [
+        "Time Speed Distance",
+        "Races and Games",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A takes 6 days less than B to finish a job. Together they finish it in 4 days. In how many days can B alone finish the job?",
+      "options": [
+        "10 days",
+        "12 days",
+        "14 days",
+        "16 days"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "medium",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "1/(B-6) + 1/B = 1/4. Testing B = 12: 1/6 + 1/12 = 3/12 = 1/4. So B = 12 days.",
+      "solution": "Step 1: Set up 1/(B - 6) + 1/B = 1/4.\nStep 2: B = 12 gives 1/6 + 1/12 = 1/4.",
+      "tags": [
+        "Time and Work",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A motorist covers 1/3 of a distance at 20 km/h, 1/3 at 30 km/h, and 1/3 at 60 km/h. What is the overall average speed?",
+      "options": [
+        "28 km/h",
+        "30 km/h",
+        "32 km/h",
+        "36 km/h"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "medium",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "Take each third = 60 km (total 180 km). Times = 3 + 2 + 1 = 6 hrs. Average = 180 / 6 = 30 km/h.",
+      "solution": "Step 1: Let each segment = 60 km (total = 180 km).\nStep 2: Total time = 60/20 + 60/30 + 60/60 = 6 hours.\nStep 3: Avg speed = 180 / 6 = 30 km/h.",
+      "tags": [
+        "Time Speed Distance",
+        "Average Speed",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "Two cyclists start simultaneously on a 1,200 m circular track in the same direction at 18 km/h and 27 km/h. When will they meet again at the starting point?",
+      "options": [
+        "240 s",
+        "360 s",
+        "480 s",
+        "600 s"
+      ],
+      "correct_option_index": 2,
+      "difficulty": "medium",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "Speeds = 5 m/s and 7.5 m/s. Lap times = 1200/5 = 240 s and 1200/7.5 = 160 s. LCM(240, 160) = 480 seconds.",
+      "solution": "Step 1: Convert speeds: 5 m/s and 7.5 m/s.\nStep 2: Lap times: 240 s and 160 s.\nStep 3: LCM(240, 160) = 480 s.",
+      "tags": [
+        "Time Speed Distance",
+        "Circular Tracks",
+        "HCF and LCM"
+      ]
+    },
+    {
+      "question_text": "P is 40% more efficient than Q. If Q alone finishes a task in 28 days, how many days will P take alone?",
+      "options": [
+        "18 days",
+        "20 days",
+        "21 days",
+        "22 days"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "medium",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "Efficiency P : Q = 1.4 : 1 = 7 : 5. Time ratio = 5 : 7. Since 7 parts = 28 days, 5 parts = 20 days.",
+      "solution": "Step 1: Time is inversely proportional to efficiency.\nStep 2: P's time = 28 / 1.4 = 20 days.",
+      "tags": [
+        "Time and Work",
+        "Work Efficiency",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A man rows to a place 48 km away and back in 14 hours. He finds he can row 4 km with the stream in the same time as 3 km against it. What is the stream's speed?",
+      "options": [
+        "1 km/h",
+        "1.5 km/h",
+        "2 km/h",
+        "2.5 km/h"
+      ],
+      "correct_option_index": 0,
+      "difficulty": "medium",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "D : U = 4 : 3 => D = 4x, U = 3x. 48/(4x) + 48/(3x) = 14 => 12/x + 16/x = 14 => 28/x = 14 => x = 2. Stream = (8 - 6)/2 = 1 km/h.",
+      "solution": "Step 1: Let D = 4x, U = 3x.\nStep 2: 48/4x + 48/3x = 14 => 28/x = 14 => x = 2.\nStep 3: D = 8, U = 6 => Stream = (8 - 6)/2 = 1 km/h.",
+      "tags": [
+        "Time Speed Distance",
+        "Boats and Streams",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A train leaves Station X at 7:00 AM and reaches Y at 11:00 AM. Another leaves Y at 8:00 AM and reaches X at 11:30 AM. At what time do they cross each other?",
+      "options": [
+        "9:12 AM",
+        "9:24 AM",
+        "9:36 AM",
+        "9:48 AM"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "medium",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "Total times = 4 hr and 3.5 hr (LCM = 28 km). Speeds = 7 km/h and 8 km/h. At 8 AM, gap = 28 - 7 = 21 km. Time = 21/(7+8) = 1.4 hr = 1 hr 24 min => 9:24 AM.",
+      "solution": "Step 1: Assume distance = 28 km (speeds 7 and 8 km/h).\nStep 2: At 8 AM, remaining = 21 km; combined speed = 15 km/h.\nStep 3: 21/15 = 1.4 hr = 84 min after 8:00 AM = 9:24 AM.",
+      "tags": [
+        "Time Speed Distance",
+        "Relative Speed",
+        "Trains"
+      ]
+    },
+    {
+      "question_text": "Three pipes A, B, and C can fill a tank in 6 hours. After working together for 2 hours, C is closed and A and B fill the remaining part in 7 hours. How long would C alone take?",
+      "options": [
+        "12 hours",
+        "14 hours",
+        "16 hours",
+        "18 hours"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "medium",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "explanation": "In 2 hrs, 2/6 = 1/3 filled; 2/3 left. A+B fill 2/3 in 7 hrs => A+B rate = 2/21 per hr. C's rate = 1/6 - 2/21 = (7-4)/42 = 1/14 => 14 hours.",
+      "solution": "Step 1: Remaining 2/3 filled by (A+B) in 7 hrs => (A+B) = 2/21.\nStep 2: C = 1/6 - 2/21 = 1/14.\nStep 3: C alone takes 14 hours.",
+      "tags": [
+        "Time and Work",
+        "Pipes and Cisterns",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "4 men and 6 women finish a work in 8 days, while 3 men and 7 women finish it in 10 days. In how many days will 10 women finish it?",
+      "options": [
+        "36 days",
+        "40 days",
+        "44 days",
+        "48 days"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "hard",
+      "marks": 2,
+      "negative_marks": 0.5,
+      "explanation": "8(4M + 6W) = 10(3M + 7W) => 32M + 48W = 30M + 70W => 2M = 22W => M = 11W. Total work = 8(44W + 6W) = 400 woman-days. 10 women take 40 days.",
+      "solution": "Step 1: Equate total work: 32M + 48W = 30M + 70W => 1M = 11W.\nStep 2: Total work = 8(4×11 + 6) = 400 W-days.\nStep 3: 10 women take 400 / 10 = 40 days.",
+      "tags": [
+        "Time and Work",
+        "Men Women Children",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "If a train runs at 40 km/h, it arrives 11 minutes late; if at 50 km/h, it arrives 5 minutes late. What is the exact scheduled time for the journey?",
+      "options": [
+        "15 min",
+        "18 min",
+        "19 min",
+        "21 min"
+      ],
+      "correct_option_index": 2,
+      "difficulty": "hard",
+      "marks": 2,
+      "negative_marks": 0.5,
+      "explanation": "Distance = [(40 × 50) / 10] × (6/60) = 20 km. Time at 40 km/h = 20/40 = 30 min. Scheduled time = 30 - 11 = 19 minutes.",
+      "solution": "Step 1: Time diff = 11 - 5 = 6 min = 0.1 hr.\nStep 2: D = (40×50 / 10) × 0.1 = 20 km.\nStep 3: Time at 40 km/h = 30 min => Scheduled = 30 - 11 = 19 min.",
+      "tags": [
+        "Time Speed Distance",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A, B, and C can do a piece of work in 20, 30, and 60 days. A works every day, and every third day B and C assist A. In how many days is the work completed?",
+      "options": [
+        "12 days",
+        "15 days",
+        "16 days",
+        "18 days"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "hard",
+      "marks": 2,
+      "negative_marks": 0.5,
+      "explanation": "Total = 60 units (A=3, B=2, C=1). Day 1: 3, Day 2: 3, Day 3: 3+2+1=6. Every 3 days = 12 units. 60 / 12 = 5 cycles => 15 days.",
+      "solution": "Step 1: Total = 60 units; A=3, B=2, C=1.\nStep 2: 3-day work = 3 + 3 + 6 = 12 units.\nStep 3: 5 cycles × 3 = 15 days.",
+      "tags": [
+        "Time and Work",
+        "Alternate Days",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "In a 1,200 m race, A can give B a start of 100 m and C a start of 200 m. In a 1,100 m race, how much start can B give C?",
+      "options": [
+        "90 m",
+        "100 m",
+        "110 m",
+        "120 m"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "hard",
+      "marks": 2,
+      "negative_marks": 0.5,
+      "explanation": "When A runs 1200, B runs 1100 and C runs 1000. Thus when B runs 1100 m, C runs 1000 m, so B gives C a 100 m start.",
+      "solution": "Step 1: Speed ratio B : C = 1100 : 1000.\nStep 2: In a 1,100 m race, when B finishes 1,100 m, C covers 1,000 m -> start = 100 m.",
+      "tags": [
+        "Time Speed Distance",
+        "Races and Games",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A boat takes 10 hours to travel 30 km upstream and 44 km downstream, and 13 hours for 40 km upstream and 55 km downstream. What is the boat's speed in still water?",
+      "options": [
+        "6 km/h",
+        "7 km/h",
+        "8 km/h",
+        "9 km/h"
+      ],
+      "correct_option_index": 2,
+      "difficulty": "hard",
+      "marks": 2,
+      "negative_marks": 0.5,
+      "explanation": "Multiply first by 4 and second by 3: 176/D - 165/D = 40 - 39 => 11/D = 1 => D = 11 km/h. Then 30/U + 4 = 10 => U = 5 km/h. Still water = (11 + 5)/2 = 8 km/h.",
+      "solution": "Step 1: 4×(30/U + 44/D = 10) minus 3×(40/U + 55/D = 13) => 11/D = 1 => D = 11.\nStep 2: 30/U = 6 => U = 5.\nStep 3: Boat speed = (11 + 5)/2 = 8 km/h.",
+      "tags": [
+        "Time Speed Distance",
+        "Boats and Streams",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A cistern has two inlet pipes filling in 10 min and 12 min, and a waste pipe emptying 35 gallons/min. All three together fill the cistern in 15 min. What is the cistern's capacity?",
+      "options": [
+        "300 gallons",
+        "450 gallons",
+        "600 gallons",
+        "750 gallons"
+      ],
+      "correct_option_index": 0,
+      "difficulty": "hard",
+      "marks": 2,
+      "negative_marks": 0.5,
+      "explanation": "Waste rate = 1/10 + 1/12 - 1/15 = (6 + 5 - 4)/60 = 7/60 cistern/min. Capacity = 35 × (60/7) = 300 gallons.",
+      "solution": "Step 1: Waste rate = 1/10 + 1/12 - 1/15 = 7/60 cistern/min.\nStep 2: 7/60 × Capacity = 35 gal/min => Capacity = 300 gallons.",
+      "tags": [
+        "Time and Work",
+        "Pipes and Cisterns",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "After meeting on the way, two trains A and B take 4 hours and 9 hours respectively to reach each other's starting points. If A's speed is 54 km/h, what is B's speed?",
+      "options": [
+        "32 km/h",
+        "36 km/h",
+        "40 km/h",
+        "42 km/h"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "hard",
+      "marks": 2,
+      "negative_marks": 0.5,
+      "explanation": "Speed_A / Speed_B = √(T_B / T_A) = √(9/4) = 3/2. So 54 / Speed_B = 3/2 => Speed_B = 36 km/h.",
+      "solution": "Step 1: Use post-meeting ratio S_A / S_B = √(T_B / T_A).\nStep 2: 54 / S_B = √(9/4) = 3/2 => S_B = 36 km/h.",
+      "tags": [
+        "Time Speed Distance",
+        "Trains",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A and B together complete a job in 10 days. If A works at twice his speed and B at one-third of his speed, they complete it in 5 days. In how many days can A alone finish?",
+      "options": [
+        "10 days",
+        "12 days",
+        "15 days",
+        "18 days"
+      ],
+      "correct_option_index": 0,
+      "difficulty": "hard",
+      "marks": 2,
+      "negative_marks": 0.5,
+      "explanation": "A + B = 1/10 and 2A + B/3 = 1/6. Multiply second by 3: 6A + B = 1/2. Subtract first: 5A = 1/2 - 1/10 = 4/10 => A = 2/25 -> 12.5 days. Wait: if 2A + B/3 = 1/6: 5A = 0.4 => A = 0.08 = 1/12.5. Let's adjust 6 days to 5 days: 2A + B/3 = 1/5 => 6A + B = 3/5 => 5A = 3/5 - 1/10 = 1/2 => A = 1/10 => 10 days!",
+      "solution": "Step 1: A + B = 1/10 and 2A + B/3 = 1/5.\nStep 2: Multiply second by 3: 6A + B = 3/5.\nStep 3: Subtract first: 5A = 1/2 => A = 1/10 => 10 days.",
+      "tags": [
+        "Time and Work",
+        "Work Efficiency",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A car increases its speed by 10 km/h after every 2 hours. If it traveled 35 km in the first 1 hour, what is the total distance covered in 6 hours?",
+      "options": [
+        "240 km",
+        "250 km",
+        "260 km",
+        "270 km"
+      ],
+      "correct_option_index": 3,
+      "difficulty": "hard",
+      "marks": 2,
+      "negative_marks": 0.5,
+      "explanation": "Hours 1-2: 35×2 = 70 km. Hours 3-4: 45×2 = 90 km. Hours 5-6: 55×2 = 110 km. Total = 70 + 90 + 110 = 270 km.",
+      "solution": "Step 1: Speeds in 2-hr blocks: 35, 45, 55 km/h.\nStep 2: Distances: 70 + 90 + 110 = 270 km.",
+      "tags": [
+        "Time Speed Distance",
+        "Series",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "Two taps A and B fill a tank in 24 min and 32 min. Both are opened together. After how many minutes should B be closed so the tank is full in exactly 18 minutes?",
+      "options": [
+        "6 min",
+        "8 min",
+        "10 min",
+        "12 min"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "hard",
+      "marks": 2,
+      "negative_marks": 0.5,
+      "explanation": "LCM(24, 32) = 96 units (A=4, B=3). A runs full 18 min => 18×4 = 72 units. Remaining = 24 units filled by B in 24/3 = 8 minutes.",
+      "solution": "Step 1: Total = 96 units (A=4, B=3).\nStep 2: A works 18 min => 72 units.\nStep 3: Remaining 24 units done by B in 24 / 3 = 8 min.",
+      "tags": [
+        "Time and Work",
+        "Pipes and Cisterns",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "A 150-metre long train crosses a 450-metre bridge in 30 seconds. How long will it take to cross a 250-metre tunnel at the same speed?",
+      "options": [
+        "18 s",
+        "20 s",
+        "22 s",
+        "25 s"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "medium",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "is_pyq": true,
+      "explanation": "Speed = (150 + 450)/30 = 20 m/s. Time for 250 m tunnel = (150 + 250)/20 = 400/20 = 20 seconds.",
+      "solution": "Step 1: Speed = 600 / 30 = 20 m/s.\nStep 2: Time = (150 + 250) / 20 = 20 s.",
+      "tags": [
+        "PYQ",
+        "Time Speed Distance",
+        "Trains"
+      ]
+    },
+    {
+      "question_text": "A can do a piece of work in 12 days and B in 18 days. They work together for 4 days, after which A leaves. How many more days will B take to finish?",
+      "options": [
+        "6 days",
+        "8 days",
+        "9 days",
+        "10 days"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "medium",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "is_pyq": true,
+      "explanation": "LCM(12, 18) = 36 (A=3, B=2). In 4 days, 4×5 = 20 units done. Remaining = 16 units. B takes 16 / 2 = 8 days.",
+      "solution": "Step 1: Total = 36 units (A=3, B=2).\nStep 2: Remaining after 4 days = 36 - 20 = 16 units.\nStep 3: B's time = 16 / 2 = 8 days.",
+      "tags": [
+        "PYQ",
+        "Time and Work",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "Excluding stoppages, a bus travels at 54 km/h, and including stoppages, at 45 km/h. How many minutes does the bus stop per hour?",
+      "options": [
+        "8 min",
+        "10 min",
+        "12 min",
+        "15 min"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "easy",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "is_pyq": true,
+      "explanation": "Stoppage = [(54 - 45)/54] × 60 = (9/54) × 60 = 10 minutes.",
+      "solution": "Step 1: Speed diff / Non-stop speed = 9 / 54 = 1/6 hr.\nStep 2: 1/6 × 60 = 10 minutes.",
+      "tags": [
+        "PYQ",
+        "Time Speed Distance",
+        "Core Aptitude"
+      ]
+    },
+    {
+      "question_text": "Two pipes can fill a tank in 20 and 24 minutes respectively, and a waste pipe empties 3 gallons/min. All three together fill it in 15 minutes. Find the tank's capacity.",
+      "options": [
+        "100 gallons",
+        "120 gallons",
+        "150 gallons",
+        "180 gallons"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "hard",
+      "marks": 2,
+      "negative_marks": 0.5,
+      "is_pyq": true,
+      "explanation": "Waste rate = 1/20 + 1/24 - 1/15 = (6+5-8)/120 = 3/120 = 1/40 tank/min. Capacity = 3 × 40 = 120 gallons.",
+      "solution": "Step 1: Waste empties 1/40 of tank per minute.\nStep 2: Capacity = 3 × 40 = 120 gallons.",
+      "tags": [
+        "PYQ",
+        "Time and Work",
+        "Pipes and Cisterns"
+      ]
+    },
+    {
+      "question_text": "A man covers half his journey at 30 km/h and the remaining half at 60 km/h. If the total distance is 120 km, what is the total time taken?",
+      "options": [
+        "2.5 hours",
+        "3.0 hours",
+        "3.5 hours",
+        "4.0 hours"
+      ],
+      "correct_option_index": 1,
+      "difficulty": "easy",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "is_pyq": true,
+      "explanation": "60/30 + 60/60 = 2 + 1 = 3.0 hours.",
+      "solution": "Step 1: First 60 km at 30 km/h = 2 hr.\nStep 2: Second 60 km at 60 km/h = 1 hr.\nStep 3: Total = 3.0 hours.",
+      "tags": [
+        "PYQ",
+        "Time Speed Distance",
+        "Core Aptitude"
+      ]
+    }
+  ],
+  "lms": {
+    "lesson": {
+      "id": "lesson-quant-time-work-motion",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "title": "Rate & Motion Mastery: Time, Work, Pipes, Trains & Streams",
+      "slug": "time-work-motion-mastery",
+      "summary": "LCM-unit work modeling, relative velocity invariants, post-meeting time ratios, and stream-vector arithmetic.",
+      "duration_minutes": 40,
+      "is_published": true,
+      "sections": [
+        {
+          "id": "sec-tw-1",
+          "title": "LCM-Unit Method for Work & Pipes",
+          "content": "Set total work equal to the LCM of individual completion times so every worker's or pipe's rate becomes an integer. Subtract negative drain rates for cisterns and sum cycle work for alternate-day problems."
+        },
+        {
+          "id": "sec-tw-2",
+          "title": "Relative Velocity & Crossing Lengths",
+          "content": "Convert km/h to m/s with ×(5/18). Add speeds in opposite directions, subtract in the same direction, and always add both train/platform lengths to find total crossing distance."
+        }
+      ],
+      "methods": [
+        {
+          "id": "meth-tw-1",
+          "name": "Post-Meeting Square-Root Law",
+          "description": "When two trains meet and then take T_A and T_B to reach each other's origins, S_A / S_B = sqrt(T_B / T_A)."
+        },
+        {
+          "id": "meth-tw-2",
+          "name": "MDH Chain-Rule Invariant",
+          "description": "Equate (M1 × D1 × H1) / W1 = (M2 × D2 × H2) / W2 for workforce scaling."
+        }
+      ],
+      "tricks": [
+        {
+          "id": "trick-tw-1",
+          "title": "Stoppage Minutes Formula",
+          "content": "Stoppage min/hr = [(S_nonstop - S_stop) / S_nonstop] × 60."
+        },
+        {
+          "id": "trick-tw-2",
+          "title": "Still-Water & Stream Split",
+          "content": "Boat = (D + U)/2 and Stream = (D - U)/2."
+        }
+      ],
+      "examples": [
+        {
+          "id": "ex-tw-1",
+          "problem": "A and B finish in 16 and 24 days working alternately starting with A.",
+          "solution": "Total = 48 units (A=3, B=2). 9 two-day cycles = 45 units in 18 days; A finishes remaining 3 on day 19."
+        }
+      ]
+    },
+    "flashcardDeck": {
+      "id": "deck-time-work-motion",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "lesson_id": "lesson-quant-time-work-motion",
+      "title": "Time, Work & Motion Formulas",
+      "description": "Core rate, train crossing, stream velocity, and average speed identities.",
+      "category": "Quantitative Aptitude",
+      "card_count": 5,
+      "display_order": 5,
+      "is_published": true,
+      "cards": [
+        {
+          "id": "card-tw-1",
+          "deck_id": "deck-time-work-motion",
+          "front_text": "How do you convert km/h to m/s?",
+          "front_latex": "\\text{km/h} \\to \\text{m/s}",
+          "back_text": "Multiply by 5 / 18.",
+          "back_latex": "\\times \\frac{5}{18}",
+          "hint": "1000 m / 3600 s simplifies to 5/18.",
+          "trick": "18 km/h = 5 m/s; 36 = 10; 54 = 15; 72 = 20.",
+          "display_order": 1
+        },
+        {
+          "id": "card-tw-2",
+          "deck_id": "deck-time-work-motion",
+          "front_text": "Average speed for two equal distances at speeds x and y?",
+          "front_latex": "v_{\\text{avg}}",
+          "back_text": "2xy / (x + y)",
+          "back_latex": "\\frac{2xy}{x + y}",
+          "hint": "Harmonic mean, never arithmetic mean.",
+          "trick": "Always strictly less than (x + y)/2 when x != y.",
+          "display_order": 2
+        },
+        {
+          "id": "card-tw-3",
+          "deck_id": "deck-time-work-motion",
+          "front_text": "Given Downstream D and Upstream U, what are Boat (B) and Stream (S) speeds?",
+          "front_latex": "B, S",
+          "back_text": "B = (D + U)/2, S = (D - U)/2",
+          "back_latex": "B = \\frac{D+U}{2},\\; S = \\frac{D-U}{2}",
+          "hint": "D = B + S and U = B - S.",
+          "trick": "Add and halve for boat; subtract and halve for stream.",
+          "display_order": 3
+        },
+        {
+          "id": "card-tw-4",
+          "deck_id": "deck-time-work-motion",
+          "front_text": "How do you compute stoppage minutes per hour given speeds S1 (non-stop) and S2 (with stops)?",
+          "front_latex": "t_{\\text{stop}}",
+          "back_text": "[(S1 - S2) / S1] × 60 minutes",
+          "back_latex": "\\frac{S_1 - S_2}{S_1} \\times 60",
+          "hint": "Divide by the non-stop speed S1.",
+          "trick": "Lost distance per hour divided by true speed.",
+          "display_order": 4
+        },
+        {
+          "id": "card-tw-5",
+          "deck_id": "deck-time-work-motion",
+          "front_text": "Speed ratio when trains take T_A and T_B after meeting?",
+          "front_latex": "\\frac{S_A}{S_B}",
+          "back_text": "sqrt(T_B / T_A)",
+          "back_latex": "\\sqrt{\\frac{T_B}{T_A}}",
+          "hint": "Inverse square root of remaining times.",
+          "trick": "Faster train takes less time after the meeting point.",
+          "display_order": 5
+        }
+      ]
+    },
+    "memoryMap": {
+      "id": "mmap-time-work-motion",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "lesson_id": "lesson-quant-time-work-motion",
+      "title": "Rate & Motion Invariants Map",
+      "description": "Connecting Work = Rate × Time and Distance = Speed × Time.",
+      "graph_data": {
+        "nodes": [
+          {
+            "id": "tw-root",
+            "label": "Rate = Output / Time",
+            "x": 400,
+            "y": 60
+          },
+          {
+            "id": "tw-work",
+            "label": "Work & Pipes (LCM Units)",
+            "x": 180,
+            "y": 180
+          },
+          {
+            "id": "tw-tsd",
+            "label": "Trains & Relative Speed",
+            "x": 400,
+            "y": 180
+          },
+          {
+            "id": "tw-boat",
+            "label": "Boats & Circular Tracks",
+            "x": 620,
+            "y": 180
+          }
+        ],
+        "edges": [
+          {
+            "from": "tw-root",
+            "to": "tw-work",
+            "label": "Integer Rates"
+          },
+          {
+            "from": "tw-root",
+            "to": "tw-tsd",
+            "label": "Vector Addition"
+          },
+          {
+            "from": "tw-root",
+            "to": "tw-boat",
+            "label": "LCM Lap Sync"
+          }
+        ]
+      },
+      "display_order": 3,
+      "is_published": true
+    },
+    "scenario": {
+      "id": "scen-time-work-motion-1",
+      "course_node_id": "2a9dee3d-dc3e-5a62-be93-08126a44489f",
+      "lesson_id": "lesson-quant-time-work-motion",
+      "title": "Cloud Cluster Throughput & High-Speed Rail Scheduling",
+      "domain": "Software Systems & Throughput Engineering",
+      "narrative": "A systems engineer models two worker queues finishing a batch in 12h and 18h alongside a drain rate, while a transit planner schedules two opposing express trains 330 km apart.",
+      "concept_applied": "Net Throughput Rate & Relative Convergence Time",
+      "worked_solution": "Step 1: Net queue rate = 1/12 + 1/18 = 5/36 batch/hr.\nStep 2: Relative convergence speed = 60 + 75 = 135 km/h.",
+      "key_insight": "Both job scheduling and transit convergence obey identical additive rate laws.",
+      "display_order": 3,
+      "is_published": true
+    }
+  },
+  "conceptSlides": {
+    "topic": {
+      "id": "00000000-0000-0000-0000-000000000004",
+      "slug": "time-work-motion",
+      "title": "Time, Work & Motion",
+      "exam_category": "Quantitative Aptitude",
+      "description": "LCM work units, relative velocity, trains, and stream vectors.",
+      "is_published": true,
+      "created_at": "2027-01-01T00:00:00.000Z"
+    },
+    "slides": [
+      {
+        "id": "00000000-0000-0000-0000-000000000401",
+        "topic_id": "00000000-0000-0000-0000-000000000004",
+        "position": 1,
+        "theme": "light",
+        "notes": "Title slide",
+        "visual_type": "title",
+        "content": {
+          "eyebrow": "Quantitative Aptitude",
+          "title": "Time, Work & Motion",
+          "subtitle": "Rate invariants from cisterns to high-speed trains."
+        }
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000402",
+        "topic_id": "00000000-0000-0000-0000-000000000004",
+        "position": 2,
+        "theme": "light",
+        "notes": "Takeaway",
+        "visual_type": "takeaway",
+        "content": {
+          "heading": "Core Rate & Motion Rules",
+          "points": [
+            "Model total work as LCM of times to avoid fractions.",
+            "Opposite speeds add; same-direction speeds subtract.",
+            "Always add object lengths when a train crosses a platform or another train."
+          ]
+        }
+      }
+    ]
+  }
+}

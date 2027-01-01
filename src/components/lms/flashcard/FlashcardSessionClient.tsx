@@ -69,7 +69,7 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
           className="inline-flex items-center gap-1.5 font-mono text-xs text-[#DF6951] hover:underline"
         >
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Return to Decks Directory</span>
+          <span>Back to Flashcards</span>
         </Link>
       </div>
     );
@@ -84,13 +84,13 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
 
         <div className="space-y-1">
           <span className="font-mono text-xs uppercase tracking-widest text-[#059669]">
-            Session Concluded
+            Session Complete
           </span>
           <h2 className="font-serif text-2xl text-[#171B3A] font-medium">
-            Spaced Repetition Review Complete
+            Great Job! Deck Complete
           </h2>
           <p className="font-sans text-xs text-[#858B9B]">
-            Reviewed {reviewedCount} flashcards in {deck.title}. Next revision dates have been calibrated per the SM-2 algorithm.
+            Reviewed {reviewedCount} flashcards in {deck.title}. We&apos;ve scheduled your next review based on how well you knew each card.
           </p>
         </div>
 
@@ -136,7 +136,7 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
       >
         <div className="flex items-center justify-between">
           <span className="font-mono text-[10px] uppercase tracking-widest text-[#A3A8B5]">
-            {isFlipped ? 'Concept Resolution' : 'Recall Cue'}
+            {isFlipped ? 'Answer' : 'Question'}
           </span>
           <span className="font-mono text-[10px] text-[#A3A8B5]">
             Press Space to Flip
@@ -195,7 +195,7 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
       {isFlipped ? (
         <div className="space-y-2">
           <span className="font-mono text-[10px] uppercase tracking-wider text-[#858B9B] block text-center">
-            Rate Your Recall Quality
+            How well did you know this?
           </span>
           <div className="grid grid-cols-4 gap-2">
             <button
@@ -206,7 +206,7 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
               <span className="font-mono text-xs font-semibold text-[#DC2626] block">
                 Again (1)
               </span>
-              <span className="font-mono text-[9px] text-[#858B9B]">Blackout</span>
+              <span className="font-mono text-[9px] text-[#858B9B]">Forgot</span>
             </button>
             <button
               type="button"
@@ -216,7 +216,7 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
               <span className="font-mono text-xs font-semibold text-[#D97706] block">
                 Hard (2)
               </span>
-              <span className="font-mono text-[9px] text-[#858B9B]">High Effort</span>
+              <span className="font-mono text-[9px] text-[#858B9B]">Took effort</span>
             </button>
             <button
               type="button"
@@ -226,7 +226,7 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
               <span className="font-mono text-xs font-semibold text-[#1E3A8A] block">
                 Good (3)
               </span>
-              <span className="font-mono text-[9px] text-[#858B9B]">Hesitant</span>
+              <span className="font-mono text-[9px] text-[#858B9B]">Remembered</span>
             </button>
             <button
               type="button"
@@ -236,13 +236,13 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
               <span className="font-mono text-xs font-semibold text-[#059669] block">
                 Easy (4)
               </span>
-              <span className="font-mono text-[9px] text-[#858B9B]">Instant</span>
+              <span className="font-mono text-[9px] text-[#858B9B]">Knew it right away</span>
             </button>
           </div>
         </div>
       ) : (
         <p className="text-center font-mono text-[11px] text-[#A3A8B5]">
-          Press Space or tap the card to verify answer and submit recall rating
+          Press Space or tap the card to see the answer
         </p>
       )}
     </div>

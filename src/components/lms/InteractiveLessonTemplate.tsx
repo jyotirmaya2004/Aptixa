@@ -189,10 +189,10 @@ export function InteractiveLessonTemplate({
         <section id="section-scenarios" className="space-y-4 scroll-mt-24">
           <div className="space-y-1">
             <h3 className="font-serif text-2xl sm:text-3xl text-[#171B3A] font-normal tracking-tight">
-              Real-World Simulation Scenarios
+              Real-World Examples
             </h3>
             <p className="font-sans text-base text-[#595E70]">
-              Explore how this concept governs operational decisions across Banking, Railways, Civil Administration, and Industry.
+              See how this concept works in everyday situations across Banking, Railways, Civil Services, and Industry.
             </p>
           </div>
           <ScenarioPracticePanel scenarios={scenarios} />
@@ -204,10 +204,10 @@ export function InteractiveLessonTemplate({
         <section id="section-map" className="space-y-4 scroll-mt-24">
           <div className="space-y-1">
             <h3 className="font-serif text-2xl sm:text-3xl text-[#171B3A] font-normal tracking-tight">
-              Concept Association Architecture
+              Concept Mind Map
             </h3>
             <p className="font-sans text-base text-[#595E70]">
-              Interactive mind map connecting governing formulas, operational procedures, and conceptual dependencies.
+              Interactive mind map linking key formulas, steps, and related ideas.
             </p>
           </div>
           <div className="py-2">

@@ -45,12 +45,12 @@ export function CourseProgressIndicator({
 
         {status !== 'completed' ? (
           <div className="flex items-center gap-3">
-            <span className="text-[11px] text-[#A3A8B5]">Rate recall to complete:</span>
+            <span className="text-[11px] text-[#A3A8B5]">How well did you remember this?</span>
             <div className="flex gap-2">
               {[
-                { label: 'Fair (3)', q: 3 },
-                { label: 'Good (4)', q: 4 },
-                { label: 'Mastered (5)', q: 5 },
+                { label: 'Fair', q: 3 },
+                { label: 'Good', q: 4 },
+                { label: 'Easy', q: 5 },
               ].map(({ label, q }) => (
                 <button
                   key={q}
@@ -66,7 +66,7 @@ export function CourseProgressIndicator({
           </div>
         ) : (
           <span className="text-[#858B9B] font-sans text-xs">
-            Mastered · Spaced Revision Scheduled
+            Completed · Added to your revision schedule
           </span>
         )}
       </div>

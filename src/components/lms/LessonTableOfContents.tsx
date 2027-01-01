@@ -68,14 +68,14 @@ export function LessonTableOfContents({
       {(durationMinutes || difficulty) && (
         <div className="space-y-1.5 pb-4">
           <span className="font-mono text-[10px] uppercase tracking-widest text-[#A3A8B5] block">
-            Lesson Blueprint
+            Lesson Overview
           </span>
           <div className="flex flex-col gap-1 text-[#858B9B]">
             {durationMinutes && (
               <span className="font-mono text-[11px]">Duration: ~{durationMinutes} min</span>
             )}
             {difficulty && (
-              <span className="font-mono text-[11px] capitalize">Pacing: {difficulty} tier</span>
+              <span className="font-mono text-[11px] capitalize">Level: {difficulty}</span>
             )}
           </div>
         </div>

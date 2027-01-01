@@ -23,15 +23,15 @@ export function BranchHeatmap({ branches }: BranchHeatmapProps) {
       <div className="flex items-center justify-between">
         <div>
           <span className="font-mono text-[10px] uppercase tracking-widest text-[#A3A8B5] block">
-            Curricular Mastery Ledger
+            Subject Progress
           </span>
           <h2 className="font-serif text-2xl text-[#171B3A] font-normal tracking-tight">
-            Discipline Breakdown
+            By Subject
           </h2>
         </div>
         <div className="flex items-center gap-1.5 font-mono text-xs text-[#858B9B]">
           <BarChart3 className="w-3.5 h-3.5 text-[#1E3A8A]" aria-hidden="true" />
-          <span>{branches.length} Curricular Branches</span>
+          <span>{branches.length} Subjects</span>
         </div>
       </div>
 
@@ -49,7 +49,7 @@ export function BranchHeatmap({ branches }: BranchHeatmapProps) {
               <div className="flex items-start justify-between gap-2">
                 <div className="space-y-0.5">
                   <span className="font-mono text-[10px] text-[#A3A8B5] block">
-                    Branch {b.serialNumber}
+                    Subject {b.serialNumber}
                   </span>
                   <h3 className="font-serif text-lg text-[#171B3A] group-hover:text-[#DF6951] transition-none">
                     {b.title}
@@ -89,7 +89,7 @@ export function BranchHeatmap({ branches }: BranchHeatmapProps) {
 
               <div className="flex items-center justify-between pt-1 text-xs text-[#858B9B]">
                 <span className="font-mono text-[10px] uppercase tracking-wider text-[#A3A8B5]">
-                  Detailed Breakdown
+                  View Topics
                 </span>
                 <ChevronRight className="w-3.5 h-3.5 text-[#A3A8B5] group-hover:text-[#DF6951] group-hover:translate-x-0.5 transition-none" aria-hidden="true" />
               </div>

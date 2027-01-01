@@ -137,11 +137,45 @@ export async function getChildNodes(
 }
 
 export async function getLessonsForNode(courseNodeId: string): Promise<Lesson[]> {
+const PATH_TO_LMS_LESSON_ID: Array<[RegExp, string]> = [
+  [/02_Quantitative_Aptitude\/(01_Number_System|14_Approximation_and_Simplification)/i, 'lesson-quant-number-system'],
+  [/02_Quantitative_Aptitude\/02_Arithmetic/i, 'lesson-quant-arithmetic'],
+  [/02_Quantitative_Aptitude\/(03_Time_and_Work|04_Time_Speed_Distance)/i, 'lesson-quant-time-work-motion'],
+  [/02_Quantitative_Aptitude\/(05_Algebra|12_Sequence_and_Series)/i, 'lesson-quant-algebra-series'],
+  [/02_Quantitative_Aptitude\/(10_Probability|11_Permutation_and_Combination)/i, 'lesson-quant-combinatorics-probability'],
+  [/02_Quantitative_Aptitude\/(06_Geometry|07_Mensuration|08_Trigonometry)/i, 'lesson-quant-geometry-mensuration-trig'],
+  [/02_Quantitative_Aptitude\/(09_Data_Interpretation|13_Statistics)/i, 'lesson-quant-di-statistics'],
+  [/01_Reasoning_Ability\/(05_Deductive_Reasoning|06_Inductive_Reasoning)/i, 'lesson-reasoning-deductive-inductive'],
+  [/01_Reasoning_Ability\/03_Analytical_Reasoning/i, 'lesson-reasoning-analytical'],
+  [/01_Reasoning_Ability\/04_Critical_Reasoning/i, 'lesson-reasoning-critical'],
+  [/01_Reasoning_Ability\/(07_Situational_Reasoning|08_Quantitative_Reasoning)/i, 'lesson-reasoning-situational-quantitative'],
+  [/01_Reasoning_Ability\/(09_Data_Information_Reasoning|10_Miscellaneous_Reasoning)/i, 'lesson-reasoning-data-info-misc'],
+];
+
+export function resolveLmsSubjectLessonId(nodePath?: string): string | null {
+  if (!nodePath) return null;
+  for (const [pattern, lessonId] of PATH_TO_LMS_LESSON_ID) {
+    if (pattern.test(nodePath)) return lessonId;
+  }
+  return null;
+}
+
+export async function getLessonsForNode(
+  courseNodeId: string,
+  nodePath?: string
+): Promise<Lesson[]> {
   try {
     const store = await getLmsContentStore();
-    return store.lessons
+    const direct = store.lessons
       .filter((l) => l.course_node_id === courseNodeId && l.is_published)
       .sort((a, b) => a.display_order - b.display_order);
+    if (direct.length > 0) return direct;
+
+    const mappedLessonId = resolveLmsSubjectLessonId(nodePath);
+    if (mappedLessonId) {
+      return store.lessons.filter((l) => l.id === mappedLessonId && l.is_published);
+    }
+    return [];
   } catch {
     return [];
   }
@@ -192,12 +226,22 @@ export async function getStudentLessonProgress(
   }
 }
 
-export async function getMemoryMapsForNode(courseNodeId: string): Promise<MemoryMap[]> {
+export async function getMemoryMapsForNode(
+  courseNodeId: string,
+  nodePath?: string
+): Promise<MemoryMap[]> {
   try {
     const store = await getLmsContentStore();
-    return store.memoryMaps
+    const direct = store.memoryMaps
       .filter((m) => m.course_node_id === courseNodeId && m.is_published)
       .sort((a, b) => a.display_order - b.display_order);
+    if (direct.length > 0) return direct;
+
+    const mappedLessonId = resolveLmsSubjectLessonId(nodePath);
+    if (mappedLessonId) {
+      return store.memoryMaps.filter((m) => m.lesson_id === mappedLessonId && m.is_published);
+    }
+    return [];
   } catch {
     return [];
   }
@@ -216,6 +260,15 @@ export async function getScenariosForNode(
     if (matched.length > 0) {
       return matched;
     }
+
+    const mappedLessonId = resolveLmsSubjectLessonId(pathFallback);
+    if (mappedLessonId) {
+      const byLesson = store.scenarioExamples.filter(
+        (s) => s.lesson_id === mappedLessonId && s.is_published
+      );
+      if (byLesson.length > 0) return byLesson;
+    }
+
     if (pathFallback) {
       return getBenchmarkScenariosForPath(pathFallback);
     }

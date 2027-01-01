@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: FlashcardSessionPageProps): P
   const resolved = await params;
   return {
     title: `Flashcard Session · ${resolved.deckId} | Aptixa`,
-    description: 'Active spaced repetition flashcard training session.',
+    description: 'Practice flashcards to strengthen your memory.',
   };
 }
 
@@ -48,7 +48,7 @@ export default async function FlashcardSessionPage({ params }: FlashcardSessionP
       <div className="space-y-8">
         <div className="space-y-1">
           <span className="font-mono text-[10px] uppercase tracking-widest text-[#A3A8B5] block">
-            {deck.category || 'Deck Session'}
+            {deck.category || 'Flashcard Deck'}
           </span>
           <h1 className="font-serif text-2xl md:text-3xl text-[#171B3A] font-normal">
             {deck.title}

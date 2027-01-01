@@ -8,23 +8,23 @@ import { SectionEyebrow, SignatureHeading } from './ZomiaPrimitives';
 const OFFER_FEATURES = [
   {
     id: 'syllabus',
-    title: 'Curated 10-Branch Syllabus',
+    title: 'Complete Structured Syllabus',
     description:
       'Navigate structured chapters, visual concept slides, and interactive tasks without distraction.',
     iconColor: 'text-[#F59E0B]',
   },
   {
     id: 'practice',
-    title: 'Equal-Tag Practice Studio',
+    title: 'Custom Practice Mode',
     description:
-      'Configure custom drills by topic, difficulty, and pacing with instant 6-part rationales.',
+      'Practice by topic and difficulty with instant step-by-step explanations.',
     iconColor: 'text-[#22C55E]',
   },
   {
     id: 'pyq',
-    title: 'Verified PYQ & SM-2 Queue',
+    title: 'Past Papers & Smart Revision',
     description:
-      'Solve authentic commission archives and retain formulas with spaced-repetition scheduling.',
+      'Solve real past exam questions and review formulas with smart reminders.',
     iconColor: 'text-[#38BDF8]',
   },
 ];
@@ -92,7 +92,7 @@ export function ZomiaOfferSection() {
               className="text-[32px] sm:text-[42px] lg:text-[46px] leading-[1.2] text-[#0F172A] mb-8"
             />
 
-            <div className="divide-y divide-[#E2E8F0]">
+            <div className="space-y-2">
               {OFFER_FEATURES.map((item, idx) => {
                 const isActive = idx === activeIndex;
                 return (

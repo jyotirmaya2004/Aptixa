@@ -26,7 +26,7 @@ export default async function LearnIndexPage() {
     slug: b.slug,
     path: b.path,
     description: b.description || '',
-    category: b.category || 'Curricular Branch',
+    category: b.category || 'Subject',
     topicCount: b.children_count ?? 0,
   }));
 

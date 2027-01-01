@@ -51,14 +51,11 @@ export function PlacementHubClient({
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
         <div className="space-y-3 max-w-2xl">
-          <span className="font-mono text-[11px] uppercase tracking-widest text-[#858B9B] block">
-            Campus Placement Assessments
-          </span>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#181E4B] leading-tight">
             Placement Practice &amp; Quizzes
           </h1>
           <p className="font-sans text-sm sm:text-base text-[#5E6282] leading-relaxed">
-            Practice {totalQuestions.toLocaleString()} company-specific aptitude, reasoning, and technical MCQs across {activeCompanies.length} hiring tracks.
+            Practice {totalQuestions.toLocaleString()} company-specific aptitude, reasoning, and technical questions across {activeCompanies.length} companies.
           </p>
         </div>
 
@@ -122,7 +119,7 @@ export function PlacementHubClient({
       {/* Company Grid */}
       {filteredCompanies.length === 0 ? (
         <div className="rounded-3xl bg-white border border-slate-200/80 p-12 text-center space-y-2">
-          <p className="font-serif text-xl text-[#181E4B]">No matching placement tracks</p>
+          <p className="font-serif text-xl text-[#181E4B]">No matching companies found</p>
           <p className="font-sans text-sm text-[#858B9B]">
             Try clearing your search query or selecting All categories.
           </p>

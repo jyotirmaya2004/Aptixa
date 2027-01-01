@@ -21,10 +21,10 @@ export function MethodTabs({ methods }: MethodTabsProps) {
       {/* Section Header */}
       <div className="space-y-1">
         <h3 className="font-serif text-2xl sm:text-3xl text-[#171B3A] font-normal tracking-tight">
-          Alternative Solving Techniques
+          Ways to Solve
         </h3>
         <p className="font-sans text-base text-[#595E70]">
-          Compare standard rigorous algorithms against rapid mental shortcuts. Switch tabs to inspect step-by-step execution.
+          Compare standard step-by-step methods with quick shortcuts. Switch tabs to see each step.
         </p>
       </div>
 
@@ -65,13 +65,13 @@ export function MethodTabs({ methods }: MethodTabsProps) {
           <div className="flex items-center gap-3">
             <span className="px-2.5 py-1 bg-[#171B3A] text-white text-xs font-mono font-semibold uppercase rounded">
               {currentMethod.approach_type === 'shortcut'
-                ? 'High-Speed Elimination'
-                : 'Foundational Proof'}
+                ? 'Quick Shortcut'
+                : 'Standard Method'}
             </span>
             {currentMethod.time_complexity_seconds && (
               <span className="flex items-center gap-1 text-xs font-sans text-[#858B9B]">
                 <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Target Solving Speed: {currentMethod.time_complexity_seconds} seconds</span>
+                <span>Average Time: {currentMethod.time_complexity_seconds} seconds</span>
               </span>
             )}
           </div>
@@ -97,7 +97,7 @@ export function MethodTabs({ methods }: MethodTabsProps) {
         {currentMethod.steps && currentMethod.steps.length > 0 && (
           <div className="space-y-3 pt-2">
             <div className="font-mono text-xs uppercase tracking-widest text-[#858B9B]">
-              Execution Workflow
+              Step-by-Step Guide
             </div>
 
             <div className="space-y-3">
@@ -158,12 +158,12 @@ export function MethodTabs({ methods }: MethodTabsProps) {
           <Lightbulb className="w-5 h-5 text-[#D97706] shrink-0 mt-0.5" aria-hidden="true" />
           <div className="space-y-1 text-sm font-sans">
             <span className="font-serif font-semibold text-[#171B3A] block">
-              Strategic Exam Recommendation
+              When to Use This Method
             </span>
             <p className="text-[#78350F] leading-relaxed">
               {currentMethod.approach_type === 'shortcut'
-                ? 'Deploy during high-speed preliminary phases (SSC CGL Tier-1, Banking Prelims) where solving each question in under 20 seconds is critical.'
-                : 'Deploy during descriptive papers, complex 4+ premise deductions, or when negative marking risk is high.'}
+                ? 'Best for fast prelims exams (like SSC CGL Tier-1 or Banking Prelims) where solving under 20 seconds matters.'
+                : 'Best for complex multi-statement questions or when you want to avoid negative marking.'}
             </p>
           </div>
         </div>

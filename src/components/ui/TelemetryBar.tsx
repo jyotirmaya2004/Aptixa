@@ -12,6 +12,7 @@ export interface TelemetryBarProps {
   onSubmit: () => void;
   onToggleMatrix?: () => void;
   isSubmitted?: boolean;
+  backHref?: string;
 }
 
 export function TelemetryBar({
@@ -19,15 +20,16 @@ export function TelemetryBar({
   onSubmit,
   onToggleMatrix,
   isSubmitted = false,
+  backHref = '/',
 }: TelemetryBarProps) {
   return (
-    <header className="shrink-0 z-30 w-full h-16 bg-white/95 backdrop-blur-md border-b border-black/[0.04] px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-3">
+    <header className="shrink-0 z-30 w-full h-16 bg-white/95 backdrop-blur-md px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-3">
       {/* Left: Home Return & Title */}
       <div className="flex items-center gap-3 min-w-0">
         <Link
-          href="/"
+          href={backHref}
           className="flex items-center gap-2 group shrink-0"
-          title="Return to Dashboard"
+          title="Back to Home"
         >
           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-50 hover:bg-slate-100 text-[#181E4B] transition-colors">
             <ArrowLeft size={16} aria-hidden="true" />
@@ -53,11 +55,11 @@ export function TelemetryBar({
             type="button"
             onClick={onToggleMatrix}
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[#181E4B] hover:bg-slate-100 font-sans text-xs font-semibold transition-colors cursor-pointer"
-            title="Question Matrix"
-            aria-label="Toggle Question Matrix"
+            title="Question Navigator"
+            aria-label="Open Question Navigator"
           >
             <LayoutGrid size={15} className="text-[#DF6951]" aria-hidden="true" />
-            <span className="hidden sm:inline">Matrix</span>
+            <span className="hidden sm:inline">Questions</span>
           </button>
         )}
 

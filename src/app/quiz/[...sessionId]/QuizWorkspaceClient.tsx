@@ -21,6 +21,8 @@ export interface QuizWorkspaceClientProps {
   initialQuestions: Question[];
   title: string;
   customInitialTimeSeconds?: number;
+  mode?: 'quiz' | 'practice';
+  backHref?: string;
 }
 
 export function QuizWorkspaceClient({
@@ -28,7 +30,10 @@ export function QuizWorkspaceClient({
   initialQuestions,
   title,
   customInitialTimeSeconds,
+  mode = 'quiz',
+  backHref = '/',
 }: QuizWorkspaceClientProps) {
+  const isPractice = mode === 'practice';
   const router = useRouter();
   const [showSubmitModal, setShowSubmitModal] = useState(false);
   const [showMatrix, setShowMatrix] = useState(false);
@@ -102,7 +107,7 @@ export function QuizWorkspaceClient({
         return;
       }
 
-      // If Question Matrix modal is open, 'c', 'C', or 'Escape' closes it
+      // If Question Navigator modal is open, 'c', 'C', or 'Escape' closes it
       if (showMatrix) {
         if (keyLower === 'c' || key === 'Escape') {
           e.preventDefault();
@@ -112,7 +117,7 @@ export function QuizWorkspaceClient({
         return;
       }
 
-      // Open Question Matrix: 'm' or 'M'
+      // Open Question Navigator: 'm' or 'M'
       if (keyLower === 'm') {
         e.preventDefault();
         setShowMatrix(true);
@@ -226,14 +231,14 @@ export function QuizWorkspaceClient({
           </div>
           <h2 className="font-serif text-2xl font-bold text-[#181E4B]">No Questions Available</h2>
           <p className="font-sans text-sm text-[#5E6282]">
-            The requested assessment problem set could not be loaded.
+            We couldn&apos;t load the questions for this quiz.
           </p>
           <button
             type="button"
             onClick={() => router.push('/')}
             className="px-6 py-2.5 rounded-full bg-[#181E4B] hover:bg-[#0F172A] text-white font-sans text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
           >
-            Return to Dashboard
+            Back to Home
           </button>
         </div>
       </div>
@@ -241,6 +246,8 @@ export function QuizWorkspaceClient({
   }
 
   const selectedAnswer = answers[currentQuestion.id];
+  const hasAnsweredCurrent = selectedAnswer !== undefined && selectedAnswer !== null;
+  const revealFeedback = isSubmitted || (isPractice && hasAnsweredCurrent);
 
   return (
     <div className="fixed inset-0 w-full h-[100dvh] max-h-[100dvh] overflow-hidden flex flex-col bg-[#F8F9FF]">
@@ -252,6 +259,7 @@ export function QuizWorkspaceClient({
         onSubmit={() => setShowSubmitModal(true)}
         onToggleMatrix={() => setShowMatrix((prev) => !prev)}
         isSubmitted={isSubmitted}
+        backHref={backHref}
       />
 
       {/* Main Reading Arena: Centered, clean, single-surface layout */}
@@ -277,11 +285,11 @@ export function QuizWorkspaceClient({
             </h2>
 
             {/* Clean Choices Stack (Unboxed, pure editorial flow) */}
-            <div className="divide-y divide-slate-100 pb-6" role="radiogroup" aria-label="Question choices">
+            <div className="pb-6 space-y-1" role="radiogroup" aria-label="Question choices">
               {currentQuestion.options.map((optionText, optIdx) => {
                 const isSelected = selectedAnswer === optIdx;
-                const isCorrect = isSubmitted && optIdx === currentQuestion.correctOption;
-                const isWrong = isSubmitted && isSelected && optIdx !== currentQuestion.correctOption;
+                const isCorrect = revealFeedback && optIdx === currentQuestion.correctOption;
+                const isWrong = revealFeedback && isSelected && optIdx !== currentQuestion.correctOption;
 
                 return (
                   <OptionCard
@@ -291,12 +299,21 @@ export function QuizWorkspaceClient({
                     selected={isSelected}
                     isCorrectResult={isCorrect}
                     isWrongResult={isWrong}
-                    disabled={isSubmitted}
+                    disabled={isSubmitted || (isPractice && hasAnsweredCurrent)}
                     onSelect={selectOption}
                   />
                 );
               })}
             </div>
+
+            {isPractice && hasAnsweredCurrent && currentQuestion.explanation && (
+              <div className="mb-6 rounded-2xl bg-[#F8F9FF] p-4 sm:p-5 text-sm text-[#5E6282] leading-relaxed">
+                <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-[#181E4B] block mb-1.5">
+                  Explanation
+                </span>
+                <MathRenderer text={currentQuestion.explanation} />
+              </div>
+            )}
           </div>
 
           {/* Bottom Action Controls */}
@@ -346,7 +363,7 @@ export function QuizWorkspaceClient({
         </div>
       </main>
 
-      {/* Question Matrix Modal */}
+      {/* Question Navigator Modal */}
       {showMatrix && (
         <div
           role="dialog"
@@ -358,21 +375,21 @@ export function QuizWorkspaceClient({
             {/* Header */}
             <div className="flex items-center justify-between shrink-0">
               <h3 id="matrix-modal-title" className="font-serif text-2xl font-bold text-[#181E4B]">
-                Question Matrix
+                Question Navigator
               </h3>
 
               <button
                 type="button"
                 onClick={() => setShowMatrix(false)}
                 className="h-8 w-8 flex items-center justify-center rounded-full hover:bg-slate-100 text-slate-500 hover:text-[#181E4B] transition-colors cursor-pointer"
-                aria-label="Close question matrix"
+                aria-label="Close question navigator"
               >
                 <X size={18} aria-hidden="true" />
               </button>
             </div>
 
             {/* Status Legend */}
-            <div className="flex items-center gap-6 font-sans text-xs text-[#5E6282] shrink-0 border-b border-slate-100 pb-3">
+            <div className="flex items-center gap-6 font-sans text-xs text-[#5E6282] shrink-0 pb-3">
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-[#181E4B]" aria-hidden="true" />
                 <span>Current</span>
@@ -428,7 +445,7 @@ export function QuizWorkspaceClient({
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-between pt-2 shrink-0 border-t border-slate-100/80">
+            <div className="flex items-center justify-between pt-2 shrink-0">
               <span className="font-sans text-xs text-slate-400">
                 {totalQuestions} Total Questions
               </span>
@@ -450,14 +467,14 @@ export function QuizWorkspaceClient({
         >
           <div className="max-w-md w-full rounded-[24px] bg-white p-7 sm:p-8 shadow-2xl border border-black/[0.05] space-y-4 animate-in zoom-in-95 duration-200">
             <h3 id="submit-modal-title" className="font-serif text-2xl font-bold text-[#181E4B]">
-              Submit Examination?
+              Submit Quiz?
             </h3>
             <p className="font-sans text-sm text-[#5E6282] leading-relaxed">
               You answered <strong className="text-[#181E4B]">{stats.answeredCount}</strong> of{' '}
               <strong className="text-[#181E4B]">{totalQuestions}</strong> questions.
               {stats.unansweredCount > 0 && (
                 <span className="block mt-2 text-[#DF6951] font-semibold text-xs">
-                  {stats.unansweredCount} questions remain unattempted.
+                  {stats.unansweredCount} questions are still unanswered.
                 </span>
               )}
             </p>

@@ -15,7 +15,7 @@ export function SummaryBlock({ title, payload }: SummaryBlockProps) {
     <div className="space-y-4">
       <div className="space-y-1">
         <span className="font-mono text-[11px] uppercase tracking-widest text-[#A3A8B5]">
-          Executive Takeaways
+          Quick Summary
         </span>
         <h3 className="font-serif text-2xl md:text-3xl text-[#171B3A] font-normal tracking-tight">
           {title || 'Chapter Summary & Exam Traps'}

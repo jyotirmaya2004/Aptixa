@@ -126,7 +126,7 @@ export function ReasoningOrbitalHub({ centerTitle, nodes }: ReasoningOrbitalHubP
           {/* Center Circle (stays fixed & horizontal) */}
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 rounded-full bg-[#0F172A] text-white flex flex-col items-center justify-center text-center px-5 shadow-[0_20px_50px_rgba(15,23,42,0.18)] border-4 border-white z-20">
             <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#C5A880] mb-1">
-              Core Hub
+              Main Topic
             </span>
             <h2 className="text-sm font-semibold leading-snug tracking-tight">
               {centerTitle}
@@ -287,7 +287,7 @@ export function ReasoningOrbitalHub({ centerTitle, nodes }: ReasoningOrbitalHubP
       <div className="md:hidden space-y-4">
         <div className="mx-auto w-36 h-36 rounded-full bg-[#0F172A] text-white flex flex-col items-center justify-center text-center px-4 shadow-lg">
           <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#C5A880] mb-1">
-            Core Hub
+            Main Topic
           </span>
           <h2 className="text-sm font-semibold leading-snug">{centerTitle}</h2>
         </div>

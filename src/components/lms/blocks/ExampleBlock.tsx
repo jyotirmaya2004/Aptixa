@@ -13,10 +13,10 @@ export function ExampleBlock({ examples }: ExampleBlockProps) {
     <div className="space-y-8">
       <div className="space-y-1">
         <span className="font-mono text-[11px] uppercase tracking-widest text-[#A3A8B5]">
-          Worked Applications
+          Solved Examples
         </span>
         <h3 className="font-serif text-2xl md:text-3xl text-[#171B3A] font-normal tracking-tight">
-          Solved Examples & Step-by-Step Proofs
+          Solved Examples
         </h3>
       </div>
 
@@ -42,7 +42,7 @@ export function ExampleBlock({ examples }: ExampleBlockProps) {
             <div className="space-y-2 pt-1 pl-3">
               <div className="space-y-1">
                 <span className="font-mono text-[10px] uppercase tracking-wider text-[#A3A8B5] block">
-                  Standard Resolution
+                  Step-by-Step Solution
                 </span>
                 <div className="font-sans text-sm text-[#858B9B] leading-relaxed max-w-3xl whitespace-pre-line">
                   {ex.standard_solution}

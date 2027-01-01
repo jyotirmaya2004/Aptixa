@@ -25,7 +25,7 @@ export function PYQBlock({ title, payload }: PYQBlockProps) {
 
   return (
     <div className="border border-[#E5E7EB] bg-white p-6 space-y-4">
-      <div className="flex items-center justify-between gap-4 border-b border-[#F1F3F9] pb-3">
+      <div className="flex items-center justify-between gap-4 pb-3">
         <div className="flex items-center gap-2">
           <Award className="w-4 h-4 text-[#1E3A8A]" aria-hidden="true" />
           <span className="font-mono text-[11px] uppercase tracking-widest text-[#171B3A] font-medium">
@@ -81,7 +81,7 @@ export function PYQBlock({ title, payload }: PYQBlockProps) {
         )}
       </div>
 
-      <div className="flex items-center justify-between gap-4 pt-2 border-t border-[#F1F3F9]">
+      <div className="flex items-center justify-between gap-4 pt-2">
         <button
           type="button"
           onClick={() => setShowAnswer(!showAnswer)}
@@ -111,7 +111,7 @@ export function PYQBlock({ title, payload }: PYQBlockProps) {
       {showAnswer && data.explanation && (
         <div className="p-4 bg-[#F8F9FF] border border-[#E5E7EB] space-y-1.5">
           <span className="font-mono text-[10px] uppercase tracking-wider text-[#A3A8B5] block">
-            Official Commission Rationale
+            Official Explanation
           </span>
           <p className="font-sans text-xs text-[#171B3A] leading-relaxed whitespace-pre-wrap">
             {data.explanation}

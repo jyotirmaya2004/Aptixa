@@ -13,10 +13,10 @@ export function MethodBlock({ methods }: MethodBlockProps) {
     <div className="space-y-8">
       <div className="space-y-1">
         <span className="font-mono text-[11px] uppercase tracking-widest text-[#A3A8B5]">
-          Alternative Solving Approaches
+          Solving Approaches
         </span>
         <h3 className="font-serif text-2xl md:text-3xl text-[#171B3A] font-normal tracking-tight">
-          Multiple Resolution Methods
+          Ways to Solve
         </h3>
         <p className="font-sans text-xs text-[#858B9B]">
           Compare standard formal methods against high-speed examination shortcuts.
@@ -38,7 +38,7 @@ export function MethodBlock({ methods }: MethodBlockProps) {
               <div className="flex items-center gap-3 font-mono text-xs text-[#A3A8B5]">
                 <span className="capitalize">{method.approach_type}</span>
                 {method.time_complexity_seconds && (
-                  <span>~{method.time_complexity_seconds}s execution</span>
+                  <span>~{method.time_complexity_seconds}s</span>
                 )}
               </div>
             </div>

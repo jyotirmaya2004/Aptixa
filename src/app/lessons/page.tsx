@@ -6,9 +6,9 @@ import type { Metadata } from 'next';
 import { BookOpen, ArrowRight, Layers, Award } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Curricular Lessons — Aptixa',
+  title: 'Lessons — Aptixa',
   description:
-    'Structured curricular modules and standardized question pools for Quantitative Aptitude and Logical Reasoning.',
+    'Structured lessons and practice questions for Quantitative Aptitude and Logical Reasoning.',
 };
 
 interface LessonsPageProps {
@@ -42,19 +42,19 @@ export default async function LessonsPage({ searchParams }: LessonsPageProps) {
             <div className="flex items-center gap-2">
               <Layers size={14} className="text-[#181E4B]" aria-hidden="true" />
               <span>
-                <strong className="text-[#181E4B] font-semibold">{lessons.length}</strong> Curricula Tracks
+                <strong className="text-[#181E4B] font-semibold">{lessons.length}</strong> Subjects
               </span>
             </div>
             <div className="flex items-center gap-2">
               <BookOpen size={14} className="text-[#DF6951]" aria-hidden="true" />
               <span>
-                <strong className="text-[#181E4B] font-semibold">{totalModules}</strong> Modular Lessons
+                <strong className="text-[#181E4B] font-semibold">{totalModules}</strong> Chapters
               </span>
             </div>
             <div className="flex items-center gap-2">
               <Award size={14} className="text-[#F1A501]" aria-hidden="true" />
               <span>
-                <strong className="text-[#181E4B] font-semibold">{totalMCQs.toLocaleString()}+</strong> Verified MCQs
+                <strong className="text-[#181E4B] font-semibold">{totalMCQs.toLocaleString()}+</strong> Practice Questions
               </span>
             </div>
           </div>
@@ -82,11 +82,11 @@ export default async function LessonsPage({ searchParams }: LessonsPageProps) {
                         <BookOpen size={16} aria-hidden="true" />
                       </span>
                       <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#DF6951]">
-                        {isQuant ? 'Quantitative Aptitude Track' : 'Logical Reasoning Track'}
+                        {isQuant ? 'Quantitative Aptitude' : 'Logical Reasoning'}
                       </span>
                       <span className="text-slate-300">•</span>
                       <span className="font-sans text-xs text-[#5E6282]">
-                        {lesson.chapters.length} Modules • {lessonTotalMCQs.toLocaleString()} MCQs
+                        {lesson.chapters.length} Chapters • {lessonTotalMCQs.toLocaleString()} Questions
                       </span>
                     </div>
 
@@ -99,12 +99,12 @@ export default async function LessonsPage({ searchParams }: LessonsPageProps) {
                     </p>
 
                     <div className="font-sans text-xs text-slate-400">
-                      Editorial: <span className="font-medium text-slate-600">{lesson.author}</span>
+                      By <span className="font-medium text-slate-600">{lesson.author}</span>
                     </div>
                   </div>
 
                   <div className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-[#F8F9FF] group-hover:bg-[#181E4B] text-[#181E4B] group-hover:text-white font-sans text-xs font-bold uppercase tracking-wider transition-all duration-200 shrink-0 self-start sm:self-center">
-                    <span>Explore Modules</span>
+                    <span>View Chapters</span>
                     <ArrowRight
                       size={14}
                       className="group-hover:translate-x-1 transition-transform duration-200"

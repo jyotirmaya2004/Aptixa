@@ -98,7 +98,7 @@ export function ZomiaHeroSection() {
                   </span>
                 ))}
               </div>
-              <span className="text-lg font-bold text-[#1E3A8A]">56324K+</span>
+              <span className="text-lg font-bold text-[#1E3A8A]">5,000+</span>
             </div>
 
             <h1
@@ -125,8 +125,8 @@ export function ZomiaHeroSection() {
             </h1>
 
             <p className="zomia-hero-reveal max-w-[480px] text-[17px] sm:text-[18px] leading-[1.7] text-[#475569] mb-9">
-              Structured visual lessons, customizable practice drills, and verified
-              previous-year archives engineered for deep conceptual mastery.
+              Visual lessons, custom practice quizzes, and real past exam questions
+              to help you master every topic.
             </p>
 
             {/* Dual CTA buttons */}

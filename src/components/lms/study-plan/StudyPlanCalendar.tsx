@@ -30,15 +30,15 @@ export function StudyPlanCalendar({ sessions, onToggleComplete }: StudyPlanCalen
 
   return (
     <div className="border border-[#E5E7EB] bg-white p-6 space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#F1F3F9] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4">
         <div className="flex items-center gap-2">
           <Calendar className="w-4 h-4 text-[#1E3A8A]" aria-hidden="true" />
           <h3 className="font-serif text-lg text-[#171B3A] font-medium">
-            Weekly Curricular Schedule
+            Weekly Study Schedule
           </h3>
         </div>
         <div className="font-mono text-xs text-[#858B9B]">
-          {completedCount} of {sessions.length} Milestones Fulfilled
+          {completedCount} of {sessions.length} Sessions Completed
         </div>
       </div>
 
@@ -81,7 +81,7 @@ export function StudyPlanCalendar({ sessions, onToggleComplete }: StudyPlanCalen
                     session.is_completed ? 'line-through text-[#858B9B]' : 'text-[#171B3A]'
                   }`}
                 >
-                  {session.node_title || 'Targeted Module Study'}
+                  {session.node_title || 'Study Session'}
                 </p>
               </div>
             </div>

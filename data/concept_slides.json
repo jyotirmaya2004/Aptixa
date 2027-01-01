@@ -8,6 +8,114 @@
       "description": "Master structural mapping, relationship types, and competitive exam analogies through visual concept slides.",
       "is_published": true,
       "created_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000002",
+      "slug": "number-system",
+      "title": "Number System",
+      "exam_category": "Quantitative Aptitude",
+      "description": "Master divisibility, modular remainders, unit-digit cyclicity, and factorial powers.",
+      "is_published": true,
+      "created_at": "2027-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000003",
+      "slug": "arithmetic-foundations",
+      "title": "Arithmetic Foundations",
+      "exam_category": "Quantitative Aptitude",
+      "description": "Percentages, margins, alligation, and compounding multipliers.",
+      "is_published": true,
+      "created_at": "2027-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000004",
+      "slug": "time-work-motion",
+      "title": "Time, Work & Motion",
+      "exam_category": "Quantitative Aptitude",
+      "description": "LCM work units, relative velocity, trains, and stream vectors.",
+      "is_published": true,
+      "created_at": "2027-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000005",
+      "slug": "algebra-series",
+      "title": "Algebra & Series",
+      "exam_category": "Quantitative Aptitude",
+      "description": "Equations, logarithms, AM-GM inequality, and AP/GP/HP series.",
+      "is_published": true,
+      "created_at": "2027-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000006",
+      "slug": "combinatorics-probability",
+      "title": "Permutations, Combinations & Probability",
+      "exam_category": "Quantitative Aptitude",
+      "description": "Counting rules, block/gap methods, stars-and-bars, and Bayes' theorem.",
+      "is_published": true,
+      "created_at": "2027-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000007",
+      "slug": "geometry-mensuration-trig",
+      "title": "Geometry, Mensuration & Trigonometry",
+      "exam_category": "Quantitative Aptitude",
+      "description": "Circle theorems, 3D volume scaling, and trigonometric identities.",
+      "is_published": true,
+      "created_at": "2027-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000008",
+      "slug": "di-statistics",
+      "title": "Data Interpretation & Statistics",
+      "exam_category": "Quantitative Aptitude",
+      "description": "Charts, CAGR, central tendency, and dispersion invariants.",
+      "is_published": true,
+      "created_at": "2027-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000009",
+      "slug": "deductive-inductive-reasoning",
+      "title": "Deductive & Inductive Reasoning",
+      "exam_category": "Reasoning & Logic",
+      "description": "Propositional logic, contrapositives, quantifiers, and pattern induction.",
+      "is_published": true,
+      "created_at": "2027-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000010",
+      "slug": "situational-quantitative-reasoning",
+      "title": "Situational & Quantitative Reasoning",
+      "exam_category": "Reasoning & Logic",
+      "description": "Workplace judgment, Data Sufficiency, and Quantitative Comparisons.",
+      "is_published": true,
+      "created_at": "2027-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000011",
+      "slug": "data-info-misc-reasoning",
+      "title": "Data Info, Clocks, Calendars & Cubes",
+      "exam_category": "Reasoning & Logic",
+      "description": "Scheduling, Venn grids, clock angles, odd-day calendars, and painted cubes.",
+      "is_published": true,
+      "created_at": "2027-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000012",
+      "slug": "analytical-reasoning",
+      "title": "Analytical Reasoning & Puzzles",
+      "exam_category": "Reasoning & Logic",
+      "description": "Seating arrangements, floor/box puzzles, scheduling, and grid elimination.",
+      "is_published": true,
+      "created_at": "2027-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000013",
+      "slug": "critical-reasoning",
+      "title": "Critical Reasoning",
+      "exam_category": "Reasoning & Logic",
+      "description": "Assumptions, strengthening/weakening, logical fallacies, and paradoxes.",
+      "is_published": true,
+      "created_at": "2027-01-01T00:00:00.000Z"
     }
   ],
   "slides": [
@@ -491,6 +599,354 @@
             "word": "Bounded",
             "line": "Knows where the comparison stops."
           }
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000201",
+      "topic_id": "00000000-0000-0000-0000-000000000002",
+      "position": 1,
+      "theme": "light",
+      "notes": "Title slide",
+      "visual_type": "title",
+      "content": {
+        "eyebrow": "Quantitative Aptitude",
+        "title": "Number System",
+        "subtitle": "Divisibility, modular remainders, and prime-power structure."
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000202",
+      "topic_id": "00000000-0000-0000-0000-000000000002",
+      "position": 2,
+      "theme": "light",
+      "notes": "Takeaway",
+      "visual_type": "takeaway",
+      "content": {
+        "heading": "Core Number Theory Rule",
+        "points": [
+          "Split composite divisors into coprime factors (e.g., 72 = 8 × 9).",
+          "Use negative remainders (-1 mod d) to collapse large exponents.",
+          "Count trailing zeroes in n! via successive division by 5."
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000301",
+      "topic_id": "00000000-0000-0000-0000-000000000003",
+      "position": 1,
+      "theme": "light",
+      "notes": "Title slide",
+      "visual_type": "title",
+      "content": {
+        "eyebrow": "Quantitative Aptitude",
+        "title": "Arithmetic Foundations",
+        "subtitle": "Multipliers, alligation, and compounding made intuitive."
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000302",
+      "topic_id": "00000000-0000-0000-0000-000000000003",
+      "position": 2,
+      "theme": "light",
+      "notes": "Takeaway",
+      "visual_type": "takeaway",
+      "content": {
+        "heading": "Core Arithmetic Principles",
+        "points": [
+          "Convert % changes to multipliers before chaining.",
+          "Use MP/CP = (100 + P)/(100 - D) for instant markup-discount problems.",
+          "Use Alligation (H - M) : (M - L) for any weighted average split."
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000401",
+      "topic_id": "00000000-0000-0000-0000-000000000004",
+      "position": 1,
+      "theme": "light",
+      "notes": "Title slide",
+      "visual_type": "title",
+      "content": {
+        "eyebrow": "Quantitative Aptitude",
+        "title": "Time, Work & Motion",
+        "subtitle": "Rate invariants from cisterns to high-speed trains."
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000402",
+      "topic_id": "00000000-0000-0000-0000-000000000004",
+      "position": 2,
+      "theme": "light",
+      "notes": "Takeaway",
+      "visual_type": "takeaway",
+      "content": {
+        "heading": "Core Rate & Motion Rules",
+        "points": [
+          "Model total work as LCM of times to avoid fractions.",
+          "Opposite speeds add; same-direction speeds subtract.",
+          "Always add object lengths when a train crosses a platform or another train."
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000501",
+      "topic_id": "00000000-0000-0000-0000-000000000005",
+      "position": 1,
+      "theme": "light",
+      "notes": "Title slide",
+      "visual_type": "title",
+      "content": {
+        "eyebrow": "Quantitative Aptitude",
+        "title": "Algebra & Series",
+        "subtitle": "Root symmetries, logarithms, and progression laws."
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000502",
+      "topic_id": "00000000-0000-0000-0000-000000000005",
+      "position": 2,
+      "theme": "light",
+      "notes": "Takeaway",
+      "visual_type": "takeaway",
+      "content": {
+        "heading": "Core Algebra & Series Rules",
+        "points": [
+          "Use Vieta's formulas (-b/a, c/a) instead of solving roots explicitly.",
+          "Invert HP terms to AP before computing nth terms.",
+          "Apply AM >= GM for instant min/max optimization."
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000601",
+      "topic_id": "00000000-0000-0000-0000-000000000006",
+      "position": 1,
+      "theme": "light",
+      "notes": "Title slide",
+      "visual_type": "title",
+      "content": {
+        "eyebrow": "Quantitative Aptitude",
+        "title": "Combinatorics & Probability",
+        "subtitle": "Structured counting, symmetry, and conditional likelihood."
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000602",
+      "topic_id": "00000000-0000-0000-0000-000000000006",
+      "position": 2,
+      "theme": "light",
+      "notes": "Takeaway",
+      "visual_type": "takeaway",
+      "content": {
+        "heading": "Core Combinatorics & Probability Rules",
+        "points": [
+          "Select first (nCr), then arrange (k!) when constraints apply.",
+          "Use Gap Method for 'never adjacent' and Block Method for 'always together'.",
+          "Compute 'at least one' via 1 - P(none)."
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000701",
+      "topic_id": "00000000-0000-0000-0000-000000000007",
+      "position": 1,
+      "theme": "light",
+      "notes": "Title slide",
+      "visual_type": "title",
+      "content": {
+        "eyebrow": "Quantitative Aptitude",
+        "title": "Geometry, Mensuration & Trig",
+        "subtitle": "Euclidean invariants, 3D solids, and right-triangle ratios."
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000702",
+      "topic_id": "00000000-0000-0000-0000-000000000007",
+      "position": 2,
+      "theme": "light",
+      "notes": "Takeaway",
+      "visual_type": "takeaway",
+      "content": {
+        "heading": "Core Spatial & Trig Rules",
+        "points": [
+          "Use Area Ratio = (Side Ratio)^2 for similar polygons.",
+          "Volume is conserved on melting/recasting: Count = (R/r)^3.",
+          "sec θ + tan θ and sec θ - tan θ are exact reciprocals."
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000801",
+      "topic_id": "00000000-0000-0000-0000-000000000008",
+      "position": 1,
+      "theme": "light",
+      "notes": "Title slide",
+      "visual_type": "title",
+      "content": {
+        "eyebrow": "Quantitative Aptitude",
+        "title": "DI & Statistics",
+        "subtitle": "Chart ratios, CAGR, central tendency, and variance invariants."
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000802",
+      "topic_id": "00000000-0000-0000-0000-000000000008",
+      "position": 2,
+      "theme": "light",
+      "notes": "Takeaway",
+      "visual_type": "takeaway",
+      "content": {
+        "heading": "Core DI & Statistics Rules",
+        "points": [
+          "1% of a pie chart = 3.6°.",
+          "Spread (SD, Range) ignores additive shifts and scales by |k|.",
+          "Mode = 3(Median) - 2(Mean) in moderately skewed distributions."
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000901",
+      "topic_id": "00000000-0000-0000-0000-000000000009",
+      "position": 1,
+      "theme": "light",
+      "notes": "Title slide",
+      "visual_type": "title",
+      "content": {
+        "eyebrow": "Reasoning & Logic",
+        "title": "Deductive & Inductive Logic",
+        "subtitle": "From formal truth tables to empirical rule induction."
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000902",
+      "topic_id": "00000000-0000-0000-0000-000000000009",
+      "position": 2,
+      "theme": "light",
+      "notes": "Takeaway",
+      "visual_type": "takeaway",
+      "content": {
+        "heading": "Core Deductive & Inductive Rules",
+        "points": [
+          "P -> Q is equivalent to ~Q -> ~P (contrapositive), never Q -> P.",
+          "'P only if Q' translates strictly to P -> Q.",
+          "Use Mill's Method of Difference to isolate single-factor causes."
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001001",
+      "topic_id": "00000000-0000-0000-0000-000000000010",
+      "position": 1,
+      "theme": "light",
+      "notes": "Title slide",
+      "visual_type": "title",
+      "content": {
+        "eyebrow": "Reasoning & Logic",
+        "title": "Situational & Quantitative Logic",
+        "subtitle": "Structured judgment, sufficiency checks, and boundary testing."
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001002",
+      "topic_id": "00000000-0000-0000-0000-000000000010",
+      "position": 2,
+      "theme": "light",
+      "notes": "Takeaway",
+      "visual_type": "takeaway",
+      "content": {
+        "heading": "Core Decision & Sufficiency Rules",
+        "points": [
+          "In Data Sufficiency, a definite 'No' is just as sufficient as a definite 'Yes'.",
+          "Test negatives, zero, and fractions (0.5) in Quantitative Comparisons.",
+          "In situational triage, protect ethics, security, and live SLAs first."
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001101",
+      "topic_id": "00000000-0000-0000-0000-000000000011",
+      "position": 1,
+      "theme": "light",
+      "notes": "Title slide",
+      "visual_type": "title",
+      "content": {
+        "eyebrow": "Reasoning & Logic",
+        "title": "Data Info & Spatial Logic",
+        "subtitle": "Scheduling, clocks, calendars, and painted cube symmetries."
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001102",
+      "topic_id": "00000000-0000-0000-0000-000000000011",
+      "position": 2,
+      "theme": "light",
+      "notes": "Takeaway",
+      "visual_type": "takeaway",
+      "content": {
+        "heading": "Core Spatial & Scheduling Rules",
+        "points": [
+          "Clock angle = |30H - 5.5M|; mirror = 11:60 - T.",
+          "Painted cube: 8 corners (3), 12(n-2) edges (2), 6(n-2)^2 faces (1), (n-2)^3 inner (0).",
+          "Project duration equals the longest dependency chain (critical path)."
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001201",
+      "topic_id": "00000000-0000-0000-0000-000000000012",
+      "position": 1,
+      "theme": "light",
+      "notes": "Title slide",
+      "visual_type": "title",
+      "content": {
+        "eyebrow": "Reasoning & Logic",
+        "title": "Analytical Reasoning",
+        "subtitle": "Seating, floors, grids, and constraint-satisfaction puzzles."
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001202",
+      "topic_id": "00000000-0000-0000-0000-000000000012",
+      "position": 2,
+      "theme": "light",
+      "notes": "Takeaway",
+      "visual_type": "takeaway",
+      "content": {
+        "heading": "Core Puzzle Solving Rules",
+        "points": [
+          "Anchor fixed ends, opposites, and adjacent blocks first.",
+          "Center-facing Left = Clockwise; Outward-facing Left = Counter-Clockwise.",
+          "Run 2 parallel cases instead of guessing blindly."
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001301",
+      "topic_id": "00000000-0000-0000-0000-000000000013",
+      "position": 1,
+      "theme": "light",
+      "notes": "Title slide",
+      "visual_type": "title",
+      "content": {
+        "eyebrow": "Reasoning & Logic",
+        "title": "Critical Reasoning",
+        "subtitle": "Assumptions, causal flaws, fallacies, and paradox resolution."
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001302",
+      "topic_id": "00000000-0000-0000-0000-000000000013",
+      "position": 2,
+      "theme": "light",
+      "notes": "Takeaway",
+      "visual_type": "takeaway",
+      "content": {
+        "heading": "Core Critical Reasoning Rules",
+        "points": [
+          "Use the Negation Test to prove necessary assumptions.",
+          "Always check for base-rate exposure and alternative causes.",
+          "Resolve paradoxes by finding a mechanism where both facts hold."
         ]
       }
     }

@@ -37,9 +37,9 @@ export function InteractiveVennDiagram({
           title: `Intersection (S ∩ P)`,
           description:
             proposition === 'E'
-              ? 'Empty region (shaded out). Because No S is P, the intersection is void.'
+              ? 'Empty region (shaded out). Because No S is P, the overlap is empty.'
               : proposition === 'I'
-              ? 'Guaranteed non-empty. There is at least one entity that is both S and P.'
+              ? 'Guaranteed to have at least one item that is both S and P.'
               : proposition === 'A'
               ? 'Contains all members of S that are also P.'
               : 'Common entities that belong to both classes.',
@@ -210,7 +210,7 @@ export function InteractiveVennDiagram({
             </>
           ) : (
             <p className="text-[#858B9B] italic">
-              Click any diagram region above to inspect its logical set properties.
+              Click any part of the diagram above to see what it means.
             </p>
           )}
         </div>

@@ -10,8 +10,8 @@ import { TreeNodeItem } from '@/app/learn/actions';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Curricular Flashcards | Aptixa',
-  description: 'Rapid recall decks engineered for high-yield competitive examination formulas, vocabulary, and axioms.',
+  title: 'Flashcards | Aptixa',
+  description: 'Quick flashcard decks for key exam formulas, vocabulary, and core concepts.',
 };
 
 export default async function FlashcardsDirectoryPage() {
@@ -43,17 +43,17 @@ export default async function FlashcardsDirectoryPage() {
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <span className="font-mono text-[11px] uppercase tracking-widest text-[#A3A8B5] block">
-              Active Recall
+              Quick Practice
             </span>
             <span className="font-mono text-[10px] text-[#1E3A8A] bg-[#F8F9FF] px-2 py-0.5 border border-[#E2E8F0]">
               Flashcard Library
             </span>
           </div>
           <h1 className="font-serif text-3xl md:text-4xl text-[#171B3A] tracking-tight font-normal leading-tight">
-            Curricular Memory Decks
+            Flashcard Decks
           </h1>
           <p className="font-sans text-sm text-[#858B9B] max-w-2xl leading-relaxed">
-            Atomic flashcards designed for rapid mental retrieval. Each card features cue associations, LaTeX notation, memory tricks, and direct SuperMemo-2 calibration.
+            Bite-sized flashcards for fast practice. Each card includes helpful hints, memory tricks, and smart review timing.
           </p>
         </div>
 

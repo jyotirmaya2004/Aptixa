@@ -62,13 +62,13 @@ export function ZomiaDownloadAndFooter() {
       >
         <div className="mx-auto max-w-[1140px] px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-12">
-            {/* Left: Aptixa Progress Dossier preview (no phone mockup) */}
+            {/* Left: Aptixa My Progress preview (no phone mockup) */}
             <div className="lg:col-span-6 relative">
               <div className="overflow-hidden rounded-[4px] bg-white p-2.5 shadow-[0_18px_50px_rgba(80,60,240,0.1)] ring-1 ring-[#0F1535]/5">
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px]">
                   <Image
                     src="/images/screenshots/progress-dossier.png"
-                    alt="Aptixa Progress Dossier and mastery analytics"
+                    alt="Aptixa My Progress and mastery analytics"
                     fill
                     sizes="(max-width: 1024px) 100vw, 540px"
                     className="object-cover object-top"
@@ -88,8 +88,8 @@ export function ZomiaDownloadAndFooter() {
                 className="text-[32px] sm:text-[42px] lg:text-[46px] leading-[1.2] text-[#0F172A] mb-5"
               />
               <p className="text-[17px] leading-[1.7] text-[#475569] mb-8">
-                Monitor your topic-by-topic accuracy, SM-2 spaced-repetition
-                queue, and daily study milestones in one unified dossier.
+                Track your topic-by-topic accuracy, smart revision schedule,
+                and daily study goals in one place.
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-5 mb-8">
@@ -106,7 +106,7 @@ export function ZomiaDownloadAndFooter() {
                   className="inline-flex h-[60px] w-full sm:w-[210px] items-center justify-center gap-3 rounded-[3px] border border-[#E2E8F0] bg-white px-6 text-[17px] font-semibold text-[#0F172A] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1E3A8A]/40 hover:text-[#1E3A8A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
                 >
                   <i className="fa-solid fa-chart-line text-base" aria-hidden="true" />
-                  <span>View Dossier</span>
+                  <span>View Progress</span>
                 </Link>
               </div>
 
@@ -124,7 +124,7 @@ export function ZomiaDownloadAndFooter() {
                     </span>
                   ))}
                 </div>
-                <span className="text-lg font-bold text-[#1E3A8A]">56324K+</span>
+                <span className="text-lg font-bold text-[#1E3A8A]">5,000+</span>
               </div>
             </div>
           </div>
@@ -208,9 +208,8 @@ export function ZomiaDownloadAndFooter() {
                 Aptixa
               </Link>
               <p className="text-[16px] leading-[1.7] text-white/85 mb-6">
-                Standardized competitive examination hub and psychometric
-                assessment platform for quantitative aptitude, logical
-                reasoning, and placement practice.
+                Your all-in-one platform for quantitative aptitude, logical
+                reasoning, and placement test prep.
               </p>
               <div className="flex items-center gap-4 text-[20px]">
                 <a
@@ -254,7 +253,7 @@ export function ZomiaDownloadAndFooter() {
                   { label: 'Structured Syllabus', href: '/learn' },
                   { label: 'Practice Hub', href: '/placement/all' },
                   { label: 'PYQ Archive', href: '/pyq' },
-                  { label: 'SM-2 Revision', href: '/learn/revision' },
+                  { label: 'Smart Revision', href: '/learn/revision' },
                   { label: 'Study Planner', href: '/learn/study-plan' },
                 ].map((link) => (
                   <li key={link.href}>
@@ -277,7 +276,7 @@ export function ZomiaDownloadAndFooter() {
               </h3>
               <ul className="space-y-3 text-[16px]">
                 {[
-                  { label: 'Progress Dossier', href: '/learn/progress' },
+                  { label: 'My Progress', href: '/learn/progress' },
                   { label: 'Flashcards', href: '/learn/flashcards' },
                   { label: 'Placement Prep', href: '/placement' },
                   { label: 'PYQ Archive', href: '/pyq' },
@@ -334,7 +333,7 @@ export function ZomiaDownloadAndFooter() {
           </div>
 
           {/* Bottom Copyright */}
-          <div className="border-t border-white/20 pt-7 text-center text-[16px] text-white/85">
+          <div className="pt-7 text-center text-[16px] text-white/85">
             © {new Date().getFullYear()} Aptixa. All Rights Reserved.
           </div>
         </div>
