@@ -39,13 +39,17 @@ export function QuizWorkspaceClient({
   const [showMatrix, setShowMatrix] = useState(false);
 
   const {
+    questions,
     currentIndex,
     currentQuestion,
     totalQuestions,
     answers,
+    marked,
+    timeRemaining,
     isSubmitted,
     stats,
     selectOption,
+    toggleMarkForReview,
     goToQuestion,
     nextQuestion,
     prevQuestion,
@@ -78,6 +82,14 @@ export function QuizWorkspaceClient({
     router.push(`/results/${cleanId}`);
   }, [cleanId, submitExam, router]);
 
+  // Automatically navigate to results when timed quiz auto-submits (e.g., timer hits 0)
+  useEffect(() => {
+    if (isSubmitted && !isPractice) {
+      setShowSubmitModal(false);
+      router.push(`/results/${cleanId}`);
+    }
+  }, [isSubmitted, isPractice, cleanId, router]);
+
 
   // Keyboard navigation for convenient answering without displaying distracting guides
   useEffect(() => {
@@ -92,16 +104,15 @@ export function QuizWorkspaceClient({
       const key = e.key;
       const keyLower = key.toLowerCase();
 
-      // If submit confirmation modal is open
+      if (key === 'Enter' && e.repeat) {
+        return;
+      }
+
+      // If submit confirmation modal is open, only Escape closes it (prevents accidental double-Enter submit)
       if (showSubmitModal) {
         if (key === 'Escape') {
           e.preventDefault();
           setShowSubmitModal(false);
-          return;
-        }
-        if (key === 'Enter') {
-          e.preventDefault();
-          handleSubmitConfirm();
           return;
         }
         return;
@@ -256,6 +267,10 @@ export function QuizWorkspaceClient({
         title={title}
         answeredCount={stats.answeredCount}
         totalQuestions={totalQuestions}
+        timeRemaining={timeRemaining}
+        isPractice={isPractice}
+        isMarked={Boolean(marked[currentQuestion.id])}
+        onToggleMark={toggleMarkForReview}
         onSubmit={() => setShowSubmitModal(true)}
         onToggleMatrix={() => setShowMatrix((prev) => !prev)}
         isSubmitted={isSubmitted}
@@ -389,7 +404,7 @@ export function QuizWorkspaceClient({
             </div>
 
             {/* Status Legend */}
-            <div className="flex items-center gap-6 font-sans text-xs text-[#5E6282] shrink-0 pb-3">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 font-sans text-xs text-[#5E6282] shrink-0 pb-3">
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-[#181E4B]" aria-hidden="true" />
                 <span>Current</span>
@@ -397,6 +412,10 @@ export function QuizWorkspaceClient({
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-emerald-600" aria-hidden="true" />
                 <span>Answered (<strong className="text-[#181E4B] font-semibold">{stats.answeredCount}</strong>)</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-amber-500" aria-hidden="true" />
+                <span>Marked (<strong className="text-[#181E4B] font-semibold">{stats.markedCount}</strong>)</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-slate-300" aria-hidden="true" />
@@ -408,14 +427,17 @@ export function QuizWorkspaceClient({
             <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-1">
               <div className="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-10 gap-2">
                 {Array.from({ length: totalQuestions }).map((_, idx) => {
-                  const qId = initialQuestions[idx]?.id || '';
+                  const qId = questions[idx]?.id || '';
                   const isAnswered = answers[qId] !== undefined && answers[qId] !== null;
+                  const isMarked = Boolean(marked[qId]);
                   const isCurrent = idx === currentIndex;
 
                   let cellClasses = 'text-slate-500 hover:text-[#181E4B] hover:bg-slate-100 font-normal';
 
                   if (isCurrent) {
                     cellClasses = 'bg-[#181E4B] text-white font-bold shadow-xs';
+                  } else if (isMarked) {
+                    cellClasses = 'bg-amber-50 text-amber-800 border border-amber-300 font-semibold hover:bg-amber-100';
                   } else if (isAnswered) {
                     cellClasses = 'bg-emerald-50 text-emerald-800 font-semibold hover:bg-emerald-100';
                   }

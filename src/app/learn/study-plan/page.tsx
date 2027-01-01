@@ -4,8 +4,7 @@ import { ShieldCheck } from 'lucide-react';
 import { getMasterBranches } from '@/lib/courses/taxonomy';
 import { getUserStudyPlan } from '@/lib/lms/service';
 import { LearningLayout } from '@/components/lms/LearningLayout';
-import { StudyPlanCalendar } from '@/components/lms/study-plan/StudyPlanCalendar';
-import { DailySessionCard } from '@/components/lms/study-plan/DailySessionCard';
+import { StudyPlanClient } from '@/components/lms/study-plan/StudyPlanClient';
 import { buildInterleavedStudySchedule } from '@/lib/lms/study-plan';
 import { TreeNodeItem } from '@/app/learn/actions';
 
@@ -50,9 +49,6 @@ export default async function StudyPlanPage() {
           focusBranchSlugs: ['Reasoning Ability', 'Quantitative Aptitude'],
         });
 
-  const todaySession =
-    sessions.find((s) => s.scheduled_date >= startDate && !s.is_completed) || sessions[0];
-
   return (
     <LearningLayout treeNodes={treeNodes} activePath="study-plan">
       <div className="space-y-10">
@@ -74,18 +70,8 @@ export default async function StudyPlanPage() {
           </p>
         </div>
 
-        {/* Priority Today Target */}
-        {todaySession && (
-          <div className="space-y-3">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-[#A3A8B5] block">
-              Today&apos;s Goal
-            </span>
-            <DailySessionCard session={todaySession} />
-          </div>
-        )}
-
-        {/* Weekly Calendar */}
-        <StudyPlanCalendar sessions={sessions.slice(0, 7)} />
+        {/* Interactive Today's Goal & Weekly Calendar */}
+        <StudyPlanClient initialSessions={sessions} startDate={startDate} />
 
         {/* Methodology Footer */}
         <div className="p-5 border border-[#E5E7EB] bg-[#F8F9FF] flex items-start gap-3">

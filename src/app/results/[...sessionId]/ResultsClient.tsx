@@ -51,20 +51,27 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
   }, [sessionId]);
 
   const [session, setSession] = useState<SavedSession | null>(null);
+  const [hasHydrated, setHasHydrated] = useState(false);
 
   useEffect(() => {
     try {
       const key1 = `aptixa_session_${cleanSessionId}`;
       const key2 = `aptixa_session_${sessionId}`;
       const key3 = `aptixa_session_${encodeURIComponent(cleanSessionId)}`;
+      const resKey1 = `aptixa_result_${cleanSessionId}`;
+      const resKey2 = `aptixa_result_${sessionId}`;
 
       const saved =
         sessionStorage.getItem(key1) ||
         sessionStorage.getItem(key2) ||
-        sessionStorage.getItem(key3);
+        sessionStorage.getItem(key3) ||
+        localStorage.getItem(resKey1) ||
+        localStorage.getItem(resKey2);
       setSession(saved ? (JSON.parse(saved) as SavedSession) : null);
     } catch {
       setSession(null);
+    } finally {
+      setHasHydrated(true);
     }
   }, [cleanSessionId, sessionId]);
 
@@ -161,6 +168,22 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
             {cleanSessionId}
           </span>
         </div>
+
+        {/* Missing-session notice when opened directly without a saved attempt */}
+        {hasHydrated && !session && (
+          <div className="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="font-sans text-sm text-amber-900">
+              No saved quiz attempt was found for this session. Start or retake the quiz to see your score and breakdown.
+            </p>
+            <Link
+              href={`/quiz/${cleanSessionId}`}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#181E4B] hover:bg-[#DF6951] text-white font-sans text-xs font-bold uppercase tracking-wider transition-colors shrink-0 self-start sm:self-center"
+            >
+              <RotateCcw size={13} aria-hidden="true" />
+              <span>Start Quiz</span>
+            </Link>
+          </div>
+        )}
 
         {/* Minimal Score & Proficiency Banner (Clean, Zero Heavy Boxes) */}
         <div className="py-6">

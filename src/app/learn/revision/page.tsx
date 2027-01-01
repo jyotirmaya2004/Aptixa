@@ -94,7 +94,9 @@ export default async function RevisionQueuePage() {
               Daily Review
             </span>
             <span className="font-mono text-[10px] text-[#D97706] bg-[#FEF3C7] px-2 py-0.5 border border-[#FDE68A]">
-              3 Topics Due Today
+              {dueSchedules.length > 0
+                ? `${dueSchedules.length} ${dueSchedules.length === 1 ? 'Topic' : 'Topics'} Due Today`
+                : `${dueConcepts.length} Sample Topics`}
             </span>
           </div>
           <h1 className="font-serif text-3xl md:text-4xl text-[#171B3A] tracking-tight font-normal leading-tight">

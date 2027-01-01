@@ -44,6 +44,9 @@ export function NavBar() {
     { href: '/pyq', label: 'PYQ Archive' },
     { href: '/placement', label: 'Placement Prep' },
     { href: '/placement/all', label: 'Practice Hub' },
+    { href: '/learn/flashcards', label: 'Flashcards' },
+    { href: '/learn/revision', label: 'Revision' },
+    { href: '/learn/study-plan', label: 'Study Plan' },
   ];
 
   const isLinkActive = (href: string) => {
@@ -62,12 +65,20 @@ export function NavBar() {
       }
     };
 
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+
     document.addEventListener('mousedown', handleOutsideClick);
     document.addEventListener('touchstart', handleOutsideClick);
+    window.addEventListener('keydown', handleKeyDown);
 
     return () => {
       document.removeEventListener('mousedown', handleOutsideClick);
       document.removeEventListener('touchstart', handleOutsideClick);
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [mobileMenuOpen]);
 
@@ -148,6 +159,7 @@ export function NavBar() {
           className="md:hidden flex h-10 w-10 items-center justify-center rounded-[8px] text-[#181E4B] hover:bg-black/5 transition-colors"
           aria-label="Toggle navigation menu"
           aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-nav-drawer"
         >
           {mobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
         </button>
@@ -164,7 +176,10 @@ export function NavBar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden relative z-40 bg-white px-6 py-5 shadow-xl animate-in fade-in slide-in-from-top-4 duration-200">
+        <div
+          id="mobile-nav-drawer"
+          className="md:hidden relative z-40 bg-white px-6 py-5 shadow-xl animate-in fade-in slide-in-from-top-4 duration-200"
+        >
           <div className="space-y-1">
             {navLinks.map((link) => {
               const isActive = isLinkActive(link.href);

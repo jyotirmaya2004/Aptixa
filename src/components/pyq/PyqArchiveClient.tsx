@@ -139,6 +139,7 @@ export function PyqArchiveClient({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search PYQs by keyword, exam, or tag..."
+              aria-label="Search past exam questions"
               className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F8F9FF] border border-black/[0.06] text-sm text-[#171B3A] focus:outline-none focus:ring-2 focus:ring-[#171B3A]/15"
             />
           </div>

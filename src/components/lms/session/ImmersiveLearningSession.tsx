@@ -324,62 +324,8 @@ export function ImmersiveLearningSession({
     ]
   );
 
-  const canRevealStudy = !fullscreenSupported || isFsActive;
-
   return (
     <div className="fixed inset-0 z-[99999] bg-[#F8F9FF] w-screen h-screen flex flex-col overflow-y-auto overflow-x-hidden">
-      {!canRevealStudy ? (
-        <>
-          <header className="immersive-session-header sticky top-0 z-40 w-full bg-[#F8F9FF]/95 backdrop-blur-md px-5 sm:px-10 py-4">
-            <div className="w-full max-w-7xl mx-auto flex items-center justify-between gap-6">
-              <h1 className="font-display text-lg sm:text-xl text-[#171B3A] font-semibold truncate">
-                {cleanTitle}
-              </h1>
-              <button
-                type="button"
-                onClick={requestExitSession}
-                className="inline-flex items-center gap-2 py-1 text-sm sm:text-base font-display font-medium text-[#5E6282] hover:text-[#DF6951] transition-colors cursor-pointer"
-                aria-label="Exit Study Mode"
-              >
-                <X className="w-4 h-4" aria-hidden="true" />
-                <span>Exit</span>
-              </button>
-            </div>
-          </header>
-
-          <main className="flex-1 w-full flex items-center justify-center px-6 py-12">
-            <div className="max-w-lg w-full text-center space-y-6">
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#DF6951] font-semibold block">
-                Full-Screen Study Mode
-              </span>
-              <h2 className="font-display text-3xl sm:text-4xl text-[#171B3A] font-semibold tracking-tight">
-                {cleanTitle}
-              </h2>
-              <p className="font-sans text-sm sm:text-base text-[#5E6282] leading-relaxed">
-                This study workspace is only visible in full-screen mode for distraction-free focus.
-              </p>
-              <div className="flex flex-wrap items-center justify-center gap-5 pt-2">
-                <button
-                  type="button"
-                  onClick={() => void handleToggleFullscreen()}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#171B3A] text-white hover:bg-[#DF6951] text-sm font-sans font-medium transition-colors cursor-pointer"
-                >
-                  <Maximize2 className="w-4 h-4" aria-hidden="true" />
-                  <span>Enter Full Screen</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={requestExitSession}
-                  className="text-sm font-sans font-medium text-[#5E6282] hover:text-[#171B3A] transition-colors cursor-pointer"
-                >
-                  Back to Syllabus
-                </button>
-              </div>
-            </div>
-          </main>
-        </>
-      ) : (
-        <>
           {/* Clean Full-Width 3-Zone Upper Bar: Topic | Stages | Controls & Exit */}
           <header className="immersive-session-header sticky top-0 z-40 w-full bg-[#F8F9FF]/95 backdrop-blur-md px-5 sm:px-10 py-4">
             <div className="w-full max-w-7xl mx-auto flex flex-wrap md:grid md:grid-cols-[1fr_auto_1fr] items-center justify-between gap-x-8 gap-y-3">
@@ -495,8 +441,6 @@ export function ImmersiveLearningSession({
               />
             )}
           </main>
-        </>
-      )}
 
       <ExitConfirmDialog
         open={showExitConfirm}

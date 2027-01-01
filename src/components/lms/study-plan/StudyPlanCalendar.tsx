@@ -56,6 +56,8 @@ export function StudyPlanCalendar({ sessions, onToggleComplete }: StudyPlanCalen
               <button
                 type="button"
                 onClick={() => onToggleComplete?.(session.id)}
+                aria-pressed={session.is_completed}
+                aria-label={`${session.is_completed ? 'Mark pending' : 'Mark completed'}: ${session.node_title || 'Study Session'}`}
                 className={`w-5 h-5 rounded-none border flex items-center justify-center cursor-pointer transition-none shrink-0 ${
                   session.is_completed
                     ? 'border-[#059669] bg-[#059669] text-white'

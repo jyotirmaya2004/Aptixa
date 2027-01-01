@@ -52,13 +52,13 @@ export function useQuizSession(
   topic = 'Placement Examination',
   customInitialTimeSeconds?: number
 ) {
-  const totalQuestions = initialQuestions.length;
+  const totalQuestionsInput = initialQuestions.length;
   const initialTime = useMemo(() => {
     if (typeof customInitialTimeSeconds === 'number' && customInitialTimeSeconds > 0) {
       return customInitialTimeSeconds;
     }
-    return totalQuestions * 60;
-  }, [totalQuestions, customInitialTimeSeconds]);
+    return totalQuestionsInput * 60;
+  }, [totalQuestionsInput, customInitialTimeSeconds]);
 
   const cleanSessionId = useMemo(() => {
     try {
@@ -76,8 +76,12 @@ export function useQuizSession(
 
   const storageKey = `aptixa_session_${cleanSessionId}`;
   const rawStorageKey = `aptixa_session_${sessionId}`;
+  const resultStorageKey = `aptixa_result_${cleanSessionId}`;
 
   const mode = 'quiz' as const;
+
+  const [questions, setQuestions] = useState<Question[]>(initialQuestions);
+  const totalQuestions = questions.length;
 
   const [currentIndex, setCurrentIndex] = useState<number>(0);
 
@@ -98,15 +102,23 @@ export function useQuizSession(
   // Hydrate state from sessionStorage on client mount or when sessionId changes
   useEffect(() => {
     const saved = loadFromSessionStorage(storageKey, rawStorageKey);
+    const activeQuestions: Question[] =
+      saved?.questions && Array.isArray(saved.questions) && saved.questions.length > 0
+        ? saved.questions
+        : initialQuestions;
+
+    setQuestions(activeQuestions);
     setCurrentIndex(
-      typeof saved?.currentIndex === 'number' && saved.currentIndex >= 0 && saved.currentIndex < totalQuestions
+      typeof saved?.currentIndex === 'number' &&
+        saved.currentIndex >= 0 &&
+        saved.currentIndex < activeQuestions.length
         ? saved.currentIndex
         : 0
     );
     setAnswers(saved?.answers || {});
     setMarked(saved?.marked || {});
     const v = { ...(saved?.visited || {}) };
-    const firstQId = initialQuestions[0]?.id;
+    const firstQId = activeQuestions[0]?.id;
     if (firstQId) v[firstQId] = true;
     setVisited(v);
     setTimeRemaining(
@@ -116,7 +128,7 @@ export function useQuizSession(
     );
     setIsSubmitted(false);
     hydratedKeyRef.current = storageKey;
-  }, [storageKey, rawStorageKey, totalQuestions, initialQuestions, initialTime]);
+  }, [storageKey, rawStorageKey, initialQuestions, initialTime]);
 
   // Active countdown timer
   useEffect(() => {
@@ -133,36 +145,37 @@ export function useQuizSession(
     return () => clearInterval(timer);
   }, [isSubmitted, timeRemaining]);
 
-  // Save active progress to sessionStorage (automatically cleaned when reopening app)
+  // Save active progress to sessionStorage (and submitted snapshot to localStorage)
   useEffect(() => {
     if (hydratedKeyRef.current !== storageKey) return;
+    const payload = JSON.stringify({
+      sessionId,
+      category,
+      topic,
+      mode: 'quiz',
+      currentIndex,
+      answers,
+      marked,
+      visited,
+      questions,
+      timeRemaining,
+      isSubmitted,
+      updatedAt: new Date().toISOString(),
+    });
     try {
-      sessionStorage.setItem(
-        storageKey,
-        JSON.stringify({
-          sessionId,
-          category,
-          topic,
-          mode: 'quiz',
-          currentIndex,
-          answers,
-          marked,
-          visited,
-          questions: initialQuestions,
-          timeRemaining,
-          isSubmitted,
-          updatedAt: new Date().toISOString(),
-        })
-      );
+      sessionStorage.setItem(storageKey, payload);
+      if (isSubmitted) {
+        localStorage.setItem(resultStorageKey, payload);
+      }
     } catch {
-      // Ignore sessionStorage write failures
+      // Ignore storage write failures
     }
-  }, [storageKey, sessionId, category, topic, currentIndex, answers, marked, visited, initialQuestions, timeRemaining, isSubmitted]);
+  }, [storageKey, resultStorageKey, sessionId, category, topic, currentIndex, answers, marked, visited, questions, timeRemaining, isSubmitted]);
 
   const selectOption = useCallback(
     (optionIndex: number) => {
       if (isSubmitted) return;
-      const currentQ = initialQuestions[currentIndex];
+      const currentQ = questions[currentIndex];
       if (!currentQ) return;
 
       setAnswers((prev) => {
@@ -177,93 +190,92 @@ export function useQuizSession(
         };
       });
     },
-    [currentIndex, initialQuestions, isSubmitted]
+    [currentIndex, questions, isSubmitted]
   );
 
   const clearAnswer = useCallback(() => {
     if (isSubmitted) return;
-    const currentQ = initialQuestions[currentIndex];
+    const currentQ = questions[currentIndex];
     if (!currentQ) return;
 
     setAnswers((prev) => ({
       ...prev,
       [currentQ.id]: null,
     }));
-  }, [currentIndex, initialQuestions, isSubmitted]);
+  }, [currentIndex, questions, isSubmitted]);
 
   const toggleMarkForReview = useCallback(() => {
-    const currentQ = initialQuestions[currentIndex];
+    const currentQ = questions[currentIndex];
     if (!currentQ) return;
 
     setMarked((prev) => ({
       ...prev,
       [currentQ.id]: !prev[currentQ.id],
     }));
-  }, [currentIndex, initialQuestions]);
+  }, [currentIndex, questions]);
 
   const goToQuestion = useCallback(
     (index: number) => {
       if (index >= 0 && index < totalQuestions) {
         setCurrentIndex(index);
-        const targetQ = initialQuestions[index];
+        const targetQ = questions[index];
         if (targetQ?.id) {
           setVisited((prev) => ({ ...prev, [targetQ.id]: true }));
         }
       }
     },
-    [totalQuestions, initialQuestions]
+    [totalQuestions, questions]
   );
 
   const nextQuestion = useCallback(() => {
     if (currentIndex < totalQuestions - 1) {
       const nextIdx = currentIndex + 1;
       setCurrentIndex(nextIdx);
-      const targetQ = initialQuestions[nextIdx];
+      const targetQ = questions[nextIdx];
       if (targetQ?.id) {
         setVisited((prev) => ({ ...prev, [targetQ.id]: true }));
       }
     }
-  }, [currentIndex, totalQuestions, initialQuestions]);
+  }, [currentIndex, totalQuestions, questions]);
 
   const prevQuestion = useCallback(() => {
     if (currentIndex > 0) {
       const prevIdx = currentIndex - 1;
       setCurrentIndex(prevIdx);
-      const targetQ = initialQuestions[prevIdx];
+      const targetQ = questions[prevIdx];
       if (targetQ?.id) {
         setVisited((prev) => ({ ...prev, [targetQ.id]: true }));
       }
     }
-  }, [currentIndex, initialQuestions]);
+  }, [currentIndex, questions]);
 
   const submitExam = useCallback(() => {
     setIsSubmitted(true);
+    const payload = JSON.stringify({
+      sessionId,
+      category,
+      topic,
+      mode: 'quiz',
+      currentIndex,
+      answers,
+      marked,
+      visited,
+      questions,
+      timeRemaining,
+      isSubmitted: true,
+      updatedAt: new Date().toISOString(),
+    });
     try {
-      sessionStorage.setItem(
-        storageKey,
-        JSON.stringify({
-          sessionId,
-          category,
-          topic,
-          mode: 'quiz',
-          currentIndex,
-          answers,
-          marked,
-          visited,
-          questions: initialQuestions,
-          timeRemaining,
-          isSubmitted: true,
-          updatedAt: new Date().toISOString(),
-        })
-      );
+      sessionStorage.setItem(storageKey, payload);
+      localStorage.setItem(resultStorageKey, payload);
     } catch {
       // Ignore storage errors
     }
-  }, [storageKey, sessionId, category, topic, currentIndex, answers, marked, visited, initialQuestions, timeRemaining]);
+  }, [storageKey, resultStorageKey, sessionId, category, topic, currentIndex, answers, marked, visited, questions, timeRemaining]);
 
   const getQuestionStatus = useCallback(
     (index: number): QuestionStatus => {
-      const q = initialQuestions[index];
+      const q = questions[index];
       if (!q) return 'unvisited';
 
       const isAns = answers[q.id] !== undefined && answers[q.id] !== null;
@@ -276,11 +288,11 @@ export function useQuizSession(
       if (isVis) return 'unanswered';
       return 'unvisited';
     },
-    [answers, marked, visited, initialQuestions]
+    [answers, marked, visited, questions]
   );
 
   const stats = useMemo(() => {
-    const breakdown = calculateExamScore(initialQuestions, answers);
+    const breakdown = calculateExamScore(questions, answers);
     const attemptedCount = breakdown.answeredCount;
     const visitedIds = Object.keys(visited).filter((k) => visited[k]);
     const skippedCount = visitedIds.filter(
@@ -295,13 +307,14 @@ export function useQuizSession(
       unvisitedCount,
       markedCount: Object.values(marked).filter(Boolean).length,
     };
-  }, [answers, marked, visited, initialQuestions, totalQuestions]);
+  }, [answers, marked, visited, questions, totalQuestions]);
 
   return {
     mode,
     setMode: () => {},
+    questions,
     currentIndex,
-    currentQuestion: initialQuestions[currentIndex] || null,
+    currentQuestion: questions[currentIndex] || null,
     totalQuestions,
     answers,
     marked,

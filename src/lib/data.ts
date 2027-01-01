@@ -491,9 +491,6 @@ export async function getExamSessionQuestions(
     questions = [...allQuestions, ...pQuestions, ...lrQuestions];
   } else {
     questions = await getQuestions(cleanSlug);
-    if (questions.length === 0) {
-      questions = await getChapterQuestions('rs_agrawal/average.json');
-    }
   }
 
   // Filter by difficulty if specified

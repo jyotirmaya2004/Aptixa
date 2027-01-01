@@ -40,6 +40,10 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && ['BUTTON', 'A', 'INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) {
+        return;
+      }
       if (e.code === 'Space') {
         e.preventDefault();
         setIsFlipped((f) => !f);
@@ -131,8 +135,22 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
 
       {/* Flip Card Workspace */}
       <div
+        role="button"
+        tabIndex={0}
+        aria-pressed={isFlipped}
+        aria-label={
+          isFlipped
+            ? 'Showing answer. Press Enter or Space to flip back to question.'
+            : 'Showing question. Press Enter or Space to reveal answer.'
+        }
         onClick={() => setIsFlipped(!isFlipped)}
-        className="min-h-[280px] sm:min-h-[320px] p-8 border border-[#E5E7EB] bg-white cursor-pointer relative flex flex-col justify-between hover:border-[#171B3A] transition-none shadow-xs select-none"
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setIsFlipped((f) => !f);
+          }
+        }}
+        className="min-h-[280px] sm:min-h-[320px] p-8 border border-[#E5E7EB] bg-white cursor-pointer relative flex flex-col justify-between hover:border-[#171B3A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171B3A] transition-none shadow-xs select-none"
       >
         <div className="flex items-center justify-between">
           <span className="font-mono text-[10px] uppercase tracking-widest text-[#A3A8B5]">

@@ -1,6 +1,7 @@
 'use server';
 
 import { randomUUID } from 'node:crypto';
+import { z } from 'zod';
 import { getQuestionById } from '@/lib/question-bank/service';
 import {
   getUserProgressStore,
@@ -78,14 +79,105 @@ function evaluateLocalLmsQuestion(questionId: string, selectedOptionId: string) 
 /**
  * Record student progress on a lesson into local JSON storage.
  */
+function upsertMistake(
+  store: Awaited<ReturnType<typeof getUserProgressStore>>,
+  questionId: string,
+  wrongOptionId: string,
+  now: string
+): void {
+  const mIdx = store.mistakes.findIndex((m) => m.question_id === questionId);
+  const mistakeRecord = {
+    question_id: questionId,
+    wrong_option_id: wrongOptionId,
+    mistake_category: 'conceptual',
+    last_reviewed_at: now,
+  };
+  if (mIdx >= 0) {
+    store.mistakes[mIdx] = mistakeRecord;
+  } else {
+    store.mistakes.push(mistakeRecord);
+  }
+}
+
+function upsertTopicProgress(
+  store: Awaited<ReturnType<typeof getUserProgressStore>>,
+  lessonId: string | undefined,
+  isCorrectAttempt: boolean | null
+): void {
+  if (!lessonId) return;
+  const idx = store.topicProgress.findIndex(
+    (t) => t.course_node_id === lessonId || t.id === lessonId
+  );
+  const lower = lessonId.toLowerCase();
+  const discipline =
+    lower.includes('quant') || lower.includes('02_quantitative')
+      ? 'Quantitative Aptitude'
+      : lower.includes('reason') || lower.includes('01_reasoning')
+        ? 'Reasoning Ability'
+        : 'Curriculum';
+  const cleanTitle = lessonId
+    .split('/')
+    .pop()!
+    .replace(/^lesson-/i, '')
+    .replace(/^\d+_/, '')
+    .replace(/[-_]+/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+
+  if (idx >= 0) {
+    const existing = store.topicProgress[idx]!;
+    const totalAttempted =
+      existing.total_attempted + (isCorrectAttempt === null ? 0 : 1);
+    const correctCount =
+      existing.correct_count + (isCorrectAttempt === true ? 1 : 0);
+    const masteryScore =
+      totalAttempted > 0
+        ? Math.round((correctCount / totalAttempted) * 100)
+        : Math.max(existing.mastery_score, 25);
+
+    store.topicProgress[idx] = {
+      ...existing,
+      total_attempted: totalAttempted,
+      correct_count: correctCount,
+      mastery_score: masteryScore,
+    };
+  } else {
+    const totalAttempted = isCorrectAttempt === null ? 0 : 1;
+    const correctCount = isCorrectAttempt === true ? 1 : 0;
+    store.topicProgress.push({
+      id: lessonId,
+      course_node_id: lessonId,
+      title: cleanTitle || lessonId,
+      path: lessonId,
+      discipline,
+      mastery_score: totalAttempted > 0 ? Math.round((correctCount / totalAttempted) * 100) : 25,
+      total_attempted: totalAttempted,
+      correct_count: correctCount,
+    });
+  }
+}
+
+const NonEmptyIdSchema = z.string().trim().min(1);
+const NonNegativeNumberSchema = z.number().finite().min(0).default(0);
+const SaveStudyPlanInputSchema = z.object({
+  targetExam: z.string().trim().min(1, 'Target exam is required.'),
+  dailyHours: z.number().finite().positive('Daily hours must be greater than 0.').max(24),
+  focusBranches: z.array(z.string().trim().min(1)).default([]),
+});
+
 export async function recordLessonProgressAction(
   lessonId: string,
   timeSpentSeconds: number,
   isCompleted: boolean = false
 ): Promise<ActionResponse> {
   try {
+    if (!NonEmptyIdSchema.safeParse(lessonId).success) {
+      return { success: false, error: 'Invalid lesson identifier.' };
+    }
+    const parsedTime = NonNegativeNumberSchema.safeParse(timeSpentSeconds);
+    const validTimeSeconds = parsedTime.success ? parsedTime.data : 0;
     const store = await getUserProgressStore();
     const now = new Date().toISOString();
+    const safeSeconds = Math.floor(validTimeSeconds);
     const status = isCompleted ? 'completed' : 'in_progress';
     const existingIdx = store.lessonProgress.findIndex(
       (p) => p.lesson_id === lessonId
@@ -95,8 +187,8 @@ export async function recordLessonProgressAction(
       const existing = store.lessonProgress[existingIdx]!;
       store.lessonProgress[existingIdx] = {
         ...existing,
-        status,
-        time_spent_seconds: timeSpentSeconds,
+        status: existing.status === 'completed' ? 'completed' : status,
+        time_spent_seconds: (existing.time_spent_seconds || 0) + safeSeconds,
         last_accessed_at: now,
         completed_at: isCompleted ? now : existing.completed_at,
       };
@@ -105,12 +197,13 @@ export async function recordLessonProgressAction(
         id: randomUUID(),
         lesson_id: lessonId,
         status,
-        time_spent_seconds: timeSpentSeconds,
+        time_spent_seconds: safeSeconds,
         last_accessed_at: now,
         completed_at: isCompleted ? now : null,
       });
     }
 
+    upsertTopicProgress(store, lessonId, null);
     await saveUserProgressStore(store);
     return { success: true };
   } catch (err: unknown) {
@@ -128,6 +221,9 @@ export async function evaluatePracticeAnswerAction(
   lessonId?: string
 ): Promise<ActionResponse<PracticeEvaluationPayload>> {
   try {
+    if (!NonEmptyIdSchema.safeParse(questionId).success) {
+      return { success: false, error: 'Invalid question identifier.' };
+    }
     const bankQuestion = await getQuestionById(questionId, true);
     const correctOptionIds = bankQuestion?.correct_answers || [];
 
@@ -147,19 +243,9 @@ export async function evaluatePracticeAnswerAction(
             created_at: now,
           });
           if (!localEval.isCorrect) {
-            const mIdx = store.mistakes.findIndex((m) => m.question_id === questionId);
-            const mistakeRecord = {
-              question_id: questionId,
-              wrong_option_id: selectedOptionId,
-              mistake_category: 'conceptual',
-              last_reviewed_at: now,
-            };
-            if (mIdx >= 0) {
-              store.mistakes[mIdx] = mistakeRecord;
-            } else {
-              store.mistakes.push(mistakeRecord);
-            }
+            upsertMistake(store, questionId, selectedOptionId, now);
           }
+          upsertTopicProgress(store, lessonId, localEval.isCorrect);
           await saveUserProgressStore(store);
         }
         return {
@@ -183,34 +269,23 @@ export async function evaluatePracticeAnswerAction(
       correctOptionIds.every((id) => selectedIds.includes(id));
 
     if (selectedIds[0]) {
+      const selectedSerialized = selectedIds.join(',');
       const store = await getUserProgressStore();
       const now = new Date().toISOString();
       store.questionAttempts.push({
         id: randomUUID(),
         question_id: questionId,
         lesson_id: lessonId || null,
-        selected_option_id: selectedIds[0],
+        selected_option_id: selectedSerialized,
         is_correct: isCorrect,
-        time_taken_seconds: timeTakenSeconds,
+        time_taken_seconds: Math.max(0, Math.floor(timeTakenSeconds || 0)),
         created_at: now,
       });
 
       if (!isCorrect) {
-        const mIdx = store.mistakes.findIndex(
-          (m) => m.question_id === questionId
-        );
-        const mistakeRecord = {
-          question_id: questionId,
-          wrong_option_id: selectedIds[0],
-          mistake_category: 'conceptual',
-          last_reviewed_at: now,
-        };
-        if (mIdx >= 0) {
-          store.mistakes[mIdx] = mistakeRecord;
-        } else {
-          store.mistakes.push(mistakeRecord);
-        }
+        upsertMistake(store, questionId, selectedSerialized, now);
       }
+      upsertTopicProgress(store, lessonId, isCorrect);
       await saveUserProgressStore(store);
     }
 
@@ -233,7 +308,7 @@ export async function evaluatePracticeAnswerAction(
  * Evaluate a full Test Mode submission on the server without exposing answer keys prematurely.
  */
 export async function evaluateTestBatchAction(
-  submissions: Array<{ questionId: string; selectedOptionId: string | null }>,
+  submissions: Array<{ questionId: string; selectedOptionId: string | null; timeTakenSeconds?: number }>,
   lessonId?: string
 ): Promise<ActionResponse<Record<string, PracticeEvaluationPayload>>> {
   try {
@@ -250,6 +325,7 @@ export async function evaluateTestBatchAction(
     for (const sub of submissions) {
       const bankQuestion = await getQuestionById(sub.questionId, true);
       const dbCorrectIds = bankQuestion?.correct_answers || [];
+      const timeTaken = Math.max(0, Math.floor(sub.timeTakenSeconds || 0));
 
       if (dbCorrectIds.length > 0) {
         const selectedIds = sub.selectedOptionId
@@ -267,16 +343,21 @@ export async function evaluateTestBatchAction(
           correctOptionIds: dbCorrectIds,
         };
 
-        if (selectedIds[0]) {
+        if (selectedIds.length > 0) {
+          const selectedSerialized = selectedIds.join(',');
           store.questionAttempts.push({
             id: randomUUID(),
             question_id: sub.questionId,
             lesson_id: lessonId || null,
-            selected_option_id: selectedIds[0],
+            selected_option_id: selectedSerialized,
             is_correct: isCorrect,
-            time_taken_seconds: 0,
+            time_taken_seconds: timeTaken,
             created_at: now,
           });
+          if (!isCorrect) {
+            upsertMistake(store, sub.questionId, selectedSerialized, now);
+          }
+          upsertTopicProgress(store, lessonId, isCorrect);
           hasNewAttempts = true;
         }
       } else {
@@ -299,9 +380,13 @@ export async function evaluateTestBatchAction(
               lesson_id: lessonId || null,
               selected_option_id: sub.selectedOptionId,
               is_correct: isCorrect,
-              time_taken_seconds: 0,
+              time_taken_seconds: timeTaken,
               created_at: now,
             });
+            if (!isCorrect) {
+              upsertMistake(store, sub.questionId, sub.selectedOptionId, now);
+            }
+            upsertTopicProgress(store, lessonId, isCorrect);
             hasNewAttempts = true;
           }
         }
@@ -409,89 +494,6 @@ export interface TreeNodeItem {
   parentId: string | null;
 }
 
-export async function fetchChildNodesAction(
-  parentId?: string | null,
-  branchSlug?: string
-): Promise<ActionResponse<TreeNodeItem[]>> {
-  try {
-    const { loadTaxonomy, getMasterBranches } = await import('@/lib/courses/taxonomy');
-    const taxData = loadTaxonomy();
-
-    if (!parentId && !branchSlug) {
-      const branches = getMasterBranches();
-      return {
-        success: true,
-        data: branches.map((b) => ({
-          id: b.id,
-          serialNumber: b.serial_number,
-          slug: b.slug,
-          title: b.title,
-          path: b.path,
-          nodeType: b.node_type,
-          depth: b.depth,
-          hasChildren: true,
-          parentId: null,
-        })),
-      };
-    }
-
-    let foundChildren: import('@/lib/courses/taxonomy').CourseNode[] = [];
-    if (parentId) {
-      foundChildren = taxData.flat_nodes.filter(
-        (c) => c.parent_id === parentId && c.node_type !== 'unit'
-      );
-      if (foundChildren.length === 0) {
-        foundChildren = taxData.flat_nodes.filter((c) => c.parent_id === parentId);
-      }
-      if (foundChildren.length === 0) {
-        const branch = taxData.branches.find(
-          (b) => b.id === parentId || b.slug === parentId || b.path === parentId
-        );
-        if (branch) {
-          foundChildren = taxData.flat_nodes.filter((c) => c.parent_id === branch.id);
-        }
-      }
-    } else if (branchSlug) {
-      const branch = taxData.branches.find(
-        (b) => b.slug === branchSlug || b.path === branchSlug
-      );
-      if (branch) {
-        foundChildren = taxData.flat_nodes.filter((c) => c.parent_id === branch.id);
-      }
-    }
-
-    const childHasKidsMap = new Map<string, boolean>();
-    for (const c of foundChildren) {
-      const hasKids =
-        taxData.flat_nodes.some((sub) => sub.parent_id === c.id) ||
-        Boolean(c.children && c.children.length > 0) ||
-        Boolean(c.children_count && c.children_count > 0) ||
-        Boolean(c.delivery_units && c.delivery_units.length > 0) ||
-        c.node_type === 'branch' ||
-        c.node_type === 'subject' ||
-        c.node_type === 'chapter';
-      childHasKidsMap.set(c.id, hasKids);
-    }
-
-    return {
-      success: true,
-      data: foundChildren.map((c) => ({
-        id: c.id,
-        serialNumber: c.serial_number,
-        slug: c.slug,
-        title: c.title,
-        path: c.path,
-        nodeType: c.node_type,
-        depth: c.depth,
-        hasChildren: childHasKidsMap.get(c.id) ?? false,
-        parentId: c.parent_id,
-      })),
-    };
-  } catch (err: unknown) {
-    return { success: false, error: (err as Error).message };
-  }
-}
-
 /**
  * Update user flashcard progress using SuperMemo-2 (SM-2) algorithm.
  */
@@ -567,6 +569,21 @@ export async function saveStudyPlanAction(
   focusBranches: string[]
 ): Promise<ActionResponse<{ planId: string }>> {
   try {
+    const validated = SaveStudyPlanInputSchema.safeParse({
+      targetExam,
+      dailyHours,
+      focusBranches,
+    });
+    if (!validated.success) {
+      return {
+        success: false,
+        error: validated.error.issues[0]?.message ?? 'Invalid study plan parameters.',
+      };
+    }
+    const cleanTargetExam = validated.data.targetExam;
+    const cleanDailyHours = validated.data.dailyHours;
+    const cleanFocusBranches = validated.data.focusBranches;
+
     const store = await getUserProgressStore();
     const startDate = new Date();
     const endDate = new Date();
@@ -576,24 +593,28 @@ export async function saveStudyPlanAction(
     const startStr = startDate.toISOString().split('T')[0] || '';
     const endStr = endDate.toISOString().split('T')[0] || '';
 
+    for (const plan of store.studyPlans) {
+      plan.is_active = false;
+    }
+
     store.studyPlans.push({
       id: planId,
-      plan_name: `${targetExam} Mastery Plan`,
-      target_exam: targetExam,
+      plan_name: `${cleanTargetExam} Mastery Plan`,
+      target_exam: cleanTargetExam,
       start_date: startStr,
       end_date: endStr,
-      daily_hours: dailyHours,
+      daily_hours: cleanDailyHours,
       is_active: true,
       created_at: new Date().toISOString(),
     });
 
     const { buildInterleavedStudySchedule } = await import('@/lib/lms/study-plan');
     const sessions = buildInterleavedStudySchedule(planId, {
-      targetExam,
-      dailyHours,
+      targetExam: cleanTargetExam,
+      dailyHours: cleanDailyHours,
       startDate: startStr,
       endDate: endStr,
-      focusBranchSlugs: focusBranches,
+      focusBranchSlugs: cleanFocusBranches,
     });
 
     for (const s of sessions) {

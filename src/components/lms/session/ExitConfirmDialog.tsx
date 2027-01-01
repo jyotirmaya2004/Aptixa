@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { AlertTriangle } from 'lucide-react';
 
 interface ExitConfirmDialogProps {
@@ -18,6 +18,22 @@ export function ExitConfirmDialog({
   onCancel,
   onConfirmExit,
 }: ExitConfirmDialogProps) {
+  const cancelBtnRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    cancelBtnRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onCancel();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [open, onCancel]);
+
   if (!open) return null;
 
   return (
@@ -51,6 +67,7 @@ export function ExitConfirmDialog({
 
         <div className="flex items-center justify-end gap-3 pt-2">
           <button
+            ref={cancelBtnRef}
             type="button"
             onClick={onCancel}
             className="px-4 py-2 rounded-full bg-[#EEF1F8] text-xs sm:text-sm font-sans font-medium text-[#171B3A] hover:bg-[#E1E6F4] cursor-pointer"

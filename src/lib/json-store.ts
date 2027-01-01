@@ -5,6 +5,11 @@ const STORE_DIR = path.join(process.cwd(), 'data');
 const memoryCache = new Map<string, unknown>();
 const writeQueues = new Map<string, Promise<void>>();
 
+function isReadOnlyFsError(err: unknown): boolean {
+  const code = (err as NodeJS.ErrnoException | undefined)?.code;
+  return code === 'EROFS' || code === 'EACCES' || code === 'EPERM';
+}
+
 /**
  * Reads a JSON store file from `data/<filename>`, caching it in memory.
  * Returns a deep clone so in-memory mutations do not desync the cache from disk.
@@ -27,6 +32,7 @@ export async function readJsonStore<T>(
   } catch (err) {
     if ((err as NodeJS.ErrnoException).code === 'ENOENT') {
       const initial = await getDefault();
+      memoryCache.set(filename, structuredClone(initial));
       await writeJsonStore(filename, initial);
       return structuredClone(initial);
     }
@@ -36,6 +42,7 @@ export async function readJsonStore<T>(
 
 /**
  * Persists a JSON store object to `data/<filename>` atomically and updates the in-memory cache.
+ * Falls back to in-memory caching when running on a read-only serverless filesystem.
  * Serializes concurrent writes to the same filename via an async queue.
  */
 export async function writeJsonStore<T>(filename: string, data: T): Promise<void> {
@@ -44,13 +51,20 @@ export async function writeJsonStore<T>(filename: string, data: T): Promise<void
     .catch(() => {})
     .then(async () => {
       const snapshot = structuredClone(data);
-      await fs.mkdir(STORE_DIR, { recursive: true });
+      memoryCache.set(filename, snapshot);
       const fullPath = path.join(STORE_DIR, filename);
       const uniqueSuffix = `${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2, 8)}`;
       const tmpPath = `${fullPath}.${uniqueSuffix}.tmp`;
-      await fs.writeFile(tmpPath, JSON.stringify(snapshot, null, 2), 'utf-8');
-      await fs.rename(tmpPath, fullPath);
-      memoryCache.set(filename, snapshot);
+      try {
+        await fs.mkdir(STORE_DIR, { recursive: true });
+        await fs.writeFile(tmpPath, JSON.stringify(snapshot, null, 2), 'utf-8');
+        await fs.rename(tmpPath, fullPath);
+      } catch (err) {
+        await fs.unlink(tmpPath).catch(() => {});
+        if (!isReadOnlyFsError(err)) {
+          throw err;
+        }
+      }
     });
 
   writeQueues.set(filename, next);

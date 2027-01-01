@@ -106,174 +106,166 @@ export interface TreeNodeDto {
   parentId: string | null;
 }
 
+const TAXONOMY_CACHE_HEADERS = {
+  'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+};
+
+function taxonomyJson(nodes: TreeNodeDto[]) {
+  return NextResponse.json({ success: true, nodes }, { headers: TAXONOMY_CACHE_HEADERS });
+}
+
+const SYNTHETIC_CHAPTER_MAP = new Map<string, TreeNodeDto[]>([
+  [CLASSIFICATION_CHAPTER_ID, CLASSIFICATION_SYNTHETIC_NODES],
+  [SERIES_CHAPTER_ID, SERIES_SYNTHETIC_NODES],
+  [CODING_CHAPTER_ID, CODING_SYNTHETIC_NODES],
+  [ALPHABET_CHAPTER_ID, ALPHABET_SYNTHETIC_NODES],
+  [WORD_FORMATION_CHAPTER_ID, WORD_FORMATION_SYNTHETIC_NODES],
+  [DICTIONARY_ORDER_CHAPTER_ID, DICTIONARY_ORDER_SYNTHETIC_NODES],
+  [VERBAL_MATH_OPS_CHAPTER_ID, MATH_OPS_SYNTHETIC_NODES],
+  [BLOOD_RELATIONS_CHAPTER_ID, BLOOD_RELATIONS_SYNTHETIC_NODES],
+  [DIRECTION_DISTANCE_CHAPTER_ID, DIRECTION_DISTANCE_SYNTHETIC_NODES],
+  [RANKING_ORDER_CHAPTER_ID, RANKING_ORDER_SYNTHETIC_NODES],
+  [LOGICAL_SEQUENCE_CHAPTER_ID, LOGICAL_SEQUENCE_SYNTHETIC_NODES],
+  [SYLLOGISM_CHAPTER_ID, SYLLOGISM_SYNTHETIC_NODES],
+  [INEQUALITY_CHAPTER_ID, INEQUALITY_SYNTHETIC_NODES],
+  [VENN_DIAGRAM_CHAPTER_ID, VENN_DIAGRAM_SYNTHETIC_NODES],
+  [STATEMENT_CONCLUSION_CHAPTER_ID, STATEMENT_CONCLUSION_SYNTHETIC_NODES],
+  [STATEMENT_ASSUMPTION_CHAPTER_ID, STATEMENT_ASSUMPTION_SYNTHETIC_NODES],
+  [STATEMENT_ARGUMENT_CHAPTER_ID, STATEMENT_ARGUMENT_SYNTHETIC_NODES],
+  [STATEMENT_INFERENCE_CHAPTER_ID, STATEMENT_INFERENCE_SYNTHETIC_NODES],
+]);
+
 export async function GET(request: NextRequest) {
-  const { searchParams } = new URL(request.url);
-  const parentId = searchParams.get('parentId');
-  const branchSlug = searchParams.get('branch');
-  const searchQuery = searchParams.get('q');
+  try {
+    const { searchParams } = new URL(request.url);
+    const parentId = searchParams.get('parentId');
+    const branchSlug = searchParams.get('branch');
+    const searchQuery = searchParams.get('q');
 
-  // 1. Handle live search across taxonomy
-  if (searchQuery && searchQuery.trim().length >= 2) {
-    const q = searchQuery.trim().toLowerCase();
-    const data = loadTaxonomy();
-    const matches: TreeNodeDto[] = [];
+    // 1. Handle live search across taxonomy
+    if (searchQuery && searchQuery.trim().length >= 2) {
+      const q = searchQuery.trim().toLowerCase();
+      const data = loadTaxonomy();
+      const matches: TreeNodeDto[] = [];
 
-    for (const node of data.flat_nodes) {
-      if (
-        node.title.toLowerCase().includes(q) ||
-        node.slug.toLowerCase().includes(q) ||
-        node.serial_number.includes(q)
-      ) {
-        matches.push({
-          id: node.id,
-          serialNumber: node.serial_number,
-          slug: node.slug,
-          title: node.title,
-          path: node.path,
-          nodeType: node.node_type,
-          depth: node.depth,
-          hasChildren: Boolean(node.children && node.children.length > 0),
-          parentId: node.parent_id,
-        });
-        if (matches.length >= 15) break;
-      }
-    }
-
-    for (const synNode of ALL_SYNTHETIC_SUBTOPICS) {
-      if (matches.length >= 15) break;
-      if (
-        synNode.title.toLowerCase().includes(q) ||
-        synNode.slug.toLowerCase().includes(q) ||
-        synNode.serialNumber.includes(q)
-      ) {
-        if (!matches.some((m) => m.id === synNode.id || m.path === synNode.path)) {
-          matches.push(synNode);
+      for (const node of data.flat_nodes) {
+        if (
+          node.title.toLowerCase().includes(q) ||
+          node.slug.toLowerCase().includes(q) ||
+          node.serial_number.includes(q)
+        ) {
+          matches.push({
+            id: node.id,
+            serialNumber: node.serial_number,
+            slug: node.slug,
+            title: node.title,
+            path: node.path,
+            nodeType: node.node_type,
+            depth: node.depth,
+            hasChildren: Boolean(node.children && node.children.length > 0),
+            parentId: node.parent_id,
+          });
+          if (matches.length >= 15) break;
         }
       }
+
+      for (const synNode of ALL_SYNTHETIC_SUBTOPICS) {
+        if (matches.length >= 15) break;
+        if (
+          synNode.title.toLowerCase().includes(q) ||
+          synNode.slug.toLowerCase().includes(q) ||
+          synNode.serialNumber.includes(q)
+        ) {
+          if (!matches.some((m) => m.id === synNode.id || m.path === synNode.path)) {
+            matches.push(synNode);
+          }
+        }
+      }
+
+      return taxonomyJson(matches);
     }
 
-    return NextResponse.json({ success: true, nodes: matches });
-  }
+    // 2. Fetch from cached taxonomy engine (fast & comprehensive across all 21,457 nodes)
+    const taxData = loadTaxonomy();
 
-  // 2. Fetch from cached taxonomy engine (fast & comprehensive across all 21,457 nodes)
-  const taxData = loadTaxonomy();
-
-  if (!parentId && !branchSlug) {
-    const branches = getMasterBranches();
-    const nodes: TreeNodeDto[] = branches.map((b) => ({
-      id: b.id,
-      serialNumber: b.serial_number,
-      slug: b.slug,
-      title: b.title,
-      path: b.path,
-      nodeType: b.node_type,
-      depth: b.depth,
-      hasChildren: true,
-      parentId: null,
-    }));
-    return NextResponse.json({ success: true, nodes });
-  }
-
-  // Find children in taxonomy tree
-  let foundChildren: CourseNode[] = [];
-
-  if (parentId) {
-    foundChildren = taxData.flat_nodes.filter(
-      (n) => n.parent_id === parentId && n.node_type !== 'unit'
-    );
-    if (foundChildren.length === 0) {
-      foundChildren = taxData.flat_nodes.filter((n) => n.parent_id === parentId);
+    if (!parentId && !branchSlug) {
+      const branches = getMasterBranches();
+      const nodes: TreeNodeDto[] = branches.map((b) => ({
+        id: b.id,
+        serialNumber: b.serial_number,
+        slug: b.slug,
+        title: b.title,
+        path: b.path,
+        nodeType: b.node_type,
+        depth: b.depth,
+        hasChildren: true,
+        parentId: null,
+      }));
+      return taxonomyJson(nodes);
     }
-    if (foundChildren.length === 0) {
-      const branch = taxData.branches.find(
-        (b) => b.id === parentId || b.slug === parentId || b.path === parentId
+
+    // Find children in taxonomy tree
+    let foundChildren: CourseNode[] = [];
+
+    if (parentId) {
+      foundChildren = taxData.flat_nodes.filter(
+        (n) => n.parent_id === parentId && n.node_type !== 'unit'
       );
+      if (foundChildren.length === 0) {
+        foundChildren = taxData.flat_nodes.filter((n) => n.parent_id === parentId);
+      }
+      if (foundChildren.length === 0) {
+        const branch = taxData.branches.find(
+          (b) => b.id === parentId || b.slug === parentId || b.path === parentId
+        );
+        if (branch) {
+          foundChildren = taxData.flat_nodes.filter((c) => c.parent_id === branch.id);
+        }
+      }
+    } else if (branchSlug) {
+      const branch = taxData.branches.find((b) => b.slug === branchSlug || b.path === branchSlug);
       if (branch) {
         foundChildren = taxData.flat_nodes.filter((c) => c.parent_id === branch.id);
       }
     }
-  } else if (branchSlug) {
-    const branch = taxData.branches.find((b) => b.slug === branchSlug || b.path === branchSlug);
-    if (branch) {
-      foundChildren = taxData.flat_nodes.filter((c) => c.parent_id === branch.id);
+
+    if (foundChildren.length === 0 && parentId) {
+      const syntheticNodes = SYNTHETIC_CHAPTER_MAP.get(parentId);
+      if (syntheticNodes) {
+        return taxonomyJson(syntheticNodes);
+      }
     }
+
+    // Precompute parent IDs in O(N) once instead of O(N) scan per child
+    const parentIdSet = new Set<string>();
+    for (const node of taxData.flat_nodes) {
+      if (node.parent_id) parentIdSet.add(node.parent_id);
+    }
+
+    const nodes: TreeNodeDto[] = foundChildren.map((c) => ({
+      id: c.id,
+      serialNumber: c.serial_number,
+      slug: c.slug,
+      title: c.title,
+      path: c.path,
+      nodeType: c.node_type,
+      depth: c.depth,
+      hasChildren:
+        parentIdSet.has(c.id) ||
+        Boolean(c.children && c.children.length > 0) ||
+        Boolean(c.children_count && c.children_count > 0) ||
+        Boolean(c.delivery_units && c.delivery_units.length > 0) ||
+        c.node_type === 'branch' ||
+        c.node_type === 'subject' ||
+        c.node_type === 'chapter',
+      parentId: c.parent_id,
+    }));
+
+    return taxonomyJson(nodes);
+  } catch {
+    return NextResponse.json(
+      { success: false, error: 'Failed to load curriculum nodes.' },
+      { status: 500 }
+    );
   }
-
-  if (foundChildren.length === 0) {
-    if (parentId === CLASSIFICATION_CHAPTER_ID) {
-      return NextResponse.json({ success: true, nodes: CLASSIFICATION_SYNTHETIC_NODES });
-    }
-    if (parentId === SERIES_CHAPTER_ID) {
-      return NextResponse.json({ success: true, nodes: SERIES_SYNTHETIC_NODES });
-    }
-    if (parentId === CODING_CHAPTER_ID) {
-      return NextResponse.json({ success: true, nodes: CODING_SYNTHETIC_NODES });
-    }
-    if (parentId === ALPHABET_CHAPTER_ID) {
-      return NextResponse.json({ success: true, nodes: ALPHABET_SYNTHETIC_NODES });
-    }
-    if (parentId === WORD_FORMATION_CHAPTER_ID) {
-      return NextResponse.json({ success: true, nodes: WORD_FORMATION_SYNTHETIC_NODES });
-    }
-    if (parentId === DICTIONARY_ORDER_CHAPTER_ID) {
-      return NextResponse.json({ success: true, nodes: DICTIONARY_ORDER_SYNTHETIC_NODES });
-    }
-    if (parentId === VERBAL_MATH_OPS_CHAPTER_ID) {
-      return NextResponse.json({ success: true, nodes: MATH_OPS_SYNTHETIC_NODES });
-    }
-    if (parentId === BLOOD_RELATIONS_CHAPTER_ID) {
-      return NextResponse.json({ success: true, nodes: BLOOD_RELATIONS_SYNTHETIC_NODES });
-    }
-    if (parentId === DIRECTION_DISTANCE_CHAPTER_ID) {
-      return NextResponse.json({ success: true, nodes: DIRECTION_DISTANCE_SYNTHETIC_NODES });
-    }
-    if (parentId === RANKING_ORDER_CHAPTER_ID) {
-      return NextResponse.json({ success: true, nodes: RANKING_ORDER_SYNTHETIC_NODES });
-    }
-    if (parentId === LOGICAL_SEQUENCE_CHAPTER_ID) {
-      return NextResponse.json({ success: true, nodes: LOGICAL_SEQUENCE_SYNTHETIC_NODES });
-    }
-    if (parentId === SYLLOGISM_CHAPTER_ID) {
-      return NextResponse.json({ success: true, nodes: SYLLOGISM_SYNTHETIC_NODES });
-    }
-    if (parentId === INEQUALITY_CHAPTER_ID) {
-      return NextResponse.json({ success: true, nodes: INEQUALITY_SYNTHETIC_NODES });
-    }
-    if (parentId === VENN_DIAGRAM_CHAPTER_ID) {
-      return NextResponse.json({ success: true, nodes: VENN_DIAGRAM_SYNTHETIC_NODES });
-    }
-    if (parentId === STATEMENT_CONCLUSION_CHAPTER_ID) {
-      return NextResponse.json({ success: true, nodes: STATEMENT_CONCLUSION_SYNTHETIC_NODES });
-    }
-    if (parentId === STATEMENT_ASSUMPTION_CHAPTER_ID) {
-      return NextResponse.json({ success: true, nodes: STATEMENT_ASSUMPTION_SYNTHETIC_NODES });
-    }
-    if (parentId === STATEMENT_ARGUMENT_CHAPTER_ID) {
-      return NextResponse.json({ success: true, nodes: STATEMENT_ARGUMENT_SYNTHETIC_NODES });
-    }
-    if (parentId === STATEMENT_INFERENCE_CHAPTER_ID) {
-      return NextResponse.json({ success: true, nodes: STATEMENT_INFERENCE_SYNTHETIC_NODES });
-    }
-  }
-
-  const nodes: TreeNodeDto[] = foundChildren.map((c) => ({
-    id: c.id,
-    serialNumber: c.serial_number,
-    slug: c.slug,
-    title: c.title,
-    path: c.path,
-    nodeType: c.node_type,
-    depth: c.depth,
-    hasChildren:
-      taxData.flat_nodes.some((sub) => sub.parent_id === c.id) ||
-      Boolean(c.children && c.children.length > 0) ||
-      Boolean(c.children_count && c.children_count > 0) ||
-      Boolean(c.delivery_units && c.delivery_units.length > 0) ||
-      c.node_type === 'branch' ||
-      c.node_type === 'subject' ||
-      c.node_type === 'chapter',
-    parentId: c.parent_id,
-  }));
-
-  return NextResponse.json({ success: true, nodes });
 }

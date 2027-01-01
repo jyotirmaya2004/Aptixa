@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { LayoutGrid, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -56,6 +56,32 @@ export function QuestionNavigator({
   label = 'Question Navigator',
 }: QuestionNavigatorProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
+
+    const handleOutsideClick = (e: MouseEvent | TouchEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('touchstart', handleOutsideClick);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('touchstart', handleOutsideClick);
+    };
+  }, [isOpen]);
 
   if (items.length === 0) return null;
 
@@ -65,7 +91,7 @@ export function QuestionNavigator({
   const markedCount = items.filter((i) => i.state === 'marked').length;
 
   return (
-    <div className="relative flex flex-col items-end">
+    <div ref={containerRef} className="relative flex flex-col items-end">
       {/* Icon-only collapsed trigger with zero text labels, borders, or boxes */}
       <button
         type="button"

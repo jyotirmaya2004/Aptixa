@@ -24,24 +24,10 @@ export function DirectSessionClient(props: DirectSessionClientProps) {
   const router = useRouter();
 
   const handleExit = () => {
-    // Clean topic path (strip trailing /session if present)
     const cleanTopicPath = props.topicPath.replace(/\/session$/, '');
-
-    const branchSlug = cleanTopicPath.split('/')[0];
-    if (branchSlug && cleanTopicPath.includes('/')) {
-      router.push(`/learn/${branchSlug}`);
-      return;
-    }
-
-    // If currently on a /session route, navigate back to the standard topic overview
-    if (typeof window !== 'undefined' && window.location.pathname.endsWith('/session')) {
-      router.push(`/learn/${cleanTopicPath}`);
-    } else {
-      // Navigate to the parent directory
-      const segments = cleanTopicPath.split('/');
-      const parentPath = segments.slice(0, -1).join('/');
-      router.push(parentPath ? `/learn/${parentPath}` : '/learn');
-    }
+    const segments = cleanTopicPath.split('/').filter(Boolean);
+    const parentPath = segments.slice(0, -1).join('/');
+    router.push(parentPath ? `/learn/${parentPath}` : '/learn');
   };
 
   return (
