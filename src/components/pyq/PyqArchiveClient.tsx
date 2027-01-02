@@ -79,9 +79,9 @@ export function PyqArchiveClient({
       }
       if (searchQuery.trim()) {
         const needle = searchQuery.toLowerCase();
-        const matchText = q.question_text.toLowerCase().includes(needle);
-        const matchTag = (q.tags || []).some((t) => t.name.toLowerCase().includes(needle));
-        const matchExam = q.exam_name.toLowerCase().includes(needle);
+        const matchText = (q.question_text || '').toLowerCase().includes(needle);
+        const matchTag = (q.tags || []).some((t) => (t?.name || '').toLowerCase().includes(needle));
+        const matchExam = (q.exam_name || '').toLowerCase().includes(needle);
         if (!matchText && !matchTag && !matchExam) return false;
       }
       return true;
@@ -256,7 +256,7 @@ export function PyqArchiveClient({
                 </h2>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {q.options.map((opt, oIdx) => {
+                  {(q.options || []).map((opt, oIdx) => {
                     const isSelected = userSelected === opt.id;
                     const isCorrect = q.correct_option_id === opt.id;
 

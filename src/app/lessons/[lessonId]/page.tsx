@@ -48,9 +48,9 @@ export default async function LessonDetailPage({ params }: LessonDetailPageProps
   const branchPrefix =
     lesson.category === 'quantitative' ? '02_Quantitative_Aptitude' : '01_Reasoning_Ability';
   const taxNodes = loadTaxonomy().flat_nodes.filter(
-    (n) => n.node_type !== 'unit' && n.path.startsWith(branchPrefix)
+    (n) => n.node_type !== 'unit' && n.path?.startsWith(branchPrefix)
   );
-  const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const normalize = (s: string) => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
   const resolveLearnHref = (chapterTitle: string, chapterSlug?: string): string => {
     const clean = normalize(chapterTitle.replace(/^\d+\.\s*/, ''));

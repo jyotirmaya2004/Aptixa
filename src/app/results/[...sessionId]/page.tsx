@@ -34,7 +34,12 @@ export default async function ResultsPage({ params }: ResultsPageProps) {
   }
 
   const cleanSlug = resolveCleanSlug(cleanSessionId);
-  const questions = await getExamSessionQuestions(cleanSlug, 1000);
+  let questions: Awaited<ReturnType<typeof getExamSessionQuestions>> = [];
+  try {
+    questions = await getExamSessionQuestions(cleanSlug, 1000);
+  } catch (err) {
+    console.error('Failed to load results session questions:', err);
+  }
 
   return <ResultsClient sessionId={cleanSlug} questions={questions} />;
 }

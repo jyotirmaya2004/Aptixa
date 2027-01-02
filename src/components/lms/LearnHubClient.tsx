@@ -30,10 +30,10 @@ export function LearnHubClient({ branches }: LearnHubClientProps) {
     const q = searchQuery.toLowerCase();
     return branches.filter((branch) => {
       return (
-        branch.title.toLowerCase().includes(q) ||
-        branch.slug.toLowerCase().includes(q) ||
-        branch.description.toLowerCase().includes(q) ||
-        branch.category.toLowerCase().includes(q)
+        (branch.title || '').toLowerCase().includes(q) ||
+        (branch.slug || '').toLowerCase().includes(q) ||
+        (branch.description || '').toLowerCase().includes(q) ||
+        (branch.category || '').toLowerCase().includes(q)
       );
     });
   }, [branches, searchQuery]);

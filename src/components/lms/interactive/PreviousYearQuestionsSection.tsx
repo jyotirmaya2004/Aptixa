@@ -27,8 +27,8 @@ export function PreviousYearQuestionsSection({ pyqs }: PreviousYearQuestionsSect
         selectedExamFilter === 'all' || q.exam_name === selectedExamFilter;
       const matchesQuery =
         !searchQuery.trim() ||
-        q.question_text.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        q.year.toString().includes(searchQuery.trim());
+        (q.question_text || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+        String(q.year ?? '').includes(searchQuery.trim());
       return matchesExam && matchesQuery;
     });
   }, [pyqs, selectedExamFilter, searchQuery]);

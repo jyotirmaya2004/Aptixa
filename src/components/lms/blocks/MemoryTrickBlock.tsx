@@ -27,7 +27,7 @@ export function MemoryTrickBlock({ tricks }: MemoryTrickBlockProps) {
                 </h4>
               </div>
               <span className="font-mono text-xs text-[#A3A8B5] capitalize">
-                {trick.trick_type.replace('_', ' ')}
+                {(trick.trick_type || 'mnemonic').replace(/_/g, ' ')}
               </span>
             </div>
 

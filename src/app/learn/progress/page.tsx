@@ -57,7 +57,14 @@ export default async function LearnProgressPage() {
   const [rawBranches, weakTopics, progressStore] = await Promise.all([
     Promise.resolve(getMasterBranches()),
     getUserWeakTopics(),
-    getUserProgressStore(),
+    getUserProgressStore().catch(() => ({
+      questionAttempts: [],
+      lessonProgress: [],
+      topicProgress: [],
+      flashcardProgress: [],
+      revisionSchedules: [],
+      studyPlans: [],
+    })),
   ]);
 
   const treeNodes: TreeNodeItem[] = rawBranches.map((b) => ({
@@ -84,8 +91,8 @@ export default async function LearnProgressPage() {
   const branchMastery: BranchMasteryData[] = rawBranches.map((b) => {
     const branchTopics = progressStore.topicProgress.filter(
       (t) =>
-        t.path.startsWith(b.path) ||
-        t.discipline.toLowerCase() === b.title.toLowerCase()
+        (t.path || '').startsWith(b.path) ||
+        (t.discipline || '').toLowerCase() === (b.title || '').toLowerCase()
     );
     const totalTopics = Math.max(b.children?.length || 0, branchTopics.length, 1);
     const completedTopics = branchTopics.filter((t) => t.mastery_score >= 70).length;

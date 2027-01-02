@@ -13,7 +13,7 @@ export function MemoryMapViewer({ memoryMap }: MemoryMapViewerProps) {
   const [scale, setScale] = useState(1);
   const [activeNode, setActiveNode] = useState<MemoryMapNode | null>(null);
 
-  const { nodes = [], edges = [] } = memoryMap.graph_data;
+  const { nodes = [], edges = [] } = memoryMap.graph_data ?? {};
 
   const handleZoomIn = () => setScale((s) => Math.min(s + 0.2, 2.0));
   const handleZoomOut = () => setScale((s) => Math.max(s - 0.2, 0.6));

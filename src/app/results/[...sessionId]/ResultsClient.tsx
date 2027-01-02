@@ -425,12 +425,12 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
                       <div className="mt-5 pl-2 sm:pl-9 space-y-6 pt-2">
                         {/* Full Question Text */}
                         <div className="font-serif text-lg sm:text-xl font-bold text-[#181E4B] leading-relaxed">
-                          <MathRenderer text={q.question} />
+                          <MathRenderer text={q.question ?? ''} />
                         </div>
 
                         {/* Unboxed Options List */}
                         <div className="space-y-1" role="list">
-                          {q.options.map((opt, optIdx) => {
+                          {(q.options ?? []).map((opt, optIdx) => {
                             const isCandidateChosen = chosen === optIdx;
                             const isAnswerKey = optIdx === q.correctOption;
 

@@ -29,7 +29,7 @@ export function DailySessionCard({ session, onComplete }: DailySessionCardProps)
           {session.node_title || 'Study Session'}
         </h4>
         <span className="font-mono text-[10px] text-[#475569] uppercase tracking-wider block">
-          Format: {session.session_type.replace('_', ' ')}
+          Format: {(session.session_type || 'learn_new').replace(/_/g, ' ')}
         </span>
       </div>
 

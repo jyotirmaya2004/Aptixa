@@ -145,7 +145,7 @@ export function QuizWorkspaceClient({
       // Number keys 1-5 for options
       const numKeys = ['1', '2', '3', '4', '5'];
       const numIdx = numKeys.indexOf(key);
-      if (numIdx !== -1 && currentQuestion && numIdx < currentQuestion.options.length) {
+      if (numIdx !== -1 && currentQuestion && numIdx < (currentQuestion.options || []).length) {
         e.preventDefault();
         selectOption(numIdx);
         return;
@@ -154,7 +154,7 @@ export function QuizWorkspaceClient({
       // Letter keys A-E for options
       const letterKeys = ['a', 'b', 'c', 'd', 'e'];
       const letterIdx = letterKeys.indexOf(keyLower);
-      if (letterIdx !== -1 && currentQuestion && letterIdx < currentQuestion.options.length) {
+      if (letterIdx !== -1 && currentQuestion && letterIdx < (currentQuestion.options || []).length) {
         e.preventDefault();
         selectOption(letterIdx);
         return;

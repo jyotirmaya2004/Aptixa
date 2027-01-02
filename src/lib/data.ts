@@ -54,16 +54,26 @@ export async function readJsonFile<T>(filePath: string): Promise<T> {
  * Fetch all categories
  */
 export async function getCategories(): Promise<Category[]> {
-  const raw = await readJsonFile<unknown[]>('categories.json');
-  return CategorySchema.array().parse(raw);
+  try {
+    const raw = await readJsonFile<unknown[]>('categories.json');
+    return CategorySchema.array().parse(raw);
+  } catch (err) {
+    console.error('Failed to load categories:', err);
+    return [];
+  }
 }
 
 /**
  * Fetch all textbooks / reference works
  */
 export async function getBooks(): Promise<Book[]> {
-  const raw = await readJsonFile<unknown[]>('books.json');
-  return BookSchema.array().parse(raw);
+  try {
+    const raw = await readJsonFile<unknown[]>('books.json');
+    return BookSchema.array().parse(raw);
+  } catch (err) {
+    console.error('Failed to load books:', err);
+    return [];
+  }
 }
 
 /**

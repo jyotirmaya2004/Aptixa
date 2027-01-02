@@ -17,7 +17,14 @@ export const metadata: Metadata = {
 export default async function FlashcardsDirectoryPage() {
   const [branches, progressStore] = await Promise.all([
     Promise.resolve(getMasterBranches()),
-    getUserProgressStore(),
+    getUserProgressStore().catch(() => ({
+      questionAttempts: [],
+      lessonProgress: [],
+      topicProgress: [],
+      flashcardProgress: [],
+      revisionSchedules: [],
+      studyPlans: [],
+    })),
   ]);
   const treeNodes: TreeNodeItem[] = branches.map((b) => ({
     id: b.id,

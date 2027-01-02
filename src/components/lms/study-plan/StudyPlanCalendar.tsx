@@ -75,7 +75,7 @@ export function StudyPlanCalendar({ sessions, onToggleComplete }: StudyPlanCalen
                   </span>
                   <span className="font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-white text-[#475569] inline-flex items-center gap-1">
                     {getSessionIcon(session.session_type)}
-                    <span>{session.session_type.replace('_', ' ')}</span>
+                    <span>{(session.session_type || 'learn_new').replace(/_/g, ' ')}</span>
                   </span>
                 </div>
                 <p

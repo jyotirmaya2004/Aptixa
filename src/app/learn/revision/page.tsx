@@ -25,7 +25,14 @@ function formatRelativeDays(isoDate: string): string {
 export default async function RevisionQueuePage() {
   const [branches, progressStore] = await Promise.all([
     Promise.resolve(getMasterBranches()),
-    getUserProgressStore(),
+    getUserProgressStore().catch(() => ({
+      questionAttempts: [],
+      lessonProgress: [],
+      topicProgress: [],
+      flashcardProgress: [],
+      revisionSchedules: [],
+      studyPlans: [],
+    })),
   ]);
   const treeNodes: TreeNodeItem[] = branches.map((b) => ({
     id: b.id,
@@ -47,13 +54,13 @@ export default async function RevisionQueuePage() {
   const dueConcepts =
     dueSchedules.length > 0
       ? dueSchedules.map((r, idx) => ({
-          id: `${r.lesson_id}-${idx}`,
-          title: r.lesson_id.replace(/[-_]+/g, ' '),
-          discipline: r.course_node_id.split('/')[0]?.replace(/^\d+_/, '').replace(/_/g, ' ') || 'Curriculum',
-          path: r.course_node_id,
+          id: `${r.lesson_id || 'lesson'}-${idx}`,
+          title: (r.lesson_id || 'Lesson').replace(/[-_]+/g, ' '),
+          discipline: (r.course_node_id || '').split('/')[0]?.replace(/^\d+_/, '').replace(/_/g, ' ') || 'Curriculum',
+          path: r.course_node_id || '',
           lastReviewed: formatRelativeDays(r.last_reviewed_at),
           repetition: r.repetition_number,
-          easeFactor: Number(r.ease_factor.toFixed(2)),
+          easeFactor: Number((r.ease_factor ?? 2.5).toFixed(2)),
         }))
       : [
           {

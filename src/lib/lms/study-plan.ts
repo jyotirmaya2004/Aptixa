@@ -32,8 +32,9 @@ export function buildInterleavedStudySchedule(
   ];
 
   for (let d = 0; d < Math.min(totalDays, 60); d++) {
-    const sessionDate = new Date(start);
-    sessionDate.setDate(start.getDate() + d);
+    const baseStart = Number.isNaN(start.getTime()) ? new Date() : start;
+    const sessionDate = new Date(baseStart);
+    sessionDate.setDate(baseStart.getDate() + d);
     const dateStr = sessionDate.toISOString().split('T')[0] || '';
 
     const sessionType = sessionSequence[d % sessionSequence.length] ?? 'learn_new';

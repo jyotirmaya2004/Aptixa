@@ -4,7 +4,7 @@ import type { TagType } from '@/types/question';
  * Normalizes any tag label or slug into a canonical kebab-case slug.
  */
 export function normalizeTagSlug(input: string): string {
-  return input
+  return (input ?? '')
     .trim()
     .toLowerCase()
     .replace(/&/g, ' and ')
@@ -16,7 +16,7 @@ export function normalizeTagSlug(input: string): string {
  * Converts a tag slug or raw name into a clean display label.
  */
 export function formatTagName(input: string): string {
-  const trimmed = input.trim();
+  const trimmed = (input ?? '').trim();
   if (!trimmed) return '';
   if (!trimmed.includes('-') && /[A-Z]/.test(trimmed)) {
     return trimmed;

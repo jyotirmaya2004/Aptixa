@@ -556,7 +556,8 @@ function buildSequencesFromLmsLesson(
 
   // 4. Worked Examples (Template E)
   for (const ex of activeLesson.examples || []) {
-    const stepLines = ex.standard_solution
+    const solutionText = ex.standard_solution || '';
+    const stepLines = solutionText
       .split('\n')
       .map((l) => l.trim())
       .filter(Boolean);
@@ -571,7 +572,7 @@ function buildSequencesFromLmsLesson(
             {
               stepNumber: 1,
               title: 'Standard Derivation',
-              explanation: ex.standard_solution,
+              explanation: solutionText,
             },
           ];
 
@@ -587,7 +588,7 @@ function buildSequencesFromLmsLesson(
       id: `ex-${ex.id}`,
       type: 'worked_example',
       title: 'Worked Example',
-      subtitle: `${ex.difficulty.toUpperCase()} Walkthrough`,
+      subtitle: `${(ex.difficulty || 'medium').toUpperCase()} Walkthrough`,
       content: {
         heroStatement: `Apply ${cleanTitle}`,
         exampleProblem: {

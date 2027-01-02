@@ -38,25 +38,34 @@ export function loadTaxonomy(): TaxonomyData {
   const filePath = path.join(process.cwd(), 'public', 'data', 'course_taxonomy.json');
   try {
     const raw = fs.readFileSync(filePath, 'utf-8');
-    cachedTaxonomy = JSON.parse(raw) as TaxonomyData;
+    const parsed = JSON.parse(raw) as TaxonomyData;
+    if (!parsed || !Array.isArray(parsed.branches) || !Array.isArray(parsed.flat_nodes)) {
+      return { branches: [], flat_nodes: [] };
+    }
 
     // Build sub-millisecond lookup indexes
-    nodeByPathMap = new Map<string, CourseNode>();
-    nodeByIdMap = new Map<string, CourseNode>();
-    childrenByParentIdMap = new Map<string | null, CourseNode[]>();
+    const pathMap = new Map<string, CourseNode>();
+    const idMap = new Map<string, CourseNode>();
+    const childrenMap = new Map<string | null, CourseNode[]>();
 
-    for (const node of cachedTaxonomy.flat_nodes) {
-      nodeByPathMap.set(node.path, node);
-      nodeByIdMap.set(node.id, node);
+    for (const node of parsed.flat_nodes) {
+      if (!node || !node.id) continue;
+      if (node.path) pathMap.set(node.path, node);
+      idMap.set(node.id, node);
 
       const parentKey = node.parent_id;
-      let existing = childrenByParentIdMap.get(parentKey);
+      let existing = childrenMap.get(parentKey);
       if (!existing) {
         existing = [];
-        childrenByParentIdMap.set(parentKey, existing);
+        childrenMap.set(parentKey, existing);
       }
       existing.push(node);
     }
+
+    nodeByPathMap = pathMap;
+    nodeByIdMap = idMap;
+    childrenByParentIdMap = childrenMap;
+    cachedTaxonomy = parsed;
 
     return cachedTaxonomy;
   } catch (err) {

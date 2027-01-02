@@ -302,13 +302,13 @@ export async function getQuestions(params: QuestionFilterParams = {}): Promise<{
   if (filterTags.length > 0) {
     const tagSet = new Set(filterTags);
     filtered = filtered.filter((q) =>
-      (q.tags || []).some((t) => tagSet.has(normalizeTagSlug(t.slug)))
+      (q.tags || []).some((t) => tagSet.has(normalizeTagSlug(t?.slug ?? '')))
     );
   }
 
   if (params.search) {
     const s = params.search.toLowerCase();
-    filtered = filtered.filter((q) => q.question_text.toLowerCase().includes(s));
+    filtered = filtered.filter((q) => (q.question_text ?? '').toLowerCase().includes(s));
   }
 
   const mapped = filtered.map((q) => hydrateQuestion(store, q));

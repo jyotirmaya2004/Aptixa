@@ -74,10 +74,10 @@ export function InteractiveTaskEngine({
   const [matchScore, setMatchScore] = useState<number | null>(null);
 
   // Ordering state (rotated initially so first item is never already step 1 -> step 2 -> step 3 -> step 4)
-  const currentTask = tasks[currentTaskIndex] || tasks[0]!;
+  const currentTask = tasks[currentTaskIndex] || tasks[0];
   const initialSteps = useMemo(
-    () => currentTask.data.stepsToOrder || [],
-    [currentTask.data.stepsToOrder]
+    () => currentTask?.data?.stepsToOrder || [],
+    [currentTask?.data?.stepsToOrder]
   );
   const [userStepOrder, setUserStepOrder] = useState<typeof initialSteps>(() =>
     derangeRightItems(initialSteps)
@@ -101,18 +101,18 @@ export function InteractiveTaskEngine({
   }, [completedTaskIds.size, tasks.length, onTaskCompletedCountChange, onCompleteAllTasks]);
 
   const shuffledRightMatchPairs = useMemo(
-    () => derangeRightItems(currentTask.data.matchPairs || []),
-    [currentTask.data.matchPairs]
+    () => derangeRightItems(currentTask?.data?.matchPairs || []),
+    [currentTask?.data?.matchPairs]
   );
 
   const arrangedConclusionOptions = useMemo(
-    () => spreadOptionsDeterministically(currentTask.data.options || [], currentTask.id),
-    [currentTask.data.options, currentTask.id]
+    () => spreadOptionsDeterministically(currentTask?.data?.options || [], currentTask?.id || 'task'),
+    [currentTask?.data?.options, currentTask?.id]
   );
 
   const arrangedMissingOptions = useMemo(
-    () => spreadOptionsDeterministically(currentTask.data.missingOptions || [], currentTask.id),
-    [currentTask.data.missingOptions, currentTask.id]
+    () => spreadOptionsDeterministically(currentTask?.data?.missingOptions || [], currentTask?.id || 'task'),
+    [currentTask?.data?.missingOptions, currentTask?.id]
   );
 
   const resetTaskTransientState = (nextIdx: number) => {
@@ -218,6 +218,14 @@ export function InteractiveTaskEngine({
       setCompletedTaskIds((prev) => new Set([...prev, currentTask.id]));
     }
   };
+
+  if (!currentTask) {
+    return (
+      <div className="rounded-xl bg-[#F8F9FF] p-8 text-center text-sm text-[#475569]">
+        No interactive tasks available for this topic yet.
+      </div>
+    );
+  }
 
   const isCurrentTaskCompleted = completedTaskIds.has(currentTask.id);
   const isLastTask = currentTaskIndex === tasks.length - 1;

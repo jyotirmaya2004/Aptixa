@@ -8,12 +8,12 @@ export const dynamic = 'force-dynamic';
 interface QuizPageProps {
   params: Promise<{ sessionId: string[] }>;
   searchParams: Promise<{
-    mode?: string;
-    count?: string;
-    difficulty?: string;
-    time?: string;
-    tags?: string;
-    pyq?: string;
+    mode?: string | string[];
+    count?: string | string[];
+    difficulty?: string | string[];
+    time?: string | string[];
+    tags?: string | string[];
+    pyq?: string | string[];
   }>;
 }
 
@@ -30,13 +30,13 @@ export async function generateMetadata({ params }: QuizPageProps): Promise<Metad
 
 export default async function QuizPage({ params, searchParams }: QuizPageProps) {
   const { sessionId } = await params;
-  const {
-    count: queryCount,
-    difficulty: queryDifficulty,
-    time: queryTime,
-    tags: queryTags,
-    pyq: queryPyq,
-  } = await searchParams;
+  const sp = await searchParams;
+  const firstStr = (v?: string | string[]) => (Array.isArray(v) ? v[0] : v);
+  const queryCount = firstStr(sp.count);
+  const queryDifficulty = firstStr(sp.difficulty);
+  const queryTime = firstStr(sp.time);
+  const queryTags = Array.isArray(sp.tags) ? sp.tags.join(',') : sp.tags;
+  const queryPyq = firstStr(sp.pyq);
 
   const rawId = Array.isArray(sessionId) ? sessionId.join('/') : (sessionId || '');
   const cleanSessionId = normalizeDataPath(rawId);
@@ -77,10 +77,15 @@ export default async function QuizPage({ params, searchParams }: QuizPageProps) 
     : undefined;
   const pyqOnly = queryPyq === 'true' || cleanSessionId === 'pyq';
 
-  const questions = await getExamSessionQuestions(cleanSessionId, limit, queryDifficulty, {
-    tags: parsedTags,
-    pyqOnly,
-  });
+  let questions: Awaited<ReturnType<typeof getExamSessionQuestions>> = [];
+  try {
+    questions = await getExamSessionQuestions(cleanSessionId, limit, queryDifficulty, {
+      tags: parsedTags,
+      pyqOnly,
+    });
+  } catch (err) {
+    console.error('Failed to load quiz session questions:', err);
+  }
 
   // Clean, professional title
   const cleanSlug = resolveCleanSlug(cleanSessionId);

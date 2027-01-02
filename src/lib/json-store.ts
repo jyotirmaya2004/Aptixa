@@ -30,10 +30,13 @@ export async function readJsonStore<T>(
     memoryCache.set(filename, parsed);
     return structuredClone(parsed);
   } catch (err) {
-    if ((err as NodeJS.ErrnoException).code === 'ENOENT') {
+    const code = (err as NodeJS.ErrnoException | undefined)?.code;
+    if (code === 'ENOENT' || err instanceof SyntaxError) {
       const initial = await getDefault();
       memoryCache.set(filename, structuredClone(initial));
-      await writeJsonStore(filename, initial);
+      if (code === 'ENOENT') {
+        await writeJsonStore(filename, initial).catch(() => {});
+      }
       return structuredClone(initial);
     }
     throw err;
