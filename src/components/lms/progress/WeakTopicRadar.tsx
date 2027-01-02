@@ -20,12 +20,9 @@ interface WeakTopicRadarProps {
 export function WeakTopicRadar({ weakTopics }: WeakTopicRadarProps) {
   if (weakTopics.length === 0) {
     return (
-      <div className="p-8 rounded-2xl bg-white text-center space-y-2">
+      <div className="p-8 rounded-2xl bg-white text-center">
         <p className="font-serif text-lg text-[#0F172A]">
-          No Weak Topics Found
-        </p>
-        <p className="font-sans text-xs text-[#475569] max-w-md mx-auto">
-          You&apos;re doing well across all completed topics. Keep up your regular reviews!
+          No weak topics
         </p>
       </div>
     );
@@ -40,14 +37,7 @@ export function WeakTopicRadar({ weakTopics }: WeakTopicRadarProps) {
             Topics to Review
           </h3>
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-wider text-[#D97706] bg-[#FEF3C7] px-2 py-0.5 rounded-md">
-          Needs Focus
-        </span>
       </div>
-
-      <p className="font-sans text-xs text-[#475569] leading-relaxed">
-        Your accuracy is a bit lower on these topics. A quick review will help boost your score.
-      </p>
 
       <div className="space-y-1">
         {weakTopics.map((topic) => (
@@ -67,10 +57,10 @@ export function WeakTopicRadar({ weakTopics }: WeakTopicRadarProps) {
             <div className="flex items-center gap-6 self-start sm:self-auto">
               <div className="text-right">
                 <span className="font-mono text-xs font-semibold text-[#BA1A1A]">
-                  {topic.accuracy}% Accuracy
+                  {topic.accuracy}%
                 </span>
                 <span className="font-mono text-[10px] text-[#5F6475] block">
-                  {topic.attemptsCount} Questions Solved
+                  {topic.attemptsCount} solved
                 </span>
               </div>
 

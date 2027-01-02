@@ -67,7 +67,7 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
   if (items.length === 0 || !activeCard) {
     return (
       <div className="p-12 text-center rounded-2xl bg-white space-y-4">
-        <p className="font-serif text-lg text-[#0F172A]">This deck has no active cards yet.</p>
+        <p className="font-serif text-lg text-[#0F172A]">No cards in this deck.</p>
         <Link
           href="/learn/flashcards"
           className="inline-flex items-center gap-1.5 font-mono text-xs text-[#DF6951] hover:underline"
@@ -91,7 +91,7 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
             Deck Complete
           </h2>
           <p className="font-sans text-xs text-[#475569]">
-            Reviewed {reviewedCount} flashcards in {deck.title}. We&apos;ve scheduled your next review based on how well you knew each card.
+            Reviewed {reviewedCount} cards in {deck.title}.
           </p>
         </div>
 
@@ -200,9 +200,7 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
           ) : (
             <span />
           )}
-          <span className="font-mono text-[10px] text-[#5F6475]">
-            Click card to flip
-          </span>
+          <span />
         </div>
       </div>
 
@@ -210,7 +208,7 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
       {isFlipped ? (
         <div className="space-y-2">
           <span className="font-mono text-[10px] uppercase tracking-wider text-[#475569] block text-center">
-            How well did you know this?
+            Rate recall
           </span>
           <div className="grid grid-cols-4 gap-2">
             <button
@@ -221,7 +219,6 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
               <span className="font-mono text-xs font-semibold text-[#BA1A1A] block">
                 Again (1)
               </span>
-              <span className="font-mono text-[9px] text-[#475569]">Forgot</span>
             </button>
             <button
               type="button"
@@ -231,7 +228,6 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
               <span className="font-mono text-xs font-semibold text-[#D97706] block">
                 Hard (2)
               </span>
-              <span className="font-mono text-[9px] text-[#475569]">Took effort</span>
             </button>
             <button
               type="button"
@@ -241,7 +237,6 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
               <span className="font-mono text-xs font-semibold text-[#1E3A8A] block">
                 Good (3)
               </span>
-              <span className="font-mono text-[9px] text-[#475569]">Remembered</span>
             </button>
             <button
               type="button"
@@ -251,13 +246,12 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
               <span className="font-mono text-xs font-semibold text-[#0B9E6B] block">
                 Easy (4)
               </span>
-              <span className="font-mono text-[9px] text-[#475569]">Knew it right away</span>
             </button>
           </div>
         </div>
       ) : (
         <p className="text-center font-mono text-[11px] text-[#5F6475]">
-          Press Space or tap the card to see the answer
+          Tap or press Space to flip
         </p>
       )}
     </div>

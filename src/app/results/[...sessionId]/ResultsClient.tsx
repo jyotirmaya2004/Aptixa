@@ -170,7 +170,7 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
         {hasHydrated && !session && (
           <div className="mb-6 p-4 rounded-2xl bg-amber-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p className="font-sans text-sm text-amber-900">
-              No saved quiz attempt was found for this session. Start or retake the quiz to see your score and breakdown.
+              No saved attempt found. Start the quiz to see your score.
             </p>
             <Link
               href={`/quiz/${cleanSessionId}`}
@@ -197,7 +197,7 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
                   / {maxScore.toFixed(1)} pts
                 </span>
                 <span className="ml-2 font-sans text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#DF6951]/10 text-[#DF6951]">
-                  {percentage}% Accuracy
+                  {percentage}%
                 </span>
               </div>
             </div>
@@ -317,9 +317,6 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
                 {activeFilter === 'correct' && `Correct Questions (${filteredQuestions.length})`}
                 {activeFilter === 'skipped' && `Skipped Questions (${filteredQuestions.length})`}
               </h2>
-              <p className="font-sans text-xs text-[#5E6282] mt-0.5">
-                Tap any question to view the step-by-step solution
-              </p>
             </div>
 
             {filteredQuestions.length > 0 && (
@@ -342,7 +339,7 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
           {/* Empty Filter State */}
           {filteredQuestions.length === 0 && (
             <div className="py-12 text-center text-slate-400 font-sans text-sm">
-              No questions found under the &quot;{activeFilter}&quot; filter.
+              No {activeFilter === 'all' ? '' : `${activeFilter} `}questions.
             </div>
           )}
 

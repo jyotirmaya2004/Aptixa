@@ -59,12 +59,7 @@ export function StudyPlanClient({ initialSessions, startDate }: StudyPlanClientP
   return (
     <>
       {todaySession && (
-        <div className="space-y-3">
-          <span className="font-mono text-[10px] uppercase tracking-widest text-[#A3A8B5] block">
-            Today&apos;s Goal
-          </span>
-          <DailySessionCard session={todaySession} onComplete={handleToggleComplete} />
-        </div>
+        <DailySessionCard session={todaySession} onComplete={handleToggleComplete} />
       )}
 
       <StudyPlanCalendar sessions={sessions.slice(0, 7)} onToggleComplete={handleToggleComplete} />

@@ -29,7 +29,17 @@ export function DailySessionCard({ session, onComplete }: DailySessionCardProps)
           {session.node_title || 'Study Session'}
         </h4>
         <span className="font-mono text-[10px] text-[#475569] uppercase tracking-wider block">
-          Format: {(session.session_type || 'learn_new').replace(/_/g, ' ')}
+          {session.session_type === 'learn_new'
+            ? 'Learn'
+            : session.session_type === 'practice'
+            ? 'Practice'
+            : session.session_type === 'revision'
+            ? 'Revision'
+            : session.session_type === 'flashcards'
+            ? 'Flashcards'
+            : session.session_type === 'pyq'
+            ? 'PYQs'
+            : 'Learn'}
         </span>
       </div>
 
@@ -52,7 +62,7 @@ export function DailySessionCard({ session, onComplete }: DailySessionCardProps)
             href={`/learn/${session.node_path}`}
             className="inline-flex items-center gap-1 font-mono text-xs text-[#DF6951] hover:underline ml-auto"
           >
-            <span>Start Session</span>
+            <span>Start</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
         ) : null}

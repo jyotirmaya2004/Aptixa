@@ -38,7 +38,7 @@ export function StudyPlanCalendar({ sessions, onToggleComplete }: StudyPlanCalen
           </h3>
         </div>
         <div className="font-mono text-xs text-[#475569]">
-          {completedCount} of {sessions.length} Sessions Completed
+          {completedCount}/{sessions.length} done
         </div>
       </div>
 
@@ -75,7 +75,19 @@ export function StudyPlanCalendar({ sessions, onToggleComplete }: StudyPlanCalen
                   </span>
                   <span className="font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-white text-[#475569] inline-flex items-center gap-1">
                     {getSessionIcon(session.session_type)}
-                    <span>{(session.session_type || 'learn_new').replace(/_/g, ' ')}</span>
+                    <span>
+                      {session.session_type === 'learn_new'
+                        ? 'Learn'
+                        : session.session_type === 'practice'
+                        ? 'Practice'
+                        : session.session_type === 'revision'
+                        ? 'Revision'
+                        : session.session_type === 'flashcards'
+                        ? 'Flashcards'
+                        : session.session_type === 'pyq'
+                        ? 'PYQs'
+                        : 'Learn'}
+                    </span>
                   </span>
                 </div>
                 <p

@@ -359,17 +359,14 @@ export function DedicatedPYQExplorer({
     return (
       <div className="w-full max-w-3xl mx-auto py-16 px-4 text-center space-y-4">
         <p className="font-serif text-2xl text-[#171B3A]">
-          No Previous Year Questions found for this topic yet.
-        </p>
-        <p className="font-sans text-sm text-[#5E6282]">
-          Try practising topic questions or browse the global PYQ Archive.
+          No PYQs yet.
         </p>
         <button
           type="button"
           onClick={() => onJumpToMode?.('questions')}
           className="px-5 py-2.5 rounded-lg bg-[#171B3A] text-white text-xs sm:text-sm font-sans font-medium cursor-pointer"
         >
-          Go to Questions Mode
+          Practice Questions
         </button>
       </div>
     );

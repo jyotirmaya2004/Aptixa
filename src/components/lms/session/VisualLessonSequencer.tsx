@@ -120,14 +120,14 @@ export function VisualLessonSequencer({
     return (
       <div className="w-full max-w-3xl mx-auto py-16 px-4 text-center space-y-4">
         <p className="font-serif text-2xl text-[#171B3A]">
-          No lesson slides available for this topic yet.
+          No slides yet.
         </p>
         <button
           type="button"
           onClick={() => onJumpToMode?.('questions')}
           className="px-5 py-2.5 rounded-lg bg-[#171B3A] text-white text-xs sm:text-sm font-sans font-medium cursor-pointer"
         >
-          Proceed to Questions
+          Questions
         </button>
       </div>
     );
@@ -201,9 +201,9 @@ export function VisualLessonSequencer({
                 type="button"
                 onClick={() => onJumpToMode?.('questions')}
                 className="inline-flex items-center gap-2 font-sans text-xs font-medium tracking-[0.2em] uppercase text-[#DF6951] opacity-90 transition-opacity hover:opacity-100 cursor-pointer"
-                aria-label="Attempt Questions"
+                aria-label="Questions"
               >
-                <span>Attempt Questions</span>
+                <span>Questions</span>
                 <ArrowRight className="h-4 w-4 stroke-[1.5]" />
               </button>
             </div>

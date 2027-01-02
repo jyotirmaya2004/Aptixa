@@ -51,21 +51,12 @@ export default async function StudyPlanPage() {
   return (
     <LearningLayout treeNodes={treeNodes} activePath="study-plan">
       <div className="space-y-10">
-        {/* Editorial Header */}
-        <div className="space-y-3">
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-[11px] uppercase tracking-widest text-[#5F6475] block">
-              Study Schedule
-            </span>
-            <span className="font-mono text-[10px] text-[#059669] bg-[#ECFDF5] px-2 py-0.5 rounded-md">
-              Balanced Schedule
-            </span>
-          </div>
+        <div className="space-y-2">
           <h1 className="font-serif text-3xl md:text-4xl text-[#0F172A] tracking-tight font-normal leading-tight">
             Your Study Planner
           </h1>
           <p className="font-sans text-sm text-[#475569] max-w-2xl leading-relaxed">
-            A balanced daily plan that mixes new lessons, quick reviews, and past exam questions to help you remember more.
+            Your daily mix of lessons, reviews, and past questions.
           </p>
         </div>
 

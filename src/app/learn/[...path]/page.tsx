@@ -247,8 +247,8 @@ export default async function LearnPathPage({ params }: PageProps) {
       id: `map-${courseNode.id}`,
       course_node_id: courseNode.id,
       lesson_id: activeLesson.id,
-      title: `${sanitizeTitle(activeLesson.title)} · Concept Associations`,
-      description: 'Visual map connecting primary principles, operational methods, and formula dependencies.',
+      title: `${sanitizeTitle(activeLesson.title)} · Concept Map`,
+      description: 'Key concepts, methods, and formulas.',
       graph_data: generatedGraph,
       display_order: 1,
       is_published: true,
@@ -258,8 +258,8 @@ export default async function LearnPathPage({ params }: PageProps) {
       id: `map-${courseNode.id}`,
       course_node_id: courseNode.id,
       lesson_id: null,
-      title: `${sanitizeTitle(courseNode.title)} · Core Principles`,
-      description: 'Curricular associations and operational parameters.',
+      title: `${sanitizeTitle(courseNode.title)} · Concept Map`,
+      description: 'Core concepts and methods.',
       graph_data: {
         nodes: [
           {
@@ -269,7 +269,7 @@ export default async function LearnPathPage({ params }: PageProps) {
             y: 150,
             color: '#171B3A',
             depth: 0,
-            description: 'Governing concept in competitive examination curricula.',
+            description: 'Main topic.',
           },
           {
             id: 'n1',
@@ -278,7 +278,7 @@ export default async function LearnPathPage({ params }: PageProps) {
             y: 80,
             color: '#1E3A8A',
             depth: 1,
-            description: 'Core axiomatic framework and definitions.',
+            description: 'Key definitions and basics.',
           },
           {
             id: 'n2',
@@ -287,7 +287,7 @@ export default async function LearnPathPage({ params }: PageProps) {
             y: 80,
             color: '#D97706',
             depth: 1,
-            description: 'Standard solving procedure.',
+            description: 'Step-by-step solving method.',
           },
           {
             id: 'n3',

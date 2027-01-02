@@ -66,11 +66,8 @@ export function WorkedExampleWalkthrough({ examples }: WorkedExampleWalkthroughP
       {/* Header */}
       <div className="space-y-1">
         <h3 className="font-serif text-2xl sm:text-3xl text-[#171B3A] font-normal tracking-tight">
-          Step-by-Step Problem Walkthrough
+          Worked Examples
         </h3>
-        <p className="font-sans text-base text-[#595E70]">
-          Work through each problem step by step. Reveal one step at a time to check your thinking before viewing the final answer.
-        </p>
       </div>
 
       {/* Example Switcher Navigation (If multiple examples exist) */}
@@ -101,7 +98,7 @@ export function WorkedExampleWalkthrough({ examples }: WorkedExampleWalkthroughP
             <span className="uppercase tracking-widest text-[#1E3A8A] font-semibold">
               Problem Statement
             </span>
-            <span className="capitalize">{currentExample.difficulty} Difficulty</span>
+            <span className="capitalize">{currentExample.difficulty}</span>
           </div>
 
           <p className="font-serif text-xl sm:text-2xl text-[#171B3A] leading-relaxed whitespace-pre-line">
@@ -120,7 +117,7 @@ export function WorkedExampleWalkthrough({ examples }: WorkedExampleWalkthroughP
           <div className="flex items-center justify-between text-xs font-mono text-[#858B9B]">
             <span>Step-by-Step Solution</span>
             <span>
-              {Math.min(currentStepIndex, totalSteps)} of {totalSteps} Steps Revealed
+              {Math.min(currentStepIndex, totalSteps)}/{totalSteps} steps
             </span>
           </div>
 
@@ -171,7 +168,7 @@ export function WorkedExampleWalkthrough({ examples }: WorkedExampleWalkthroughP
             className="flex items-center gap-1.5 px-3 py-2 text-xs font-sans text-[#858B9B] hover:text-[#171B3A] cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Restart Walkthrough</span>
+            <span>Restart</span>
           </button>
 
           <div className="flex items-center gap-2">
@@ -182,7 +179,7 @@ export function WorkedExampleWalkthrough({ examples }: WorkedExampleWalkthroughP
                 className="px-5 py-2.5 bg-[#171B3A] text-white rounded-xl text-sm font-sans hover:bg-[#DF6951] transition-none cursor-pointer flex items-center gap-1.5"
               >
                 <span>
-                  {currentStepIndex === totalSteps - 1 ? 'Reveal Final Answer' : `Reveal Step ${currentStepIndex + 1}`}
+                  {currentStepIndex === totalSteps - 1 ? 'Final Answer' : `Step ${currentStepIndex + 1}`}
                 </span>
                 <ChevronRight className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -195,7 +192,7 @@ export function WorkedExampleWalkthrough({ examples }: WorkedExampleWalkthroughP
                 className="px-4 py-2.5 bg-[#F1F2F6] text-[#171B3A] rounded-xl text-sm font-sans hover:bg-[#E5E7EB] transition-none cursor-pointer flex items-center gap-1.5"
               >
                 <Eye className="w-4 h-4" aria-hidden="true" />
-                <span>Show All Steps</span>
+                <span>Show All</span>
               </button>
             )}
           </div>

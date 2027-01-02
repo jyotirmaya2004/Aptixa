@@ -49,13 +49,13 @@ export function LessonHeader({
           {/* Estimated Time */}
           <div className="flex items-center gap-1.5 text-[#171B3A]">
             <Clock className="w-4 h-4 text-[#858B9B]" aria-hidden="true" />
-            <span>~{durationMinutes} min read</span>
+            <span>~{durationMinutes} min</span>
           </div>
 
           {/* Difficulty Level */}
           <div className="flex items-center gap-1.5">
             <BarChart2 className="w-4 h-4 text-[#858B9B]" aria-hidden="true" />
-            <span className="capitalize text-[#171B3A] font-medium">{difficulty} Level</span>
+            <span className="capitalize text-[#171B3A] font-medium">{difficulty}</span>
           </div>
 
           {/* Learning Objectives Toggle */}
@@ -66,7 +66,7 @@ export function LessonHeader({
               className="flex items-center gap-1 text-[#DF6951] font-medium hover:underline transition-none cursor-pointer"
             >
               <Target className="w-4 h-4" aria-hidden="true" />
-              <span>{learningObjectives.length} Key Objectives</span>
+              <span>{learningObjectives.length} Objectives</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-none ${showObjectives ? 'rotate-180' : ''}`}
                 aria-hidden="true"
@@ -84,7 +84,7 @@ export function LessonHeader({
             />
           </div>
           <span className="font-mono text-xs text-[#171B3A] font-medium shrink-0">
-            {Math.round(progressPercent)}% completed
+            {Math.round(progressPercent)}%
           </span>
         </div>
       </div>

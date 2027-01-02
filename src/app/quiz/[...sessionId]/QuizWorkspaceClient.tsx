@@ -469,10 +469,7 @@ export function QuizWorkspaceClient({
             {/* Footer */}
             <div className="flex items-center justify-between pt-2 shrink-0">
               <span className="font-sans text-xs text-slate-400">
-                {totalQuestions} Total Questions
-              </span>
-              <span className="font-sans text-[11px] text-slate-400">
-                Press <kbd className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-mono text-[10px]">C</kbd> or <kbd className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-mono text-[10px]">Esc</kbd> to close
+                {totalQuestions} questions
               </span>
             </div>
           </div>
@@ -492,11 +489,11 @@ export function QuizWorkspaceClient({
               Submit Quiz?
             </h3>
             <p className="font-sans text-sm text-[#475569] leading-relaxed">
-              You answered <strong className="text-[#0F172A]">{stats.answeredCount}</strong> of{' '}
-              <strong className="text-[#0F172A]">{totalQuestions}</strong> questions.
+              <strong className="text-[#0F172A]">{stats.answeredCount}</strong> of{' '}
+              <strong className="text-[#0F172A]">{totalQuestions}</strong> answered
               {stats.unansweredCount > 0 && (
                 <span className="block mt-2 text-[#DF6951] font-semibold text-xs">
-                  {stats.unansweredCount} questions are still unanswered.
+                  {stats.unansweredCount} unanswered
                 </span>
               )}
             </p>

@@ -125,7 +125,7 @@ export function QuestionCard({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="font-display text-sm uppercase tracking-wider font-semibold text-[#DF6951]">
-            Question {questionNumber} of {totalQuestions}
+            {questionNumber} / {totalQuestions}
           </span>
 
           {examMetaLabel && (
@@ -134,13 +134,9 @@ export function QuestionCard({
             </span>
           )}
 
-          <span className="font-sans text-xs px-2.5 py-0.5 rounded-full bg-[#EEF1F8] text-[#474D5E] font-medium">
-            {QUESTION_TYPE_LABELS[qType] || 'Objective'}
-          </span>
-
-          {question.difficulty && (
-            <span className="font-sans text-xs capitalize px-2.5 py-0.5 rounded-full bg-[#EEF1F8] text-[#5E6282]">
-              {question.difficulty}
+          {(isMultiSelect || isNumerical) && (
+            <span className="font-sans text-xs px-2.5 py-0.5 rounded-full bg-[#EEF1F8] text-[#474D5E] font-medium">
+              {QUESTION_TYPE_LABELS[qType]}
             </span>
           )}
         </div>
@@ -373,7 +369,7 @@ export function QuestionCard({
           <dl className="space-y-3 text-base sm:text-lg font-sans text-[#33384B]">
             <div>
               <dt className="font-display text-xs uppercase tracking-wider text-[#858B9B]">
-                Why It Is Correct
+                Why
               </dt>
               <dd className="mt-0.5 leading-relaxed">
                 <MathRenderer content={structured.whyCorrect} />
@@ -383,7 +379,7 @@ export function QuestionCard({
             {structured.conceptOrRule && (
               <div>
                 <dt className="font-display text-xs uppercase tracking-wider text-[#858B9B]">
-                  Concept / Rule Used
+                  Rule
                 </dt>
                 <dd className="mt-0.5 font-medium text-[#171B3A]">
                   {structured.conceptOrRule}
@@ -394,7 +390,7 @@ export function QuestionCard({
             {structured.solvingMethod && (
               <div>
                 <dt className="font-display text-xs uppercase tracking-wider text-[#858B9B]">
-                  Short Solving Method
+                  Method
                 </dt>
                 <dd className="mt-0.5 leading-relaxed whitespace-pre-line">
                   <MathRenderer content={structured.solvingMethod} />
@@ -405,7 +401,7 @@ export function QuestionCard({
             {structured.commonMistake && (
               <div className="p-3.5 rounded-xl bg-[#FEF2F2]/80">
                 <dt className="font-display text-xs uppercase tracking-wider text-[#991B1B]">
-                  Common Mistake to Avoid
+                  Avoid
                 </dt>
                 <dd className="mt-0.5 text-[#7F1D1D] leading-relaxed">
                   {structured.commonMistake}

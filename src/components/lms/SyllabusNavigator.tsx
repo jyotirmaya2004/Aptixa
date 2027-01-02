@@ -150,7 +150,7 @@ export function SyllabusNavigator({
           </div>
         ) : (
           <div className="py-12 text-center text-sm font-sans text-[#475569]">
-            No matching items found.
+            No items found.
           </div>
         )}
       </div>

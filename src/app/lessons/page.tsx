@@ -34,7 +34,7 @@ export default async function LessonsPage({ searchParams }: LessonsPageProps) {
         {/* Header Ledger */}
         <div className="max-w-4xl mx-auto mb-10 space-y-4">
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#181E4B] tracking-tight">
-            Curricular Lessons & Modules
+            Subjects &amp; Lessons
           </h1>
 
           {/* Quick Metrics */}

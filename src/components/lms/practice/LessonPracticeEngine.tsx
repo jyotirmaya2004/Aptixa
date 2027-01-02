@@ -216,14 +216,14 @@ function QuestionCard({
                 evaluatedResult.isCorrect ? 'text-emerald-700' : 'text-rose-700'
               }`}
             >
-              {evaluatedResult.isCorrect ? 'Correct Answer' : 'Incorrect Response'}
+              {evaluatedResult.isCorrect ? 'Correct' : 'Incorrect'}
             </span>
           </div>
 
           {evaluatedResult.explanation && (
             <div className="space-y-1">
               <span className="font-mono text-[10px] uppercase tracking-wider text-[#5F6475] block">
-                Explanation &amp; Solution
+                Explanation
               </span>
               <p className="font-sans text-xs sm:text-sm text-[#0F172A] leading-relaxed max-w-3xl whitespace-pre-line">
                 {evaluatedResult.explanation}

@@ -410,11 +410,11 @@ export function InteractiveObjectiveExam({
       if (res.success && res.data) {
         setTestEvalMap(res.data);
       } else {
-        setErrorMessage(res.error || 'Could not verify test answers on server.');
+        setErrorMessage(res.error || "Couldn't submit test. Try again.");
       }
       setIsTestSubmitted(true);
     } catch {
-      setErrorMessage('Network error while submitting test. Please try again.');
+      setErrorMessage('Network error. Try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -719,10 +719,7 @@ export function InteractiveObjectiveExam({
     return (
       <div className="w-full max-w-3xl mx-auto py-16 px-4 text-center space-y-4">
         <p className="font-serif text-2xl text-[#171B3A]">
-          No practice questions available for this topic yet.
-        </p>
-        <p className="font-sans text-sm text-[#5E6282]">
-          Review Previous Year Questions in the PYQ stage.
+          No practice questions yet.
         </p>
         <div className="flex items-center justify-center gap-3 pt-2">
           <button
@@ -730,7 +727,7 @@ export function InteractiveObjectiveExam({
             onClick={() => onJumpToMode?.('pyq')}
             className="px-5 py-2.5 rounded-full bg-[#171B3A] text-white hover:bg-[#DF6951] text-xs font-sans font-medium cursor-pointer transition-colors"
           >
-            Explore PYQs
+            Go to PYQs
           </button>
         </div>
       </div>
@@ -840,9 +837,6 @@ export function InteractiveObjectiveExam({
             <h2 className="font-serif text-3xl sm:text-5xl text-[#171B3A] font-normal">
               {scoreMetrics.correct} / {scoreMetrics.total} ({scoreMetrics.accuracy}%)
             </h2>
-            <p className="font-sans text-sm sm:text-base text-[#5E6282]">
-              Review every question or practice missed items.
-            </p>
           </div>
 
           <div className="grid grid-cols-3 gap-4">

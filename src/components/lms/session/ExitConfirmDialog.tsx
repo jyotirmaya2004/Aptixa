@@ -54,13 +54,13 @@ export function ExitConfirmDialog({
               id="exit-confirm-title"
               className="font-serif text-xl text-[#171B3A] font-medium"
             >
-              Exit Unfinished Test?
+              Leave test?
             </h2>
             <p
               id="exit-confirm-desc"
               className="font-sans text-sm text-[#5E6282] leading-relaxed"
             >
-              You have answered {answeredCount} of {totalCount} questions in Test Mode without submitting. Leaving now will discard your active test attempt.
+              {answeredCount} of {totalCount} answered. Leaving discards this attempt.
             </p>
           </div>
         </div>
@@ -72,14 +72,14 @@ export function ExitConfirmDialog({
             onClick={onCancel}
             className="px-4 py-2 rounded-full bg-[#EEF1F8] text-xs sm:text-sm font-sans font-medium text-[#171B3A] hover:bg-[#E1E6F4] cursor-pointer"
           >
-            Continue Test
+            Resume
           </button>
           <button
             type="button"
             onClick={onConfirmExit}
             className="px-4 py-2 rounded-lg bg-[#DC2626] text-white text-xs sm:text-sm font-sans font-medium hover:bg-[#B91C1C] cursor-pointer"
           >
-            Exit Anyway
+            Leave
           </button>
         </div>
       </div>

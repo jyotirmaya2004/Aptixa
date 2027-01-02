@@ -116,9 +116,6 @@ export function LessonTableOfContents({
       {/* Sequential Topic Stepper Navigation */}
       {(prevTopic || nextTopic) && (
         <div className="space-y-2 pt-4">
-          <span className="font-mono text-[10px] uppercase tracking-widest text-[#A3A8B5] block">
-            Navigation
-          </span>
           <div className="space-y-2">
             {prevTopic && (
               <Link

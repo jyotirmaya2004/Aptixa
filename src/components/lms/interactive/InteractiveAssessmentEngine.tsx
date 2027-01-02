@@ -185,9 +185,6 @@ function AssessmentEngineInner({
           <h3 className="font-serif text-2xl sm:text-3xl text-[#171B3A] font-normal tracking-tight">
             Practice &amp; Test
           </h3>
-          <p className="font-sans text-sm text-[#595E70]">
-            Check your understanding with instant feedback or a timed test.
-          </p>
         </div>
 
         {/* Mode Toggle & Timer Strip */}
@@ -236,9 +233,9 @@ function AssessmentEngineInner({
       <div className="space-y-2">
         <div className="flex items-center justify-between text-xs font-mono text-[#475569]">
           <span>
-            Question {currentIndex + 1} of {totalCount}
+            {currentIndex + 1}/{totalCount}
           </span>
-          <span>{answeredCount} of {totalCount} Answered</span>
+          <span>{answeredCount} answered</span>
         </div>
 
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
@@ -353,7 +350,7 @@ function AssessmentEngineInner({
               ) : (
                 <>
                   <ShieldAlert className="w-5 h-5 text-[#DC2626]" aria-hidden="true" />
-                  <span>Incorrect. See Explanation Below:</span>
+                  <span>Incorrect</span>
                 </>
               )}
             </div>
@@ -379,7 +376,7 @@ function AssessmentEngineInner({
             }`}
           >
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Previous Question</span>
+            <span>Previous</span>
           </button>
 
           <div className="flex items-center gap-3">
@@ -390,7 +387,7 @@ function AssessmentEngineInner({
                 disabled={isEvaluating}
                 className="px-6 py-2.5 bg-[#DF6951] text-white rounded-xl text-sm font-sans font-medium hover:bg-[#171B3A] transition-none cursor-pointer"
               >
-                {isEvaluating ? 'Checking Answers...' : 'Submit & Finish Exam'}
+                {isEvaluating ? 'Submitting...' : 'Submit'}
               </button>
             )}
 
@@ -400,7 +397,7 @@ function AssessmentEngineInner({
                 onClick={() => setCurrentIndex((prev) => Math.min(totalCount - 1, prev + 1))}
                 className="flex items-center gap-1.5 px-6 py-2.5 bg-[#171B3A] text-white rounded-xl text-sm font-sans hover:bg-[#DF6951] transition-none cursor-pointer"
               >
-                <span>Next Question</span>
+                <span>Next</span>
                 <ChevronRight className="w-4 h-4" aria-hidden="true" />
               </button>
             )}

@@ -117,15 +117,12 @@ export default async function LearnProgressPage() {
     <LearningLayout treeNodes={treeNodes} activePath="progress">
       <div className="space-y-12">
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-          <div className="space-y-3">
-            <span className="font-mono text-[11px] uppercase tracking-widest text-[#5F6475] block">
-              Progress Overview
-            </span>
+          <div className="space-y-2">
             <h1 className="font-serif text-3xl md:text-4xl text-[#0F172A] tracking-tight font-normal leading-tight">
               Your Learning Progress
             </h1>
             <p className="font-sans text-sm text-[#475569] max-w-2xl leading-relaxed">
-              See how you&apos;re doing across all 10 subjects. Track what you&apos;ve mastered, check your accuracy, and spot weak areas before your exams.
+              Track subject mastery, accuracy, and weak topics.
             </p>
           </div>
 

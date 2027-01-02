@@ -87,7 +87,7 @@ export function ConceptHookSlide({
             ) : (
               <Eye className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
             )}
-            <span>{isRevealed ? 'Hide Visual Cue' : 'Explore Visual Insight (Space)'}</span>
+            <span>{isRevealed ? 'Hide' : 'Show Insight'}</span>
           </button>
 
           {isRevealed && (
@@ -322,7 +322,7 @@ export function FormulaRuleSlide({ slide }: SlideTemplateProps) {
             className="inline-flex items-center gap-2 font-sans text-xs font-medium tracking-[0.22em] uppercase text-[#DF6951] opacity-80 transition-opacity hover:opacity-100 cursor-pointer"
           >
             <Sparkles className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
-            <span>{showEx ? 'Hide Example' : 'Tap to See Live Example'}</span>
+            <span>{showEx ? 'Hide Example' : 'See Example'}</span>
           </button>
           {showEx && (
             <p className="max-w-2xl whitespace-pre-line font-sans text-base font-light leading-relaxed text-black opacity-75 sm:text-xl">
@@ -435,7 +435,7 @@ export function RelationshipVisualizationSlide({ slide }: SlideTemplateProps) {
                     : 'text-black opacity-40 hover:opacity-80'
                 )}
               >
-                {tab} Pattern
+                {tab}
               </button>
             ))}
           </div>
@@ -557,7 +557,7 @@ export function RelationshipVisualizationSlide({ slide }: SlideTemplateProps) {
             className="inline-flex items-center gap-2 font-sans text-xs font-medium tracking-[0.2em] uppercase text-[#DF6951] opacity-80 transition-opacity hover:opacity-100 cursor-pointer"
           >
             <Lightbulb className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
-            <span>{showTrap ? 'Hide Trap Check' : `Watch Out: ${slide.content.trapInsight.trapName}`}</span>
+            <span>{showTrap ? 'Hide' : `Trap: ${slide.content.trapInsight.trapName}`}</span>
           </button>
           {showTrap && (
             <p className="max-w-2xl font-sans text-base font-light text-black opacity-75">
@@ -617,7 +617,7 @@ export function WorkedExampleSlide({
             onClick={() => onStepChange(Math.max(0, revealedStepCount - 1))}
             className="font-sans text-xs font-medium tracking-[0.2em] uppercase text-black opacity-40 transition-opacity hover:opacity-100 cursor-pointer"
           >
-            Back Step
+            Back
           </button>
         )}
         {!allStepsRevealed && (
@@ -628,7 +628,7 @@ export function WorkedExampleSlide({
           >
             <span>
               {revealedStepCount === 0
-                ? 'Start Solution (Space)'
+                ? 'Show Steps'
                 : `Step ${revealedStepCount + 1} / ${totalSteps}`}
             </span>
             <ArrowRight className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
@@ -765,7 +765,7 @@ export function ExamTrapSlide({
         className="mt-10 inline-flex items-center gap-2 font-sans text-xs font-medium tracking-[0.22em] uppercase text-[#DF6951] opacity-85 transition-opacity hover:opacity-100 cursor-pointer"
       >
         <Lightbulb className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
-        <span>{isRevealed ? 'Hide Fix' : 'See Trap vs Fix (Space)'}</span>
+        <span>{isRevealed ? 'Hide Fix' : 'Show Fix'}</span>
       </button>
 
       {isRevealed && (
@@ -827,7 +827,7 @@ export function ActiveRecallSlide({
           ) : (
             <Eye className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
           )}
-          <span>{isRevealed ? 'Hide' : 'Reveal Answer (Space)'}</span>
+          <span>{isRevealed ? 'Hide' : 'Show Answer'}</span>
         </button>
 
         {isRevealed && selfCheck && (
@@ -940,7 +940,7 @@ export function ConceptSummarySlide({
           onClick={onJumpToTasks}
           className="mt-12 inline-flex items-center gap-2 font-sans text-xs font-medium tracking-[0.22em] uppercase text-[#DF6951] opacity-85 transition-opacity hover:opacity-100 cursor-pointer"
         >
-          <span>Practice in Tasks</span>
+          <span>Start Tasks</span>
           <ArrowRight className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
         </button>
       )}

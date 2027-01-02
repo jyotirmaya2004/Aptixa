@@ -86,7 +86,7 @@ export function SlideStudyDeck({
   }[] = [
     {
       id: 'concept',
-      title: 'Core Concept & Foundation',
+      title: 'Core Concept',
       shortLabel: 'Concept',
       icon: BookOpen,
     },
@@ -113,7 +113,7 @@ export function SlideStudyDeck({
   if (memoryTricks.length > 0) {
     slides.push({
       id: 'tricks',
-      title: 'Memory Tricks & Shortcuts',
+      title: 'Memory Tricks',
       shortLabel: 'Tricks',
       icon: Sparkles,
     });
@@ -122,7 +122,7 @@ export function SlideStudyDeck({
   if (primaryQuestion) {
     slides.push({
       id: 'practice',
-      title: 'Quick Check Practice',
+      title: 'Quick Check',
       shortLabel: 'Practice',
       icon: HelpCircle,
     });
@@ -131,15 +131,15 @@ export function SlideStudyDeck({
   if (primaryPyq) {
     slides.push({
       id: 'pyq',
-      title: 'Official Exam Question',
-      shortLabel: 'Exam PYQ',
+      title: 'Past Question',
+      shortLabel: 'PYQ',
       icon: Award,
     });
   }
 
   slides.push({
     id: 'summary',
-    title: 'Key Takeaways & Recall',
+    title: 'Summary',
     shortLabel: 'Summary',
     icon: CheckCircle2,
   });
@@ -555,14 +555,14 @@ export function SlideStudyDeck({
                 onClick={() => setShowPyqAnswer(true)}
                 className="px-5 py-2.5 bg-[#171B3A] text-white text-sm font-sans rounded-lg hover:bg-[#1E3A8A] transition-none cursor-pointer"
               >
-                Show Official Answer & Explanation
+                Show Answer
               </button>
             ) : (
               <div className="p-6 bg-[#ECFDF5] rounded-xl space-y-2">
                 <div className="flex items-center gap-2 text-[#065F46] font-medium font-sans">
                   <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
                   <span>
-                    Official Answer Key: Option{' '}
+                    Answer: Option{' '}
                     {(() => {
                       const correctOpt = primaryPyq.options.find(
                         (o) => o.id === primaryPyq.correct_option_id

@@ -379,7 +379,7 @@ export function ImmersiveLearningSession({
                   type="button"
                   onClick={requestExitSession}
                   className="inline-flex items-center gap-1.5 py-1 text-sm sm:text-base font-display font-medium text-[#5E6282] hover:text-[#DF6951] transition-colors cursor-pointer"
-                  aria-label="Exit Study Mode"
+                  aria-label="Exit session"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                   <span>Exit</span>

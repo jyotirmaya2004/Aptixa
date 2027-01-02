@@ -1094,7 +1094,7 @@ export function compileVisualSequences(
         id: `fallback-sec-${idx}`,
         type: 'core_explanation' as const,
         title: sec.heading,
-        subtitle: `${cleanTitle} · Concept ${idx + 1}`,
+        subtitle: `Concept ${idx + 1}`,
         content: {
           heroStatement: sec.heading,
           explanation: sec.body,
@@ -1107,14 +1107,14 @@ export function compileVisualSequences(
       fallbackSlides.push({
         id: `fallback-recall-${pq.id}`,
         type: 'active_recall',
-        title: 'Quick Concept Check',
-        subtitle: 'Active Recall',
+        title: 'Quick Check',
+        subtitle: 'Check',
         content: {
           recallChallenge: {
-            prompt: 'Think through the relationship or rule before checking the options.',
+            prompt: '',
             question: pq.question_text,
-            answer: pq.options[0]?.option_text || 'Proceed to Questions Mode to verify.',
-            explanation: `Available choices: ${pq.options.map((o) => o.option_text).join(' | ')}. Move to the Questions stage to submit and inspect full step-by-step feedback.`,
+            answer: pq.options[0]?.option_text || 'Check in Questions.',
+            explanation: `Choices: ${pq.options.map((o) => o.option_text).join(' | ')}`,
           },
         },
       });
@@ -1124,15 +1124,15 @@ export function compileVisualSequences(
       id: 'fallback-summary',
       type: 'concept_summary',
       title: `${cleanTitle} Summary`,
-      subtitle: 'Revision Takeaway',
+      subtitle: 'Takeaway',
       content: {
         summaryData: {
           mainConcept: cleanTitle,
           governingRule: fallbackDeliveryContent.summary,
           importantExample:
             fallbackDeliveryContent.sections[0]?.body ||
-            `Apply the core principle of ${cleanTitle} in the Tasks and Questions stages.`,
-          keyTakeaway: `Connect the foundational definition of ${cleanTitle} directly to exam problem patterns.`,
+            `Practice this in Tasks and Questions.`,
+          keyTakeaway: `Link the core rule to exam patterns.`,
         },
       },
     });
@@ -1150,20 +1150,20 @@ export function compileVisualSequences(
         heroStatement: cleanTitle,
         explanation:
           courseNode.description ||
-          `Understand the governing relationships and problem-solving patterns for ${cleanTitle}.`,
+          `Core rules and patterns for ${cleanTitle}.`,
       },
     },
     {
       id: 'seq-summary',
       type: 'concept_summary',
       title: `${cleanTitle} Summary`,
-      subtitle: 'Revision Takeaway',
+      subtitle: 'Takeaway',
       content: {
         summaryData: {
           mainConcept: cleanTitle,
-          governingRule: `Identify the governing rule in ${cleanTitle} before evaluating options.`,
-          importantExample: 'Proceed to Interactive Tasks and Questions to apply this concept.',
-          keyTakeaway: 'Clarity on the core rule prevents common exam distractors.',
+          governingRule: `Spot the rule before checking options.`,
+          importantExample: 'Practice this in Tasks and Questions.',
+          keyTakeaway: 'Knowing the rule helps avoid traps.',
         },
       },
     },

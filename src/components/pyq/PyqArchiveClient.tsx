@@ -103,15 +103,9 @@ export function PyqArchiveClient({
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
-          <span className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-[#DF6951] block">
-            Past Exam Papers
-          </span>
           <h1 className="font-serif text-3xl sm:text-5xl text-[#0F172A] font-normal tracking-tight">
             Previous Year Questions
           </h1>
-          <p className="font-sans text-sm sm:text-base text-[#475569] leading-relaxed">
-            Real past exam questions organized by exam, year, and topic.
-          </p>
         </div>
 
         <button
@@ -138,7 +132,7 @@ export function PyqArchiveClient({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search PYQs by keyword, exam, or tag..."
+              placeholder="Search questions, exams, or tags..."
               aria-label="Search past exam questions"
               className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F8F9FF] text-sm text-[#0F172A] focus:outline-none"
             />
@@ -150,7 +144,7 @@ export function PyqArchiveClient({
             aria-label="Filter by Exam"
             className="px-3.5 py-2.5 rounded-xl bg-[#F8F9FF] text-sm text-[#0F172A] focus:outline-none cursor-pointer"
           >
-            <option value="all">All Examinations</option>
+            <option value="all">All Exams</option>
             {exams.map((exam) => (
               <option key={exam} value={exam}>
                 {exam}
@@ -214,9 +208,9 @@ export function PyqArchiveClient({
       {/* PYQ List */}
       {filteredPyqs.length === 0 ? (
         <div className="bg-white rounded-2xl p-12 text-center space-y-2">
-          <p className="font-serif text-2xl text-[#0F172A]">No matching PYQs found</p>
+          <p className="font-serif text-2xl text-[#0F172A]">No matching questions</p>
           <p className="font-sans text-sm text-[#475569]">
-            Adjust your filters to view more past exam questions.
+            Try clearing or changing your filters.
           </p>
         </div>
       ) : (
@@ -305,12 +299,12 @@ export function PyqArchiveClient({
                       className="inline-flex items-center gap-2 text-xs sm:text-sm font-sans font-medium text-[#DF6951] hover:text-[#0F172A] transition-colors cursor-pointer underline underline-offset-4"
                     >
                       <Eye className="w-4 h-4" aria-hidden="true" />
-                      <span>Reveal Answer &amp; Solution</span>
+                      <span>Show Solution</span>
                     </button>
                   ) : (
                     <div className="p-4 rounded-xl bg-[#F8F9FF] space-y-1.5">
                       <span className="font-mono text-[11px] uppercase tracking-widest text-[#0B9E6B] font-semibold block">
-                        Verified Answer &amp; Explanation
+                        Solution
                       </span>
                       <p className="font-sans text-sm text-[#475569] leading-relaxed">
                         {q.explanation || 'Verified answer.'}

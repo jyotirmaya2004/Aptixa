@@ -47,20 +47,12 @@ export default async function FlashcardsDirectoryPage() {
   return (
     <LearningLayout treeNodes={treeNodes} activePath="flashcards">
       <div className="space-y-10">
-        <div className="space-y-3">
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-[11px] uppercase tracking-widest text-[#5F6475] block">
-              Quick Practice
-            </span>
-            <span className="font-mono text-[10px] text-[#1E3A8A] bg-[#E8EEFF] px-2 py-0.5 rounded-md">
-              Flashcard Library
-            </span>
-          </div>
+        <div className="space-y-2">
           <h1 className="font-serif text-3xl md:text-4xl text-[#0F172A] tracking-tight font-normal leading-tight">
             Flashcard Decks
           </h1>
           <p className="font-sans text-sm text-[#475569] max-w-2xl leading-relaxed">
-            Bite-sized flashcards for fast practice. Each card includes helpful hints, memory tricks, and smart review timing.
+            Practice key formulas, vocabulary, and concepts.
           </p>
         </div>
 

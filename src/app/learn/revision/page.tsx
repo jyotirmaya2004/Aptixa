@@ -95,22 +95,19 @@ export default async function RevisionQueuePage() {
   return (
     <LearningLayout treeNodes={treeNodes} activePath="revision">
       <div className="space-y-10">
-        <div className="space-y-3">
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-[11px] uppercase tracking-widest text-[#5F6475] block">
-              Daily Review
-            </span>
-            <span className="font-mono text-[10px] text-[#D97706] bg-[#FEF3C7] px-2 py-0.5 rounded-md">
-              {dueSchedules.length > 0
-                ? `${dueSchedules.length} ${dueSchedules.length === 1 ? 'Topic' : 'Topics'} Due Today`
-                : `${dueConcepts.length} Sample Topics`}
-            </span>
+        <div className="space-y-2">
+          <div className="flex items-center gap-3">
+            <h1 className="font-serif text-3xl md:text-4xl text-[#0F172A] tracking-tight font-normal leading-tight">
+              Today&apos;s Revision
+            </h1>
+            {dueSchedules.length > 0 && (
+              <span className="font-mono text-[10px] text-[#D97706] bg-[#FEF3C7] px-2 py-0.5 rounded-md">
+                {dueSchedules.length} Due
+              </span>
+            )}
           </div>
-          <h1 className="font-serif text-3xl md:text-4xl text-[#0F172A] tracking-tight font-normal leading-tight">
-            Today&apos;s Revision
-          </h1>
           <p className="font-sans text-sm text-[#475569] max-w-2xl leading-relaxed">
-            Reviewing topics right before you&apos;re likely to forget them helps lock them into long-term memory with less effort.
+            Topics due for review today.
           </p>
         </div>
 

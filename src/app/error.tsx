@@ -33,7 +33,7 @@ export default function ErrorPage({
             Something went wrong
           </h1>
           <p className="font-sans text-sm sm:text-base text-[#475569]">
-            An unexpected error occurred while loading this view. Please try reloading or return home.
+            Couldn&apos;t load this page. Try again or go home.
           </p>
         </div>
 
@@ -58,7 +58,7 @@ export default function ErrorPage({
 
         {error?.digest && (
           <div className="pt-4 flex items-center justify-center gap-2 font-mono text-[11px] text-[#5F6475]">
-            <span>Error Reference: {error.digest}</span>
+            <span>Code: {error.digest}</span>
             <button
               type="button"
               onClick={handleCopyDigest}

@@ -92,12 +92,12 @@ export default function ConceptSlideViewer({
   if (!currentSlide) {
     return (
       <main className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white px-6 text-black">
-        <p className="font-serif text-3xl font-normal">No slides published yet.</p>
+        <p className="font-serif text-3xl font-normal">No slides yet.</p>
         <Link
           href={backHref}
           className="mt-6 font-sans text-xs tracking-[0.2em] uppercase opacity-50 transition-opacity hover:opacity-100"
         >
-          Return to Learn
+          Back
         </Link>
       </main>
     );
@@ -176,7 +176,7 @@ export default function ConceptSlideViewer({
                   onClick={onStartQuestions}
                   className="inline-flex items-center gap-2 font-sans text-xs font-medium tracking-[0.2em] uppercase text-[#DF6951] opacity-90 transition-opacity hover:opacity-100 cursor-pointer"
                 >
-                  <span>Attempt Questions</span>
+                  <span>Questions</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               ) : questionsHref ? (
@@ -184,7 +184,7 @@ export default function ConceptSlideViewer({
                   href={questionsHref}
                   className="inline-flex items-center gap-2 font-sans text-xs font-medium tracking-[0.2em] uppercase text-[#DF6951] opacity-90 transition-opacity hover:opacity-100"
                 >
-                  <span>Attempt Questions</span>
+                  <span>Questions</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               ) : null}

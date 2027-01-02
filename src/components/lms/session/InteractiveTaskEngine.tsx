@@ -222,7 +222,7 @@ export function InteractiveTaskEngine({
   if (!currentTask) {
     return (
       <div className="rounded-xl bg-[#F8F9FF] p-8 text-center text-sm text-[#475569]">
-        No interactive tasks available for this topic yet.
+        No tasks yet.
       </div>
     );
   }
@@ -253,7 +253,7 @@ export function InteractiveTaskEngine({
         <div className="space-y-1.5">
           <div className="flex items-center justify-between gap-3">
             <span className="font-display text-xs sm:text-sm uppercase tracking-wider text-[#DF6951] font-semibold">
-              Task {currentTaskIndex + 1} / {tasks.length} · {currentTask.title}
+              Task {currentTaskIndex + 1} / {tasks.length}
             </span>
             {isCurrentTaskCompleted && (
               <span className="inline-flex items-center gap-1 font-display text-xs sm:text-sm text-[#059669] font-medium">
@@ -420,7 +420,7 @@ export function InteractiveTaskEngine({
                 onClick={evaluateOrder}
                 className="px-6 py-2.5 bg-[#171B3A] text-white hover:bg-[#DF6951] text-sm font-sans font-medium rounded-full transition-colors cursor-pointer"
               >
-                Verify Sequence
+                Check Order
               </button>
             ) : (
               <div className="p-4 rounded-2xl bg-[#EEF1F8]/70 space-y-2">
@@ -432,7 +432,7 @@ export function InteractiveTaskEngine({
                       <XCircle className="w-4 h-4 text-[#DC2626]" aria-hidden="true" />
                     )}
                     <span className="font-serif text-base text-[#171B3A]">
-                      {isOrderCorrect ? 'Correct sequence.' : 'Order needs adjustment.'}
+                      {isOrderCorrect ? 'Correct sequence.' : 'Wrong order.'}
                     </span>
                   </div>
 
