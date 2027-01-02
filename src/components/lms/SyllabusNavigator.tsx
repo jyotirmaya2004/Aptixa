@@ -108,42 +108,42 @@ export function SyllabusNavigator({
             </Link>
           </div>
         ) : childNodes.length > 0 ? (
-          <div className="bg-white rounded-2xl overflow-hidden">
+          <div className="flex flex-col gap-1">
             {childNodes.map((node, idx) => {
               const cleanTitle = sanitizeTitle(node.title);
               const href = isTopicListing ? `/learn/${node.path}/session` : `/learn/${node.path}`;
-              const actionLabel = isTopicListing ? 'Study' : 'Open';
               const RowIcon = isTopicListing ? FileText : FolderOpen;
 
               return (
                 <Link
                   key={node.id}
                   href={href}
-                  className="group px-5 py-4 flex items-center justify-between gap-4 hover:bg-[#F8F9FF] transition-colors cursor-pointer select-none"
+                  aria-label={`${isTopicListing ? 'Study' : 'Open'} ${cleanTitle}`}
+                  className="group py-3.5 flex items-center justify-between gap-4 transition-colors cursor-pointer select-none"
                 >
                   <div className="flex items-center gap-4 min-w-0">
-                    <span className="font-mono text-xs font-semibold text-[#5F6475] group-hover:text-[#DF6951] w-6 shrink-0 transition-colors">
+                    <span className="font-sans text-xs font-medium tracking-widest text-[#94A3B8] group-hover:text-[#DF6951] w-6 shrink-0 transition-colors">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                     <RowIcon
-                      className="w-4 h-4 text-[#5F6475] group-hover:text-[#DF6951] shrink-0 transition-colors"
+                      className="w-4 h-4 text-[#94A3B8] group-hover:text-[#DF6951] shrink-0 transition-colors stroke-[1.5]"
                       aria-hidden="true"
                     />
                     <div className="min-w-0">
-                      <h3 className="font-serif text-base sm:text-lg text-[#0F172A] group-hover:text-[#DF6951] font-medium leading-snug truncate transition-colors">
+                      <h3 className="font-serif text-lg sm:text-xl text-[#0F172A] group-hover:text-[#DF6951] font-normal leading-snug truncate transition-colors">
                         {cleanTitle}
                       </h3>
                       {node.description && (
-                        <p className="font-sans text-xs text-[#475569] truncate mt-0.5">
+                        <p className="font-sans text-xs font-light text-[#64748B] truncate mt-0.5">
                           {node.description}
                         </p>
                       )}
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-sans text-[#0F172A] group-hover:text-[#DF6951] font-medium shrink-0 transition-colors">
-                    <span>{actionLabel}</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </span>
+                  <ArrowRight
+                    className="w-4 h-4 text-[#0F172A] opacity-30 group-hover:opacity-100 group-hover:text-[#DF6951] group-hover:translate-x-0.5 shrink-0 transition-all stroke-[1.5]"
+                    aria-hidden="true"
+                  />
                 </Link>
               );
             })}
