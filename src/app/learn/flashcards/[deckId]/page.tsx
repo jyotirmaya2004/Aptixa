@@ -47,10 +47,10 @@ export default async function FlashcardSessionPage({ params }: FlashcardSessionP
     <LearningLayout treeNodes={treeNodes} activePath={`flashcards/${resolved.deckId}`}>
       <div className="space-y-8">
         <div className="space-y-1">
-          <span className="font-mono text-[10px] uppercase tracking-widest text-[#A3A8B5] block">
+          <span className="font-mono text-[10px] uppercase tracking-widest text-[#5F6475] block">
             {deck.category || 'Flashcard Deck'}
           </span>
-          <h1 className="font-serif text-2xl md:text-3xl text-[#171B3A] font-normal">
+          <h1 className="font-serif text-2xl md:text-3xl text-[#0F172A] font-normal">
             {deck.title}
           </h1>
         </div>

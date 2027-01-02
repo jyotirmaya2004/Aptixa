@@ -51,10 +51,10 @@ export function PlacementHubClient({
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
         <div className="space-y-3 max-w-2xl">
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#181E4B] leading-tight">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#0F172A] leading-tight">
             Placement Practice &amp; Quizzes
           </h1>
-          <p className="font-sans text-sm sm:text-base text-[#5E6282] leading-relaxed">
+          <p className="font-sans text-sm sm:text-base text-[#475569] leading-relaxed">
             Practice {totalQuestions.toLocaleString()} company-specific aptitude, reasoning, and technical questions across {activeCompanies.length} companies.
           </p>
         </div>
@@ -62,14 +62,14 @@ export function PlacementHubClient({
         <div className="flex flex-wrap items-center gap-3">
           <Link
             href="/placement/all"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-white border border-slate-200/80 hover:border-[#181E4B]/40 text-[#181E4B] font-sans text-xs font-bold uppercase tracking-wider transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-white hover:bg-[#E8EEFF] text-[#0F172A] font-sans text-xs font-bold uppercase tracking-wider transition-colors"
           >
             <BookOpenCheck size={14} aria-hidden="true" />
             <span>Practice All</span>
           </Link>
           <Link
             href="/quiz/placement"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#181E4B] hover:bg-[#0F172A] text-white font-sans text-xs font-bold uppercase tracking-wider transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#0F172A] hover:bg-[#1E3A8A] text-white font-sans text-xs font-bold uppercase tracking-wider transition-colors"
           >
             <Sparkles size={14} aria-hidden="true" />
             <span>Mixed Timed Quiz</span>
@@ -82,7 +82,7 @@ export function PlacementHubClient({
         <div className="relative max-w-md">
           <Search
             size={16}
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-[#858B9B]"
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-[#475569]"
             aria-hidden="true"
           />
           <input
@@ -91,7 +91,7 @@ export function PlacementHubClient({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search company (e.g., TCS, Accenture, AMCAT)..."
             aria-label="Search placement companies"
-            className="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-slate-200/80 text-sm text-[#181E4B] placeholder:text-[#A3A8B5] focus:outline-none focus:border-[#181E4B] transition-colors"
+            className="w-full pl-11 pr-4 py-3 rounded-2xl bg-white text-sm text-[#0F172A] placeholder:text-[#5F6475] focus:outline-none transition-colors"
           />
         </div>
 
@@ -105,8 +105,8 @@ export function PlacementHubClient({
                 onClick={() => setSelectedCategory(cat)}
                 className={
                   active
-                    ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#181E4B] text-white transition-colors'
-                    : 'px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#5E6282] border border-slate-200/80 hover:border-[#181E4B]/40 hover:text-[#181E4B] transition-colors'
+                    ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0F172A] text-white transition-colors'
+                    : 'px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#475569] hover:bg-[#E8EEFF] hover:text-[#0F172A] transition-colors'
                 }
               >
                 {cat}
@@ -118,9 +118,9 @@ export function PlacementHubClient({
 
       {/* Company Grid */}
       {filteredCompanies.length === 0 ? (
-        <div className="rounded-3xl bg-white border border-slate-200/80 p-12 text-center space-y-2">
-          <p className="font-serif text-xl text-[#181E4B]">No matching companies found</p>
-          <p className="font-sans text-sm text-[#858B9B]">
+        <div className="rounded-3xl bg-white p-12 text-center space-y-2">
+          <p className="font-serif text-xl text-[#0F172A]">No matching companies found</p>
+          <p className="font-sans text-sm text-[#475569]">
             Try clearing your search query or selecting All categories.
           </p>
         </div>
@@ -129,11 +129,11 @@ export function PlacementHubClient({
           {filteredCompanies.map((company) => (
             <div
               key={company.slug}
-              className="group rounded-3xl bg-white border border-slate-200/70 p-6 flex flex-col justify-between gap-6 hover:border-[#181E4B]/30 hover:shadow-sm transition-all"
+              className="group rounded-3xl bg-white p-6 flex flex-col justify-between gap-6 transition-colors"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-3">
-                  <div className="h-10 w-10 rounded-2xl bg-[#F8F9FF] flex items-center justify-center text-[#181E4B]">
+                  <div className="h-10 w-10 rounded-2xl bg-[#F8F9FF] flex items-center justify-center text-[#0F172A]">
                     <Building2 size={18} aria-hidden="true" />
                   </div>
                   <span className="px-3 py-1 rounded-full bg-[#F8F9FF] text-xs font-mono font-semibold text-[#1E3A8A]">
@@ -142,14 +142,14 @@ export function PlacementHubClient({
                 </div>
 
                 <div className="space-y-2">
-                  <h2 className="font-serif text-xl text-[#181E4B]">
+                  <h2 className="font-serif text-xl text-[#0F172A]">
                     {company.name}
                   </h2>
                   <div className="flex flex-wrap gap-1.5">
                     {company.categories.slice(0, 3).map((cat) => (
                       <span
                         key={cat}
-                        className="px-2 py-0.5 rounded-md bg-[#F8F9FF] text-[11px] font-sans text-[#5E6282]"
+                        className="px-2 py-0.5 rounded-md bg-[#F8F9FF] text-[11px] font-sans text-[#475569]"
                       >
                         {cat}
                       </span>
@@ -161,7 +161,7 @@ export function PlacementHubClient({
               <div className="flex items-center gap-2.5 pt-1">
                 <Link
                   href={`/placement/${company.slug}`}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#F8F9FF] hover:bg-slate-100 text-[#181E4B] text-xs font-bold uppercase tracking-wider transition-colors"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#F8F9FF] hover:bg-[#E8EEFF] text-[#0F172A] text-xs font-bold uppercase tracking-wider transition-colors"
                 >
                   <BookOpenCheck size={14} aria-hidden="true" />
                   <span>Practice</span>

@@ -20,11 +20,11 @@ export function ScenarioPracticePanel({ scenarios, questions = [] }: ScenarioPra
   const currentScenario = scenarios[activeScenarioIndex];
 
   return (
-    <div className="border border-[#E5E7EB] bg-white p-6 space-y-6">
+    <div className="rounded-2xl bg-white p-6 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4">
         <div className="flex items-center gap-2">
           <Briefcase className="w-4 h-4 text-[#D97706]" aria-hidden="true" />
-          <h3 className="font-serif text-xl text-[#171B3A] font-medium">
+          <h3 className="font-serif text-xl text-[#0F172A] font-medium">
             Real-World Examples
           </h3>
         </div>
@@ -35,10 +35,10 @@ export function ScenarioPracticePanel({ scenarios, questions = [] }: ScenarioPra
                 key={idx}
                 type="button"
                 onClick={() => setActiveScenarioIndex(idx)}
-                className={`w-6 h-6 font-mono text-[11px] border transition-none cursor-pointer ${
+                className={`w-6 h-6 rounded-md font-mono text-[11px] transition-none cursor-pointer ${
                   activeScenarioIndex === idx
-                    ? 'border-[#171B3A] bg-[#171B3A] text-white'
-                    : 'border-[#E5E7EB] bg-white text-[#858B9B] hover:text-[#171B3A]'
+                    ? 'bg-[#0F172A] text-white'
+                    : 'bg-[#F8F9FF] text-[#475569] hover:text-[#0F172A]'
                 }`}
               >
                 {idx + 1}
@@ -50,20 +50,20 @@ export function ScenarioPracticePanel({ scenarios, questions = [] }: ScenarioPra
 
       {/* Scenario Narrative Anchor */}
       {currentScenario && (
-        <div className="p-5 bg-[#F8F9FF] border-l-2 border-[#D97706] space-y-3">
+        <div className="p-5 rounded-xl bg-[#F8F9FF] space-y-3">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[10px] uppercase tracking-widest text-[#D97706] font-semibold">
               Category: {currentScenario.domain}
             </span>
-            <span className="font-serif text-sm text-[#171B3A] font-medium">
+            <span className="font-serif text-sm text-[#0F172A] font-medium">
               {currentScenario.title}
             </span>
           </div>
-          <p className="font-sans text-sm text-[#171B3A] leading-relaxed">
+          <p className="font-sans text-sm text-[#0F172A] leading-relaxed">
             {currentScenario.narrative}
           </p>
-          <div className="pt-2 text-xs text-[#858B9B]">
-            <span className="font-medium text-[#171B3A]">Objective: </span>
+          <div className="pt-2 text-xs text-[#475569]">
+            <span className="font-medium text-[#0F172A]">Objective: </span>
             {currentScenario.concept_applied}
           </div>
         </div>
@@ -72,7 +72,7 @@ export function ScenarioPracticePanel({ scenarios, questions = [] }: ScenarioPra
       {/* Associated Practice Questions */}
       {questions.length > 0 && (
         <div className="space-y-6 pt-2">
-          <span className="font-mono text-[10px] uppercase tracking-widest text-[#A3A8B5] block">
+          <span className="font-mono text-[10px] uppercase tracking-widest text-[#5F6475] block">
             Practice Questions
           </span>
           <div className="space-y-4">
@@ -81,9 +81,9 @@ export function ScenarioPracticePanel({ scenarios, questions = [] }: ScenarioPra
               const isEvaluated = showFeedback[q.id];
 
               return (
-                <div key={q.id} className="p-4 border border-[#E5E7EB] bg-white space-y-3">
-                  <p className="font-serif text-sm text-[#171B3A]">
-                    <span className="font-mono text-xs text-[#858B9B] mr-2">Q{qIdx + 1}.</span>
+                <div key={q.id} className="p-4 rounded-xl bg-[#F8F9FF] space-y-3">
+                  <p className="font-serif text-sm text-[#0F172A]">
+                    <span className="font-mono text-xs text-[#475569] mr-2">Q{qIdx + 1}.</span>
                     {q.question_text}
                   </p>
 
@@ -93,10 +93,10 @@ export function ScenarioPracticePanel({ scenarios, questions = [] }: ScenarioPra
                         key={opt.id}
                         type="button"
                         onClick={() => setSelectedAnswers((prev) => ({ ...prev, [q.id]: opt.id }))}
-                        className={`text-left p-2.5 border text-xs font-sans transition-none ${
+                        className={`text-left p-2.5 rounded-lg text-xs font-sans transition-none cursor-pointer ${
                           selectedOptionId === opt.id
-                            ? 'border-[#171B3A] bg-[#F8F9FF] text-[#171B3A]'
-                            : 'border-[#E5E7EB] bg-white hover:border-[#CBD5E1] text-[#171B3A]'
+                            ? 'bg-[#E8EEFF] text-[#0F172A] font-medium'
+                            : 'bg-white hover:bg-[#E8EEFF]/60 text-[#0F172A]'
                         }`}
                       >
                         {opt.option_text}
@@ -109,7 +109,7 @@ export function ScenarioPracticePanel({ scenarios, questions = [] }: ScenarioPra
                       type="button"
                       disabled={!selectedOptionId}
                       onClick={() => setShowFeedback((prev) => ({ ...prev, [q.id]: true }))}
-                      className="px-3 py-1 bg-[#171B3A] text-white text-[11px] font-mono uppercase tracking-wider disabled:opacity-30 cursor-pointer"
+                      className="px-3 py-1 rounded-lg bg-[#0F172A] text-white text-[11px] font-mono uppercase tracking-wider disabled:opacity-30 cursor-pointer"
                     >
                       Verify
                     </button>

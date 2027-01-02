@@ -32,22 +32,22 @@ export function MemoryMapBlock({ title, payload }: MemoryMapBlockProps) {
   defaultNodes.forEach((n) => nodeMap.set(n.id, n));
 
   return (
-    <div className="border border-[#E5E7EB] bg-white p-6 space-y-4">
+    <div className="rounded-2xl bg-white p-6 space-y-4">
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <Network className="w-4 h-4 text-[#1E3A8A]" aria-hidden="true" />
-          <span className="font-mono text-[11px] uppercase tracking-widest text-[#858B9B]">
+          <span className="font-mono text-[11px] uppercase tracking-widest text-[#475569]">
             Concept Mind Map
           </span>
         </div>
         {title && (
-          <h3 className="font-serif text-sm text-[#171B3A] font-medium">
+          <h3 className="font-serif text-sm text-[#0F172A] font-medium">
             {title}
           </h3>
         )}
       </div>
 
-      <div className="relative w-full overflow-hidden bg-[#F8F9FF] border border-[#E5E7EB]">
+      <div className="relative w-full overflow-hidden rounded-xl bg-[#F8F9FF]">
         <svg
           viewBox="0 0 500 300"
           className="w-full h-64 sm:h-72 select-none"
@@ -125,16 +125,16 @@ export function MemoryMapBlock({ title, payload }: MemoryMapBlockProps) {
 
         {/* Node Detail Drawer / Inspection */}
         {selectedNode && (
-          <div className="absolute bottom-2 left-2 right-2 bg-white/95 backdrop-blur-xs p-3 border border-[#E5E7EB] flex items-start justify-between gap-3 shadow-xs">
+          <div className="absolute bottom-2 left-2 right-2 bg-white/95 backdrop-blur-xs rounded-xl p-3 flex items-start justify-between gap-3">
             <div className="space-y-0.5">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#A3A8B5] block">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#5F6475] block">
                 Selected Topic
               </span>
-              <p className="font-serif text-xs font-medium text-[#171B3A]">
+              <p className="font-serif text-xs font-medium text-[#0F172A]">
                 {selectedNode.label}
               </p>
               {selectedNode.description && (
-                <p className="font-sans text-[11px] text-[#858B9B]">
+                <p className="font-sans text-[11px] text-[#475569]">
                   {selectedNode.description}
                 </p>
               )}
@@ -142,7 +142,7 @@ export function MemoryMapBlock({ title, payload }: MemoryMapBlockProps) {
             <button
               type="button"
               onClick={() => setSelectedNode(null)}
-              className="font-mono text-[10px] text-[#858B9B] hover:text-[#171B3A] shrink-0"
+              className="font-mono text-[10px] text-[#475569] hover:text-[#0F172A] shrink-0"
             >
               Dismiss
             </button>

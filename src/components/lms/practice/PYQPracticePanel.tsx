@@ -28,17 +28,14 @@ export function PYQPracticePanel({ pyqs }: PYQPracticePanelProps) {
   };
 
   return (
-    <div className="border border-[#E5E7EB] bg-white p-6 space-y-6">
+    <div className="rounded-2xl bg-white p-6 space-y-6">
       <div className="flex items-center justify-between pb-4">
         <div className="flex items-center gap-2">
           <Award className="w-4 h-4 text-[#1E3A8A]" aria-hidden="true" />
-          <h3 className="font-serif text-xl text-[#171B3A] font-medium">
-            Previous Year Questions (PYQ)
+          <h3 className="font-serif text-xl text-[#0F172A] font-medium">
+            Previous Year Questions
           </h3>
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-wider text-[#A3A8B5]">
-          Authentic Papers
-        </span>
       </div>
 
       <div className="space-y-4">
@@ -46,15 +43,15 @@ export function PYQPracticePanel({ pyqs }: PYQPracticePanelProps) {
           const isRevealed = revealedIds[q.id];
 
           return (
-            <div key={q.id} className="p-4 border border-[#E5E7EB] bg-white space-y-3">
+            <div key={q.id} className="p-4 rounded-xl bg-[#F8F9FF] space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#D97706] bg-[#FEF3C7] px-2 py-0.5 border border-[#FDE68A]">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#D97706] bg-[#FEF3C7] px-2 py-0.5 rounded-md">
                   {q.exam_name} {q.year}
                 </span>
-                <span className="font-mono text-xs text-[#A3A8B5]">Question {idx + 1}</span>
+                <span className="font-mono text-xs text-[#5F6475]">Question {idx + 1}</span>
               </div>
 
-              <p className="font-serif text-sm text-[#171B3A] leading-relaxed">
+              <p className="font-serif text-sm text-[#0F172A] leading-relaxed">
                 {q.question_text}
               </p>
 
@@ -62,9 +59,9 @@ export function PYQPracticePanel({ pyqs }: PYQPracticePanelProps) {
                 {q.options.map((opt, oIdx) => (
                   <div
                     key={opt.id}
-                    className="p-2.5 border border-[#E5E7EB] text-xs font-sans text-[#171B3A] flex items-baseline gap-2 bg-[#F8F9FF]"
+                    className="p-2.5 rounded-lg text-xs font-sans text-[#0F172A] flex items-baseline gap-2 bg-white"
                   >
-                    <span className="font-mono text-[10px] text-[#858B9B]">
+                    <span className="font-mono text-[10px] text-[#475569]">
                       ({String.fromCharCode(65 + oIdx)})
                     </span>
                     <span>{opt.option_text}</span>
@@ -76,16 +73,16 @@ export function PYQPracticePanel({ pyqs }: PYQPracticePanelProps) {
                 <button
                   type="button"
                   onClick={() => toggleReveal(q.id)}
-                  className="inline-flex items-center gap-1 font-mono text-xs text-[#858B9B] hover:text-[#171B3A] transition-none cursor-pointer"
+                  className="inline-flex items-center gap-1 font-mono text-xs text-[#475569] hover:text-[#0F172A] transition-none cursor-pointer"
                 >
                   {isRevealed ? (
                     <>
-                      <span>Hide Official Solution</span>
+                      <span>Hide Solution</span>
                       <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
                     </>
                   ) : (
                     <>
-                      <span>Show Solution & Analysis</span>
+                      <span>Show Solution</span>
                       <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
                     </>
                   )}
@@ -93,11 +90,11 @@ export function PYQPracticePanel({ pyqs }: PYQPracticePanelProps) {
               </div>
 
               {isRevealed && q.explanation && (
-                <div className="p-3 bg-[#F8F9FF] border border-[#E5E7EB] text-xs space-y-1">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#A3A8B5] block">
-                    Official Explanation
+                <div className="p-3 rounded-lg bg-white text-xs space-y-1">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#5F6475] block">
+                    Explanation
                   </span>
-                  <p className="font-sans text-[#171B3A] leading-relaxed">
+                  <p className="font-sans text-[#0F172A] leading-relaxed">
                     {q.explanation}
                   </p>
                 </div>

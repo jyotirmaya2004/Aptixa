@@ -164,7 +164,7 @@ export function VisualLessonSequencer({
             'min-w-[120px] inline-flex items-center gap-1.5 text-sm sm:text-base font-display transition-colors',
             currentIndex === 0
               ? 'text-[#CBD5E1] cursor-not-allowed'
-              : 'text-[#5E6282] hover:text-[#171B3A] cursor-pointer'
+              : 'text-[#475569] hover:text-[#0F172A] cursor-pointer'
           )}
           aria-label="Previous concept (Left Arrow)"
         >
@@ -191,16 +191,16 @@ export function VisualLessonSequencer({
                   className={cn(
                     'h-2 rounded-full transition-all motion-reduce:transition-none cursor-pointer',
                     isCurrent
-                      ? 'w-6 bg-[#171B3A]'
+                      ? 'w-6 bg-[#0F172A]'
                       : isDone
-                      ? 'w-2 bg-[#059669]'
-                      : 'w-2 bg-[#D1D5DB] hover:bg-[#858B9B]'
+                      ? 'w-2 bg-[#0B9E6B]'
+                      : 'w-2 bg-[#E8EEFF] hover:bg-[#475569]'
                   )}
                 />
               );
             })}
           </div>
-          <span className="font-display text-sm font-medium text-[#5E6282]">
+          <span className="font-display text-sm font-medium text-[#475569]">
             {currentIndex + 1} / {sequences.length}
           </span>
         </div>
@@ -208,7 +208,7 @@ export function VisualLessonSequencer({
         <button
           type="button"
           onClick={isLast ? () => onJumpToMode?.('task') : handleNext}
-          className="min-w-[120px] inline-flex items-center justify-end gap-1.5 text-sm sm:text-base font-display font-medium text-[#171B3A] hover:text-[#DF6951] transition-colors cursor-pointer"
+          className="min-w-[120px] inline-flex items-center justify-end gap-1.5 text-sm sm:text-base font-display font-medium text-[#0F172A] hover:text-[#DF6951] transition-colors cursor-pointer"
           aria-label={isLast ? 'Proceed to Tasks' : 'Next concept (Right Arrow)'}
         >
           <span>{isLast ? 'Start Tasks' : 'Next'}</span>

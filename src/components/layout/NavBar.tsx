@@ -132,7 +132,7 @@ export function NavBar() {
                     'font-sans text-base font-semibold transition-colors duration-200 py-1 inline-block',
                     isActive
                       ? 'text-[#DF6951]'
-                      : 'text-[#212832] hover:text-[#DF6951]'
+                      : 'text-[#0F172A] hover:text-[#DF6951]'
                   )}
                 >
                   <span>{link.label}</span>
@@ -145,7 +145,7 @@ export function NavBar() {
           <div className="flex items-center pl-2">
             <Link
               href="/learn/progress"
-              className="px-4 py-2 rounded-xl bg-[#181E4B] hover:bg-[#0F172A] text-white font-sans text-xs font-bold uppercase tracking-wider transition-colors shadow-xs"
+              className="px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-[#1E3A8A] text-white font-sans text-xs font-bold uppercase tracking-wider transition-colors"
             >
               Progress
             </Link>
@@ -156,7 +156,7 @@ export function NavBar() {
         <button
           type="button"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
-          className="md:hidden flex h-10 w-10 items-center justify-center rounded-[8px] text-[#181E4B] hover:bg-black/5 transition-colors"
+          className="md:hidden flex h-10 w-10 items-center justify-center rounded-[8px] text-[#0F172A] hover:bg-black/5 transition-colors"
           aria-label="Toggle navigation menu"
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-nav-drawer"
@@ -178,7 +178,7 @@ export function NavBar() {
       {mobileMenuOpen && (
         <div
           id="mobile-nav-drawer"
-          className="md:hidden relative z-40 bg-white px-6 py-5 shadow-xl animate-in fade-in slide-in-from-top-4 duration-200"
+          className="md:hidden relative z-40 bg-white px-6 py-5 animate-in fade-in slide-in-from-top-4 duration-200"
         >
           <div className="space-y-1">
             {navLinks.map((link) => {
@@ -192,7 +192,7 @@ export function NavBar() {
                     'block px-3 py-2.5 rounded-lg font-sans text-base font-semibold transition-colors',
                     isActive
                       ? 'text-[#DF6951] bg-[#DF6951]/5'
-                      : 'text-[#212832] hover:text-[#DF6951] hover:bg-slate-50'
+                      : 'text-[#0F172A] hover:text-[#DF6951] hover:bg-[#F8F9FF]'
                   )}
                 >
                   {link.label}
@@ -204,7 +204,7 @@ export function NavBar() {
               <Link
                 href="/learn/progress"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block text-center w-full py-2.5 rounded-xl bg-[#181E4B] text-white font-sans text-xs font-bold uppercase tracking-wider mt-2"
+                className="block text-center w-full py-2.5 rounded-xl bg-[#0F172A] text-white font-sans text-xs font-bold uppercase tracking-wider mt-2"
               >
                 Progress
               </Link>

@@ -23,7 +23,7 @@ export function LearningLayout({
   children,
 }: LearningLayoutProps) {
   return (
-    <div className="min-h-screen bg-[#FAFAFC] text-[#171B3A]">
+    <div className="min-h-screen bg-[var(--bg-page-alt)] text-[#0F172A]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
         <main className="w-full space-y-12">
           {children}

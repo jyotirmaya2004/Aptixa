@@ -209,7 +209,7 @@ function QuestionCard({
 
       {/* Evaluation Results & Explanations */}
       {evaluatedResult && (
-        <div className="space-y-3 p-4 bg-[#F8F9FF] border border-[#E5E7EB]">
+        <div className="space-y-3 p-4 rounded-xl bg-[#F8F9FF]">
           <div className="flex items-center gap-2">
             <span
               className={`font-mono text-xs uppercase tracking-wider font-semibold ${
@@ -222,10 +222,10 @@ function QuestionCard({
 
           {evaluatedResult.explanation && (
             <div className="space-y-1">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#A3A8B5] block">
-                Explanation & Solution
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#5F6475] block">
+                Explanation &amp; Solution
               </span>
-              <p className="font-sans text-xs sm:text-sm text-[#171B3A] leading-relaxed max-w-3xl whitespace-pre-line">
+              <p className="font-sans text-xs sm:text-sm text-[#0F172A] leading-relaxed max-w-3xl whitespace-pre-line">
                 {evaluatedResult.explanation}
               </p>
             </div>
@@ -240,7 +240,7 @@ function QuestionCard({
             type="button"
             onClick={handleSubmit}
             disabled={!selectedOptionId || isSubmitting}
-            className="px-5 py-2 border border-[#171B3A] bg-[#171B3A] text-white text-xs font-mono uppercase tracking-wider hover:bg-[#1E3A8A] transition-none disabled:opacity-30 cursor-pointer"
+            className="px-5 py-2 rounded-xl bg-[#0F172A] text-white text-xs font-mono uppercase tracking-wider hover:bg-[#1E3A8A] transition-none disabled:opacity-30 cursor-pointer"
           >
             {isSubmitting ? 'Checking...' : 'Check Answer'}
           </button>
@@ -250,7 +250,7 @@ function QuestionCard({
               <button
                 type="button"
                 onClick={onPrev}
-                className="font-mono text-xs text-[#858B9B] hover:text-[#171B3A] transition-none cursor-pointer"
+                className="font-mono text-xs text-[#475569] hover:text-[#0F172A] transition-none cursor-pointer"
               >
                 ← Prev
               </button>
@@ -260,7 +260,7 @@ function QuestionCard({
               <button
                 type="button"
                 onClick={onNext}
-                className="px-4 py-2 border border-[#171B3A] text-xs font-mono uppercase tracking-wider text-[#171B3A] hover:bg-[#171B3A] hover:text-white transition-none cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#0F172A] text-xs font-mono uppercase tracking-wider text-white hover:bg-[#1E3A8A] transition-none cursor-pointer"
               >
                 Next Question →
               </button>
@@ -268,7 +268,7 @@ function QuestionCard({
               <button
                 type="button"
                 onClick={onFinishSet}
-                className="px-4 py-2 border border-[#059669] bg-[#059669] text-white text-xs font-mono uppercase tracking-wider hover:bg-[#047857] transition-none cursor-pointer flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-[#0B9E6B] text-white text-xs font-mono uppercase tracking-wider hover:opacity-90 transition-none cursor-pointer flex items-center gap-1.5"
               >
                 <span>View Session Summary</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -342,50 +342,45 @@ function PracticeEngineInner({ questions, lessonId }: LessonPracticeEngineProps)
     };
 
     return (
-      <div id="section-practice" className="p-8 border border-[#E5E7EB] bg-white space-y-6 scroll-mt-24">
+      <div id="section-practice" className="p-8 rounded-2xl bg-white space-y-6 scroll-mt-24">
         <div className="flex items-center justify-between pb-4">
-          <div className="space-y-0.5">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-[#059669]">
-              Practice Complete
-            </span>
-            <h3 className="font-serif text-2xl text-[#171B3A] font-normal">
-              Practice Summary
-            </h3>
-          </div>
-          <span className="font-mono text-sm font-semibold text-[#171B3A]">
+          <h3 className="font-serif text-2xl text-[#0F172A] font-normal">
+            Practice Summary
+          </h3>
+          <span className="font-mono text-sm font-semibold text-[#0F172A]">
             {formatTimer(elapsedSeconds)}
           </span>
         </div>
 
         {/* Score Dossier Grid */}
         <div className="grid grid-cols-3 gap-3">
-          <div className="p-4 bg-[#F8F9FF] border border-[#E5E7EB] space-y-1 text-center">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#A3A8B5] block">
+          <div className="p-4 rounded-xl bg-[#F8F9FF] space-y-1 text-center">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#5F6475] block">
               Accuracy
             </span>
             <span
               className={`font-mono text-2xl font-bold ${
-                accuracyPct >= 75 ? 'text-[#059669]' : accuracyPct >= 50 ? 'text-[#D97706]' : 'text-[#DC2626]'
+                accuracyPct >= 75 ? 'text-[#0B9E6B]' : accuracyPct >= 50 ? 'text-[#D97706]' : 'text-[#BA1A1A]'
               }`}
             >
               {accuracyPct}%
             </span>
           </div>
 
-          <div className="p-4 bg-[#ECFDF5] border border-[#A7F3D0] space-y-1 text-center">
+          <div className="p-4 rounded-xl bg-[#ECFDF5] space-y-1 text-center">
             <span className="font-mono text-[10px] uppercase tracking-wider text-[#065F46] block">
               Correct
             </span>
-            <span className="font-mono text-2xl font-bold text-[#059669]">
+            <span className="font-mono text-2xl font-bold text-[#0B9E6B]">
               {correctCount}
             </span>
           </div>
 
-          <div className="p-4 bg-[#FEF2F2] border border-[#FECACA] space-y-1 text-center">
+          <div className="p-4 rounded-xl bg-[#FEF2F2] space-y-1 text-center">
             <span className="font-mono text-[10px] uppercase tracking-wider text-[#991B1B] block">
               Incorrect
             </span>
-            <span className="font-mono text-2xl font-bold text-[#DC2626]">
+            <span className="font-mono text-2xl font-bold text-[#BA1A1A]">
               {incorrectCount}
             </span>
           </div>
@@ -397,7 +392,7 @@ function PracticeEngineInner({ questions, lessonId }: LessonPracticeEngineProps)
             <button
               type="button"
               onClick={handleDrillWeakQuestions}
-              className="w-full sm:w-auto px-5 py-2.5 border border-[#DC2626] bg-[#FEF2F2] text-[#DC2626] font-mono text-xs uppercase tracking-wider hover:bg-[#DC2626] hover:text-white transition-none cursor-pointer flex items-center justify-center gap-1.5"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#FEF2F2] text-[#BA1A1A] font-mono text-xs uppercase tracking-wider hover:bg-[#BA1A1A] hover:text-white transition-none cursor-pointer flex items-center justify-center gap-1.5"
             >
               <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Drill Missed Questions ({incorrectCount})</span>
@@ -407,7 +402,7 @@ function PracticeEngineInner({ questions, lessonId }: LessonPracticeEngineProps)
           <button
             type="button"
             onClick={handleRestartFull}
-            className="w-full sm:w-auto px-5 py-2.5 border border-[#171B3A] text-xs font-mono uppercase tracking-wider text-[#171B3A] hover:bg-[#171B3A] hover:text-white transition-none cursor-pointer flex items-center justify-center gap-1.5"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#0F172A] text-xs font-mono uppercase tracking-wider text-white hover:bg-[#1E3A8A] transition-none cursor-pointer flex items-center justify-center gap-1.5"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Retake All ({questions.length})</span>

@@ -50,7 +50,7 @@ export function TelemetryBar({
           className="flex items-center gap-2 group shrink-0"
           title="Back to Home"
         >
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-50 hover:bg-slate-100 text-[#181E4B] transition-colors">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F8F9FF] hover:bg-[#E8EEFF] text-[#0F172A] transition-colors">
             <ArrowLeft size={16} aria-hidden="true" />
           </div>
           <Image
@@ -61,7 +61,7 @@ export function TelemetryBar({
             className="h-6 w-auto object-contain hidden sm:block"
           />
         </Link>
-        <h1 className="font-serif text-sm sm:text-base font-bold text-[#181E4B] truncate">
+        <h1 className="font-serif text-sm sm:text-base font-bold text-[#0F172A] truncate">
           {title}
         </h1>
       </div>
@@ -69,7 +69,7 @@ export function TelemetryBar({
       {/* Right: Progress, Timer, Mark, Navigator & Submit */}
       <div className="flex items-center gap-2 sm:gap-3 shrink-0">
         {totalQuestions > 0 && (
-          <span className="hidden md:inline-flex items-center px-3 py-1 rounded-full bg-slate-100/80 text-[#5E6282] font-sans text-xs font-semibold">
+          <span className="hidden md:inline-flex items-center px-3 py-1 rounded-full bg-[#E8EEFF] text-[#475569] font-sans text-xs font-semibold">
             {answeredCount}/{totalQuestions} answered
           </span>
         )}
@@ -78,8 +78,8 @@ export function TelemetryBar({
           <span
             className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-xs font-semibold ${
               isLowTime
-                ? 'bg-rose-50 text-rose-700 border border-rose-200'
-                : 'bg-slate-100 text-[#181E4B]'
+                ? 'bg-rose-50 text-rose-700'
+                : 'bg-[#E8EEFF] text-[#0F172A]'
             }`}
             aria-label={`Time remaining ${formatTimer(timeRemaining)}`}
           >
@@ -95,8 +95,8 @@ export function TelemetryBar({
             aria-pressed={isMarked}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-sans text-xs font-semibold transition-colors cursor-pointer ${
               isMarked
-                ? 'bg-amber-50 text-amber-800 border border-amber-200'
-                : 'text-[#5E6282] hover:bg-slate-100 hover:text-[#181E4B]'
+                ? 'bg-amber-50 text-amber-800'
+                : 'text-[#475569] hover:bg-[#E8EEFF] hover:text-[#0F172A]'
             }`}
             title={isMarked ? 'Remove mark for review' : 'Mark for review'}
             aria-label={isMarked ? 'Remove mark for review' : 'Mark for review'}
@@ -111,7 +111,7 @@ export function TelemetryBar({
           <button
             type="button"
             onClick={onToggleMatrix}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[#181E4B] hover:bg-slate-100 font-sans text-xs font-semibold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[#0F172A] hover:bg-[#E8EEFF] font-sans text-xs font-semibold transition-colors cursor-pointer"
             title="Question Navigator"
             aria-label="Open Question Navigator"
           >
@@ -125,12 +125,12 @@ export function TelemetryBar({
           <button
             type="button"
             onClick={onSubmit}
-            className="px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-[#181E4B] hover:bg-[#0F172A] text-white font-sans text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+            className="px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-[#0F172A] hover:bg-[#1E3A8A] text-white font-sans text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
           >
             Submit
           </button>
         ) : (
-          <span className="font-sans text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+          <span className="font-sans text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
             Submitted
           </span>
         )}

@@ -44,7 +44,7 @@ export function LearnHubClient({ branches }: LearnHubClientProps) {
       <div className="flex justify-end">
         <div className="relative w-full md:w-72 shrink-0">
           <Search
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#858B9B] pointer-events-none"
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#475569] pointer-events-none"
             aria-hidden="true"
           />
           <input
@@ -53,7 +53,7 @@ export function LearnHubClient({ branches }: LearnHubClientProps) {
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search subjects..."
             aria-label="Search subjects"
-            className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white text-sm font-sans text-[#0F172A] placeholder-[#858B9B] border border-slate-200/80 focus:outline-none focus:border-[#1E3A8A] transition-colors"
+            className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white text-sm font-sans text-[#0F172A] placeholder-[#5F6475] focus:outline-none transition-colors"
           />
         </div>
       </div>
@@ -69,7 +69,7 @@ export function LearnHubClient({ branches }: LearnHubClientProps) {
               <Link
                 key={branch.id}
                 href={`/learn/${branch.path}`}
-                className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] rounded-2xl"
+                className="group block focus:outline-none rounded-2xl"
               >
                 <div className="aspect-[4/3] w-full">
                   <VectorArtwork
@@ -92,7 +92,7 @@ export function LearnHubClient({ branches }: LearnHubClientProps) {
           })}
         </div>
       ) : (
-        <div className="py-12 text-center text-[#858B9B] font-sans">
+        <div className="py-12 text-center text-[#475569] font-sans">
           No subjects matching &quot;{searchQuery}&quot; found.
         </div>
       )}

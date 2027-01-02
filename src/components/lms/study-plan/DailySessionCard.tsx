@@ -12,23 +12,23 @@ interface DailySessionCardProps {
 
 export function DailySessionCard({ session, onComplete }: DailySessionCardProps) {
   return (
-    <div className="p-4 border border-[#E5E7EB] bg-white space-y-3 hover:border-[#171B3A] transition-none">
+    <div className="p-4 rounded-2xl bg-white space-y-3 transition-none">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#A3A8B5]">
+        <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#5F6475]">
           <Target className="w-3.5 h-3.5 text-[#DF6951]" aria-hidden="true" />
           <span>Today&apos;s Focus</span>
         </div>
-        <span className="font-mono text-[10px] text-[#858B9B] flex items-center gap-1">
+        <span className="font-mono text-[10px] text-[#475569] flex items-center gap-1">
           <Clock className="w-3 h-3" aria-hidden="true" />
           {session.duration_minutes} min
         </span>
       </div>
 
       <div className="space-y-1">
-        <h4 className="font-serif text-base text-[#171B3A] font-medium leading-snug">
+        <h4 className="font-serif text-base text-[#0F172A] font-medium leading-snug">
           {session.node_title || 'Study Session'}
         </h4>
-        <span className="font-mono text-[10px] text-[#858B9B] uppercase tracking-wider block">
+        <span className="font-mono text-[10px] text-[#475569] uppercase tracking-wider block">
           Format: {session.session_type.replace('_', ' ')}
         </span>
       </div>
@@ -38,7 +38,7 @@ export function DailySessionCard({ session, onComplete }: DailySessionCardProps)
           <button
             type="button"
             onClick={() => onComplete(session.id)}
-            className="inline-flex items-center gap-1 font-mono text-xs text-[#858B9B] hover:text-[#059669] transition-none cursor-pointer"
+            className="inline-flex items-center gap-1 font-mono text-xs text-[#475569] hover:text-[#0B9E6B] transition-none cursor-pointer"
           >
             <Check className="w-3 h-3" aria-hidden="true" />
             <span>Mark Done</span>
@@ -46,7 +46,7 @@ export function DailySessionCard({ session, onComplete }: DailySessionCardProps)
         )}
 
         {session.is_completed ? (
-          <span className="font-mono text-xs text-[#059669]">Completed</span>
+          <span className="font-mono text-xs text-[#0B9E6B]">Completed</span>
         ) : session.node_path ? (
           <Link
             href={`/learn/${session.node_path}`}

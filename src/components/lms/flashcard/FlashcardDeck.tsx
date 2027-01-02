@@ -12,37 +12,37 @@ interface FlashcardDeckProps {
 
 export function FlashcardDeck({ deck, dueCardsCount = 0 }: FlashcardDeckProps) {
   return (
-    <div className="border border-[#E5E7EB] bg-white p-5 flex flex-col justify-between space-y-4 hover:border-[#171B3A] transition-none">
+    <div className="rounded-2xl bg-white p-5 flex flex-col justify-between space-y-4 transition-none">
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-[#A3A8B5]">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-[#5F6475]">
             {deck.category || 'Flashcard Deck'}
           </span>
           {dueCardsCount > 0 ? (
-            <span className="font-mono text-[10px] bg-[#FEF3C7] text-[#D97706] px-2 py-0.5 border border-[#FDE68A]">
+            <span className="font-mono text-[10px] bg-[#FEF3C7] text-[#D97706] px-2 py-0.5 rounded-md">
               {dueCardsCount} Due for Review
             </span>
           ) : (
-            <span className="font-mono text-[10px] text-[#059669] flex items-center gap-1">
+            <span className="font-mono text-[10px] text-[#0B9E6B] flex items-center gap-1">
               <Clock className="w-3 h-3" aria-hidden="true" />
               Up to Date
             </span>
           )}
         </div>
 
-        <h3 className="font-serif text-lg text-[#171B3A] font-medium leading-snug">
+        <h3 className="font-serif text-lg text-[#0F172A] font-medium leading-snug">
           {deck.title}
         </h3>
 
         {deck.description && (
-          <p className="font-sans text-xs text-[#858B9B] line-clamp-2 leading-relaxed">
+          <p className="font-sans text-xs text-[#475569] line-clamp-2 leading-relaxed">
             {deck.description}
           </p>
         )}
       </div>
 
       <div className="flex items-center justify-between pt-3">
-        <div className="flex items-center gap-1.5 font-mono text-xs text-[#858B9B]">
+        <div className="flex items-center gap-1.5 font-mono text-xs text-[#475569]">
           <Layers className="w-3.5 h-3.5 text-[#1E3A8A]" aria-hidden="true" />
           <span>{deck.card_count} Cards</span>
         </div>

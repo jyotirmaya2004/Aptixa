@@ -13,14 +13,9 @@ export function TimelineBlock({ title, payload }: TimelineBlockProps) {
 
   return (
     <div className="space-y-6">
-      <div className="space-y-1">
-        <span className="font-mono text-[11px] uppercase tracking-widest text-[#A3A8B5]">
-          Timeline
-        </span>
-        <h3 className="font-serif text-2xl md:text-3xl text-[#171B3A] font-normal tracking-tight">
-          {title || 'Historical Timeline'}
-        </h3>
-      </div>
+      <h3 className="font-serif text-2xl md:text-3xl text-[#0F172A] font-normal tracking-tight">
+        {title || 'Timeline'}
+      </h3>
 
       <div className="space-y-6">
         {data.events.map((ev, idx) => (

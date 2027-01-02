@@ -49,7 +49,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="w-full bg-[#0B1120] text-slate-300 pt-20 pb-12">
+    <footer className="w-full bg-[#0F172A] text-slate-300 pt-20 pb-12">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-10 pb-16">
           {/* Col 1: Brand & Mission & Socials */}
@@ -82,7 +82,7 @@ export function Footer() {
                   target={item.href.startsWith('mailto:') ? undefined : '_blank'}
                   rel={item.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
                   aria-label={item.name}
-                  className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-white/[0.05] hover:bg-[#DF6951] text-slate-400 hover:text-white border border-white/[0.08] hover:border-transparent transition-all duration-200"
+                  className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-white/[0.06] hover:bg-[#DF6951] text-slate-300 hover:text-white transition-all duration-200"
                 >
                   {item.icon}
                 </a>
@@ -98,7 +98,7 @@ export function Footer() {
             <ul className="space-y-3 text-sm font-sans text-slate-400">
               <li>
                 <Link href="/placement/all" className="hover:text-white transition-colors">
-                  Practice Studio
+                  Practice Hub
                 </Link>
               </li>
               <li>
@@ -188,7 +188,7 @@ export function Footer() {
               <div className="pt-2">
                 <a
                   href="mailto:jyotirmaybehera2020@gmail.com"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[8px] bg-white/[0.08] hover:bg-[#DF6951] text-white font-sans text-xs font-semibold border border-white/[0.08] hover:border-transparent transition-all duration-200"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[8px] bg-white/[0.08] hover:bg-[#DF6951] text-white font-sans text-xs font-semibold transition-all duration-200"
                 >
                   <span>Send Message</span>
                   <ArrowUpRight size={13} aria-hidden="true" />

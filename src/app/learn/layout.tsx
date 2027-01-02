@@ -12,5 +12,5 @@ export default function LearnLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <div className="w-full min-h-screen bg-[#FAFAFC]">{children}</div>;
+  return <div className="w-full min-h-screen bg-[var(--bg-page-alt)]">{children}</div>;
 }

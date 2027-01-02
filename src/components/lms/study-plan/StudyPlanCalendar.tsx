@@ -29,15 +29,15 @@ export function StudyPlanCalendar({ sessions, onToggleComplete }: StudyPlanCalen
   const completedCount = sessions.filter((s) => s.is_completed).length;
 
   return (
-    <div className="border border-[#E5E7EB] bg-white p-6 space-y-6">
+    <div className="rounded-2xl bg-white p-6 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4">
         <div className="flex items-center gap-2">
           <Calendar className="w-4 h-4 text-[#1E3A8A]" aria-hidden="true" />
-          <h3 className="font-serif text-lg text-[#171B3A] font-medium">
+          <h3 className="font-serif text-lg text-[#0F172A] font-medium">
             Weekly Study Schedule
           </h3>
         </div>
-        <div className="font-mono text-xs text-[#858B9B]">
+        <div className="font-mono text-xs text-[#475569]">
           {completedCount} of {sessions.length} Sessions Completed
         </div>
       </div>
@@ -46,10 +46,10 @@ export function StudyPlanCalendar({ sessions, onToggleComplete }: StudyPlanCalen
         {sessions.map((session) => (
           <div
             key={session.id}
-            className={`p-4 border flex items-center justify-between gap-4 transition-none ${
+            className={`p-4 rounded-xl flex items-center justify-between gap-4 transition-none ${
               session.is_completed
-                ? 'bg-[#F9FAFB] border-[#E5E7EB] opacity-75'
-                : 'bg-white border-[#E5E7EB] hover:border-[#171B3A]'
+                ? 'bg-[#F8F9FF] opacity-75'
+                : 'bg-[#F8F9FF]/60 hover:bg-[#E8EEFF]/50'
             }`}
           >
             <div className="flex items-center gap-3 min-w-0">
@@ -58,10 +58,10 @@ export function StudyPlanCalendar({ sessions, onToggleComplete }: StudyPlanCalen
                 onClick={() => onToggleComplete?.(session.id)}
                 aria-pressed={session.is_completed}
                 aria-label={`${session.is_completed ? 'Mark pending' : 'Mark completed'}: ${session.node_title || 'Study Session'}`}
-                className={`w-5 h-5 rounded-none border flex items-center justify-center cursor-pointer transition-none shrink-0 ${
+                className={`w-5 h-5 rounded-md flex items-center justify-center cursor-pointer transition-none shrink-0 ${
                   session.is_completed
-                    ? 'border-[#059669] bg-[#059669] text-white'
-                    : 'border-[#CBD5E1] bg-white hover:border-[#171B3A]'
+                    ? 'bg-[#0B9E6B] text-white'
+                    : 'bg-white text-[#475569]'
                 }`}
                 title={session.is_completed ? 'Mark pending' : 'Mark completed'}
               >
@@ -70,17 +70,17 @@ export function StudyPlanCalendar({ sessions, onToggleComplete }: StudyPlanCalen
 
               <div className="space-y-0.5 min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#A3A8B5]">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#5F6475]">
                     {session.scheduled_date}
                   </span>
-                  <span className="font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.2 border border-[#E5E7EB] text-[#858B9B] inline-flex items-center gap-1">
+                  <span className="font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-white text-[#475569] inline-flex items-center gap-1">
                     {getSessionIcon(session.session_type)}
                     <span>{session.session_type.replace('_', ' ')}</span>
                   </span>
                 </div>
                 <p
                   className={`font-serif text-sm truncate ${
-                    session.is_completed ? 'line-through text-[#858B9B]' : 'text-[#171B3A]'
+                    session.is_completed ? 'line-through text-[#475569]' : 'text-[#0F172A]'
                   }`}
                 >
                   {session.node_title || 'Study Session'}
@@ -89,7 +89,7 @@ export function StudyPlanCalendar({ sessions, onToggleComplete }: StudyPlanCalen
             </div>
 
             <div className="flex items-center gap-3 shrink-0">
-              <span className="font-mono text-[11px] text-[#A3A8B5] hidden sm:inline flex items-center gap-1">
+              <span className="font-mono text-[11px] text-[#5F6475] hidden sm:inline flex items-center gap-1">
                 <Clock className="w-3 h-3" aria-hidden="true" />
                 {session.duration_minutes}m
               </span>

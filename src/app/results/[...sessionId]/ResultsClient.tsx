@@ -164,20 +164,17 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
               Quiz Results
             </span>
           </div>
-          <span className="font-sans text-xs text-[#5E6282] max-w-xs truncate hidden sm:inline">
-            {cleanSessionId}
-          </span>
         </div>
 
         {/* Missing-session notice when opened directly without a saved attempt */}
         {hasHydrated && !session && (
-          <div className="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="mb-6 p-4 rounded-2xl bg-amber-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p className="font-sans text-sm text-amber-900">
               No saved quiz attempt was found for this session. Start or retake the quiz to see your score and breakdown.
             </p>
             <Link
               href={`/quiz/${cleanSessionId}`}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#181E4B] hover:bg-[#DF6951] text-white font-sans text-xs font-bold uppercase tracking-wider transition-colors shrink-0 self-start sm:self-center"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0F172A] hover:bg-[#1E3A8A] text-white font-sans text-xs font-bold uppercase tracking-wider transition-colors shrink-0 self-start sm:self-center"
             >
               <RotateCcw size={13} aria-hidden="true" />
               <span>Start Quiz</span>
@@ -189,14 +186,14 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
         <div className="py-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-1">
-              <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#5E6282]">
+              <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#475569]">
                 Your Score
               </span>
               <div className="flex items-baseline gap-3">
-                <span className="font-serif text-5xl sm:text-6xl font-extrabold text-[#181E4B] tracking-tight">
+                <span className="font-serif text-5xl sm:text-6xl font-extrabold text-[#0F172A] tracking-tight">
                   {score.toFixed(1)}
                 </span>
-                <span className="font-sans text-base sm:text-lg font-medium text-slate-400">
+                <span className="font-sans text-base sm:text-lg font-medium text-[#5F6475]">
                   / {maxScore.toFixed(1)} pts
                 </span>
                 <span className="ml-2 font-sans text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#DF6951]/10 text-[#DF6951]">
@@ -209,7 +206,7 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href={`/quiz/${cleanSessionId}`}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F1A501] hover:bg-[#d99100] text-white font-sans text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#DF6951] hover:bg-[#0F172A] text-white font-sans text-xs font-bold uppercase tracking-wider transition-colors"
               >
                 <RotateCcw size={13} aria-hidden="true" />
                 <span>Retake</span>
@@ -217,7 +214,7 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
 
               <Link
                 href="/lessons"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-slate-300 hover:border-[#181E4B] bg-white text-[#181E4B] font-sans text-xs font-bold uppercase tracking-wider transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-[#E8EEFF] text-[#0F172A] font-sans text-xs font-bold uppercase tracking-wider transition-colors"
               >
                 <BookOpen size={13} aria-hidden="true" />
                 <span>Lessons</span>
@@ -225,7 +222,7 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
 
               <Link
                 href="/"
-                className="inline-flex items-center gap-1 font-sans text-xs font-bold uppercase tracking-wider text-[#5E6282] hover:text-[#DF6951] transition-colors ml-1"
+                className="inline-flex items-center gap-1 font-sans text-xs font-bold uppercase tracking-wider text-[#475569] hover:text-[#DF6951] transition-colors ml-1"
               >
                 <span>Home</span>
                 <ArrowRight size={13} aria-hidden="true" />
@@ -235,7 +232,7 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
 
           {/* Interactive Metric Pills: Tap Wrong / Correct / Skipped to filter */}
           <div className="mt-8 pt-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
-            <span className="font-sans text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1 flex items-center gap-1">
+            <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[#5F6475] mr-1 flex items-center gap-1">
               <Filter size={12} aria-hidden="true" />
               <span>Filter:</span>
             </span>
@@ -246,12 +243,12 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
               onClick={() => setActiveFilter('all')}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-full font-sans text-xs font-bold uppercase tracking-wider transition-none cursor-pointer ${
                 activeFilter === 'all'
-                  ? 'bg-[#181E4B] text-white shadow-xs'
-                  : 'bg-white hover:bg-slate-100 text-[#181E4B] border border-slate-200/80'
+                  ? 'bg-[#0F172A] text-white'
+                  : 'bg-white hover:bg-[#E8EEFF] text-[#0F172A]'
               }`}
             >
               <span>All Questions</span>
-              <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${activeFilter === 'all' ? 'bg-white/20' : 'bg-slate-100'}`}>
+              <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${activeFilter === 'all' ? 'bg-white/20' : 'bg-[#F8F9FF]'}`}>
                 {effectiveQuestions.length}
               </span>
             </button>
@@ -262,8 +259,8 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
               onClick={() => setActiveFilter('wrong')}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-full font-sans text-xs font-bold uppercase tracking-wider transition-none cursor-pointer ${
                 activeFilter === 'wrong'
-                  ? 'bg-rose-700 text-white shadow-xs'
-                  : 'bg-white hover:bg-rose-50 text-rose-800 border border-rose-200'
+                  ? 'bg-rose-700 text-white'
+                  : 'bg-white hover:bg-rose-50 text-rose-800'
               }`}
             >
               <XCircle size={13} aria-hidden="true" />
@@ -279,8 +276,8 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
               onClick={() => setActiveFilter('correct')}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-full font-sans text-xs font-bold uppercase tracking-wider transition-none cursor-pointer ${
                 activeFilter === 'correct'
-                  ? 'bg-emerald-700 text-white shadow-xs'
-                  : 'bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200'
+                  ? 'bg-emerald-700 text-white'
+                  : 'bg-white hover:bg-emerald-50 text-emerald-800'
               }`}
             >
               <CheckCircle2 size={13} aria-hidden="true" />
@@ -296,13 +293,13 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
               onClick={() => setActiveFilter('skipped')}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-full font-sans text-xs font-bold uppercase tracking-wider transition-none cursor-pointer ${
                 activeFilter === 'skipped'
-                  ? 'bg-slate-700 text-white shadow-xs'
-                  : 'bg-white hover:bg-slate-100 text-slate-600 border border-slate-200/80'
+                  ? 'bg-[#475569] text-white'
+                  : 'bg-white hover:bg-[#E8EEFF] text-[#475569]'
               }`}
             >
               <MinusCircle size={13} aria-hidden="true" />
               <span>Skipped</span>
-              <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${activeFilter === 'skipped' ? 'bg-white/20' : 'bg-slate-100 text-slate-800'}`}>
+              <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${activeFilter === 'skipped' ? 'bg-white/20' : 'bg-[#F8F9FF] text-[#475569]'}`}>
                 {unanswered}
               </span>
             </button>
@@ -314,7 +311,7 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
           {/* Ledger Toolbar */}
           <div className="flex items-center justify-between pb-2">
             <div>
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#181E4B]">
+              <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#0F172A]">
                 {activeFilter === 'all' && `All Questions (${filteredQuestions.length})`}
                 {activeFilter === 'wrong' && `Incorrect Questions (${filteredQuestions.length})`}
                 {activeFilter === 'correct' && `Correct Questions (${filteredQuestions.length})`}
@@ -459,16 +456,16 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
                             return (
                               <div
                                 key={optIdx}
-                                className={`py-2.5 px-3 flex items-start sm:items-center justify-between gap-3 ${
+                                className={`py-2.5 px-3 rounded-lg flex items-start sm:items-center justify-between gap-3 ${
                                   isAnswerKey
-                                    ? 'bg-emerald-50/70 border-l-2 border-emerald-600'
+                                    ? 'bg-emerald-50/70'
                                     : isCandidateChosen
-                                    ? 'bg-rose-50/70 border-l-2 border-rose-600'
-                                    : 'border-l-2 border-transparent'
+                                    ? 'bg-rose-50/70'
+                                    : ''
                                 }`}
                               >
                                 <div className="flex items-center gap-2.5 text-sm sm:text-base">
-                                  <span className="font-sans text-xs font-bold text-slate-400 w-4">
+                                  <span className="font-sans text-xs font-bold text-[#5F6475] w-4">
                                     {String.fromCharCode(65 + optIdx)}.
                                   </span>
                                   <span className={textClass}>
@@ -482,18 +479,13 @@ export function ResultsClient({ sessionId, questions }: ResultsClientProps) {
                         </div>
 
                         {/* Step-by-Step Mathematical Explanation (Clean callout, no heavy boxes) */}
-                        <div className="p-4 sm:p-5 bg-amber-50/60 border-l-2 border-[#F1A501] space-y-2 rounded-r-lg">
-                          <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#181E4B] block">
+                        <div className="p-4 sm:p-5 bg-[#F8F9FF] space-y-2 rounded-xl">
+                          <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#0F172A] block">
                             Step-by-Step Solution:
                           </span>
-                          <div className="font-sans text-sm text-[#181E4B] leading-relaxed">
+                          <div className="font-sans text-sm text-[#0F172A] leading-relaxed">
                             <MathRenderer text={q.explanation} />
                           </div>
-                          {q.source && (
-                            <div className="font-sans text-[11px] text-slate-500 pt-1">
-                              Source: {q.source}
-                            </div>
-                          )}
                         </div>
                       </div>
                     )}

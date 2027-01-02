@@ -11,17 +11,9 @@ export function MethodBlock({ methods }: MethodBlockProps) {
 
   return (
     <div className="space-y-8">
-      <div className="space-y-1">
-        <span className="font-mono text-[11px] uppercase tracking-widest text-[#A3A8B5]">
-          Solving Approaches
-        </span>
-        <h3 className="font-serif text-2xl md:text-3xl text-[#171B3A] font-normal tracking-tight">
-          Ways to Solve
-        </h3>
-        <p className="font-sans text-xs text-[#858B9B]">
-          Compare standard formal methods against high-speed examination shortcuts.
-        </p>
-      </div>
+      <h3 className="font-serif text-2xl md:text-3xl text-[#0F172A] font-normal tracking-tight">
+        Ways to Solve
+      </h3>
 
       <div className="space-y-8">
         {methods.map((method, idx) => (

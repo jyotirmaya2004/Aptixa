@@ -236,18 +236,18 @@ export function QuizWorkspaceClient({
   if (totalQuestions === 0 || !currentQuestion) {
     return (
       <div className="fixed inset-0 w-full h-[100dvh] flex items-center justify-center p-6 bg-[#F8F9FF]">
-        <div className="max-w-md w-full p-8 rounded-[24px] bg-white text-center space-y-4 shadow-sm">
+        <div className="max-w-md w-full p-8 rounded-[24px] bg-white text-center space-y-4">
           <div className="flex h-12 w-12 mx-auto items-center justify-center rounded-full bg-amber-50 text-amber-600">
             <AlertTriangle size={24} />
           </div>
-          <h2 className="font-serif text-2xl font-bold text-[#181E4B]">No Questions Available</h2>
-          <p className="font-sans text-sm text-[#5E6282]">
+          <h2 className="font-serif text-2xl font-bold text-[#0F172A]">No Questions Available</h2>
+          <p className="font-sans text-sm text-[#475569]">
             We couldn&apos;t load the questions for this quiz.
           </p>
           <button
             type="button"
             onClick={() => router.push('/')}
-            className="px-6 py-2.5 rounded-full bg-[#181E4B] hover:bg-[#0F172A] text-white font-sans text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+            className="px-6 py-2.5 rounded-full bg-[#0F172A] hover:bg-[#1E3A8A] text-white font-sans text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
           >
             Back to Home
           </button>
@@ -279,7 +279,7 @@ export function QuizWorkspaceClient({
 
       {/* Main Reading Arena: Centered, clean, single-surface layout */}
       <main className="flex-1 min-h-0 w-full max-w-3xl mx-auto px-4 sm:px-6 py-3 sm:py-6 flex flex-col overflow-hidden">
-        <div className="flex-1 min-h-0 flex flex-col rounded-[22px] sm:rounded-[26px] bg-white shadow-[0_4px_24px_rgba(0,0,0,0.03)] overflow-hidden">
+        <div className="flex-1 min-h-0 flex flex-col rounded-[22px] sm:rounded-[26px] bg-white overflow-hidden">
           
           {/* Question Header */}
           <div className="shrink-0 px-6 sm:px-8 pt-5 pb-3 flex items-center justify-between">
@@ -295,7 +295,7 @@ export function QuizWorkspaceClient({
             className="flex-1 min-h-0 overflow-y-auto px-6 sm:px-8 py-5 custom-scrollbar"
           >
             {/* Question Stem: Larger crisp display legibility */}
-            <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#181E4B] leading-relaxed tracking-tight mb-6 sm:mb-8">
+            <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#0F172A] leading-relaxed tracking-tight mb-6 sm:mb-8">
               <MathRenderer text={currentQuestion.question} />
             </h2>
 
@@ -341,7 +341,7 @@ export function QuizWorkspaceClient({
                 type="button"
                 disabled={currentIndex === 0}
                 onClick={prevQuestion}
-                className="group inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full border border-slate-200 text-[#181E4B] hover:bg-slate-50 font-sans text-xs font-semibold uppercase tracking-wider transition-colors disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+                className="group inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full bg-[#F8F9FF] text-[#0F172A] hover:bg-[#E8EEFF] font-sans text-xs font-semibold uppercase tracking-wider transition-colors disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
               >
                 <ArrowLeft
                   size={13}
@@ -355,7 +355,7 @@ export function QuizWorkspaceClient({
                 <button
                   type="button"
                   onClick={nextQuestion}
-                  className="group inline-flex items-center gap-1.5 px-5 sm:px-7 py-2 rounded-full bg-[#181E4B] hover:bg-[#0F172A] text-white font-sans text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                  className="group inline-flex items-center gap-1.5 px-5 sm:px-7 py-2 rounded-full bg-[#0F172A] hover:bg-[#1E3A8A] text-white font-sans text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
                 >
                   <span>Next</span>
                   <ArrowRight
@@ -386,10 +386,10 @@ export function QuizWorkspaceClient({
           aria-labelledby="matrix-modal-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#181E4B]/60 backdrop-blur-xs p-4 animate-in fade-in duration-150"
         >
-          <div className="max-w-2xl w-full rounded-[24px] bg-white p-6 sm:p-8 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col">
+          <div className="max-w-2xl w-full rounded-[24px] bg-white p-6 sm:p-8 space-y-5 animate-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col">
             {/* Header */}
             <div className="flex items-center justify-between shrink-0">
-              <h3 id="matrix-modal-title" className="font-serif text-2xl font-bold text-[#181E4B]">
+              <h3 id="matrix-modal-title" className="font-serif text-2xl font-bold text-[#0F172A]">
                 Question Navigator
               </h3>
 
@@ -435,9 +435,9 @@ export function QuizWorkspaceClient({
                   let cellClasses = 'text-slate-500 hover:text-[#181E4B] hover:bg-slate-100 font-normal';
 
                   if (isCurrent) {
-                    cellClasses = 'bg-[#181E4B] text-white font-bold shadow-xs';
+                    cellClasses = 'bg-[#0F172A] text-white font-bold';
                   } else if (isMarked) {
-                    cellClasses = 'bg-amber-50 text-amber-800 border border-amber-300 font-semibold hover:bg-amber-100';
+                    cellClasses = 'bg-amber-50 text-amber-800 font-semibold hover:bg-amber-100';
                   } else if (isAnswered) {
                     cellClasses = 'bg-emerald-50 text-emerald-800 font-semibold hover:bg-emerald-100';
                   }
@@ -487,13 +487,13 @@ export function QuizWorkspaceClient({
           aria-labelledby="submit-modal-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#181E4B]/60 backdrop-blur-xs p-4 animate-in fade-in duration-150"
         >
-          <div className="max-w-md w-full rounded-[24px] bg-white p-7 sm:p-8 shadow-2xl border border-black/[0.05] space-y-4 animate-in zoom-in-95 duration-200">
-            <h3 id="submit-modal-title" className="font-serif text-2xl font-bold text-[#181E4B]">
+          <div className="max-w-md w-full rounded-[24px] bg-white p-7 sm:p-8 space-y-4 animate-in zoom-in-95 duration-200">
+            <h3 id="submit-modal-title" className="font-serif text-2xl font-bold text-[#0F172A]">
               Submit Quiz?
             </h3>
-            <p className="font-sans text-sm text-[#5E6282] leading-relaxed">
-              You answered <strong className="text-[#181E4B]">{stats.answeredCount}</strong> of{' '}
-              <strong className="text-[#181E4B]">{totalQuestions}</strong> questions.
+            <p className="font-sans text-sm text-[#475569] leading-relaxed">
+              You answered <strong className="text-[#0F172A]">{stats.answeredCount}</strong> of{' '}
+              <strong className="text-[#0F172A]">{totalQuestions}</strong> questions.
               {stats.unansweredCount > 0 && (
                 <span className="block mt-2 text-[#DF6951] font-semibold text-xs">
                   {stats.unansweredCount} questions are still unanswered.
@@ -505,7 +505,7 @@ export function QuizWorkspaceClient({
               <button
                 type="button"
                 onClick={() => setShowSubmitModal(false)}
-                className="px-5 py-2.5 rounded-full border border-slate-200 text-[#181E4B] hover:bg-slate-50 font-sans text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                className="px-5 py-2.5 rounded-full bg-[#F8F9FF] text-[#0F172A] hover:bg-[#E8EEFF] font-sans text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
               >
                 Resume
               </button>

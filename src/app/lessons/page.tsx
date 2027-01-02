@@ -73,37 +73,37 @@ export default async function LessonsPage({ searchParams }: LessonsPageProps) {
               <Link
                 key={lesson.id}
                 href={`/lessons/${lesson.id}`}
-                className="group block p-7 sm:p-9 bg-white/90 hover:bg-white rounded-2xl border border-slate-200/80 hover:border-[#181E4B]/20 shadow-[0_4px_24px_rgba(24,30,75,0.03)] hover:shadow-[0_12px_32px_rgba(24,30,75,0.07)] transition-all duration-200 cursor-pointer"
+                className="group block p-7 sm:p-9 bg-white hover:bg-[#F8F9FF] rounded-2xl transition-colors duration-200 cursor-pointer"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                   <div className="space-y-3">
                     <div className="flex items-center gap-2.5">
-                      <span className="p-1.5 rounded-lg bg-[#F8F9FF] border border-slate-200 text-[#DF6951]">
+                      <span className="p-1.5 rounded-lg bg-[#E8EEFF] text-[#1E3A8A]">
                         <BookOpen size={16} aria-hidden="true" />
                       </span>
                       <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#DF6951]">
                         {isQuant ? 'Quantitative Aptitude' : 'Logical Reasoning'}
                       </span>
                       <span className="text-slate-300">•</span>
-                      <span className="font-sans text-xs text-[#5E6282]">
+                      <span className="font-sans text-xs text-[#475569]">
                         {lesson.chapters.length} Chapters • {lessonTotalMCQs.toLocaleString()} Questions
                       </span>
                     </div>
 
-                    <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#181E4B] group-hover:text-[#DF6951] transition-colors leading-tight">
+                    <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#0F172A] group-hover:text-[#DF6951] transition-colors leading-tight">
                       {lesson.title}
                     </h2>
 
-                    <p className="font-sans text-xs sm:text-sm text-[#5E6282] max-w-2xl line-clamp-2 leading-relaxed">
+                    <p className="font-sans text-xs sm:text-sm text-[#475569] max-w-2xl line-clamp-2 leading-relaxed">
                       {lesson.description}
                     </p>
 
-                    <div className="font-sans text-xs text-slate-400">
-                      By <span className="font-medium text-slate-600">{lesson.author}</span>
+                    <div className="font-sans text-xs text-[#5F6475]">
+                      By <span className="font-medium text-[#475569]">{lesson.author}</span>
                     </div>
                   </div>
 
-                  <div className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-[#F8F9FF] group-hover:bg-[#181E4B] text-[#181E4B] group-hover:text-white font-sans text-xs font-bold uppercase tracking-wider transition-all duration-200 shrink-0 self-start sm:self-center">
+                  <div className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-[#E8EEFF] group-hover:bg-[#0F172A] text-[#0F172A] group-hover:text-white font-sans text-xs font-bold uppercase tracking-wider transition-colors duration-200 shrink-0 self-start sm:self-center">
                     <span>View Chapters</span>
                     <ArrowRight
                       size={14}

@@ -24,26 +24,26 @@ export function PYQBlock({ title, payload }: PYQBlockProps) {
   };
 
   return (
-    <div className="border border-[#E5E7EB] bg-white p-6 space-y-4">
+    <div className="rounded-2xl bg-white p-6 space-y-4">
       <div className="flex items-center justify-between gap-4 pb-3">
         <div className="flex items-center gap-2">
           <Award className="w-4 h-4 text-[#1E3A8A]" aria-hidden="true" />
-          <span className="font-mono text-[11px] uppercase tracking-widest text-[#171B3A] font-medium">
+          <span className="font-mono text-[11px] uppercase tracking-widest text-[#0F172A] font-medium">
             {title || `${data.exam_name} ${data.year}`}
           </span>
           {data.shift_or_session && (
-            <span className="font-mono text-[10px] text-[#A3A8B5]">
+            <span className="font-mono text-[10px] text-[#5F6475]">
               ({data.shift_or_session})
             </span>
           )}
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-wider text-[#A3A8B5] bg-[#F8F9FF] px-2 py-0.5 border border-[#E5E7EB]">
-          Official Paper
+        <span className="font-mono text-[10px] uppercase tracking-wider text-[#1E3A8A] bg-[#E8EEFF] px-2 py-0.5 rounded-md">
+          Past Paper
         </span>
       </div>
 
       <div className="space-y-3">
-        <p className="font-serif text-base text-[#171B3A] leading-relaxed">
+        <p className="font-serif text-base text-[#0F172A] leading-relaxed">
           {data.question_text}
         </p>
 
@@ -60,17 +60,17 @@ export function PYQBlock({ title, payload }: PYQBlockProps) {
                   key={idx}
                   type="button"
                   onClick={() => setSelectedOption(option)}
-                  className={`text-left p-3 border text-xs font-sans transition-none flex items-start gap-2.5 ${
+                  className={`text-left p-3 rounded-xl text-xs font-sans transition-none flex items-start gap-2.5 cursor-pointer ${
                     isCorrect
-                      ? 'border-[#059669] bg-[#ECFDF5] text-[#065F46]'
+                      ? 'bg-[#ECFDF5] text-[#065F46]'
                       : isIncorrect
-                      ? 'border-[#DC2626] bg-[#FEF2F2] text-[#991B1B]'
+                      ? 'bg-[#FEF2F2] text-[#991B1B]'
                       : isSelected
-                      ? 'border-[#171B3A] bg-[#F8F9FF] text-[#171B3A]'
-                      : 'border-[#E5E7EB] bg-white hover:border-[#CBD5E1] text-[#171B3A]'
+                      ? 'bg-[#E8EEFF] text-[#0F172A]'
+                      : 'bg-[#F8F9FF] hover:bg-[#E8EEFF]/60 text-[#0F172A]'
                   }`}
                 >
-                  <span className="font-mono text-[10px] font-semibold text-[#858B9B] shrink-0 mt-0.5">
+                  <span className="font-mono text-[10px] font-semibold text-[#475569] shrink-0 mt-0.5">
                     ({letter})
                   </span>
                   <span className="flex-1 leading-snug">{option}</span>
@@ -85,35 +85,35 @@ export function PYQBlock({ title, payload }: PYQBlockProps) {
         <button
           type="button"
           onClick={() => setShowAnswer(!showAnswer)}
-          className="inline-flex items-center gap-1.5 font-mono text-xs text-[#858B9B] hover:text-[#171B3A] transition-none cursor-pointer"
+          className="inline-flex items-center gap-1.5 font-mono text-xs text-[#475569] hover:text-[#0F172A] transition-none cursor-pointer"
         >
           {showAnswer ? (
             <>
               <EyeOff className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Hide Answer & Explanation</span>
+              <span>Hide Answer &amp; Explanation</span>
             </>
           ) : (
             <>
               <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Reveal Official Solution</span>
+              <span>Reveal Answer &amp; Solution</span>
             </>
           )}
         </button>
 
         {showAnswer && data.correct_option && (
-          <span className="font-mono text-xs text-[#065F46] font-medium flex items-center gap-1">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#059669]" aria-hidden="true" />
+          <span className="font-mono text-xs text-[#0B9E6B] font-medium flex items-center gap-1">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#0B9E6B]" aria-hidden="true" />
             Correct: {data.correct_option}
           </span>
         )}
       </div>
 
       {showAnswer && data.explanation && (
-        <div className="p-4 bg-[#F8F9FF] border border-[#E5E7EB] space-y-1.5">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-[#A3A8B5] block">
-            Official Explanation
+        <div className="p-4 rounded-xl bg-[#F8F9FF] space-y-1.5">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-[#5F6475] block">
+            Explanation
           </span>
-          <p className="font-sans text-xs text-[#171B3A] leading-relaxed whitespace-pre-wrap">
+          <p className="font-sans text-xs text-[#0F172A] leading-relaxed whitespace-pre-wrap">
             {data.explanation}
           </p>
         </div>

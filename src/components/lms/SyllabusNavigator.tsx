@@ -101,14 +101,14 @@ export function SyllabusNavigator({
           <div className="pt-2">
             <Link
               href={`/learn/${parentPath}/session`}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#171B3A] text-white hover:bg-[#DF6951] text-sm font-sans font-medium transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0F172A] text-white hover:bg-[#1E3A8A] text-sm font-sans font-medium transition-colors"
             >
               <span>Start Studying</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
         ) : childNodes.length > 0 ? (
-          <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+          <div className="bg-white rounded-2xl overflow-hidden">
             {childNodes.map((node, idx) => {
               const cleanTitle = sanitizeTitle(node.title);
               const href = isTopicListing ? `/learn/${node.path}/session` : `/learn/${node.path}`;
@@ -122,25 +122,25 @@ export function SyllabusNavigator({
                   className="group px-5 py-4 flex items-center justify-between gap-4 hover:bg-[#F8F9FF] transition-colors cursor-pointer select-none"
                 >
                   <div className="flex items-center gap-4 min-w-0">
-                    <span className="font-mono text-xs font-semibold text-[#858B9B] group-hover:text-[#DF6951] w-6 shrink-0 transition-colors">
+                    <span className="font-mono text-xs font-semibold text-[#5F6475] group-hover:text-[#DF6951] w-6 shrink-0 transition-colors">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                     <RowIcon
-                      className="w-4 h-4 text-[#858B9B] group-hover:text-[#DF6951] shrink-0 transition-colors"
+                      className="w-4 h-4 text-[#5F6475] group-hover:text-[#DF6951] shrink-0 transition-colors"
                       aria-hidden="true"
                     />
                     <div className="min-w-0">
-                      <h3 className="font-serif text-base sm:text-lg text-[#171B3A] group-hover:text-[#DF6951] font-medium leading-snug truncate transition-colors">
+                      <h3 className="font-serif text-base sm:text-lg text-[#0F172A] group-hover:text-[#DF6951] font-medium leading-snug truncate transition-colors">
                         {cleanTitle}
                       </h3>
                       {node.description && (
-                        <p className="font-sans text-xs text-[#858B9B] truncate mt-0.5">
+                        <p className="font-sans text-xs text-[#475569] truncate mt-0.5">
                           {node.description}
                         </p>
                       )}
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-sans text-[#171B3A] group-hover:text-[#DF6951] font-medium shrink-0 transition-colors">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-sans text-[#0F172A] group-hover:text-[#DF6951] font-medium shrink-0 transition-colors">
                     <span>{actionLabel}</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </span>
@@ -149,7 +149,7 @@ export function SyllabusNavigator({
             })}
           </div>
         ) : (
-          <div className="py-12 text-center text-sm font-sans text-[#858B9B]">
+          <div className="py-12 text-center text-sm font-sans text-[#475569]">
             No matching items found.
           </div>
         )}

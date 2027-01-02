@@ -48,25 +48,21 @@ export function PreviousYearQuestionsSection({ pyqs }: PreviousYearQuestionsSect
   return (
     <div className="space-y-6 py-4">
       {/* Header */}
-      <div className="space-y-1">
-        <h3 className="font-serif text-2xl sm:text-3xl text-[#171B3A] font-normal tracking-tight">
-          Official Previous Year Questions Archive
-        </h3>
-        <p className="font-sans text-base text-[#595E70]">
-          Authentic questions directly from UPSC CSE, SSC CGL, SBI PO, and State PSC archives. Test your pace against actual examination benchmarks.
-        </p>
-      </div>
+      <h3 className="font-serif text-2xl sm:text-3xl text-[#0F172A] font-normal tracking-tight">
+        Previous Year Questions
+      </h3>
 
       {/* Filter and Search Bar */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 max-w-3xl">
         <div className="relative flex-1 w-full">
-          <Search className="absolute left-3.5 top-3 w-4 h-4 text-[#A3A8B5] pointer-events-none" aria-hidden="true" />
+          <Search className="absolute left-3.5 top-3 w-4 h-4 text-[#5F6475] pointer-events-none" aria-hidden="true" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search exam questions or year..."
-            className="w-full pl-10 pr-4 py-2 bg-white rounded-xl text-sm font-sans text-[#171B3A] placeholder-[#858B9B] border-0 focus:outline-none focus:ring-1 focus:ring-[#171B3A] transition-none"
+            aria-label="Search exam questions or year"
+            className="w-full pl-10 pr-4 py-2 bg-white rounded-xl text-sm font-sans text-[#0F172A] placeholder-[#5F6475] focus:outline-none transition-none"
           />
         </div>
 

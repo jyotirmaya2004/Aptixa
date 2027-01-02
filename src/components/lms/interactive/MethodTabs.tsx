@@ -39,15 +39,15 @@ export function MethodTabs({ methods }: MethodTabsProps) {
               onClick={() => setActiveTabIdx(idx)}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-sans transition-none cursor-pointer whitespace-nowrap ${
                 isActive
-                  ? 'bg-[#171B3A] text-white font-medium shadow-sm'
-                  : 'bg-white hover:bg-[#F1F2F6] text-[#171B3A]'
+                  ? 'bg-[#0F172A] text-white font-medium'
+                  : 'bg-white hover:bg-[#E8EEFF] text-[#0F172A]'
               }`}
             >
               <span>{method.name}</span>
               {method.time_complexity_seconds && (
                 <span
                   className={`text-xs px-1.5 py-0.5 rounded font-mono ${
-                    isActive ? 'bg-white/20 text-white' : 'bg-[#F1F2F6] text-[#858B9B]'
+                    isActive ? 'bg-white/20 text-white' : 'bg-[#F8F9FF] text-[#475569]'
                   }`}
                 >
                   ~{method.time_complexity_seconds}s

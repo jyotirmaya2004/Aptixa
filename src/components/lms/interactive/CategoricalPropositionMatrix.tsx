@@ -108,14 +108,14 @@ export function CategoricalPropositionMatrix() {
               onClick={() => setSelectedCode(code)}
               className={`p-4 rounded-xl text-left transition-none cursor-pointer ${
                 isSelected
-                  ? 'bg-[#171B3A] text-white shadow-sm'
-                  : 'bg-white hover:bg-[#F1F2F6] text-[#171B3A]'
+                  ? 'bg-[#0F172A] text-white'
+                  : 'bg-white hover:bg-[#E8EEFF] text-[#0F172A]'
               }`}
             >
               <div className="flex items-center justify-between">
                 <span
                   className={`font-mono text-xl font-bold ${
-                    isSelected ? 'text-[#DF6951]' : 'text-[#171B3A]'
+                    isSelected ? 'text-[#DF6951]' : 'text-[#0F172A]'
                   }`}
                 >
                   Type {code}

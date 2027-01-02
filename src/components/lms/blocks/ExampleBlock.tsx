@@ -11,14 +11,9 @@ export function ExampleBlock({ examples }: ExampleBlockProps) {
 
   return (
     <div className="space-y-8">
-      <div className="space-y-1">
-        <span className="font-mono text-[11px] uppercase tracking-widest text-[#A3A8B5]">
-          Solved Examples
-        </span>
-        <h3 className="font-serif text-2xl md:text-3xl text-[#171B3A] font-normal tracking-tight">
-          Solved Examples
-        </h3>
-      </div>
+      <h3 className="font-serif text-2xl md:text-3xl text-[#0F172A] font-normal tracking-tight">
+        Solved Examples
+      </h3>
 
       <div className="space-y-8">
         {examples.map((ex, idx) => (

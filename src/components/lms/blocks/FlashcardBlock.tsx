@@ -32,14 +32,14 @@ export function FlashcardBlock({ title, payload }: FlashcardBlockProps) {
   };
 
   return (
-    <div className="border border-[#E5E7EB] bg-[#F8F9FF] p-6 space-y-4">
+    <div className="rounded-2xl bg-[#F8F9FF] p-6 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-2">
           <Layers className="w-4 h-4 text-[#1E3A8A]" aria-hidden="true" />
           <span className="font-mono text-[11px] uppercase tracking-widest text-[#1E3A8A] font-medium">
             Revision Flashcards
           </span>
-          <span className="font-mono text-[10px] text-[#858B9B]">
+          <span className="font-mono text-[10px] text-[#475569]">
             ({data.cards.length} cards)
           </span>
         </div>
@@ -48,12 +48,12 @@ export function FlashcardBlock({ title, payload }: FlashcardBlockProps) {
           <button
             type="button"
             onClick={handleSaveDeck}
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-[#858B9B] hover:text-[#171B3A] transition-none cursor-pointer"
+            className="inline-flex items-center gap-1.5 font-mono text-xs text-[#475569] hover:text-[#0F172A] transition-none cursor-pointer"
           >
             {isSaved ? (
               <>
-                <Check className="w-3.5 h-3.5 text-[#059669]" aria-hidden="true" />
-                <span className="text-[#065F46]">Saved to Revision</span>
+                <Check className="w-3.5 h-3.5 text-[#0B9E6B]" aria-hidden="true" />
+                <span className="text-[#0B9E6B]">Saved to Revision</span>
               </>
             ) : (
               <>
@@ -87,19 +87,19 @@ export function FlashcardBlock({ title, payload }: FlashcardBlockProps) {
         {data.cards.slice(0, 2).map((card, idx) => (
           <div
             key={idx}
-            className="p-3.5 bg-white border border-[#E5E7EB] space-y-2 shadow-2xs"
+            className="p-3.5 rounded-xl bg-white space-y-2"
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#A3A8B5]">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#5F6475]">
                 Card {idx + 1}
               </span>
               {card.hint && (
-                <span className="font-mono text-[10px] text-[#C5A880]">
+                <span className="font-mono text-[10px] text-[#1E3A8A]">
                   Hint Included
                 </span>
               )}
             </div>
-            <p className="font-serif text-sm text-[#171B3A] leading-snug">
+            <p className="font-serif text-sm text-[#0F172A] leading-snug">
               {card.front}
             </p>
           </div>

@@ -193,7 +193,7 @@ function AssessmentEngineInner({
         {/* Mode Toggle & Timer Strip */}
         <div className="flex items-center gap-3">
           {/* Learning Mode vs Exam Mode */}
-          <div className="flex items-center gap-1 bg-[#F1F2F6] p-1 rounded-xl text-xs font-sans">
+          <div className="flex items-center gap-1 bg-[#E8EEFF] p-1 rounded-xl text-xs font-sans">
             <button
               type="button"
               onClick={() => {
@@ -202,8 +202,8 @@ function AssessmentEngineInner({
               }}
               className={`px-3 py-1.5 rounded-lg transition-none cursor-pointer ${
                 assessmentMode === 'learning'
-                  ? 'bg-white text-[#171B3A] font-medium shadow-xs'
-                  : 'text-[#858B9B] hover:text-[#171B3A]'
+                  ? 'bg-white text-[#0F172A] font-medium'
+                  : 'text-[#475569] hover:text-[#0F172A]'
               }`}
             >
               Learning Mode
@@ -216,8 +216,8 @@ function AssessmentEngineInner({
               }}
               className={`px-3 py-1.5 rounded-lg transition-none cursor-pointer ${
                 assessmentMode === 'exam'
-                  ? 'bg-white text-[#171B3A] font-medium shadow-xs'
-                  : 'text-[#858B9B] hover:text-[#171B3A]'
+                  ? 'bg-white text-[#0F172A] font-medium'
+                  : 'text-[#475569] hover:text-[#0F172A]'
               }`}
             >
               Exam Mode
@@ -225,8 +225,8 @@ function AssessmentEngineInner({
           </div>
 
           {/* Live Timer */}
-          <div className="flex items-center gap-1.5 font-mono text-xs text-[#171B3A] bg-white px-3 py-1.5 rounded-xl">
-            <Clock className="w-3.5 h-3.5 text-[#858B9B]" aria-hidden="true" />
+          <div className="flex items-center gap-1.5 font-mono text-xs text-[#0F172A] bg-white px-3 py-1.5 rounded-xl">
+            <Clock className="w-3.5 h-3.5 text-[#475569]" aria-hidden="true" />
             <span>{formatTimer(elapsedSeconds)}</span>
           </div>
         </div>
@@ -234,7 +234,7 @@ function AssessmentEngineInner({
 
       {/* Question Number Palette Navigation Strip */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between text-xs font-mono text-[#858B9B]">
+        <div className="flex items-center justify-between text-xs font-mono text-[#475569]">
           <span>
             Question {currentIndex + 1} of {totalCount}
           </span>
@@ -247,15 +247,15 @@ function AssessmentEngineInner({
             const isAnswered = Boolean(selectedMap[q.id]);
             const evaluation = evalMap[q.id];
 
-            let badgeClass = 'bg-[#F1F2F6] text-[#171B3A] hover:bg-[#E5E7EB]';
+            let badgeClass = 'bg-[#F8F9FF] text-[#0F172A] hover:bg-[#E8EEFF]';
             if (isCurrent) {
-              badgeClass = 'bg-[#171B3A] text-white font-bold ring-2 ring-[#171B3A]/20';
+              badgeClass = 'bg-[#0F172A] text-white font-bold';
             } else if (evaluation) {
               badgeClass = evaluation.isCorrect
                 ? 'bg-[#ECFDF5] text-[#065F46] font-semibold'
                 : 'bg-[#FEF2F2] text-[#991B1B] font-semibold';
             } else if (isAnswered) {
-              badgeClass = 'bg-[#E0E7FF] text-[#1E3A8A] font-medium';
+              badgeClass = 'bg-[#E8EEFF] text-[#1E3A8A] font-medium';
             }
 
             return (

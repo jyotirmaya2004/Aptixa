@@ -97,7 +97,7 @@ export default function RootLayout({
           referrerPolicy="no-referrer"
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[#F8F9FF] text-[#181E4B] selection:bg-[#181E4B] selection:text-white relative overflow-x-clip">
+      <body className="min-h-full flex flex-col bg-[var(--bg-page-alt)] text-[var(--text-primary)] selection:bg-[#0F172A] selection:text-white relative overflow-x-clip">
 
 
         {/* Global Persistent Header */}

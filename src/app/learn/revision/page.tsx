@@ -90,19 +90,19 @@ export default async function RevisionQueuePage() {
       <div className="space-y-10">
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[11px] uppercase tracking-widest text-[#A3A8B5] block">
+            <span className="font-mono text-[11px] uppercase tracking-widest text-[#5F6475] block">
               Daily Review
             </span>
-            <span className="font-mono text-[10px] text-[#D97706] bg-[#FEF3C7] px-2 py-0.5 border border-[#FDE68A]">
+            <span className="font-mono text-[10px] text-[#D97706] bg-[#FEF3C7] px-2 py-0.5 rounded-md">
               {dueSchedules.length > 0
                 ? `${dueSchedules.length} ${dueSchedules.length === 1 ? 'Topic' : 'Topics'} Due Today`
                 : `${dueConcepts.length} Sample Topics`}
             </span>
           </div>
-          <h1 className="font-serif text-3xl md:text-4xl text-[#171B3A] tracking-tight font-normal leading-tight">
+          <h1 className="font-serif text-3xl md:text-4xl text-[#0F172A] tracking-tight font-normal leading-tight">
             Today&apos;s Revision
           </h1>
-          <p className="font-sans text-sm text-[#858B9B] max-w-2xl leading-relaxed">
+          <p className="font-sans text-sm text-[#475569] max-w-2xl leading-relaxed">
             Reviewing topics right before you&apos;re likely to forget them helps lock them into long-term memory with less effort.
           </p>
         </div>
@@ -111,30 +111,26 @@ export default async function RevisionQueuePage() {
           {dueConcepts.map((item) => (
             <div
               key={item.id}
-              className="p-5 border border-[#E5E7EB] bg-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 hover:border-[#171B3A] transition-none"
+              className="p-5 rounded-2xl bg-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 transition-none"
             >
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#A3A8B5]">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#5F6475]">
                     {item.discipline}
                   </span>
-                  <span className="font-mono text-[10px] text-[#858B9B] flex items-center gap-1">
+                  <span className="font-mono text-[10px] text-[#475569] flex items-center gap-1">
                     <Clock className="w-3 h-3" aria-hidden="true" />
                     Last seen {item.lastReviewed}
                   </span>
                 </div>
-                <h3 className="font-serif text-lg text-[#171B3A] font-medium">
+                <h3 className="font-serif text-lg text-[#0F172A] font-medium">
                   {item.title}
                 </h3>
-                <div className="flex items-center gap-3 font-mono text-[10px] text-[#858B9B] pt-0.5">
-                  <span>Review #{item.repetition}</span>
-                  <span>Familiarity: {item.easeFactor}</span>
-                </div>
               </div>
 
               <Link
                 href={`/learn/${item.path}`}
-                className="px-4 py-2 border border-[#171B3A] text-xs font-mono uppercase tracking-wider text-[#171B3A] hover:bg-[#171B3A] hover:text-white transition-none inline-flex items-center gap-1.5 self-start sm:self-auto shrink-0"
+                className="px-4 py-2 rounded-xl bg-[#0F172A] text-white text-xs font-mono uppercase tracking-wider hover:bg-[#1E3A8A] transition-none inline-flex items-center gap-1.5 self-start sm:self-auto shrink-0"
               >
                 <span>Start Revision</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

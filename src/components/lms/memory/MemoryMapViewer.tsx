@@ -26,28 +26,28 @@ export function MemoryMapViewer({ memoryMap }: MemoryMapViewerProps) {
   nodes.forEach((n) => nodeMap.set(n.id, n));
 
   return (
-    <div className="border border-[#E5E7EB] bg-white space-y-4 p-6">
+    <div className="rounded-2xl bg-white space-y-4 p-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4">
         <div>
           <div className="flex items-center gap-2">
             <Compass className="w-4 h-4 text-[#1E3A8A]" aria-hidden="true" />
-            <h2 className="font-serif text-xl text-[#171B3A] font-medium">
+            <h2 className="font-serif text-xl text-[#0F172A] font-medium">
               {memoryMap.title}
             </h2>
           </div>
           {memoryMap.description && (
-            <p className="font-sans text-xs text-[#858B9B] mt-1 max-w-xl">
+            <p className="font-sans text-xs text-[#475569] mt-1 max-w-xl">
               {memoryMap.description}
             </p>
           )}
         </div>
 
         {/* Canvas Controls */}
-        <div className="flex items-center gap-1 border border-[#E5E7EB] p-1 bg-[#F8F9FF] self-start sm:self-auto">
+        <div className="flex items-center gap-1 rounded-xl p-1 bg-[#F8F9FF] self-start sm:self-auto">
           <button
             type="button"
             onClick={handleZoomIn}
-            className="p-1.5 text-[#858B9B] hover:text-[#171B3A] transition-none cursor-pointer"
+            className="p-1.5 text-[#475569] hover:text-[#0F172A] transition-none cursor-pointer"
             title="Zoom In"
           >
             <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
@@ -55,7 +55,7 @@ export function MemoryMapViewer({ memoryMap }: MemoryMapViewerProps) {
           <button
             type="button"
             onClick={handleZoomOut}
-            className="p-1.5 text-[#858B9B] hover:text-[#171B3A] transition-none cursor-pointer"
+            className="p-1.5 text-[#475569] hover:text-[#0F172A] transition-none cursor-pointer"
             title="Zoom Out"
           >
             <ZoomOut className="w-3.5 h-3.5" aria-hidden="true" />
@@ -63,18 +63,18 @@ export function MemoryMapViewer({ memoryMap }: MemoryMapViewerProps) {
           <button
             type="button"
             onClick={handleReset}
-            className="p-1.5 text-[#858B9B] hover:text-[#171B3A] transition-none cursor-pointer"
+            className="p-1.5 text-[#475569] hover:text-[#0F172A] transition-none cursor-pointer"
             title="Reset View"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
-          <span className="font-mono text-[10px] text-[#A3A8B5] px-1.5 select-none">
+          <span className="font-mono text-[10px] text-[#5F6475] px-1.5 select-none">
             {Math.round(scale * 100)}%
           </span>
         </div>
       </div>
 
-      <div className="relative w-full h-[400px] overflow-hidden bg-[#F8F9FF] border border-[#E5E7EB]">
+      <div className="relative w-full h-[400px] overflow-hidden rounded-xl bg-[#F8F9FF]">
         <div
           className="w-full h-full flex items-center justify-center transition-transform duration-200"
           style={{ transform: `scale(${scale})` }}
@@ -157,24 +157,24 @@ export function MemoryMapViewer({ memoryMap }: MemoryMapViewerProps) {
 
         {/* Active Node Slide-Over Drawer */}
         {activeNode && (
-          <div className="absolute top-4 right-4 max-w-xs w-full bg-white border border-[#E5E7EB] p-4 shadow-sm space-y-2">
+          <div className="absolute top-4 right-4 max-w-xs w-full bg-white rounded-xl p-4 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#A3A8B5]">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#5F6475]">
                 Topic Details
               </span>
               <button
                 type="button"
                 onClick={() => setActiveNode(null)}
-                className="font-mono text-[10px] text-[#858B9B] hover:text-[#171B3A]"
+                className="font-mono text-[10px] text-[#475569] hover:text-[#0F172A]"
               >
                 Close
               </button>
             </div>
-            <h4 className="font-serif text-base text-[#171B3A] font-medium">
+            <h4 className="font-serif text-base text-[#0F172A] font-medium">
               {activeNode.label}
             </h4>
             {activeNode.description && (
-              <p className="font-sans text-xs text-[#858B9B] leading-relaxed">
+              <p className="font-sans text-xs text-[#475569] leading-relaxed">
                 {activeNode.description}
               </p>
             )}

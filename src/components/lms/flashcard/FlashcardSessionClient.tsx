@@ -66,8 +66,8 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
 
   if (items.length === 0 || !activeCard) {
     return (
-      <div className="p-12 text-center border border-[#E5E7EB] bg-white space-y-4">
-        <p className="font-serif text-lg text-[#171B3A]">This deck has no active cards yet.</p>
+      <div className="p-12 text-center rounded-2xl bg-white space-y-4">
+        <p className="font-serif text-lg text-[#0F172A]">This deck has no active cards yet.</p>
         <Link
           href="/learn/flashcards"
           className="inline-flex items-center gap-1.5 font-mono text-xs text-[#DF6951] hover:underline"
@@ -81,19 +81,16 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
 
   if (isComplete) {
     return (
-      <div className="p-12 border border-[#E5E7EB] bg-white text-center space-y-6 max-w-lg mx-auto">
-        <div className="w-12 h-12 bg-[#ECFDF5] border border-[#A7F3D0] mx-auto flex items-center justify-center">
-          <CheckCircle2 className="w-6 h-6 text-[#059669]" aria-hidden="true" />
+      <div className="p-12 rounded-2xl bg-white text-center space-y-6 max-w-lg mx-auto">
+        <div className="w-12 h-12 rounded-full bg-[#ECFDF5] mx-auto flex items-center justify-center">
+          <CheckCircle2 className="w-6 h-6 text-[#0B9E6B]" aria-hidden="true" />
         </div>
 
         <div className="space-y-1">
-          <span className="font-mono text-xs uppercase tracking-widest text-[#059669]">
-            Session Complete
-          </span>
-          <h2 className="font-serif text-2xl text-[#171B3A] font-medium">
-            Great Job! Deck Complete
+          <h2 className="font-serif text-2xl text-[#0F172A] font-medium">
+            Deck Complete
           </h2>
-          <p className="font-sans text-xs text-[#858B9B]">
+          <p className="font-sans text-xs text-[#475569]">
             Reviewed {reviewedCount} flashcards in {deck.title}. We&apos;ve scheduled your next review based on how well you knew each card.
           </p>
         </div>
@@ -102,14 +99,14 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
           <button
             type="button"
             onClick={handleRestart}
-            className="w-full sm:w-auto px-5 py-2.5 border border-[#171B3A] text-xs font-mono uppercase tracking-wider text-[#171B3A] hover:bg-[#171B3A] hover:text-white transition-none cursor-pointer inline-flex items-center justify-center gap-1.5"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#0F172A] text-white text-xs font-mono uppercase tracking-wider hover:bg-[#1E3A8A] transition-none cursor-pointer inline-flex items-center justify-center gap-1.5"
           >
             <RotateCw className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Review Again</span>
           </button>
           <Link
             href="/learn/flashcards"
-            className="w-full sm:w-auto px-5 py-2.5 border border-[#E5E7EB] text-xs font-mono uppercase tracking-wider text-[#858B9B] hover:text-[#171B3A] transition-none text-center"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#F8F9FF] text-xs font-mono uppercase tracking-wider text-[#475569] hover:text-[#0F172A] transition-none text-center"
           >
             All Decks
           </Link>
@@ -150,36 +147,36 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
             setIsFlipped((f) => !f);
           }
         }}
-        className="min-h-[280px] sm:min-h-[320px] p-8 border border-[#E5E7EB] bg-white cursor-pointer relative flex flex-col justify-between hover:border-[#171B3A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171B3A] transition-none shadow-xs select-none"
+        className="min-h-[280px] sm:min-h-[320px] p-8 rounded-2xl bg-white cursor-pointer relative flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A880] transition-none select-none"
       >
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[10px] uppercase tracking-widest text-[#A3A8B5]">
+          <span className="font-mono text-[10px] uppercase tracking-widest text-[#5F6475]">
             {isFlipped ? 'Answer' : 'Question'}
           </span>
-          <span className="font-mono text-[10px] text-[#A3A8B5]">
+          <span className="font-mono text-[10px] text-[#5F6475]">
             Press Space to Flip
           </span>
         </div>
 
         <div className="py-6 space-y-3">
-          <p className="font-serif text-xl sm:text-2xl text-[#171B3A] text-center leading-relaxed">
+          <p className="font-serif text-xl sm:text-2xl text-[#0F172A] text-center leading-relaxed">
             {isFlipped ? activeCard.back_text : activeCard.front_text}
           </p>
 
           {isFlipped && activeCard.trick && (
-            <div className="p-3 bg-[#F8F9FF] border border-[#E5E7EB] flex items-start gap-2 text-left">
+            <div className="p-3 rounded-xl bg-[#F8F9FF] flex items-start gap-2 text-left">
               <Sparkles className="w-3.5 h-3.5 text-[#C5A880] shrink-0 mt-0.5" aria-hidden="true" />
               <div className="text-xs">
-                <span className="font-mono text-[9px] uppercase tracking-wider text-[#C5A880] block font-semibold">
+                <span className="font-mono text-[9px] uppercase tracking-wider text-[#1E3A8A] block font-semibold">
                   Memory Trick
                 </span>
-                <p className="font-sans text-[#171B3A]">{activeCard.trick}</p>
+                <p className="font-sans text-[#0F172A]">{activeCard.trick}</p>
               </div>
             </div>
           )}
 
           {!isFlipped && showHint && activeCard.hint && (
-            <div className="p-3 bg-[#FEF3C7] border border-[#FDE68A] flex items-start gap-2 text-left">
+            <div className="p-3 rounded-xl bg-[#FEF3C7] flex items-start gap-2 text-left">
               <Lightbulb className="w-3.5 h-3.5 text-[#D97706] shrink-0 mt-0.5" aria-hidden="true" />
               <p className="font-sans text-xs text-[#92400E]">
                 Hint: {activeCard.hint}
@@ -188,7 +185,7 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
           )}
         </div>
 
-        <div className="flex items-center justify-between text-xs text-[#858B9B]">
+        <div className="flex items-center justify-between text-xs text-[#475569]">
           {!isFlipped && activeCard.hint && !showHint ? (
             <button
               type="button"
@@ -203,7 +200,7 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
           ) : (
             <span />
           )}
-          <span className="font-mono text-[10px] text-[#A3A8B5]">
+          <span className="font-mono text-[10px] text-[#5F6475]">
             Click card to flip
           </span>
         </div>
@@ -212,54 +209,54 @@ export function FlashcardSessionClient({ deck, items }: FlashcardSessionClientPr
       {/* SM-2 Recall Feedback Bar */}
       {isFlipped ? (
         <div className="space-y-2">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-[#858B9B] block text-center">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-[#475569] block text-center">
             How well did you know this?
           </span>
           <div className="grid grid-cols-4 gap-2">
             <button
               type="button"
               onClick={() => handleRate(1)}
-              className="p-2.5 border border-[#E5E7EB] bg-white hover:border-[#DC2626] hover:bg-[#FEF2F2] text-center transition-none cursor-pointer"
+              className="p-2.5 rounded-xl bg-white hover:bg-[#FEF2F2] text-center transition-none cursor-pointer"
             >
-              <span className="font-mono text-xs font-semibold text-[#DC2626] block">
+              <span className="font-mono text-xs font-semibold text-[#BA1A1A] block">
                 Again (1)
               </span>
-              <span className="font-mono text-[9px] text-[#858B9B]">Forgot</span>
+              <span className="font-mono text-[9px] text-[#475569]">Forgot</span>
             </button>
             <button
               type="button"
               onClick={() => handleRate(2)}
-              className="p-2.5 border border-[#E5E7EB] bg-white hover:border-[#D97706] hover:bg-[#FFFBEB] text-center transition-none cursor-pointer"
+              className="p-2.5 rounded-xl bg-white hover:bg-[#FFFBEB] text-center transition-none cursor-pointer"
             >
               <span className="font-mono text-xs font-semibold text-[#D97706] block">
                 Hard (2)
               </span>
-              <span className="font-mono text-[9px] text-[#858B9B]">Took effort</span>
+              <span className="font-mono text-[9px] text-[#475569]">Took effort</span>
             </button>
             <button
               type="button"
               onClick={() => handleRate(3)}
-              className="p-2.5 border border-[#E5E7EB] bg-white hover:border-[#1E3A8A] hover:bg-[#F8F9FF] text-center transition-none cursor-pointer"
+              className="p-2.5 rounded-xl bg-white hover:bg-[#E8EEFF] text-center transition-none cursor-pointer"
             >
               <span className="font-mono text-xs font-semibold text-[#1E3A8A] block">
                 Good (3)
               </span>
-              <span className="font-mono text-[9px] text-[#858B9B]">Remembered</span>
+              <span className="font-mono text-[9px] text-[#475569]">Remembered</span>
             </button>
             <button
               type="button"
               onClick={() => handleRate(4)}
-              className="p-2.5 border border-[#E5E7EB] bg-white hover:border-[#059669] hover:bg-[#ECFDF5] text-center transition-none cursor-pointer"
+              className="p-2.5 rounded-xl bg-white hover:bg-[#ECFDF5] text-center transition-none cursor-pointer"
             >
-              <span className="font-mono text-xs font-semibold text-[#059669] block">
+              <span className="font-mono text-xs font-semibold text-[#0B9E6B] block">
                 Easy (4)
               </span>
-              <span className="font-mono text-[9px] text-[#858B9B]">Knew it right away</span>
+              <span className="font-mono text-[9px] text-[#475569]">Knew it right away</span>
             </button>
           </div>
         </div>
       ) : (
-        <p className="text-center font-mono text-[11px] text-[#A3A8B5]">
+        <p className="text-center font-mono text-[11px] text-[#5F6475]">
           Press Space or tap the card to see the answer
         </p>
       )}

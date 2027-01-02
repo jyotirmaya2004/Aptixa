@@ -28,22 +28,21 @@ export function OptionCard({
   const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
   const letter = letters[index] || String.fromCharCode(65 + index);
 
-  // Unboxed, clean architectural row styling with ZERO transitions and NO borders
-  let stateClasses = 'bg-transparent text-[#181E4B] hover:bg-slate-50/70';
-  let badgeClasses =
-    'border border-slate-300 bg-white text-slate-600 group-hover:border-slate-400 group-hover:text-[#181E4B]';
+  // Unboxed, clean row styling with ZERO borders
+  let stateClasses = 'bg-transparent text-[#0F172A] hover:bg-[#F8F9FF]';
+  let badgeClasses = 'bg-[#E8EEFF] text-[#475569] group-hover:text-[#0F172A]';
 
   if (selected) {
-    stateClasses = 'bg-[#181E4B]/[0.05] text-[#181E4B] font-medium';
-    badgeClasses = 'bg-[#181E4B] text-white border-transparent';
+    stateClasses = 'bg-[#E8EEFF]/70 text-[#0F172A] font-medium';
+    badgeClasses = 'bg-[#0F172A] text-white';
   }
 
   if (isCorrectResult) {
     stateClasses = 'bg-emerald-50/80 text-emerald-950 font-medium';
-    badgeClasses = 'bg-emerald-600 text-white border-transparent';
+    badgeClasses = 'bg-emerald-600 text-white';
   } else if (isWrongResult) {
     stateClasses = 'bg-rose-50/80 text-rose-950';
-    badgeClasses = 'bg-rose-600 text-white border-transparent';
+    badgeClasses = 'bg-rose-600 text-white';
   }
 
   return (
@@ -54,7 +53,7 @@ export function OptionCard({
       disabled={disabled}
       onClick={() => onSelect(index)}
       className={cn(
-        'group w-full text-left flex items-start sm:items-center gap-3.5 sm:gap-4 py-3 sm:py-3.5 px-3 sm:px-4 rounded-xl transition-none cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#181E4B] disabled:cursor-default',
+        'group w-full text-left flex items-start sm:items-center gap-3.5 sm:gap-4 py-3 sm:py-3.5 px-3 sm:px-4 rounded-xl transition-none cursor-pointer focus-visible:outline-none disabled:cursor-default',
         stateClasses
       )}
     >
@@ -75,7 +74,7 @@ export function OptionCard({
       </div>
 
       {/* Option Text / Math */}
-      <div className="flex-1 font-sans text-base sm:text-lg md:text-xl leading-relaxed text-[#181E4B]">
+      <div className="flex-1 font-sans text-base sm:text-lg md:text-xl leading-relaxed text-[#0F172A]">
         <MathRenderer text={text} />
       </div>
     </button>

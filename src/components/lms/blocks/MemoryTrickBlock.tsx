@@ -10,14 +10,9 @@ export function MemoryTrickBlock({ tricks }: MemoryTrickBlockProps) {
 
   return (
     <div className="space-y-6">
-      <div className="space-y-1">
-        <span className="font-mono text-[11px] uppercase tracking-widest text-[#A3A8B5]">
-          Memory Helpers & Shortcuts
-        </span>
-        <h3 className="font-serif text-2xl md:text-3xl text-[#171B3A] font-normal tracking-tight">
-          Memory Tricks
-        </h3>
-      </div>
+      <h3 className="font-serif text-2xl md:text-3xl text-[#0F172A] font-normal tracking-tight">
+        Memory Tricks
+      </h3>
 
       <div className="space-y-6">
         {tricks.map((trick, idx) => (

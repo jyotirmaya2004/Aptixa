@@ -187,14 +187,9 @@ export function InteractiveLessonTemplate({
       {/* Section: Real-Life Applied Scenarios */}
       {scenarios.length > 0 && (
         <section id="section-scenarios" className="space-y-4 scroll-mt-24">
-          <div className="space-y-1">
-            <h3 className="font-serif text-2xl sm:text-3xl text-[#171B3A] font-normal tracking-tight">
-              Real-World Examples
-            </h3>
-            <p className="font-sans text-base text-[#595E70]">
-              See how this concept works in everyday situations across Banking, Railways, Civil Services, and Industry.
-            </p>
-          </div>
+          <h3 className="font-serif text-2xl sm:text-3xl text-[#0F172A] font-normal tracking-tight">
+            Real-World Examples
+          </h3>
           <ScenarioPracticePanel scenarios={scenarios} />
         </section>
       )}
@@ -202,14 +197,9 @@ export function InteractiveLessonTemplate({
       {/* Section: Concept Association Map */}
       {memoryMap && (
         <section id="section-map" className="space-y-4 scroll-mt-24">
-          <div className="space-y-1">
-            <h3 className="font-serif text-2xl sm:text-3xl text-[#171B3A] font-normal tracking-tight">
-              Concept Mind Map
-            </h3>
-            <p className="font-sans text-base text-[#595E70]">
-              Interactive mind map linking key formulas, steps, and related ideas.
-            </p>
-          </div>
+          <h3 className="font-serif text-2xl sm:text-3xl text-[#0F172A] font-normal tracking-tight">
+            Concept Mind Map
+          </h3>
           <div className="py-2">
             <MemoryMapViewer memoryMap={memoryMap} />
           </div>
@@ -253,7 +243,7 @@ export function InteractiveLessonTemplate({
   // If internal fullscreen is active
   if (isFullscreen && !isStandaloneFullScreen) {
     return (
-      <div className="fixed inset-0 z-50 bg-[#FAFAFC] w-screen h-screen overflow-y-auto">
+      <div className="fixed inset-0 z-50 bg-[var(--bg-page-alt)] w-screen h-screen overflow-y-auto">
         <div className="sticky top-0 z-30 bg-white/95 backdrop-blur-md px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="font-serif text-lg text-[#171B3A] font-medium">{cleanTitle}</span>

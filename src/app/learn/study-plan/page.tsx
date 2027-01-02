@@ -1,6 +1,5 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { ShieldCheck } from 'lucide-react';
 import { getMasterBranches } from '@/lib/courses/taxonomy';
 import { getUserStudyPlan } from '@/lib/lms/service';
 import { LearningLayout } from '@/components/lms/LearningLayout';
@@ -55,36 +54,23 @@ export default async function StudyPlanPage() {
         {/* Editorial Header */}
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[11px] uppercase tracking-widest text-[#A3A8B5] block">
+            <span className="font-mono text-[11px] uppercase tracking-widest text-[#5F6475] block">
               Study Schedule
             </span>
-            <span className="font-mono text-[10px] text-[#059669] bg-[#ECFDF5] px-2 py-0.5 border border-[#A7F3D0]">
+            <span className="font-mono text-[10px] text-[#059669] bg-[#ECFDF5] px-2 py-0.5 rounded-md">
               Balanced Schedule
             </span>
           </div>
-          <h1 className="font-serif text-3xl md:text-4xl text-[#171B3A] tracking-tight font-normal leading-tight">
+          <h1 className="font-serif text-3xl md:text-4xl text-[#0F172A] tracking-tight font-normal leading-tight">
             Your Study Planner
           </h1>
-          <p className="font-sans text-sm text-[#858B9B] max-w-2xl leading-relaxed">
+          <p className="font-sans text-sm text-[#475569] max-w-2xl leading-relaxed">
             A balanced daily plan that mixes new lessons, quick reviews, and past exam questions to help you remember more.
           </p>
         </div>
 
         {/* Interactive Today's Goal & Weekly Calendar */}
         <StudyPlanClient initialSessions={sessions} startDate={startDate} />
-
-        {/* Methodology Footer */}
-        <div className="p-5 border border-[#E5E7EB] bg-[#F8F9FF] flex items-start gap-3">
-          <ShieldCheck className="w-4 h-4 text-[#1E3A8A] shrink-0 mt-0.5" aria-hidden="true" />
-          <div className="space-y-1">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#1E3A8A] font-semibold block">
-              How Your Plan Works
-            </span>
-            <p className="font-sans text-xs text-[#858B9B] leading-relaxed">
-              Each day mixes 60% new topics with 40% review practice, helping you remember what you learn without burning out.
-            </p>
-          </div>
-        </div>
       </div>
     </LearningLayout>
   );
