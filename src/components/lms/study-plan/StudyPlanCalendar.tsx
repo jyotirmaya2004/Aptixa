@@ -82,7 +82,7 @@ export function StudyPlanCalendar({ sessions, onToggleComplete }: StudyPlanCalen
                         ? 'Practice'
                         : session.session_type === 'revision'
                         ? 'Revision'
-                        : session.session_type === 'flashcards'
+                        : session.session_type === 'flashcard'
                         ? 'Flashcards'
                         : session.session_type === 'pyq'
                         ? 'PYQs'

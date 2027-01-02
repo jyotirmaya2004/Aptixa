@@ -136,6 +136,7 @@ export function InteractiveTaskEngine({
   };
 
   const evaluateMatch = (pairs: Record<string, string>) => {
+    if (!currentTask) return;
     const originalPairs = currentTask.data.matchPairs || [];
     let correctCount = 0;
     originalPairs.forEach((p) => {
@@ -152,7 +153,7 @@ export function InteractiveTaskEngine({
   };
 
   const handleSelectRight = (rightText: string) => {
-    if (matchEvaluated || !selectedLeft) return;
+    if (matchEvaluated || !selectedLeft || !currentTask) return;
 
     setMatchedPairs((prev) => {
       const next = { ...prev, [selectedLeft]: rightText };
@@ -185,6 +186,7 @@ export function InteractiveTaskEngine({
   };
 
   const evaluateOrder = () => {
+    if (!currentTask) return;
     const isCorrect = userStepOrder.every((step, idx) => step.correctOrder === idx + 1);
     setIsOrderCorrect(isCorrect);
     setOrderingEvaluated(true);
@@ -200,6 +202,7 @@ export function InteractiveTaskEngine({
   };
 
   const handleSelectConclusion = (optionId: string) => {
+    if (!currentTask) return;
     setSelectedConclusionOption(optionId);
     setConclusionEvaluated(true);
 
@@ -210,6 +213,7 @@ export function InteractiveTaskEngine({
   };
 
   const handleSelectMissing = (optionId: string) => {
+    if (!currentTask) return;
     setSelectedMissingOption(optionId);
     setFillEvaluated(true);
 
