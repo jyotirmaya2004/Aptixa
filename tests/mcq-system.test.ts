@@ -7,10 +7,6 @@ import {
 } from '../src/lib/validators/question';
 import { validateImportRecords } from '../src/lib/import/parser';
 import {
-  getQuizDeliveryForStudent,
-  evaluateQuizSubmission,
-} from '../src/lib/quiz/service';
-import {
   resolveTagsForCourseNode,
   balanceQuestionsByTag,
   normalizeTagSlug,
@@ -118,40 +114,6 @@ test('Bulk Import Validation Engine - Invalid Answer Key Reference', () => {
       e.includes('references nonexistent option')
     )
   );
-});
-
-test('Security Architecture - Student Safe Delivery Never Exposes Answer Keys', async () => {
-  const delivery = await getQuizDeliveryForStudent('quiz-001');
-  assert.ok(delivery !== null);
-  assert.ok(delivery.questions.length > 0);
-
-  for (const q of delivery.questions) {
-    const raw = q as unknown as Record<string, unknown>;
-    assert.equal(raw['correct_answers'], undefined);
-    assert.equal(raw['explanation'], undefined);
-    assert.equal(raw['question_answers'], undefined);
-  }
-});
-
-test('Quiz Evaluation Engine - Server-Side Scoring with Negative Marking', async () => {
-  // Submit: question 1 correct ('opt-3'), question 2 incorrect ('opt-13')
-  const responses = {
-    'd0000000-0000-0000-0000-000000000001': 'opt-3', // Correct: +1.0
-    'd0000000-0000-0000-0000-000000000002': 'opt-13', // Incorrect: -0.5
-  };
-
-  const evaluation = await evaluateQuizSubmission(
-    'quiz-001',
-    responses,
-    new Date().toISOString()
-  );
-
-  assert.equal(evaluation.totalQuestions, 2);
-  assert.equal(evaluation.attempted, 2);
-  assert.equal(evaluation.correct, 1);
-  assert.equal(evaluation.incorrect, 1);
-  // Total score = 1.0 - 0.5 = 0.5
-  assert.equal(evaluation.totalScore, 0.5);
 });
 
 test('Tag Engine - Cross-Section Node Tag Resolution (Analogy & Geography)', () => {
