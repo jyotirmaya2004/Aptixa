@@ -33,6 +33,7 @@ export function buildMemoryMapFromLesson(lesson: Lesson): MemoryMapGraphData {
     const y = Math.round(200 + radius * Math.sin(angle));
 
     const sectionNodeId = `sec-${section.id || idx}`;
+    const safeSectionType = section.section_type || 'concept_explanation';
     nodes.push({
       id: sectionNodeId,
       label: section.title,
@@ -40,13 +41,13 @@ export function buildMemoryMapFromLesson(lesson: Lesson): MemoryMapGraphData {
       y,
       color: '#1E3A8A',
       depth: 1,
-      description: `Discipline Subsection: ${section.section_type.replace(/_/g, ' ')}`,
+      description: `Discipline Subsection: ${safeSectionType.replace(/_/g, ' ')}`,
     });
 
     edges.push({
       from: rootId,
       to: sectionNodeId,
-      label: section.section_type === 'formulas_and_rules' ? 'governs' : 'defines',
+      label: safeSectionType === 'formulas_and_rules' ? 'governs' : 'defines',
     });
   });
 

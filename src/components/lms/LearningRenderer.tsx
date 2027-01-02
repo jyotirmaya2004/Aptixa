@@ -80,7 +80,7 @@ export function LearningRenderer({
         >
           <div className="space-y-1">
             <span className="font-mono text-[11px] uppercase tracking-widest text-[#A3A8B5]">
-              {section.section_type.replace(/_/g, ' ')}
+              {(section.section_type || 'concept_explanation').replace(/_/g, ' ')}
             </span>
             <h2 className="font-serif text-2xl md:text-3xl text-[#171B3A] tracking-tight font-normal">
               {section.title}

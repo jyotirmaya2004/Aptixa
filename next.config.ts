@@ -20,6 +20,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  outputFileTracingIncludes: {
+    '/*': ['./data/**/*', './public/data/**/*'],
+  },
   turbopack: {
     rules: {
       '*.css': {
