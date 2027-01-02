@@ -11,6 +11,9 @@ interface ConceptSlideViewerProps {
   slides: ValidatedSlide[];
   backHref?: string;
   onExit?: () => void;
+  onStartQuestions?: () => void;
+  onStartTasks?: () => void;
+  questionsHref?: string;
 }
 
 export default function ConceptSlideViewer({
@@ -18,6 +21,9 @@ export default function ConceptSlideViewer({
   slides,
   backHref = "/learn",
   onExit,
+  onStartQuestions,
+  onStartTasks,
+  questionsHref,
 }: ConceptSlideViewerProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
@@ -148,19 +154,52 @@ export default function ConceptSlideViewer({
             onClick={goPrev}
             disabled={currentIndex === 0}
             aria-label="Previous slide"
-            className="p-2 opacity-50 transition-opacity hover:opacity-100 disabled:opacity-15"
+            className="p-2 opacity-50 transition-opacity hover:opacity-100 disabled:opacity-15 cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </button>
-          <button
-            type="button"
-            onClick={goNext}
-            disabled={currentIndex === total - 1}
-            aria-label="Next slide"
-            className="p-2 opacity-50 transition-opacity hover:opacity-100 disabled:opacity-15"
-          >
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
+
+          {currentIndex === total - 1 && (onStartQuestions || questionsHref || onStartTasks) ? (
+            <div className="flex items-center gap-5">
+              {onStartTasks ? (
+                <button
+                  type="button"
+                  onClick={onStartTasks}
+                  className="font-sans text-xs font-medium tracking-[0.2em] uppercase text-black opacity-50 transition-opacity hover:opacity-100 cursor-pointer"
+                >
+                  Tasks
+                </button>
+              ) : null}
+              {onStartQuestions ? (
+                <button
+                  type="button"
+                  onClick={onStartQuestions}
+                  className="inline-flex items-center gap-2 font-sans text-xs font-medium tracking-[0.2em] uppercase text-[#DF6951] opacity-90 transition-opacity hover:opacity-100 cursor-pointer"
+                >
+                  <span>Attempt Questions</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              ) : questionsHref ? (
+                <Link
+                  href={questionsHref}
+                  className="inline-flex items-center gap-2 font-sans text-xs font-medium tracking-[0.2em] uppercase text-[#DF6951] opacity-90 transition-opacity hover:opacity-100"
+                >
+                  <span>Attempt Questions</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              ) : null}
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={goNext}
+              disabled={currentIndex === total - 1}
+              aria-label="Next slide"
+              className="p-2 opacity-50 transition-opacity hover:opacity-100 disabled:opacity-15 cursor-pointer"
+            >
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          )}
         </div>
       </footer>
     </main>

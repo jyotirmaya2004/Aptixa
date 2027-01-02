@@ -110,6 +110,8 @@ export function VisualLessonSequencer({
         topic={ANALOGY_CONCEPT_DECK.topic}
         slides={ANALOGY_CONCEPT_DECK.slides}
         onExit={() => onJumpToMode?.('task')}
+        onStartTasks={() => onJumpToMode?.('task')}
+        onStartQuestions={() => onJumpToMode?.('questions')}
       />
     );
   }
@@ -186,15 +188,25 @@ export function VisualLessonSequencer({
           </button>
 
           {isLast ? (
-            <button
-              type="button"
-              onClick={() => onJumpToMode?.('task')}
-              className="inline-flex items-center gap-2 font-sans text-xs font-medium tracking-[0.2em] uppercase text-black opacity-70 transition-opacity hover:opacity-100 cursor-pointer"
-              aria-label="Start Tasks"
-            >
-              <span>Start Tasks</span>
-              <ArrowRight className="h-4 w-4 stroke-[1.5]" />
-            </button>
+            <div className="flex items-center gap-5">
+              <button
+                type="button"
+                onClick={() => onJumpToMode?.('task')}
+                className="font-sans text-xs font-medium tracking-[0.2em] uppercase text-black opacity-50 transition-opacity hover:opacity-100 cursor-pointer"
+                aria-label="Start Tasks"
+              >
+                Tasks
+              </button>
+              <button
+                type="button"
+                onClick={() => onJumpToMode?.('questions')}
+                className="inline-flex items-center gap-2 font-sans text-xs font-medium tracking-[0.2em] uppercase text-[#DF6951] opacity-90 transition-opacity hover:opacity-100 cursor-pointer"
+                aria-label="Attempt Questions"
+              >
+                <span>Attempt Questions</span>
+                <ArrowRight className="h-4 w-4 stroke-[1.5]" />
+              </button>
+            </div>
           ) : (
             <button
               type="button"
