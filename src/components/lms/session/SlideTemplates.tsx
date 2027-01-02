@@ -6,13 +6,11 @@ import {
   AlertTriangle,
   ArrowRight,
   Check,
-  CheckCircle2,
   Eye,
   EyeOff,
   Lightbulb,
   RotateCcw,
   Sparkles,
-  XCircle,
 } from 'lucide-react';
 import { MathRenderer } from '@/components/ui/MathRenderer';
 import { InteractiveVennDiagram, type PropositionType } from '../interactive/InteractiveVennDiagram';
@@ -28,7 +26,7 @@ export interface SlideTemplateProps {
   onJumpToTasks?: () => void;
 }
 
-/** Compact helper keeping prose short and visual-first (max 140 chars unless needed). */
+/** Compact helper keeping prose short and visual-first. */
 function concise(text: string | undefined, maxLen = 140): string {
   if (!text) return '';
   if (text.length <= maxLen) return text;
@@ -37,22 +35,28 @@ function concise(text: string | undefined, maxLen = 140): string {
   return `${firstSentence.slice(0, maxLen - 1).trimEnd()}…`;
 }
 
-function ConceptPill({ text, color = 'coral' }: { text: string; color?: 'coral' | 'blue' | 'emerald' | 'navy' }) {
-  const map = {
-    coral: 'bg-[#FEF2EE] text-[#DF6951]',
-    blue: 'bg-[#EFF6FF] text-[#1D4ED8]',
-    emerald: 'bg-[#ECFDF5] text-[#059669]',
-    navy: 'bg-[#EEF1F8] text-[#171B3A]',
-  };
+function Eyebrow({
+  text,
+  tone = 'muted',
+}: {
+  text: string;
+  tone?: 'muted' | 'coral' | 'emerald';
+}) {
+  const toneClass =
+    tone === 'coral'
+      ? 'text-[#DF6951]'
+      : tone === 'emerald'
+      ? 'text-[#059669]'
+      : 'text-black opacity-40';
   return (
-    <span className={cn('inline-block px-4 py-1.5 rounded-full font-display text-xs sm:text-sm font-semibold tracking-wide', map[color])}>
+    <p className={cn('font-sans text-xs font-medium tracking-[0.26em] uppercase', toneClass)}>
       {text}
-    </span>
+    </p>
   );
 }
 
 /**
- * Template A — Concept Hook (Centered, interactive visual tiles, minimal text)
+ * Template A — Concept Hook (Editorial headline + revealable insight)
  */
 export function ConceptHookSlide({
   slide,
@@ -63,50 +67,48 @@ export function ConceptHookSlide({
   const parts = slide.content.interactiveParts || [];
 
   return (
-    <div className="w-full max-w-3xl mx-auto text-center flex flex-col items-center space-y-7">
-      <ConceptPill text={slide.subtitle || slide.title} color="coral" />
+    <div className="flex w-full max-w-5xl flex-col items-start justify-center">
+      <Eyebrow text={slide.subtitle || slide.title} />
 
-      <h2 className="font-display text-3xl sm:text-5xl text-[#171B3A] font-semibold leading-[1.2] tracking-tight max-w-2xl">
+      <h2 className="mt-6 max-w-4xl font-serif text-4xl font-normal leading-[1.15] tracking-tight text-black sm:text-6xl">
         <MathRenderer content={concise(slide.content.heroStatement || slide.title, 120)} />
       </h2>
 
       {slide.content.explanation && (
-        <div className="w-full flex flex-col items-center space-y-5">
+        <div className="mt-10 flex w-full flex-col items-start">
           <button
             type="button"
             onClick={onToggleReveal}
             aria-expanded={isRevealed}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#EEF1F8] hover:bg-[#E1E6F4] text-sm sm:text-base font-display font-medium text-[#171B3A] transition-colors motion-reduce:transition-none cursor-pointer"
+            className="inline-flex items-center gap-2 font-sans text-xs font-medium tracking-[0.22em] uppercase text-black opacity-60 transition-opacity hover:opacity-100 cursor-pointer"
           >
             {isRevealed ? (
-              <EyeOff className="w-4 h-4 text-[#DF6951]" aria-hidden="true" />
+              <EyeOff className="h-4 w-4 stroke-[1.5] text-[#DF6951]" aria-hidden="true" />
             ) : (
-              <Eye className="w-4 h-4 text-[#1D4ED8]" aria-hidden="true" />
+              <Eye className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
             )}
             <span>{isRevealed ? 'Hide Visual Cue' : 'Explore Visual Insight (Space)'}</span>
           </button>
 
           {isRevealed && (
-            <div className="w-full space-y-5 pt-1">
-              <div className="mx-auto max-w-xl px-6 py-4 rounded-2xl bg-[#EFF6FF]/85">
-                <p className="font-sans text-lg sm:text-xl text-[#1E3A8A] leading-relaxed">
-                  <MathRenderer content={concise(slide.content.explanation, 160)} />
-                </p>
-              </div>
+            <div className="mt-8 w-full max-w-3xl space-y-8">
+              <p className="font-sans text-lg font-light leading-relaxed text-black opacity-70 sm:text-2xl">
+                <MathRenderer content={concise(slide.content.explanation, 180)} />
+              </p>
 
               {parts.length > 0 && (
-                <div className="flex flex-col items-center space-y-3">
-                  <div className="flex flex-wrap justify-center gap-2.5">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap gap-6">
                     {parts.map((part, idx) => (
                       <button
                         key={idx}
                         type="button"
                         onClick={() => setSelectedPart(idx)}
                         className={cn(
-                          'px-4 py-2 rounded-full font-display text-sm sm:text-base font-medium transition-colors cursor-pointer',
+                          'font-sans text-xs font-medium tracking-[0.2em] uppercase transition-opacity cursor-pointer',
                           selectedPart === idx
-                            ? 'bg-[#171B3A] text-white'
-                            : 'bg-[#FEF2EE] text-[#DF6951] hover:bg-[#FDE2DA]'
+                            ? 'text-black opacity-100 underline underline-offset-8 decoration-[#DF6951] decoration-2'
+                            : 'text-black opacity-40 hover:opacity-80'
                         )}
                       >
                         {part.label}
@@ -114,9 +116,9 @@ export function ConceptHookSlide({
                     ))}
                   </div>
                   {parts[selectedPart] && (
-                    <div className="max-w-lg px-5 py-3.5 rounded-2xl bg-[#ECFDF5]/80 text-base sm:text-lg font-sans text-[#065F46]">
-                      <MathRenderer content={concise(parts[selectedPart]!.text, 130)} />
-                    </div>
+                    <p className="font-sans text-base font-light leading-relaxed text-black opacity-75 sm:text-xl">
+                      <MathRenderer content={concise(parts[selectedPart]!.text, 150)} />
+                    </p>
                   )}
                 </div>
               )}
@@ -129,7 +131,7 @@ export function ConceptHookSlide({
 }
 
 /**
- * Template B — Core Explanation (Centered visual pills + concise interactive nodes)
+ * Template B — Core Explanation (Editorial lead + numbered takeaways + interactive terms)
  */
 export function CoreExplanationSlide({ slide }: SlideTemplateProps) {
   const parts = slide.content.interactiveParts || [];
@@ -147,73 +149,76 @@ export function CoreExplanationSlide({ slide }: SlideTemplateProps) {
   };
 
   return (
-    <div className="w-full max-w-3xl mx-auto text-center flex flex-col items-center space-y-6">
-      <ConceptPill text={slide.subtitle || 'Core Concept'} color="blue" />
+    <div className="flex w-full max-w-5xl flex-col items-start justify-center">
+      <Eyebrow text={slide.subtitle || 'Core Concept'} />
 
-      <h2 className="font-display text-3xl sm:text-[2.6rem] text-[#171B3A] font-semibold leading-tight max-w-2xl">
+      <h2 className="mt-5 max-w-4xl font-serif text-3xl font-normal leading-tight tracking-tight text-black sm:text-5xl">
         <MathRenderer content={concise(slide.content.heroStatement || slide.title, 110)} />
       </h2>
 
       {slide.content.explanation && (
-        <div className="max-w-2xl px-6 py-4 rounded-2xl bg-[#EEF1F8]/75">
-          <p className="font-sans text-lg sm:text-xl text-[#171B3A] leading-relaxed">
-            <MathRenderer content={concise(slide.content.explanation, 170)} />
-          </p>
-        </div>
+        <p className="mt-6 max-w-3xl font-sans text-lg font-light leading-relaxed text-black opacity-70 sm:text-xl">
+          <MathRenderer content={concise(slide.content.explanation, 180)} />
+        </p>
       )}
 
-      {/* Interactive Checkable Concept Chips (less text, tactile engagement) */}
       {points.length > 0 && (
-        <div className="w-full max-w-2xl grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+        <ol className="mt-10 grid w-full max-w-4xl grid-cols-1 gap-x-12 gap-y-5 sm:grid-cols-2">
           {points.slice(0, 6).map((pt, idx) => {
             const isChecked = checkedPoints.has(idx);
-            const chipColor = idx % 3 === 0 ? 'bg-[#EFF6FF]/80' : idx % 3 === 1 ? 'bg-[#FEF2EE]/80' : 'bg-[#ECFDF5]/80';
             return (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => togglePoint(idx)}
-                className={cn(
-                  'p-4 rounded-2xl flex items-start gap-3 transition-colors cursor-pointer text-base sm:text-lg font-sans',
-                  isChecked ? 'bg-[#171B3A] text-white' : `${chipColor} text-[#171B3A] hover:opacity-90`
-                )}
-              >
-                <span
-                  className={cn(
-                    'w-6 h-6 rounded-full flex items-center justify-center font-display text-xs font-bold shrink-0 mt-1',
-                    isChecked ? 'bg-[#059669] text-white' : 'bg-white text-[#1D4ED8]'
-                  )}
+              <li key={idx}>
+                <button
+                  type="button"
+                  onClick={() => togglePoint(idx)}
+                  className="flex items-baseline gap-4 text-left transition-opacity cursor-pointer group"
                 >
-                  {isChecked ? <Check className="w-3.5 h-3.5" /> : idx + 1}
-                </span>
-                <span className="leading-snug">
-                  <MathRenderer content={concise(pt, 100)} />
-                </span>
-              </button>
+                  <span
+                    className={cn(
+                      'font-sans text-xs font-medium tracking-widest shrink-0',
+                      isChecked ? 'text-[#059669] opacity-100' : 'opacity-30 group-hover:opacity-60'
+                    )}
+                  >
+                    {isChecked ? (
+                      <Check className="inline h-3.5 w-3.5 stroke-[2]" aria-hidden="true" />
+                    ) : (
+                      String(idx + 1).padStart(2, '0')
+                    )}
+                  </span>
+                  <span
+                    className={cn(
+                      'font-sans text-base font-light leading-relaxed sm:text-lg',
+                      isChecked ? 'text-black opacity-100' : 'text-black opacity-75'
+                    )}
+                  >
+                    <MathRenderer content={concise(pt, 100)} />
+                  </span>
+                </button>
+              </li>
             );
           })}
-        </div>
+        </ol>
       )}
 
       {slide.content.highlightedStatement && (
-        <div className="px-5 py-3 rounded-2xl bg-[#FEF2EE]/85 font-display text-lg sm:text-xl text-[#DF6951] font-medium">
+        <p className="mt-8 max-w-3xl font-serif text-xl font-normal italic text-[#DF6951] sm:text-2xl">
           <MathRenderer content={concise(slide.content.highlightedStatement, 120)} />
-        </div>
+        </p>
       )}
 
       {parts.length > 0 && (
-        <div className="w-full max-w-xl flex flex-col items-center space-y-3 pt-1">
-          <div className="flex flex-wrap justify-center gap-2">
+        <div className="mt-10 w-full max-w-3xl space-y-4">
+          <div className="flex flex-wrap gap-6">
             {parts.map((part, idx) => (
               <button
                 key={idx}
                 type="button"
                 onClick={() => setActiveTermIdx(idx)}
                 className={cn(
-                  'px-4 py-1.5 rounded-full font-display text-sm sm:text-base font-medium transition-colors cursor-pointer',
+                  'font-sans text-xs font-medium tracking-[0.2em] uppercase transition-opacity cursor-pointer',
                   activeTermIdx === idx
-                    ? 'bg-[#1D4ED8] text-white'
-                    : 'bg-[#EEF1F8] text-[#171B3A] hover:bg-[#DBEAFE]'
+                    ? 'text-black opacity-100 underline underline-offset-8 decoration-[#DF6951] decoration-2'
+                    : 'text-black opacity-40 hover:opacity-80'
                 )}
               >
                 {part.label}
@@ -221,9 +226,9 @@ export function CoreExplanationSlide({ slide }: SlideTemplateProps) {
             ))}
           </div>
           {parts[activeTermIdx] && (
-            <div className="w-full px-5 py-3.5 rounded-2xl bg-[#EFF6FF]/85 text-base sm:text-lg text-[#1E3A8A]">
-              <MathRenderer content={concise(parts[activeTermIdx]!.text, 140)} />
-            </div>
+            <p className="font-sans text-base font-light leading-relaxed text-black opacity-75 sm:text-lg">
+              <MathRenderer content={concise(parts[activeTermIdx]!.text, 150)} />
+            </p>
           )}
         </div>
       )}
@@ -232,7 +237,7 @@ export function CoreExplanationSlide({ slide }: SlideTemplateProps) {
 }
 
 /**
- * Template C — Formula or Rule (Centered visual equation + clickable variables + tap-to-reveal example)
+ * Template C — Formula or Rule (Large serif equation + interactive variables + tap-to-reveal example)
  */
 export function FormulaRuleSlide({ slide }: SlideTemplateProps) {
   const [selectedVarIdx, setSelectedVarIdx] = useState(0);
@@ -248,35 +253,32 @@ export function FormulaRuleSlide({ slide }: SlideTemplateProps) {
   const vars = slide.content.formulaVariables || [];
 
   return (
-    <div className="w-full max-w-4xl mx-auto text-center flex flex-col items-center space-y-6">
-      <ConceptPill text={slide.subtitle || 'Visual Rule'} color="coral" />
+    <div className="flex w-full max-w-5xl flex-col items-start justify-center">
+      <Eyebrow text={slide.subtitle || 'Visual Rule'} />
 
-      <h2 className="font-display text-3xl sm:text-[2.6rem] text-[#171B3A] font-semibold leading-tight max-w-2xl">
+      <h2 className="mt-5 max-w-3xl font-serif text-3xl font-normal leading-tight tracking-tight text-black opacity-70 sm:text-5xl">
         {slide.content.heroStatement || slide.title}
       </h2>
 
       {renderedFormula && (
-        <div className="px-7 py-5 bg-[#EEF1F8]/90 rounded-3xl overflow-x-auto max-w-full">
-          <div className="font-display text-2xl sm:text-4xl text-[#171B3A] font-medium">
-            <MathRenderer content={renderedFormula} />
-          </div>
+        <div className="mt-10 max-w-full overflow-x-auto font-serif text-3xl font-normal text-black sm:text-5xl">
+          <MathRenderer content={renderedFormula} />
         </div>
       )}
 
-      {/* Interactive Formula Component Selector */}
       {vars.length > 0 && (
-        <div className="flex flex-col items-center space-y-3 w-full max-w-xl">
-          <div className="flex flex-wrap justify-center gap-2">
+        <div className="mt-10 w-full max-w-3xl space-y-4">
+          <div className="flex flex-wrap gap-6">
             {vars.map((v, idx) => (
               <button
                 key={idx}
                 type="button"
                 onClick={() => setSelectedVarIdx(idx)}
                 className={cn(
-                  'px-4 py-1.5 rounded-full font-display text-base font-semibold transition-colors cursor-pointer',
+                  'font-serif text-xl transition-opacity cursor-pointer sm:text-2xl',
                   selectedVarIdx === idx
-                    ? 'bg-[#1D4ED8] text-white'
-                    : 'bg-[#EFF6FF] text-[#1D4ED8] hover:bg-[#DBEAFE]'
+                    ? 'text-black opacity-100 underline underline-offset-8 decoration-[#DF6951] decoration-2'
+                    : 'text-black opacity-35 hover:opacity-80'
                 )}
               >
                 <MathRenderer content={v.symbol} />
@@ -284,33 +286,28 @@ export function FormulaRuleSlide({ slide }: SlideTemplateProps) {
             ))}
           </div>
           {vars[selectedVarIdx] && (
-            <p className="px-5 py-3 rounded-2xl bg-[#EFF6FF]/75 text-base sm:text-lg font-sans text-[#1E3A8A]">
+            <p className="font-sans text-base font-light leading-relaxed text-black opacity-70 sm:text-xl">
               {vars[selectedVarIdx]!.meaning}
             </p>
           )}
         </div>
       )}
 
-      {/* Visual When-To-Use / Skip Chips */}
       {(slide.content.whenToUse || slide.content.whenNotToUse) && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 w-full max-w-2xl text-left">
+        <div className="mt-10 grid w-full max-w-4xl grid-cols-1 gap-10 md:grid-cols-2">
           {slide.content.whenToUse && (
-            <div className="p-4 rounded-2xl bg-[#ECFDF5]/85 space-y-1">
-              <span className="font-display text-xs uppercase tracking-wider text-[#059669] font-bold block">
-                Best When
-              </span>
-              <p className="font-sans text-base text-[#065F46] leading-snug">
-                {concise(slide.content.whenToUse, 100)}
+            <div className="space-y-2">
+              <Eyebrow text="Best When" tone="emerald" />
+              <p className="font-sans text-base font-light leading-relaxed text-black opacity-75 sm:text-lg">
+                {concise(slide.content.whenToUse, 110)}
               </p>
             </div>
           )}
           {slide.content.whenNotToUse && (
-            <div className="p-4 rounded-2xl bg-[#FEF2EE]/85 space-y-1">
-              <span className="font-display text-xs uppercase tracking-wider text-[#DF6951] font-bold block">
-                Watch Out
-              </span>
-              <p className="font-sans text-base text-[#9A3412] leading-snug">
-                {concise(slide.content.whenNotToUse, 100)}
+            <div className="space-y-2">
+              <Eyebrow text="Watch Out" tone="coral" />
+              <p className="font-sans text-base font-light leading-relaxed text-black opacity-75 sm:text-lg">
+                {concise(slide.content.whenNotToUse, 110)}
               </p>
             </div>
           )}
@@ -318,19 +315,19 @@ export function FormulaRuleSlide({ slide }: SlideTemplateProps) {
       )}
 
       {slide.content.simpleExample && (
-        <div className="flex flex-col items-center space-y-3">
+        <div className="mt-10 flex flex-col items-start space-y-4">
           <button
             type="button"
             onClick={() => setShowEx((p) => !p)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FEF2EE] text-[#DF6951] hover:bg-[#FDE2DA] text-sm sm:text-base font-display font-semibold cursor-pointer"
+            className="inline-flex items-center gap-2 font-sans text-xs font-medium tracking-[0.22em] uppercase text-[#DF6951] opacity-80 transition-opacity hover:opacity-100 cursor-pointer"
           >
-            <Sparkles className="w-4 h-4" aria-hidden="true" />
+            <Sparkles className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
             <span>{showEx ? 'Hide Example' : 'Tap to See Live Example'}</span>
           </button>
           {showEx && (
-            <div className="px-6 py-4 rounded-2xl bg-[#ECFDF5]/80 max-w-xl text-base sm:text-lg text-[#065F46] whitespace-pre-line">
-              <MathRenderer content={concise(slide.content.simpleExample, 160)} />
-            </div>
+            <p className="max-w-2xl whitespace-pre-line font-sans text-base font-light leading-relaxed text-black opacity-75 sm:text-xl">
+              <MathRenderer content={concise(slide.content.simpleExample, 180)} />
+            </p>
           )}
         </div>
       )}
@@ -339,7 +336,7 @@ export function FormulaRuleSlide({ slide }: SlideTemplateProps) {
 }
 
 /**
- * Template D — Relationship Visualization & Interactive All-Cases Explorer (Centered visual flows)
+ * Template D — Relationship Visualization & Interactive Case Explorer
  */
 export function RelationshipVisualizationSlide({ slide }: SlideTemplateProps) {
   const [selectedPairIdx, setSelectedPairIdx] = useState<number>(0);
@@ -354,35 +351,28 @@ export function RelationshipVisualizationSlide({ slide }: SlideTemplateProps) {
   const explorerCases = slide.content.caseExplorer?.cases || [];
   const selectedCase = explorerCases[activeCaseIdx] || explorerCases[0];
 
-  const caseColors = {
-    navy: 'bg-[#EEF1F8]/90 text-[#171B3A]',
-    coral: 'bg-[#FEF2EE]/90 text-[#9A3412]',
-    blue: 'bg-[#EFF6FF]/90 text-[#1E3A8A]',
-    emerald: 'bg-[#ECFDF5]/90 text-[#065F46]',
-  } as const;
-
   return (
-    <div className="w-full max-w-4xl mx-auto text-center flex flex-col items-center space-y-6">
-      <ConceptPill text={slide.subtitle || 'Visual Concept'} color="blue" />
+    <div className="flex w-full max-w-5xl flex-col items-start justify-center">
+      <Eyebrow text={slide.subtitle || 'Visual Concept'} />
 
-      <h2 className="font-display text-3xl sm:text-[2.6rem] text-[#171B3A] font-semibold leading-tight max-w-2xl">
+      <h2 className="mt-5 max-w-4xl font-serif text-3xl font-normal leading-tight tracking-tight text-black sm:text-5xl">
         {slide.content.heroStatement || slide.title}
       </h2>
 
-      {/* Interactive All Possible Cases Visual Explorer */}
+      {/* Interactive All Possible Cases Explorer */}
       {explorerCases.length > 0 && selectedCase && (
-        <div className="w-full flex flex-col items-center space-y-4">
-          <div className="flex flex-wrap justify-center gap-2">
+        <div className="mt-10 w-full space-y-8">
+          <div className="flex flex-wrap gap-6">
             {explorerCases.map((c, idx) => (
               <button
                 key={c.id}
                 type="button"
                 onClick={() => setActiveCaseIdx(idx)}
                 className={cn(
-                  'px-4 py-2 rounded-full font-display text-sm sm:text-base font-medium transition-colors cursor-pointer',
+                  'font-sans text-xs font-medium tracking-[0.2em] uppercase transition-opacity cursor-pointer',
                   idx === activeCaseIdx
-                    ? 'bg-[#171B3A] text-white'
-                    : 'bg-[#EEF1F8] text-[#171B3A] hover:bg-[#DBEAFE]'
+                    ? 'text-black opacity-100 underline underline-offset-8 decoration-[#DF6951] decoration-2'
+                    : 'text-black opacity-40 hover:opacity-80'
                 )}
               >
                 {c.label}
@@ -390,56 +380,46 @@ export function RelationshipVisualizationSlide({ slide }: SlideTemplateProps) {
             ))}
           </div>
 
-          <div
-            className={cn(
-              'w-full max-w-2xl p-6 rounded-3xl space-y-4 transition-colors',
-              caseColors[selectedCase.color || 'navy']
-            )}
-          >
-            <div className="flex items-center justify-center gap-2.5 flex-wrap">
-              <span className="font-display text-xl sm:text-2xl font-semibold text-[#171B3A]">
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-baseline gap-4">
+              <h3 className="font-serif text-3xl font-normal text-black sm:text-4xl">
                 {selectedCase.label}
-              </span>
+              </h3>
               {selectedCase.badge && (
-                <span className="px-3 py-0.5 rounded-full bg-white text-[#DF6951] font-display text-xs font-semibold">
+                <span className="font-sans text-xs font-medium tracking-[0.2em] uppercase text-[#DF6951]">
                   {selectedCase.badge}
                 </span>
               )}
             </div>
 
-            {/* Visual Rule -> Example Flow */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
-              <div className="p-4 rounded-2xl bg-white/75 space-y-1">
-                <span className="font-display text-xs font-bold text-[#1D4ED8] uppercase block">
-                  Rule
-                </span>
-                <p className="font-sans text-sm sm:text-base text-[#171B3A] leading-snug">
-                  <MathRenderer content={concise(selectedCase.rule, 110)} />
+            <div className="grid max-w-4xl grid-cols-1 gap-8 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Eyebrow text="Rule" />
+                <p className="font-sans text-base font-light leading-relaxed text-black opacity-75 sm:text-lg">
+                  <MathRenderer content={concise(selectedCase.rule, 120)} />
                 </p>
               </div>
-              <div className="p-4 rounded-2xl bg-white/75 space-y-1">
-                <span className="font-display text-xs font-bold text-[#059669] uppercase block">
-                  Example
-                </span>
-                <p className="font-sans text-sm sm:text-base text-[#065F46] leading-snug">
-                  <MathRenderer content={concise(selectedCase.example, 110)} />
+              <div className="space-y-2">
+                <Eyebrow text="Example" tone="emerald" />
+                <p className="font-sans text-base font-light leading-relaxed text-black opacity-75 sm:text-lg">
+                  <MathRenderer content={concise(selectedCase.example, 120)} />
                 </p>
               </div>
             </div>
 
             {selectedCase.caution && (
-              <p className="font-display text-xs sm:text-sm font-medium text-[#DF6951]">
-                Trap: {concise(selectedCase.caution, 90)}
+              <p className="font-sans text-sm font-normal text-[#DF6951]">
+                Trap: {concise(selectedCase.caution, 95)}
               </p>
             )}
           </div>
         </div>
       )}
 
-      {/* Interactive Analogy Bridge Diagram */}
+      {/* Interactive Analogy Bridge */}
       {slide.content.diagramType === 'analogy_bridge' && (
-        <div className="w-full flex flex-col items-center space-y-4">
-          <div className="flex flex-wrap justify-center gap-2">
+        <div className="mt-10 w-full space-y-8">
+          <div className="flex flex-wrap gap-6">
             {(['word', 'number', 'alphabet'] as const).map((tab) => (
               <button
                 key={tab}
@@ -449,10 +429,10 @@ export function RelationshipVisualizationSlide({ slide }: SlideTemplateProps) {
                   setShowMissing(false);
                 }}
                 className={cn(
-                  'px-4 py-1.5 rounded-full font-display text-xs sm:text-sm font-medium capitalize cursor-pointer transition-colors',
+                  'font-sans text-xs font-medium tracking-[0.2em] uppercase transition-opacity cursor-pointer',
                   analogyTab === tab
-                    ? 'bg-[#171B3A] text-white'
-                    : 'bg-[#EEF1F8] text-[#5E6282] hover:text-[#171B3A]'
+                    ? 'text-black opacity-100 underline underline-offset-8 decoration-[#DF6951] decoration-2'
+                    : 'text-black opacity-40 hover:opacity-80'
                 )}
               >
                 {tab} Pattern
@@ -460,67 +440,55 @@ export function RelationshipVisualizationSlide({ slide }: SlideTemplateProps) {
             ))}
           </div>
 
-          <div className="w-full max-w-2xl p-6 rounded-3xl bg-[#EEF1F8]/80 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
-            <div className="flex items-center gap-2.5">
-              <span className="px-4 py-2 rounded-2xl bg-white font-display text-lg font-semibold text-[#171B3A]">
-                {analogyTab === 'word' ? 'Ammeter' : analogyTab === 'number' ? '6' : 'AZ'}
-              </span>
-              <span className="px-2.5 py-1 rounded-full bg-[#FEF2EE] font-display text-xs font-semibold text-[#DF6951]">
-                {analogyTab === 'word' ? 'measures' : analogyTab === 'number' ? 'n³+n' : 'sum 27'}
-              </span>
-              <span className="px-4 py-2 rounded-2xl bg-[#EFF6FF] font-display text-lg font-semibold text-[#1D4ED8]">
-                {analogyTab === 'word' ? 'Current' : analogyTab === 'number' ? '222' : 'BY'}
-              </span>
-            </div>
-
-            <span className="font-display text-2xl text-[#DF6951] font-bold" aria-hidden="true">
-              ::
-            </span>
-
-            <div className="flex items-center gap-2.5">
-              <span className="px-4 py-2 rounded-2xl bg-white font-display text-lg font-semibold text-[#171B3A]">
-                {analogyTab === 'word' ? 'Hygrometer' : analogyTab === 'number' ? '7' : 'CX'}
-              </span>
-              <ArrowRight className="w-4 h-4 text-[#059669]" aria-hidden="true" />
-              <button
-                type="button"
-                onClick={() => setShowMissing((prev) => !prev)}
-                className="px-4 py-2 rounded-2xl bg-[#ECFDF5] font-display text-lg font-bold text-[#059669] hover:bg-[#D1FAE5] cursor-pointer transition-colors"
-              >
-                {showMissing
-                  ? analogyTab === 'word'
-                    ? 'Humidity'
-                    : analogyTab === 'number'
-                    ? '350'
-                    : 'DW'
-                  : 'Tap Answer ?'}
-              </button>
-            </div>
+          <div className="flex flex-wrap items-baseline gap-x-5 gap-y-3 font-serif text-4xl font-normal text-black sm:gap-x-7 sm:text-6xl">
+            <span>{analogyTab === 'word' ? 'Ammeter' : analogyTab === 'number' ? '6' : 'AZ'}</span>
+            <span className="font-sans text-2xl font-light opacity-30 sm:text-4xl">:</span>
+            <span>{analogyTab === 'word' ? 'Current' : analogyTab === 'number' ? '222' : 'BY'}</span>
+            <span className="font-sans text-2xl font-light text-[#DF6951] sm:text-4xl">::</span>
+            <span>{analogyTab === 'word' ? 'Hygrometer' : analogyTab === 'number' ? '7' : 'CX'}</span>
+            <span className="font-sans text-2xl font-light opacity-30 sm:text-4xl">:</span>
+            <button
+              type="button"
+              onClick={() => setShowMissing((prev) => !prev)}
+              className="font-serif text-[#059669] underline underline-offset-8 decoration-2 cursor-pointer"
+            >
+              {showMissing
+                ? analogyTab === 'word'
+                  ? 'Humidity'
+                  : analogyTab === 'number'
+                  ? '350'
+                  : 'DW'
+                : '?'}
+            </button>
           </div>
+
+          <p className="font-sans text-xs font-medium tracking-[0.22em] uppercase opacity-40">
+            Relation — {analogyTab === 'word' ? 'measures' : analogyTab === 'number' ? 'n³ + n' : 'sum 27'}
+          </p>
         </div>
       )}
 
       {/* Interactive Euler-Venn Visualizer */}
       {slide.content.diagramType === 'euler_venn' && (
-        <div className="w-full flex flex-col items-center space-y-4">
-          <div className="flex flex-wrap justify-center gap-2">
+        <div className="mt-10 w-full space-y-6">
+          <div className="flex flex-wrap gap-6">
             {(['A', 'E', 'I', 'O'] as PropositionType[]).map((prop) => (
               <button
                 key={prop}
                 type="button"
                 onClick={() => setActiveProposition(prop)}
                 className={cn(
-                  'px-4 py-1.5 rounded-full font-display text-xs sm:text-sm font-medium cursor-pointer transition-colors',
+                  'font-sans text-xs font-medium tracking-[0.2em] uppercase transition-opacity cursor-pointer',
                   activeProposition === prop
-                    ? 'bg-[#1D4ED8] text-white'
-                    : 'bg-[#EFF6FF] text-[#1E3A8A] hover:bg-[#DBEAFE]'
+                    ? 'text-black opacity-100 underline underline-offset-8 decoration-[#DF6951] decoration-2'
+                    : 'text-black opacity-40 hover:opacity-80'
                 )}
               >
                 {prop === 'A' ? 'All' : prop === 'E' ? 'No' : prop === 'I' ? 'Some' : 'Some Not'}
               </button>
             ))}
           </div>
-          <div className="w-full max-w-md mx-auto">
+          <div className="w-full max-w-md">
             <InteractiveVennDiagram
               proposition={activeProposition}
               subjectLabel="Subject (S)"
@@ -531,42 +499,35 @@ export function RelationshipVisualizationSlide({ slide }: SlideTemplateProps) {
         </div>
       )}
 
-      {/* Interactive Visual Relation Flow + Clickable Node Chips */}
+      {/* Interactive Visual Relation Flow */}
       {pairs.length > 0 && selectedPair && (
-        <div className="w-full flex flex-col items-center space-y-5">
-          {/* Highlighted Center Visual Bridge */}
-          <div className="w-full max-w-2xl p-6 rounded-3xl bg-[#EEF1F8]/85 flex flex-col items-center space-y-3">
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              <span className="px-4 py-2 rounded-2xl bg-white font-display text-xl sm:text-2xl font-semibold text-[#171B3A]">
-                {selectedPair.termA}
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FEF2EE] font-display text-xs sm:text-sm font-semibold text-[#DF6951]">
+        <div className="mt-10 w-full space-y-8">
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2 font-serif text-4xl font-normal text-black sm:text-6xl">
+              <span>{selectedPair.termA}</span>
+              <span className="font-sans text-xs font-medium tracking-[0.22em] uppercase text-[#DF6951]">
                 {selectedPair.relation}
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </span>
-              <span className="px-4 py-2 rounded-2xl bg-[#EFF6FF] font-display text-xl sm:text-2xl font-semibold text-[#1D4ED8]">
-                {selectedPair.termB}
-              </span>
+              <span>{selectedPair.termB}</span>
             </div>
             {selectedPair.note && (
-              <span className="font-sans text-base text-[#059669] font-medium">
-                {concise(selectedPair.note, 90)}
-              </span>
+              <p className="font-sans text-base font-light text-black opacity-65 sm:text-lg">
+                {concise(selectedPair.note, 100)}
+              </p>
             )}
           </div>
 
-          {/* Clickable Pair Selector Chips (Less visual noise, 100% interactive) */}
-          <div className="flex flex-wrap justify-center gap-2.5 max-w-3xl">
+          <div className="flex flex-wrap gap-x-6 gap-y-3">
             {pairs.map((pair, idx) => (
               <button
                 key={idx}
                 type="button"
                 onClick={() => setSelectedPairIdx(idx)}
                 className={cn(
-                  'px-4 py-2 rounded-full font-display text-sm sm:text-base font-medium transition-colors cursor-pointer',
+                  'font-sans text-xs font-medium tracking-[0.18em] uppercase transition-opacity cursor-pointer',
                   selectedPairIdx === idx
-                    ? 'bg-[#171B3A] text-white'
-                    : 'bg-[#F1F3FA] text-[#171B3A] hover:bg-[#E2E7F5]'
+                    ? 'text-black opacity-100 underline underline-offset-8 decoration-[#DF6951] decoration-2'
+                    : 'text-black opacity-40 hover:opacity-80'
                 )}
               >
                 {pair.termA} : {pair.termB}
@@ -577,31 +538,31 @@ export function RelationshipVisualizationSlide({ slide }: SlideTemplateProps) {
       )}
 
       {slide.content.imageUrl && (
-        <div className="max-w-lg mx-auto">
+        <div className="mt-8 max-w-lg">
           <Image
             src={slide.content.imageUrl}
             alt={slide.title}
             width={680}
             height={380}
-            className="w-full h-auto rounded-2xl object-contain"
+            className="h-auto w-full object-contain"
           />
         </div>
       )}
 
       {slide.content.trapInsight && (
-        <div className="flex flex-col items-center space-y-2">
+        <div className="mt-10 flex flex-col items-start space-y-2">
           <button
             type="button"
             onClick={() => setShowTrap((prev) => !prev)}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-display font-medium text-[#DF6951] hover:text-[#171B3A] cursor-pointer"
+            className="inline-flex items-center gap-2 font-sans text-xs font-medium tracking-[0.2em] uppercase text-[#DF6951] opacity-80 transition-opacity hover:opacity-100 cursor-pointer"
           >
-            <Lightbulb className="w-4 h-4" aria-hidden="true" />
+            <Lightbulb className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
             <span>{showTrap ? 'Hide Trap Check' : `Watch Out: ${slide.content.trapInsight.trapName}`}</span>
           </button>
           {showTrap && (
-            <div className="rounded-2xl bg-[#FEF2EE]/90 px-5 py-3.5 max-w-xl text-sm font-sans text-[#9A3412]">
-              <p className="font-medium">{concise(slide.content.trapInsight.speedRule, 120)}</p>
-            </div>
+            <p className="max-w-2xl font-sans text-base font-light text-black opacity-75">
+              {concise(slide.content.trapInsight.speedRule, 140)}
+            </p>
           )}
         </div>
       )}
@@ -610,7 +571,7 @@ export function RelationshipVisualizationSlide({ slide }: SlideTemplateProps) {
 }
 
 /**
- * Template E — Worked Example (Centered interactive visual step walkthrough)
+ * Template E — Worked Example (Stepwise editorial walkthrough)
  */
 export function WorkedExampleSlide({
   slide,
@@ -624,33 +585,37 @@ export function WorkedExampleSlide({
   const allStepsRevealed = revealedStepCount >= totalSteps;
 
   return (
-    <div className="w-full max-w-3xl mx-auto text-center flex flex-col items-center space-y-6">
-      <ConceptPill text={slide.subtitle || 'Worked Example'} color="blue" />
+    <div className="flex w-full max-w-4xl flex-col items-start justify-center">
+      <Eyebrow text={slide.subtitle || 'Worked Example'} />
 
-      <div className="w-full p-6 rounded-3xl bg-[#EEF1F8]/80 font-display text-2xl sm:text-3xl text-[#171B3A] font-medium leading-snug whitespace-pre-line">
+      <h2 className="mt-5 whitespace-pre-line font-serif text-3xl font-normal leading-snug tracking-tight text-black sm:text-5xl">
         <MathRenderer content={ex.statement} />
-      </div>
+      </h2>
 
-      {/* Step Progress Nodes */}
-      <div className="w-full space-y-3 text-left">
-        {ex.steps.slice(0, revealedStepCount).map((step, idx) => (
-          <div key={idx} className="rounded-2xl bg-[#EFF6FF]/80 p-4 space-y-1">
-            <span className="font-display text-xs font-bold text-[#1D4ED8] uppercase block">
-              Step {step.stepNumber}
-            </span>
-            <p className="font-sans text-base sm:text-lg text-[#171B3A] leading-snug whitespace-pre-line">
-              <MathRenderer content={concise(step.explanation, 150)} />
-            </p>
-          </div>
-        ))}
-      </div>
+      {revealedStepCount > 0 && (
+        <ol className="mt-10 flex w-full flex-col gap-6">
+          {ex.steps.slice(0, revealedStepCount).map((step, idx) => (
+            <li
+              key={idx}
+              className="grid grid-cols-1 items-baseline gap-2 sm:grid-cols-[2.5rem_1fr] sm:gap-6"
+            >
+              <span className="font-sans text-xs font-medium tracking-widest opacity-30">
+                {String(step.stepNumber).padStart(2, '0')}
+              </span>
+              <p className="whitespace-pre-line font-sans text-base font-light leading-relaxed text-black opacity-75 sm:text-xl">
+                <MathRenderer content={concise(step.explanation, 170)} />
+              </p>
+            </li>
+          ))}
+        </ol>
+      )}
 
-      <div className="flex flex-wrap items-center justify-center gap-3">
+      <div className="mt-10 flex flex-wrap items-center gap-6">
         {revealedStepCount > 0 && (
           <button
             type="button"
             onClick={() => onStepChange(Math.max(0, revealedStepCount - 1))}
-            className="px-4 py-2 rounded-full bg-[#EEF1F8] text-xs font-display font-medium text-[#5E6282] hover:text-[#171B3A] cursor-pointer"
+            className="font-sans text-xs font-medium tracking-[0.2em] uppercase text-black opacity-40 transition-opacity hover:opacity-100 cursor-pointer"
           >
             Back Step
           </button>
@@ -659,24 +624,22 @@ export function WorkedExampleSlide({
           <button
             type="button"
             onClick={() => onStepChange(Math.min(totalSteps, revealedStepCount + 1))}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#171B3A] text-white hover:bg-[#DF6951] text-sm font-display font-medium transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 font-sans text-xs font-medium tracking-[0.22em] uppercase text-[#DF6951] opacity-85 transition-opacity hover:opacity-100 cursor-pointer"
           >
             <span>
               {revealedStepCount === 0
                 ? 'Start Solution (Space)'
                 : `Step ${revealedStepCount + 1} / ${totalSteps}`}
             </span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
           </button>
         )}
       </div>
 
       {allStepsRevealed && (
-        <div className="w-full rounded-2xl bg-[#ECFDF5]/90 p-5 space-y-1">
-          <span className="font-display text-xs uppercase tracking-wider text-[#059669] font-bold block">
-            Result
-          </span>
-          <p className="font-display text-xl sm:text-2xl font-semibold text-[#065F46]">
+        <div className="mt-10 space-y-2">
+          <Eyebrow text="Result" tone="emerald" />
+          <p className="font-serif text-3xl font-normal text-black sm:text-4xl">
             <MathRenderer content={ex.finalAnswer} />
           </p>
         </div>
@@ -686,7 +649,7 @@ export function WorkedExampleSlide({
 }
 
 /**
- * Template F — Comparison (Centered side-by-side color-coded Do vs Avoid pills)
+ * Template F — Comparison (Editorial multi-column contrast)
  */
 export function ComparisonSlide({ slide }: SlideTemplateProps) {
   const [focusSide, setFocusSide] = useState<'both' | 'left' | 'right'>('both');
@@ -695,22 +658,24 @@ export function ComparisonSlide({ slide }: SlideTemplateProps) {
   if (!left || !right) return null;
 
   return (
-    <div className="w-full max-w-4xl mx-auto text-center flex flex-col items-center space-y-6">
-      <ConceptPill text={slide.subtitle || 'Comparison'} color="emerald" />
+    <div className="flex w-full max-w-5xl flex-col items-start justify-center">
+      <Eyebrow text={slide.subtitle || 'Comparison'} />
 
-      <h2 className="font-display text-2xl sm:text-4xl text-[#171B3A] font-semibold leading-tight max-w-2xl">
+      <h2 className="mt-5 max-w-4xl font-serif text-3xl font-normal leading-tight tracking-tight text-black sm:text-5xl">
         {slide.content.heroStatement || slide.title}
       </h2>
 
-      <div className="flex justify-center gap-2">
+      <div className="mt-8 flex flex-wrap gap-6">
         {(['both', 'left', 'right'] as const).map((mode) => (
           <button
             key={mode}
             type="button"
             onClick={() => setFocusSide(mode)}
             className={cn(
-              'px-3.5 py-1.5 rounded-full text-xs font-display font-medium cursor-pointer transition-colors',
-              focusSide === mode ? 'bg-[#171B3A] text-white' : 'bg-[#EEF1F8] text-[#5E6282]'
+              'font-sans text-xs font-medium tracking-[0.2em] uppercase transition-opacity cursor-pointer',
+              focusSide === mode
+                ? 'text-black opacity-100 underline underline-offset-8 decoration-[#DF6951] decoration-2'
+                : 'text-black opacity-40 hover:opacity-80'
             )}
           >
             {mode === 'both' ? 'Compare Both' : mode === 'left' ? left.title : right.title}
@@ -718,17 +683,22 @@ export function ComparisonSlide({ slide }: SlideTemplateProps) {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full text-left">
+      <div className="mt-12 grid w-full grid-cols-1 gap-12 sm:gap-16 md:grid-cols-2">
         {focusSide !== 'right' && (
-          <div className={cn('p-5 rounded-3xl bg-[#ECFDF5]/85 space-y-3', focusSide === 'left' && 'md:col-span-2')}>
-            <div className="flex items-center gap-2 font-display text-sm font-bold text-[#059669]">
-              <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
-              <span>{left.title}</span>
-            </div>
-            <ul className="space-y-2">
+          <div className={cn('flex flex-col space-y-4', focusSide === 'left' && 'md:col-span-2')}>
+            <h3 className="font-serif text-2xl font-normal text-black sm:text-3xl">
+              {left.title}
+            </h3>
+            <ul className="space-y-3">
               {left.items.map((item, idx) => (
-                <li key={idx} className="text-sm sm:text-base font-sans text-[#065F46] leading-snug">
-                  • {concise(item, 95)}
+                <li
+                  key={idx}
+                  className="flex items-baseline gap-3 font-sans text-base font-light leading-relaxed text-black opacity-75 sm:text-lg"
+                >
+                  <span className="font-sans text-xs font-medium tracking-widest text-[#059669] opacity-80">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span>{concise(item, 100)}</span>
                 </li>
               ))}
             </ul>
@@ -736,15 +706,20 @@ export function ComparisonSlide({ slide }: SlideTemplateProps) {
         )}
 
         {focusSide !== 'left' && (
-          <div className={cn('p-5 rounded-3xl bg-[#FEF2EE]/85 space-y-3', focusSide === 'right' && 'md:col-span-2')}>
-            <div className="flex items-center gap-2 font-display text-sm font-bold text-[#DF6951]">
-              <XCircle className="w-4 h-4" aria-hidden="true" />
-              <span>{right.title}</span>
-            </div>
-            <ul className="space-y-2">
+          <div className={cn('flex flex-col space-y-4', focusSide === 'right' && 'md:col-span-2')}>
+            <h3 className="font-serif text-2xl font-normal text-black sm:text-3xl">
+              {right.title}
+            </h3>
+            <ul className="space-y-3">
               {right.items.map((item, idx) => (
-                <li key={idx} className="text-sm sm:text-base font-sans text-[#9A3412] leading-snug">
-                  • {concise(item, 95)}
+                <li
+                  key={idx}
+                  className="flex items-baseline gap-3 font-sans text-base font-light leading-relaxed text-black opacity-75 sm:text-lg"
+                >
+                  <span className="font-sans text-xs font-medium tracking-widest text-[#DF6951] opacity-80">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span>{concise(item, 100)}</span>
                 </li>
               ))}
             </ul>
@@ -756,7 +731,7 @@ export function ComparisonSlide({ slide }: SlideTemplateProps) {
 }
 
 /**
- * Template G — Exam Trap (Centered visual fallacy flip)
+ * Template G — Exam Trap (Editorial fallacy vs fix contrast)
  */
 export function ExamTrapSlide({
   slide,
@@ -767,19 +742,19 @@ export function ExamTrapSlide({
   if (!trap) return null;
 
   return (
-    <div className="w-full max-w-3xl mx-auto text-center flex flex-col items-center space-y-6">
-      <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FEF2F2] text-[#DC2626] font-display text-xs font-semibold">
-        <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
+    <div className="flex w-full max-w-5xl flex-col items-start justify-center">
+      <div className="inline-flex items-center gap-2 font-sans text-xs font-medium tracking-[0.26em] uppercase text-[#DF6951]">
+        <AlertTriangle className="h-3.5 w-3.5 stroke-[1.5]" aria-hidden="true" />
         <span>{slide.subtitle || 'Common Trap'}</span>
-      </span>
+      </div>
 
-      <h2 className="font-display text-2xl sm:text-4xl text-[#171B3A] font-semibold leading-tight max-w-2xl">
+      <h2 className="mt-5 max-w-4xl font-serif text-3xl font-normal leading-tight tracking-tight text-black sm:text-5xl">
         {trap.trapName}
       </h2>
 
       {slide.content.heroStatement && (
-        <p className="font-sans text-base sm:text-lg text-[#474D5E] max-w-xl">
-          {concise(slide.content.heroStatement, 130)}
+        <p className="mt-6 max-w-2xl font-sans text-lg font-light leading-relaxed text-black opacity-65 sm:text-xl">
+          {concise(slide.content.heroStatement, 140)}
         </p>
       )}
 
@@ -787,28 +762,24 @@ export function ExamTrapSlide({
         type="button"
         onClick={onToggleReveal}
         aria-expanded={isRevealed}
-        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FEF2EE] text-[#DF6951] hover:bg-[#FDE2DA] text-sm font-display font-semibold cursor-pointer transition-colors"
+        className="mt-10 inline-flex items-center gap-2 font-sans text-xs font-medium tracking-[0.22em] uppercase text-[#DF6951] opacity-85 transition-opacity hover:opacity-100 cursor-pointer"
       >
-        <Lightbulb className="w-4 h-4" aria-hidden="true" />
+        <Lightbulb className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
         <span>{isRevealed ? 'Hide Fix' : 'See Trap vs Fix (Space)'}</span>
       </button>
 
       {isRevealed && (
-        <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
-          <div className="p-5 rounded-3xl bg-[#FEF2F2]/85 space-y-1.5">
-            <span className="font-display text-xs font-bold text-[#DC2626] uppercase block">
-              Mistake
-            </span>
-            <p className="font-sans text-sm text-[#7F1D1D] leading-snug">
-              {concise(trap.fallacyExplanation, 120)}
+        <div className="mt-10 grid w-full max-w-4xl grid-cols-1 gap-10 sm:grid-cols-2">
+          <div className="space-y-2">
+            <Eyebrow text="Mistake" tone="coral" />
+            <p className="font-sans text-base font-light leading-relaxed text-black opacity-75 sm:text-lg">
+              {concise(trap.fallacyExplanation, 140)}
             </p>
           </div>
-          <div className="p-5 rounded-3xl bg-[#ECFDF5]/85 space-y-1.5">
-            <span className="font-display text-xs font-bold text-[#059669] uppercase block">
-              Fix Rule
-            </span>
-            <p className="font-sans text-sm text-[#065F46] font-medium leading-snug">
-              {concise(trap.speedRule || trap.correctReasoning || trap.howToEvade, 120)}
+          <div className="space-y-2">
+            <Eyebrow text="Fix Rule" tone="emerald" />
+            <p className="font-sans text-base font-light leading-relaxed text-black opacity-85 sm:text-lg">
+              {concise(trap.speedRule || trap.correctReasoning || trap.howToEvade, 140)}
             </p>
           </div>
         </div>
@@ -818,7 +789,7 @@ export function ExamTrapSlide({
 }
 
 /**
- * Template H — Active Recall (Centered interactive check)
+ * Template H — Active Recall (Editorial prompt + tap-to-reveal answer)
  */
 export function ActiveRecallSlide({
   slide,
@@ -831,25 +802,31 @@ export function ActiveRecallSlide({
   if (!recall) return null;
 
   return (
-    <div className="w-full max-w-3xl mx-auto text-center flex flex-col items-center space-y-6">
-      <ConceptPill text={slide.subtitle || 'Quick Check'} color="blue" />
+    <div className="flex w-full max-w-4xl flex-col items-start justify-center">
+      <Eyebrow text={slide.subtitle || 'Quick Check'} />
 
-      <h2 className="font-display text-2xl sm:text-4xl text-[#171B3A] font-semibold leading-snug max-w-2xl">
+      <h2 className="mt-5 max-w-3xl font-serif text-3xl font-normal leading-snug tracking-tight text-black sm:text-5xl">
         <MathRenderer content={recall.question} />
       </h2>
 
       {recall.hint && !isRevealed && (
-        <p className="font-sans text-sm text-[#5E6282]">Hint: {recall.hint}</p>
+        <p className="mt-5 font-sans text-sm font-light text-black opacity-50">
+          Hint: {recall.hint}
+        </p>
       )}
 
-      <div className="flex flex-wrap justify-center gap-3">
+      <div className="mt-10 flex flex-wrap items-center gap-6">
         <button
           type="button"
           onClick={onToggleReveal}
           aria-expanded={isRevealed}
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#171B3A] text-white hover:bg-[#DF6951] text-sm font-display font-medium transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 font-sans text-xs font-medium tracking-[0.22em] uppercase text-black opacity-70 transition-opacity hover:opacity-100 cursor-pointer"
         >
-          {isRevealed ? <EyeOff className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />}
+          {isRevealed ? (
+            <EyeOff className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
+          ) : (
+            <Eye className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
+          )}
           <span>{isRevealed ? 'Hide' : 'Reveal Answer (Space)'}</span>
         </button>
 
@@ -857,41 +834,45 @@ export function ActiveRecallSlide({
           <button
             type="button"
             onClick={() => setSelfCheck(null)}
-            className="inline-flex items-center gap-1.5 text-xs font-display text-[#5E6282] hover:text-[#171B3A] cursor-pointer"
+            className="inline-flex items-center gap-1.5 font-sans text-xs font-medium tracking-[0.2em] uppercase text-black opacity-40 transition-opacity hover:opacity-100 cursor-pointer"
           >
-            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-            Reset
+            <RotateCcw className="h-3.5 w-3.5 stroke-[1.5]" aria-hidden="true" />
+            <span>Reset</span>
           </button>
         )}
       </div>
 
       {isRevealed && (
-        <div className="w-full max-w-xl rounded-3xl bg-[#ECFDF5]/85 p-6 space-y-4">
-          <p className="font-display text-2xl sm:text-3xl text-[#065F46] font-semibold">
+        <div className="mt-10 space-y-5">
+          <p className="font-serif text-3xl font-normal text-[#059669] sm:text-4xl">
             <MathRenderer content={recall.answer} />
           </p>
-          <p className="font-sans text-sm sm:text-base text-[#065F46]/90">
-            <MathRenderer content={concise(recall.explanation, 130)} />
+          <p className="max-w-2xl font-sans text-base font-light leading-relaxed text-black opacity-75 sm:text-lg">
+            <MathRenderer content={concise(recall.explanation, 150)} />
           </p>
 
-          <div className="flex justify-center gap-2.5 pt-1">
+          <div className="flex flex-wrap gap-6 pt-2">
             <button
               type="button"
               onClick={() => setSelfCheck('got_it')}
               className={cn(
-                'inline-flex items-center gap-1 px-4 py-1.5 rounded-full text-xs font-display font-medium cursor-pointer',
-                selfCheck === 'got_it' ? 'bg-[#059669] text-white' : 'bg-white text-[#171B3A]'
+                'inline-flex items-center gap-1.5 font-sans text-xs font-medium tracking-[0.2em] uppercase transition-opacity cursor-pointer',
+                selfCheck === 'got_it'
+                  ? 'text-[#059669] opacity-100 underline underline-offset-8 decoration-2'
+                  : 'text-black opacity-45 hover:opacity-100'
               )}
             >
-              <Check className="w-3.5 h-3.5" aria-hidden="true" />
-              Got It
+              <Check className="h-3.5 w-3.5 stroke-[1.5]" aria-hidden="true" />
+              <span>Got It</span>
             </button>
             <button
               type="button"
               onClick={() => setSelfCheck('review')}
               className={cn(
-                'px-4 py-1.5 rounded-full text-xs font-display font-medium cursor-pointer',
-                selfCheck === 'review' ? 'bg-[#D97706] text-white' : 'bg-white text-[#171B3A]'
+                'font-sans text-xs font-medium tracking-[0.2em] uppercase transition-opacity cursor-pointer',
+                selfCheck === 'review'
+                  ? 'text-[#DF6951] opacity-100 underline underline-offset-8 decoration-2'
+                  : 'text-black opacity-45 hover:opacity-100'
               )}
             >
               Review Later
@@ -904,7 +885,7 @@ export function ActiveRecallSlide({
 }
 
 /**
- * Template I — Concept Summary (Centered 4-color takeaway triad)
+ * Template I — Concept Summary (Editorial takeaway triad)
  */
 export function ConceptSummarySlide({
   slide,
@@ -914,47 +895,41 @@ export function ConceptSummarySlide({
   const mnem = slide.content.mnemonicData;
 
   return (
-    <div className="w-full max-w-3xl mx-auto text-center flex flex-col items-center space-y-6">
-      <ConceptPill text={slide.subtitle || 'Key Takeaway'} color="emerald" />
+    <div className="flex w-full max-w-5xl flex-col items-start justify-center">
+      <Eyebrow text={slide.subtitle || 'Key Takeaway'} tone="emerald" />
 
-      <h2 className="font-display text-3xl sm:text-4xl text-[#171B3A] font-semibold leading-tight max-w-2xl">
+      <h2 className="mt-5 max-w-4xl font-serif text-3xl font-normal leading-tight tracking-tight text-black sm:text-5xl">
         {sum?.mainConcept || mnem?.acronym || slide.title}
       </h2>
 
       {sum ? (
-        <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
-          <div className="p-4 rounded-2xl bg-[#EEF1F8]/85 space-y-1">
-            <span className="font-display text-xs uppercase font-bold text-[#1D4ED8] block">
-              Rule
-            </span>
-            <p className="font-sans text-sm sm:text-base text-[#171B3A] leading-snug">
-              <MathRenderer content={concise(sum.governingRule, 100)} />
+        <div className="mt-12 grid w-full grid-cols-1 gap-10 sm:grid-cols-3">
+          <div className="space-y-2">
+            <Eyebrow text="Rule" />
+            <p className="font-sans text-base font-light leading-relaxed text-black opacity-75 sm:text-lg">
+              <MathRenderer content={concise(sum.governingRule, 110)} />
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#ECFDF5]/85 space-y-1">
-            <span className="font-display text-xs uppercase font-bold text-[#059669] block">
-              Example
-            </span>
-            <p className="font-sans text-sm sm:text-base text-[#065F46] leading-snug">
-              <MathRenderer content={concise(sum.importantExample, 100)} />
+          <div className="space-y-2">
+            <Eyebrow text="Example" tone="emerald" />
+            <p className="font-sans text-base font-light leading-relaxed text-black opacity-75 sm:text-lg">
+              <MathRenderer content={concise(sum.importantExample, 110)} />
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FEF2EE]/85 space-y-1">
-            <span className="font-display text-xs uppercase font-bold text-[#DF6951] block">
-              Remember
-            </span>
-            <p className="font-sans text-sm sm:text-base text-[#9A3412] font-medium leading-snug">
-              {concise(sum.keyTakeaway, 100)}
+          <div className="space-y-2">
+            <Eyebrow text="Remember" tone="coral" />
+            <p className="font-sans text-base font-light leading-relaxed text-black opacity-85 sm:text-lg">
+              {concise(sum.keyTakeaway, 110)}
             </p>
           </div>
         </div>
       ) : mnem ? (
-        <div className="w-full max-w-xl space-y-4 p-6 rounded-3xl bg-[#EEF1F8]/80">
-          <p className="font-display text-2xl text-[#171B3A] font-medium">
+        <div className="mt-10 max-w-2xl space-y-4">
+          <p className="font-serif text-2xl font-normal text-black sm:text-3xl">
             <MathRenderer content={mnem.expansion} />
           </p>
-          <p className="font-sans text-base text-[#474D5E]">
-            {concise(mnem.explanation, 130)}
+          <p className="font-sans text-base font-light leading-relaxed text-black opacity-70 sm:text-lg">
+            {concise(mnem.explanation, 140)}
           </p>
         </div>
       ) : null}
@@ -963,10 +938,10 @@ export function ConceptSummarySlide({
         <button
           type="button"
           onClick={onJumpToTasks}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#171B3A] text-white hover:bg-[#DF6951] text-sm font-display font-medium transition-colors cursor-pointer"
+          className="mt-12 inline-flex items-center gap-2 font-sans text-xs font-medium tracking-[0.22em] uppercase text-[#DF6951] opacity-85 transition-opacity hover:opacity-100 cursor-pointer"
         >
           <span>Practice in Tasks</span>
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          <ArrowRight className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
         </button>
       )}
     </div>

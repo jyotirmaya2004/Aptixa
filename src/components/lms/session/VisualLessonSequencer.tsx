@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import type { VisualSequence } from './session-data';
 import { SlideRenderer } from './SlideTemplates';
 import { cn } from '@/lib/utils';
@@ -25,19 +25,12 @@ export function VisualLessonSequencer({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [revealedMap, setRevealedMap] = useState<Record<string, boolean>>({});
   const [stepCountMap, setStepCountMap] = useState<Record<string, number>>({});
-  const [visitedIndices, setVisitedIndices] = useState<Set<number>>(() => new Set([0]));
-
   const currentSeq = sequences[currentIndex] || sequences[0];
   const isLast = currentIndex === sequences.length - 1;
+  const progressText = `${String(currentIndex + 1).padStart(2, '0')} / ${String(sequences.length).padStart(2, '0')}`;
 
   const markVisited = useCallback(
     (idx: number) => {
-      setVisitedIndices((prev) => {
-        if (prev.has(idx)) return prev;
-        const next = new Set(prev);
-        next.add(idx);
-        return next;
-      });
       onCompleteSequence?.(idx);
     },
     [onCompleteSequence]
@@ -139,9 +132,30 @@ export function VisualLessonSequencer({
   }
 
   return (
-    <div className="w-full max-w-4xl mx-auto flex flex-col justify-between min-h-[calc(100vh-4.5rem)] px-4 sm:px-6 lg:px-8 pt-4 pb-2">
-      {/* Centered Visual Concept Canvas */}
-      <div className="flex-1 flex flex-col items-center justify-center w-full py-6">
+    <div
+      className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-white px-8 py-8 text-black sm:px-16 sm:py-12"
+      role="region"
+      aria-label={topicTitle || currentSeq.title}
+    >
+      {/* Top Bar */}
+      <header className="flex w-full items-center justify-between">
+        <span className="font-sans text-xs font-medium tracking-[0.22em] uppercase opacity-40">
+          {topicTitle || currentSeq.title}
+        </span>
+        {onJumpToMode ? (
+          <button
+            type="button"
+            onClick={() => onJumpToMode('task')}
+            className="flex h-9 w-9 items-center justify-center rounded-full opacity-40 transition-opacity hover:opacity-100 cursor-pointer"
+            aria-label="Exit presentation"
+          >
+            <X className="h-5 w-5 stroke-[1.5]" />
+          </button>
+        ) : null}
+      </header>
+
+      {/* Main Slide Stage */}
+      <main className="mx-auto flex w-full max-w-6xl flex-1 items-start pt-8 pb-10 sm:pt-14">
         <SlideRenderer
           slide={currentSeq}
           isRevealed={Boolean(revealedMap[currentSeq.id])}
@@ -152,68 +166,46 @@ export function VisualLessonSequencer({
           }
           onJumpToTasks={() => onJumpToMode?.('task')}
         />
-      </div>
+      </main>
 
-      {/* Constant Pinned Presentation Bottom Navigation */}
-      <footer className="mt-auto sticky bottom-0 bg-[#F8F9FF]/95 backdrop-blur-sm py-4 flex items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={handlePrev}
-          disabled={currentIndex === 0}
-          className={cn(
-            'min-w-[120px] inline-flex items-center gap-1.5 text-sm sm:text-base font-display transition-colors',
-            currentIndex === 0
-              ? 'text-[#CBD5E1] cursor-not-allowed'
-              : 'text-[#475569] hover:text-[#0F172A] cursor-pointer'
-          )}
-          aria-label="Previous concept (Left Arrow)"
-        >
-          <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-          <span>Previous</span>
-        </button>
-
-        <div className="flex items-center gap-2.5">
-          <div className="hidden sm:flex items-center gap-1.5" role="navigation" aria-label="Slide index">
-            {sequences.map((seq, idx) => {
-              const isCurrent = idx === currentIndex;
-              const isDone = visitedIndices.has(idx) && idx !== currentIndex;
-              return (
-                <button
-                  key={seq.id}
-                  type="button"
-                  onClick={() => {
-                    setCurrentIndex(idx);
-                    markVisited(idx);
-                  }}
-                  title={`Concept ${idx + 1}: ${seq.title}`}
-                  aria-label={`Jump to concept ${idx + 1}: ${seq.title}`}
-                  aria-current={isCurrent ? 'step' : undefined}
-                  className={cn(
-                    'h-2 rounded-full transition-all motion-reduce:transition-none cursor-pointer',
-                    isCurrent
-                      ? 'w-6 bg-[#0F172A]'
-                      : isDone
-                      ? 'w-2 bg-[#0B9E6B]'
-                      : 'w-2 bg-[#E8EEFF] hover:bg-[#475569]'
-                  )}
-                />
-              );
-            })}
-          </div>
-          <span className="font-display text-sm font-medium text-[#475569]">
-            {currentIndex + 1} / {sequences.length}
-          </span>
+      {/* Bottom Controls */}
+      <footer className="flex w-full items-center justify-between">
+        <div className="font-sans text-xs font-medium tracking-[0.18em] opacity-40">
+          {progressText}
         </div>
 
-        <button
-          type="button"
-          onClick={isLast ? () => onJumpToMode?.('task') : handleNext}
-          className="min-w-[120px] inline-flex items-center justify-end gap-1.5 text-sm sm:text-base font-display font-medium text-[#0F172A] hover:text-[#DF6951] transition-colors cursor-pointer"
-          aria-label={isLast ? 'Proceed to Tasks' : 'Next concept (Right Arrow)'}
-        >
-          <span>{isLast ? 'Start Tasks' : 'Next'}</span>
-          <ChevronRight className="w-4 h-4" aria-hidden="true" />
-        </button>
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            onClick={handlePrev}
+            disabled={currentIndex === 0}
+            className="flex h-10 w-10 items-center justify-center rounded-full opacity-40 transition-opacity hover:opacity-100 disabled:pointer-events-none disabled:opacity-15 cursor-pointer"
+            aria-label="Previous slide"
+          >
+            <ArrowLeft className="h-5 w-5 stroke-[1.5]" />
+          </button>
+
+          {isLast ? (
+            <button
+              type="button"
+              onClick={() => onJumpToMode?.('task')}
+              className="inline-flex items-center gap-2 font-sans text-xs font-medium tracking-[0.2em] uppercase text-black opacity-70 transition-opacity hover:opacity-100 cursor-pointer"
+              aria-label="Start Tasks"
+            >
+              <span>Start Tasks</span>
+              <ArrowRight className="h-4 w-4 stroke-[1.5]" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={handleNext}
+              className="flex h-10 w-10 items-center justify-center rounded-full opacity-40 transition-opacity hover:opacity-100 cursor-pointer"
+              aria-label="Next slide"
+            >
+              <ArrowRight className="h-5 w-5 stroke-[1.5]" />
+            </button>
+          )}
+        </div>
       </footer>
     </div>
   );
